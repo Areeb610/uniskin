@@ -152,10 +152,27 @@ test("a broken or foreign hash falls back to defaults with a notice", async ({ p
   }
 });
 
-test("Copy link puts the shareable URL on the clipboard", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"], {
-    origin: "http://localhost:4198",
-  });
+test("Copy link puts the shareable URL on the clipboard", async ({ page, context, browserName }) => {
+  if (browserName === "chromium") {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], {
+      origin: "http://localhost:4198",
+    });
+  } else {
+    // Firefox and WebKit do not support Playwright's clipboard-* permission names,
+    // so capture the writeText payload directly while still exercising the click handler.
+    await page.evaluate(() => {
+      let copied = "";
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: async (text: string) => {
+            copied = text;
+          },
+          readText: async () => copied,
+        },
+      });
+    });
+  }
   await page.locator(PRIMARY_HEX).fill("#0b7285");
   await page.locator('[data-auto="primary"]').check();
   await page.locator("#copy-link").click();

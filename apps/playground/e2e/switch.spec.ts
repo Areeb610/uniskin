@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { ADAPTERS, MODES, inspectElement, openPlayground, tabKeys } from "./helpers.js";
 
 /**
  * ui-switch (docs/decisions/003, component 3): native checkbox-switch and
@@ -125,10 +125,11 @@ for (const adapter of ADAPTERS) {
         }
       });
 
-      test("keyboard focus shows a ring >= 3:1", async ({ page }) => {
+      test("keyboard focus shows a ring >= 3:1", async ({ page, browserName }) => {
+        const { next: tabNext, prev: tabPrev } = tabKeys(browserName);
         await page.locator(SW).nth(0).focus();
-        await page.keyboard.press("Shift+Tab");
-        await page.keyboard.press("Tab");
+        await page.keyboard.press(tabPrev);
+        await page.keyboard.press(tabNext);
         const info = await page.locator(SW).nth(0).evaluate(inspectElement);
         expect(info.ring.kind).not.toBe("none");
         expect(info.ringRatio ?? 0).toBeGreaterThanOrEqual(3);
