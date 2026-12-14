@@ -52,7 +52,7 @@ const shown = (el: Element) => {
  * docs/qa/a11y-2026-11.md). Asserted exactly so a fix or a regression both fail.
  */
 const KNOWN_LOW: Record<string, string[]> = {
-  "daisyui/dark": ["ui-menu-item ui-primary rest 3.40", "ui-menu-item ui-primary hover 3.20"],
+  "daisyui/dark": ["ui-menu-item ui-primary rest 3.4", "ui-menu-item ui-primary hover 3.2"],
 };
 
 for (const adapter of ADAPTERS) {
@@ -170,7 +170,8 @@ for (const adapter of ADAPTERS) {
           const hov = await it.evaluate(textRatio);
           const cls = await it.evaluate((el) => el.className);
           for (const [state, r] of [["rest", rest], ["hover", hov]] as const)
-            if (r < 4.5) bad.push(`${cls} ${state} ${r.toFixed(2)}`);
+            // one decimal: engines mix the hover tint a few hundredths apart
+            if (r < 4.5) bad.push(`${cls} ${state} ${r.toFixed(1)}`);
         }
         expect(bad, "items under 4.5:1").toEqual(KNOWN_LOW[`${adapter}/${mode}`] ?? []);
       });
