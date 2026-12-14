@@ -23,6 +23,28 @@ GitHub suppresses recursive workflow events from that token. If checks must
 run on the generated branch, open the Version Packages PR by hand instead;
 that manual open event does trigger CI.
 
+## Allowing the Version Packages PR
+
+The workflow can only open that PR if **Settings → Actions → General →
+"Allow GitHub Actions to create and approve pull requests"** is on. With it
+off, the run fails after pushing `changeset-release/main`; open the PR from
+that branch by hand.
+
+## The short way (owner)
+
+After merging the Version Packages PR:
+
+```sh
+git checkout main && git pull
+scripts/release.sh            # checks only
+scripts/release.sh --publish  # publish, tag and smoke-test
+```
+
+It stops before publishing if the tree is not a clean, current `main`, a
+changeset is pending, versions differ, or the version is already on npm.
+If a publish fails partway, finish the remaining packages with the manual
+steps below. The site deploy stays manual (step 6).
+
 ## The manual sequence (owner)
 
 1. **Review the "Version Packages" PR.** Check the bumped versions and
