@@ -2,4 +2,5 @@
 @plugin "uniskin" { adapter: "flowbite"; }
 
 @source "../frames";
+@source "../recipes/snippets";
 @source "../../../docs/vocabulary.md";

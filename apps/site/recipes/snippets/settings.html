@@ -1,0 +1,34 @@
+<form class="ui-card mx-auto max-w-lg" aria-labelledby="settings-title">
+  <div class="ui-card-header">
+    <h2 id="settings-title" class="m-0 text-lg font-semibold">Profile settings</h2>
+  </div>
+  <div class="ui-card-body grid gap-4">
+    <div class="ui-field">
+      <label class="ui-field-label" for="name">Display name</label>
+      <input class="ui-input w-full" id="name" name="name" autocomplete="name" value="Sara Khan" />
+    </div>
+    <div class="ui-field">
+      <label class="ui-field-label" for="site">Website</label>
+      <div class="ui-input-group">
+        <span class="ui-input-addon" id="site-prefix">https://</span>
+        <input class="ui-input" id="site" name="site" aria-describedby="site-prefix" placeholder="example.com" />
+      </div>
+    </div>
+    <div class="ui-field">
+      <label class="ui-field-label" for="role">Role</label>
+      <select class="ui-select w-full" id="role" name="role">
+        <option>Developer</option>
+        <option>Designer</option>
+        <option>Manager</option>
+      </select>
+    </div>
+    <label class="flex items-center gap-3">
+      <input type="checkbox" role="switch" class="ui-switch ui-primary" checked />
+      Email me a weekly summary
+    </label>
+  </div>
+  <div class="ui-card-footer flex justify-end gap-2">
+    <button class="ui-button ui-ghost" type="reset">Reset</button>
+    <button class="ui-button ui-primary" type="submit">Save changes</button>
+  </div>
+</form>

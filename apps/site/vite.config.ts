@@ -29,6 +29,7 @@ export default defineConfig({
       input: {
         main: join(root, "index.html"),
         builder: join(root, "builder/index.html"),
+        recipes: join(root, "recipes/index.html"),
         ...frames,
       },
     },

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recipes — Uniskin</title>
+    <meta name="description" content="Copy-paste Uniskin recipes: navbar, settings form, invoice list and empty state, previewed in every skin." />
+    <script>
+      /* Apply the stored/OS appearance before first paint to avoid a flash. */
+      (() => {
+        const q = new URLSearchParams(location.search);
+        const stored = localStorage.getItem("uniskin-appearance");
+        const dark = q.has("dark")
+          ? q.get("dark") === "1" || q.get("dark") === "true"
+          : stored
+            ? stored === "dark"
+            : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a class="wordmark" href="/" aria-label="Uniskin home">
+          uniskin<span class="wordmark-dot">.</span><span class="wordmark-tld">dev</span>
+        </a>
+        <nav class="head-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/#adapters">Adapters</a>
+          <a href="/recipes/" aria-current="page">Recipes</a>
+          <a href="/builder/">Skin builder</a>
+        </nav>
+        <button class="switch" id="page-appearance" type="button" role="switch" aria-checked="false">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span class="switch-label">Dark page</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap recipes">
+      <p class="eyebrow">Recipes</p>
+      <h1 class="display">Start from a whole screen.</h1>
+      <p class="lede">Copy the markup into a Tailwind v4 project with Uniskin installed. It uses <code>ui-*</code> classes for components and Tailwind utilities for layout.</p>
+      <div class="seg" role="radiogroup" aria-label="Skin adapter">
+          <button role="radio" type="button" aria-checked="true" data-adapter="default">default</button>
+          <button role="radio" type="button" aria-checked="false" data-adapter="shadcn">shadcn</button>
+          <button role="radio" type="button" aria-checked="false" data-adapter="daisyui">daisyui</button>
+          <button role="radio" type="button" aria-checked="false" data-adapter="bootstrap">bootstrap</button>
+          <button role="radio" type="button" aria-checked="false" data-adapter="flowbite">flowbite</button>
+          <button role="radio" type="button" aria-checked="false" data-adapter="radix">radix</button>
+      </div>
+      <div id="recipe-list"></div>
+    </main>
+    <script type="module" src="../src/recipes.ts"></script>
+  </body>
+</html>
