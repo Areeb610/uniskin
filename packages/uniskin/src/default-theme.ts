@@ -2767,11 +2767,13 @@ export const defaultAdapter = defineAdapter({
     },
     modal: {
       base: {
-        /* works as a <div>, a <dialog> (open / showModal) or a :target */
+        /* works as a <div>, a <dialog> (open / showModal) or a :target.
+           Keep display: none when closed rather than visibility: hidden so
+           native <dialog>.showModal() moves focus inside the dialog in WebKit. */
         position: "fixed",
         inset: "0",
         "z-index": "1000",
-        display: "flex",
+        display: "none",
         "align-items": "center",
         "justify-content": "center",
         "box-sizing": "border-box",
@@ -2783,15 +2785,16 @@ export const defaultAdapter = defineAdapter({
         padding: "1rem",
         border: "0",
         "background-color": "var(--ui-overlay, rgb(0 0 0 / 0.5))",
-        visibility: "hidden",
         opacity: "0",
         "pointer-events": "none",
-        transition: "opacity 0.2s ease, visibility 0s linear 0.2s",
+        "transition-property": "opacity, display, overlay",
+        "transition-duration": "0.2s",
+        "transition-timing-function": "ease",
+        "transition-behavior": "allow-discrete",
         "&[open], &:target": {
-          visibility: "visible",
+          display: "flex",
           opacity: "1",
           "pointer-events": "auto",
-          "transition-delay": "0s",
         },
         "&::backdrop": { background: "transparent" },
         /* drawer: data-placement="start|end|top|bottom" docks the box to an
@@ -2831,6 +2834,21 @@ export const defaultAdapter = defineAdapter({
         '&[data-placement="bottom"] > .ui-modal-box': { transform: "translateY(100%)" },
         "&[data-placement][open] > .ui-modal-box, &[data-placement]:target > .ui-modal-box, &[data-placement].ui-active > .ui-modal-box":
           { transform: "none" },
+        "@starting-style": {
+          "&[open], &:target, &.ui-active": { opacity: "0" },
+          '&[data-placement="start"][open] > .ui-modal-box, &[data-placement="start"]:target > .ui-modal-box, &[data-placement="start"].ui-active > .ui-modal-box':
+            { transform: "translateX(-100%)" },
+          '&[data-placement="end"][open] > .ui-modal-box, &[data-placement="end"]:target > .ui-modal-box, &[data-placement="end"].ui-active > .ui-modal-box':
+            { transform: "translateX(100%)" },
+          '&[data-placement="start"]:dir(rtl)[open] > .ui-modal-box, &[data-placement="start"]:dir(rtl):target > .ui-modal-box, &[data-placement="start"]:dir(rtl).ui-active > .ui-modal-box':
+            { transform: "translateX(100%)" },
+          '&[data-placement="end"]:dir(rtl)[open] > .ui-modal-box, &[data-placement="end"]:dir(rtl):target > .ui-modal-box, &[data-placement="end"]:dir(rtl).ui-active > .ui-modal-box':
+            { transform: "translateX(-100%)" },
+          '&[data-placement="top"][open] > .ui-modal-box, &[data-placement="top"]:target > .ui-modal-box, &[data-placement="top"].ui-active > .ui-modal-box':
+            { transform: "translateY(-100%)" },
+          '&[data-placement="bottom"][open] > .ui-modal-box, &[data-placement="bottom"]:target > .ui-modal-box, &[data-placement="bottom"].ui-active > .ui-modal-box':
+            { transform: "translateY(100%)" },
+        },
         "@media (prefers-reduced-motion: reduce)": {
           transition: "none",
           "&[data-placement] > .ui-modal-box": { transition: "none" },
@@ -2849,10 +2867,9 @@ export const defaultAdapter = defineAdapter({
       },
       states: {
         active: {
-          visibility: "visible",
+          display: "flex",
           opacity: "1",
           "pointer-events": "auto",
-          "transition-delay": "0s",
         },
       },
     },

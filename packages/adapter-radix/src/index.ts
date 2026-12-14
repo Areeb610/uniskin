@@ -786,7 +786,7 @@ export default defineAdapter({
       base: { "--ui-modal-w": "450px", padding: "var(--space-4, 16px)" },
       styles: { ghost: { "background-color": "transparent" }, soft: { "background-color": "var(--ui-overlay-soft)" } },
       sizes: { sm: { "--ui-modal-w": "300px" }, lg: { "--ui-modal-w": "600px" } },
-      states: { active: { visibility: "visible", opacity: "1", "pointer-events": "auto", "transition-delay": "0s" } },
+      states: { active: { display: "flex", opacity: "1", "pointer-events": "auto" } },
     },
     "modal-box": {
       base: {
