@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { contrastOn } from "../color.js";
 import { primaryForeground } from "../primary.js";
 import {
   ADAPTERS,
@@ -40,6 +41,19 @@ export interface Io {
 
 export class CliError extends Error {}
 
+/** Which text colour was picked for `primary`, how it scores, and how to change it. */
+function foregroundNote(primary: string): string {
+  const { white, black } = contrastOn(primary)!;
+  const isWhite = primaryForeground(primary) === "#fff";
+  const [picked, other] = isWhite ? (["white", "black"] as const) : (["black", "white"] as const);
+  const ratio = { white, black };
+  return (
+    `text on ${primary}: ${picked} (${ratio[picked].toFixed(2)}:1; ${other} is ${ratio[other].toFixed(2)}:1, ` +
+    `WCAG AA needs 4.5:1). To change it, set primary-foreground: ${isWhite ? "#000" : "#fff"}; ` +
+    `in the @plugin "uniskin" block, or pass --primary-foreground.`
+  );
+}
+
 /** Returns a process exit code. Throws CliError for user-facing failures. */
 export async function init(opts: InitOptions, io: Io): Promise<number> {
   const cwd = path.resolve(opts.cwd);
@@ -65,6 +79,9 @@ export async function init(opts: InitOptions, io: Io): Promise<number> {
     }
   } else if (opts.primaryForeground !== undefined) {
     throw new CliError("--primary-foreground needs --primary.");
+  }
+  if (opts.primary !== undefined && opts.primaryForeground === undefined) {
+    io.log(foregroundNote(opts.primary));
   }
 
   const tw = checkTailwind(cwd);

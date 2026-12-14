@@ -11,6 +11,9 @@ import { compileWithFiles, playgroundRoot } from "../tests/compile.js";
 const shadcn = join(playgroundRoot, "node_modules", "@uniskin", "shadcn", "dist", "index.js");
 
 const HTML = `
+<button id="plainbg" class="ui-button ui-primary bg-blue-600">f</button>
+<button id="hoverbg" class="ui-button ui-primary ui-outline bg-blue-600 hover:bg-red-600">g</button>
+<button id="custom" class="ui-button intent-info">h</button>
 <button id="outline" class="ui-button ui-primary ui-outline bg-blue-600 text-white border-none">a</button>
 <button id="plain" class="ui-button ui-primary">b</button>
 <button id="ghost" class="ui-button ui-primary ui-ghost">c</button>
@@ -19,8 +22,8 @@ const HTML = `
 <div style="--primary: 120 100% 25%" data-ui-theme><button id="scoped" class="ui-button ui-primary">e</button></div>
 `;
 
-async function render(page: Page, options: string) {
-  const css = compileWithFiles({ "index.html": HTML }, options);
+async function render(page: Page, options: string, extraCss = "") {
+  const css = compileWithFiles({ "index.html": HTML }, options, extraCss);
   await page.setContent(`<!doctype html><style>${css} * { transition: none !important }</style>${HTML}`);
 }
 
@@ -46,6 +49,28 @@ test("Tailwind utilities override style modifiers", async ({ page }) => {
   expect(await style(page, "outline", "border-top-style")).toBe("none");
   // and without utilities the modifier still beats the component base
   expect((await rgba(page, "ghost", "background-color"))[3]).toBe(0);
+});
+
+test("a plain utility holds through hover; a hover: utility wins", async ({ page }) => {
+  await render(page, `adapter: "${shadcn}"`);
+  const resting = await rgba(page, "plainbg", "background-color");
+  await page.locator("#plainbg").hover();
+  expect(await rgba(page, "plainbg", "background-color")).toEqual(resting);
+  await page.locator("#hoverbg").hover();
+  const [r, , b] = await rgba(page, "hoverbg", "background-color");
+  expect(r).toBeGreaterThan(180);
+  expect(b).toBeLessThan(80);
+});
+
+test("a custom intent is an @utility that sets the --ui-c variables", async ({ page }) => {
+  const intent = "@utility intent-info { --ui-c: rgb(0 128 128); --ui-on-c: rgb(255 255 255); }";
+  await render(page, `adapter: "${shadcn}"`, intent);
+  expect(await rgba(page, "custom", "background-color")).toEqual([0, 128, 128, 255]);
+  expect(await rgba(page, "custom", "color")).toEqual([255, 255, 255, 255]);
+  await page.locator("#custom").hover();
+  const [r, g] = await rgba(page, "custom", "background-color");
+  expect(r).toBeLessThan(10);
+  expect(g).toBeLessThan(120);
 });
 
 test("primary recolours fill, foreground, hover and checkbox", async ({ page }) => {

@@ -54,12 +54,16 @@ function toLinear(color: string): Rgb | undefined {
   return rgb.every(Number.isFinite) ? rgb : undefined;
 }
 
-/** White when it reaches WCAG AA on `color`, else whichever of white and black is stronger. */
-export function readableOn(color: string): "#fff" | "#000" | undefined {
+/** WCAG contrast of white and of black text on `color`; undefined when it cannot be parsed. */
+export function contrastOn(color: string): { white: number; black: number } | undefined {
   const rgb = toLinear(color);
   if (!rgb) return undefined;
   const lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-  const white = 1.05 / (lum + 0.05);
-  const black = (lum + 0.05) / 0.05;
-  return white >= 4.5 || white >= black ? "#fff" : "#000";
+  return { white: 1.05 / (lum + 0.05), black: (lum + 0.05) / 0.05 };
+}
+
+/** White when it reaches WCAG AA on `color`, else whichever of white and black is stronger. */
+export function readableOn(color: string): "#fff" | "#000" | undefined {
+  const c = contrastOn(color);
+  return c && (c.white >= 4.5 || c.white >= c.black ? "#fff" : "#000");
 }

@@ -67,7 +67,13 @@ Requires **tailwindcss 4.3.3 or newer**, on Node 20 or 22.
 | `primary` | adapter's   | Primary colour: hex, `rgb()`, `hsl()` or `oklch()`. Foreground, hover, soft and focus ring follow it. |
 | `primary-foreground` | by contrast | Text colour on `primary`. Required when `primary` is a `var()` or a named colour. |
 
-Tailwind utilities override Uniskin classes, including their hover and state styles.
+Tailwind utilities override Uniskin classes, including their hover and state
+styles, so pair `bg-blue-600` with `hover:bg-blue-700` or `hover:brightness-90`.
+
+`primary-foreground` by contrast means `primary: #2275FC` gets black text (white
+is 4.18:1, below WCAG AA). CSS linters may flag these options as unknown
+properties. See [getting started](https://github.com/Munawarhussain729/uniskin/blob/main/docs/getting-started.md)
+for both, and for custom intents.
 
 If your theme sets variables such as `--primary` on a wrapper rather than on
 `:root`, add `data-ui-theme` to that element (`data-<prefix>-theme` with a custom

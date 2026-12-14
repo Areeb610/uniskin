@@ -348,6 +348,15 @@ describe("init: --primary", () => {
     expect(read(css)).toContain('@plugin "uniskin" { adapter: "shadcn"; primary: #7c3aed; }');
   });
 
+  it("prints the foreground it picked, both ratios and how to change it", async () => {
+    project(root);
+    const h = harness();
+    expect(await main(["init", "--yes", "--primary", "#2275FC"], h.io, root)).toBe(0);
+    const out = h.out.join("\n");
+    expect(out).toContain("text on #2275FC: black (5.02:1; white is 4.18:1");
+    expect(out).toContain("primary-foreground: #fff;");
+  });
+
   it("works with the default adapter and an explicit foreground", async () => {
     const css = project(root);
     const argv = ["init", "--yes", "--primary", "var(--brand)", "--primary-foreground", "#fff"];

@@ -43,6 +43,7 @@ export function compileAdapterStderr(name: string, env?: NodeJS.ProcessEnv): str
 export function compileWithFiles(
   files: Record<string, string>,
   pluginOptions?: string,
+  extraCss = "",
 ): string {
   const dir = mkdtempSync(join(tmpdir(), "uniskin-scan-"));
   const uniskinEntry = join(playgroundRoot, "node_modules", "uniskin", "dist", "index.js");
@@ -51,7 +52,7 @@ export function compileWithFiles(
   }
   writeFileSync(
     join(dir, "in.css"),
-    `@import "tailwindcss";\n@plugin "${uniskinEntry}"${pluginOptions ? ` { ${pluginOptions} }` : ""};\n`,
+    `@import "tailwindcss";\n@plugin "${uniskinEntry}"${pluginOptions ? ` { ${pluginOptions} }` : ""};\n${extraCss}`,
   );
   const out = join(dir, "out.css");
   execFileSync(tailwind, ["-i", join(dir, "in.css"), "-o", out], {
