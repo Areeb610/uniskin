@@ -137,6 +137,9 @@ select.txt { cursor: pointer; }
 
 /* presets */
 .presets { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+.brand { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; margin: 0.75rem 0; }
+.brand .fld { flex: 1; min-width: 9rem; margin: 0; }
+.brand .act { min-height: 2.75rem; }
 .preset {
   font: inherit;
   text-align: left;

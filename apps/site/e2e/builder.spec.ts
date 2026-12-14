@@ -232,3 +232,15 @@ test("import works via file upload too", async ({ page }) => {
   });
   await expect(page.locator("#imp-status")).toContainText(/Imported/);
 });
+
+test("a brand colour sets primary and passes the audit; a bad one says why", async ({ page }) => {
+  await page.locator("#brand").fill("#e11d48");
+  await page.locator("#brand").press("Enter");
+  await expect(page.locator(PRIMARY_HEX)).toHaveValue("#e11d48");
+  await expect(page.locator("#audit")).toHaveAttribute("data-state", "pass");
+
+  await page.locator("#brand").fill("teal");
+  await page.locator("#brand-apply").click();
+  await expect(page.locator("#notice")).toContainText("hex colour");
+  await expect(page.locator(PRIMARY_HEX)).toHaveValue("#e11d48");
+});

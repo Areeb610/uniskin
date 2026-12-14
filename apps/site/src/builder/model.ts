@@ -5,6 +5,7 @@
  */
 import {
   contrast,
+  luminance,
   mixOklab,
   nudgeToContrast,
   parseColor,
@@ -355,4 +356,24 @@ export function fixCheck(p: Palette, id: string): Palette {
 
 export function failures(p: Palette): Check[] {
   return audit(p).filter((c) => !c.pass);
+}
+
+/**
+ * Sets primary and ring from one brand colour. Each mode keeps the colour
+ * unless it is unreadable on that surface, then shifts it just far enough.
+ */
+export function fromBrand(base: SkinState, brand: string): SkinState {
+  const apply = (p: Palette): Palette => {
+    const surface = rgb(p.surface);
+    const away: Rgb = luminance(surface) > 0.5 ? [0, 0, 0] : [1, 1, 1];
+    const fill = toHex(nudgeToContrast(rgb(brand), surface, away, TEXT_MIN));
+    let next: Palette = {
+      ...p,
+      ring: fill,
+      intents: { ...p.intents, primary: { fill, fg: null, text: null, softFg: null } },
+    };
+    for (const c of failures(next)) if (c.id === "soft:primary") next = fixCheck(next, c.id);
+    return next;
+  };
+  return { ...base, light: apply(base.light), dark: apply(base.dark) };
 }
