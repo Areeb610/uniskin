@@ -22,7 +22,9 @@ A shadcn app should use the shadcn skin instead of the MUI theme file:
 `@plugin "uniskin" { adapter: "@uniskin/shadcn"; darkMode: class; }`.
 
 **Included:** Grid (MUI v5 `item xs md`), Box, Typography, Paper, Avatar,
-RadioGroup, InputAdornment, Tooltip, Popover, Button, IconButton, Card parts, Divider, Alert, Chip,
+RadioGroup, InputAdornment, Tooltip, Popover, Popper, Modal, Backdrop, Fade,
+Autocomplete, Select, MenuItem, FormControl, InputLabel, FormHelperText,
+Accordion, Stepper, Button, IconButton, Card parts, Divider, Alert, Chip,
 CircularProgress, LinearProgress, Skeleton, TextField, Checkbox, Radio, Switch,
 FormControlLabel, Dialog parts, Drawer, Tabs, Tab and table parts.
 
@@ -32,8 +34,11 @@ FormControlLabel, Dialog parts, Drawer, Tabs, Tab and table parts.
 - `Grid` spacing takes numbers, not per-breakpoint objects.
 - `TextField`'s `ref` is the input, not the wrapper.
 - `color="info"` looks like `primary`.
-- `TextField select` takes `<option>` children, not `MenuItem`.
+- `Select` and `TextField select` are native selects.
+- `Autocomplete` filters on the label; `renderInput` is only read for its
+  `label`, `placeholder`, `helperText` and `error`.
 - `TableCell` needs `header` to render a `<th>`.
 
-**Not included:** menus, autocomplete, date pickers, data grids and snackbars.
-Keep MUI for these.
+**Not included:** date and time pickers, data grids, snackbars and icons. Keep
+MUI for these. MUI X pickers need `@mui/material`, so an app that uses them
+keeps MUI installed.

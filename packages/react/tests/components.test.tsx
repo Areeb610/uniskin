@@ -78,3 +78,30 @@ describe("React 18 and forms", () => {
     expect(html.match(/checked=""/g)).toHaveLength(1);
   });
 });
+
+describe("forms and structure", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <ui.Autocomplete multiple limitTags={1} options={[{ label: "A" }, { label: "B" }]} value={[{ label: "A" }, { label: "B" }]} renderInput={() => <ui.TextField label="Sites" />} />
+      <ui.Stepper activeStep={1}>
+        <ui.Step><ui.StepLabel>One</ui.StepLabel></ui.Step>
+        <ui.Step><ui.StepLabel>Two</ui.StepLabel></ui.Step>
+      </ui.Stepper>
+      <ui.Accordion defaultExpanded><ui.AccordionSummary>S</ui.AccordionSummary><ui.AccordionDetails>D</ui.AccordionDetails></ui.Accordion>
+      <ui.Select value="a" onChange={() => {}} label="Kind"><ui.MenuItem value="a">A</ui.MenuItem></ui.Select>
+    </>,
+  );
+
+  it("reads renderInput for the label and limits tags", () => {
+    expect(html).toContain(">Sites</label>");
+    expect(html).toContain("+1");
+    expect(html).toContain('role="combobox"');
+  });
+
+  it("marks steps, opens the accordion and renders a native select", () => {
+    expect(html).toContain('data-state="completed"');
+    expect(html).toContain('aria-current="step"');
+    expect(html).toContain('<details open=""');
+    expect(html).toContain('<option value="a" selected="">A</option>');
+  });
+});

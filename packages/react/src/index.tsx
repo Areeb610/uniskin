@@ -18,7 +18,9 @@ import { useRadioGroup } from "./overlays.js";
 import { cx, mergeRefs } from "./shared.js";
 
 export * from "./layout.js";
-export { Avatar, InputAdornment, Paper, Popover, RadioGroup, Tooltip } from "./overlays.js";
+export * from "./forms.js";
+export * from "./structure.js";
+export { Avatar, InputAdornment, Paper, Popover, Popover as Popper, RadioGroup, Tooltip } from "./overlays.js";
 export type { PopoverProps, RadioGroupProps, TooltipProps } from "./overlays.js";
 
 export type Color = "primary" | "secondary" | "success" | "warning" | "error" | "info" | "default" | "inherit";

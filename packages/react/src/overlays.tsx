@@ -16,7 +16,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { cx } from "./shared.js";
+import { cx, mergeRefs } from "./shared.js";
 
 /* ------------------------------------------------------------ paper, avatar */
 
@@ -118,7 +118,8 @@ export interface PopoverProps extends Omit<ComponentPropsWithoutRef<"div">, "onC
 
 const SHIFT = { left: "0%", center: "-50%", right: "-100%" };
 
-export function Popover({
+export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover(
+  {
   open,
   anchorEl,
   onClose,
@@ -127,7 +128,9 @@ export function Popover({
   className,
   style,
   ...rest
-}: PopoverProps) {
+  },
+  forwarded,
+) {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<CSSProperties>({});
   const vertical = anchorOrigin.vertical ?? "bottom";
@@ -179,5 +182,5 @@ export function Popover({
   }, [open, anchorEl, onClose]);
 
   if (!open) return null;
-  return <div {...rest} ref={ref} {...{ popover: "manual" }} className={cx("ui-popover", className)} style={{ ...position, ...style }} />;
-}
+  return <div {...rest} ref={mergeRefs(ref, forwarded)} {...{ popover: "manual" }} className={cx("ui-popover", className)} style={{ ...position, ...style }} />;
+});
