@@ -21,6 +21,7 @@ Require:
 
 - `test (20)`
 - `test (22)`
+- `browser-matrix (webkit)`
 - `install-check`
 - `tailwind-compat (4.3.3)` — measured Tailwind floor
 - `tailwind-compat (4.3.5)` — the pinned Tailwind version
