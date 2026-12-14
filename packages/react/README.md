@@ -3,10 +3,13 @@
 React 19 components that take MUI-style props and render Uniskin `ui-*`
 classes, so an app can move off MUI one component at a time. Not published yet.
 
+Needs Tailwind CSS 4.3.3 or later and React 19. Every `@import` must come before
+`@plugin`:
+
 ```css
 @import "tailwindcss";
-@plugin "uniskin" { darkMode: false; }
 @import "@uniskin/react/mui-theme.css"; /* only alongside a MUI theme */
+@plugin "uniskin" { darkMode: false; }
 @source "../node_modules/@uniskin/react/dist";
 ```
 
