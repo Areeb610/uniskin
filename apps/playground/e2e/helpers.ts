@@ -10,6 +10,18 @@ export async function openPlayground(page: Page, adapter: Adapter, mode: Mode): 
   await page.waitForLoadState("networkidle");
 }
 
+/**
+ * Keyboard focus traversal keys for the active browser/platform.
+ * On macOS, Safari/WebKit skips buttons, links and checkboxes on plain Tab
+ * unless Full Keyboard Access is enabled; Alt+Tab visits every focusable control.
+ */
+export function tabKeys(browserName: string): { next: string; prev: string } {
+  const macWebKit = browserName === "webkit" && process.platform === "darwin";
+  return macWebKit
+    ? { next: "Alt+Tab", prev: "Shift+Alt+Tab" }
+    : { next: "Tab", prev: "Shift+Tab" };
+}
+
 export interface InspectInfo {
   descriptor: string;
   ring: { kind: "outline" | "box-shadow" | "none"; color: string | null };

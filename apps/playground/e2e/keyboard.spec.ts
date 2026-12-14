@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { ADAPTERS, MODES, inspectElement, openPlayground, tabKeys } from "./helpers.js";
 
 const FOCUSABLE = [
   "button:not([disabled])",
@@ -38,7 +38,9 @@ for (const adapter of ADAPTERS) {
   for (const mode of MODES) {
     test(`${adapter}/${mode}: Tab reaches every interactive element with a visible focus ring`, async ({
       page,
+      browserName,
     }) => {
+      const { next: tabNext } = tabKeys(browserName);
       await openPlayground(page, adapter, mode);
       // settle focus-ring transitions so computed styles are the final state
       await page.addStyleTag({
@@ -59,7 +61,7 @@ for (const adapter of ADAPTERS) {
 
       // count + 2 wraps past the end so every element is offered focus once.
       for (let i = 0; i < count + 2; i++) {
-        await page.keyboard.press("Tab");
+        await page.keyboard.press(tabNext);
         const handle = await page.evaluateHandle(() => document.activeElement);
         const idx = await handle.evaluate((el) =>
           el instanceof Element ? el.getAttribute("data-kbd-i") : null,
@@ -106,7 +108,8 @@ for (const adapter of ADAPTERS) {
     });
   }
 
-  test(`${adapter}: radio group follows native keyboard behaviour`, async ({ page }) => {
+  test(`${adapter}: radio group follows native keyboard behaviour`, async ({ page, browserName }) => {
+    const { next: tabNext, prev: tabPrev } = tabKeys(browserName);
     await openPlayground(page, adapter, "light");
     await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important}" });
     const radios = page.locator("#radio-plan input[type='radio']");
@@ -118,19 +121,27 @@ for (const adapter of ADAPTERS) {
     await expect(radios.nth(0)).not.toBeChecked();
     await page.keyboard.press("ArrowRight");
     await expect(radios.nth(2)).toBeChecked();
-    // wraps around
-    await page.keyboard.press("ArrowDown");
-    await expect(radios.nth(0)).toBeChecked();
-    await page.keyboard.press("ArrowUp");
-    await expect(radios.nth(2)).toBeChecked();
+    if (browserName === "webkit") {
+      // WebKit natively clamps arrow keys at the ends of a radio group instead of wrapping.
+      await page.keyboard.press("ArrowUp");
+      await expect(radios.nth(1)).toBeChecked();
+      await page.keyboard.press("ArrowDown");
+      await expect(radios.nth(2)).toBeChecked();
+    } else {
+      // Chromium and Firefox wrap around at the ends of a radio group.
+      await page.keyboard.press("ArrowDown");
+      await expect(radios.nth(0)).toBeChecked();
+      await page.keyboard.press("ArrowUp");
+      await expect(radios.nth(2)).toBeChecked();
+    }
     // one tab stop in the group: Tab leaves it
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(tabNext);
     const stillInGroup = await page.evaluate(
       () => !!document.activeElement?.closest("#radio-plan"),
     );
     expect(stillInGroup).toBe(false);
     // Shift+Tab returns to the checked radio, not the first
-    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press(tabPrev);
     await expect(radios.nth(2)).toBeFocused();
     // disabled radios are natively unfocusable and announced as disabled
     const disabled = page.locator("input.ui-radio[disabled]");
@@ -183,7 +194,11 @@ for (const adapter of ADAPTERS) {
     // modal is a real <dialog> opened with showModal(); Esc closes it.
     const modal = page.locator("dialog.ui-modal#demo-modal");
     await expect(modal).toHaveAttribute("aria-label", "Delete project");
-    await page.locator("#open-modal").click();
+    // Open via keyboard so the opener is focused across all engines (macOS WebKit
+    // does not focus <button> on mouse click, so focus-return needs a focused opener).
+    const opener = page.locator("#open-modal");
+    await opener.focus();
+    await page.keyboard.press("Enter");
     await expect(modal).toBeVisible();
     const focusInside = await page.evaluate(() => {
       const d = document.querySelector("dialog.ui-modal");

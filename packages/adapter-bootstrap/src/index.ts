@@ -834,7 +834,7 @@ export default defineAdapter({
       },
       sizes: { sm: { "--ui-modal-w": "300px" }, lg: { "--ui-modal-w": "800px" } },
       states: {
-        active: { visibility: "visible", opacity: "1", "pointer-events": "auto", "transition-delay": "0s" },
+        active: { display: "flex", opacity: "1", "pointer-events": "auto" },
       },
     },
     "modal-box": {

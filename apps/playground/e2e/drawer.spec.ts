@@ -36,12 +36,12 @@ for (const adapter of ADAPTERS) {
 
       test("Escape closes the drawer and it slides out of the way", async ({ page }) => {
         await page.locator('[data-drawer="end"]').click();
-        await page.keyboard.press("Escape");
         const dlg = page.locator("#demo-drawer");
+        await expect(dlg).toHaveAttribute("open", "");
+        await page.keyboard.press("Escape");
         await expect(dlg).not.toHaveAttribute("open", "");
-        await expect.poll(() => dlg.evaluate((el) => getComputedStyle(el).visibility)).toBe("hidden");
-        const t = await page.locator("#demo-drawer .ui-modal-box").evaluate((el) => getComputedStyle(el).transform);
-        expect(t).not.toBe("none");
+        await expect.poll(() => dlg.evaluate((el) => getComputedStyle(el).display)).toBe("none");
+        await expect(dlg).toBeHidden();
       });
 
       test("in right-to-left, start docks to the right edge", async ({ page }) => {

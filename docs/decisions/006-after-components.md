@@ -1,8 +1,9 @@
 # 006 — After the component program: adoption, maintenance or release automation
 
-Status: deferred on 2026-12-04 — the project is paused and no option is
-approved. The owner rejected automatic site deployment in any form; site
-deploys stay manual (see [docs/releasing.md](../releasing.md) step 6).
+Status: accepted (Option B — Maintenance) on 2026-12-09 — Options A and C
+remain queued after Option B. The owner rejected automatic site deployment in
+any form; site deploys stay manual (see [docs/releasing.md](../releasing.md)
+step 6).
 Date: 2026-12-04
 
 1.3.0 is published and the vocabulary is complete at v1.28. Component work
@@ -85,8 +86,18 @@ Suggested order: B (browser CI matrix + QA-archive policy), then A
 (recipes generated from `docs/vocabulary.md`), then C once the next release
 is being planned so its GITHUB_TOKEN workaround is designed, not patched.
 
-## Decision requested from the owner
+## Decision
 
-Deferred — the project is paused and no option is approved. If it resumes,
-this document's recommendation stands: Option B first, then A, then C.
-No implementation has been started.
+Approved **Option B — Maintenance** on 2026-12-09, split into two focused PRs:
+
+1. **CI browser matrix** (in progress): define `chromium`, `firefox` and
+   `webkit` Playwright projects in `apps/site` and `apps/playground` and add a
+   `browser-matrix` (`webkit`) CI job alongside Chromium in `test`. Firefox is
+   left out of CI for now; its project stays for manual runs.
+2. **QA screenshot policy** (next PR): stop committing new screenshots to
+   `docs/qa/` and `docs/site-qa/`, keep existing historical notes and images
+   in-tree without rewriting git history, and attach new visual-QA captures to
+   PRs or CI artifacts instead.
+
+Options A (adoption) and C (release automation) remain queued after Option B.
+Automatic site deployment remains rejected.

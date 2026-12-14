@@ -72,6 +72,33 @@ jobs:
       - run: pnpm --filter site build
       - run: pnpm -r test
 
+  # Runs the site and playground Playwright suites on WebKit so
+  # engine-specific layout or focus bugs (Chromium runs in `test` above) are
+  # caught before release.
+  browser-matrix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -r build
+      - name: Install Playwright ${{ matrix.browser }}
+        run: pnpm --filter site exec playwright install --with-deps ${{ matrix.browser }}
+      - name: Run site e2e (${{ matrix.browser }})
+        run: pnpm --filter site exec playwright test --project=${{ matrix.browser }}
+      - name: Run playground e2e (${{ matrix.browser }})
+        run: pnpm --filter playground exec playwright test --project=${{ matrix.browser }}
+
   # Runs the playground suite against a Tailwind version matrix to catch
   # breakage in the internals uniskin relies on (the @plugin `this.src`
   # context and how plugin utilities are serialized).

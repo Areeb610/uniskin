@@ -46,7 +46,9 @@ needed, then runs the Playwright suite (compiled-CSS assertions and axe
 accessibility checks) against a Vite build of the demo. For manual
 poking, `pnpm --filter playground dev` serves the same demo.
 `pnpm --filter site test` is the equivalent for the docs site (unit
-tests plus the builder e2e).
+tests plus the builder and home e2e). To run both browser engines
+locally (Chromium and WebKit), run `pnpm --filter site test:browsers`
+or `pnpm --filter playground test:browsers`.
 
 ## Changesets (versions and changelogs)
 
@@ -84,7 +86,8 @@ run `npm publish` or `pnpm publish` from a contribution branch.
   **Follow-ups** in the PR body.
 - For UI changes, check light **and** dark mode, keyboard focus and
   `prefers-reduced-motion`, and attach screenshots at 360/768/1280 px.
-- CI runs lint → build → test on Node 20 and 22 plus a Tailwind
+- CI runs lint → build → test on Node 20 and 22 (Chromium), a WebKit
+  browser job on Node 22, an install-check, and a Tailwind
   compatibility matrix. Keep it green; routine PRs shouldn't add CI jobs.
 - Don't merge your own PR — a maintainer reviews and merges.
 
