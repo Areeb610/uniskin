@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { primaryForeground } from "../primary.js";
 import {
   ADAPTERS,
   ADAPTER_PACKAGES,
@@ -21,6 +22,8 @@ import {
 export interface InitOptions {
   cwd: string;
   adapter?: string;
+  primary?: string;
+  primaryForeground?: string;
   css?: string;
   yes?: boolean;
   dryRun?: boolean;
@@ -43,6 +46,25 @@ export async function init(opts: InitOptions, io: Io): Promise<number> {
 
   if (opts.adapter !== undefined && !ADAPTERS.includes(opts.adapter as AdapterChoice)) {
     throw new CliError(`Unknown adapter "${opts.adapter}". Choose one of: ${ADAPTERS.join(", ")}.`);
+  }
+
+  const colors = { primary: opts.primary, primaryForeground: opts.primaryForeground };
+  for (const value of Object.values(colors)) {
+    // these go into the stylesheet verbatim
+    if (value !== undefined && !/^[^;{}"'\n]+$/.test(value)) {
+      throw new CliError(`Invalid colour "${value}".`);
+    }
+  }
+  if (opts.primary !== undefined) {
+    try {
+      primaryForeground(opts.primary, opts.primaryForeground);
+    } catch {
+      throw new CliError(
+        `Cannot pick a readable foreground for "${opts.primary}". Use a hex, rgb(), hsl() or oklch() colour, or also pass --primary-foreground.`,
+      );
+    }
+  } else if (opts.primaryForeground !== undefined) {
+    throw new CliError("--primary-foreground needs --primary.");
   }
 
   const tw = checkTailwind(cwd);
@@ -83,6 +105,9 @@ export async function init(opts: InitOptions, io: Io): Promise<number> {
 
   if (hasUniskinPlugin(original)) {
     io.log(`${relCss} already configures uniskin; nothing to do.`);
+    if (opts.primary !== undefined) {
+      io.log(`to set the primary colour, add "primary: ${opts.primary};" to its @plugin "uniskin" block.`);
+    }
     return 0;
   }
 
@@ -95,7 +120,7 @@ export async function init(opts: InitOptions, io: Io): Promise<number> {
 
   const pm = detectPackageManager(cwd);
   const missing = ADAPTER_PACKAGES[adapter].filter((p) => !isDeclared(cwd, p));
-  const result = insertPlugin(original, adapter);
+  const result = insertPlugin(original, adapter, colors);
 
   if (opts.dryRun) {
     io.log(`dry run (package manager: ${pm}) - no changes made.`);
@@ -120,6 +145,6 @@ export async function init(opts: InitOptions, io: Io): Promise<number> {
 
   writeFileSync(cssFile, result.content);
   io.log(`updated ${relCss}:`);
-  for (const l of pluginLines(adapter)) io.log(`  ${l}`);
+  for (const l of pluginLines(adapter, colors)) io.log(`  ${l}`);
   return 0;
 }

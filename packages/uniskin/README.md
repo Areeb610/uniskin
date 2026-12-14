@@ -54,6 +54,7 @@ Requires **tailwindcss 4.3.3 or newer**, on Node 20 or 22.
   adapter: "shadcn";   /* "default" | "shadcn" | "daisyui" | "bootstrap" | "flowbite" | "radix" | package name | "./path.js" */
   prefix: "ui";        /* class prefix: ui-button, or uk-button with prefix "uk" */
   dark: "media";       /* "media" | "class" | false */
+  primary: #7c3aed;    /* optional; unset keeps the adapter's own */
 }
 ```
 
@@ -63,6 +64,14 @@ Requires **tailwindcss 4.3.3 or newer**, on Node 20 or 22.
 | `prefix`  | `"ui"`      | Class prefix for every class and keyframe. |
 | `dark`    | `"media"`   | `"media"`: `.dark` / `[data-theme="dark"]` plus `prefers-color-scheme: dark`. `"class"`: only the class or attribute. `false`: no dark tokens. |
 | `debug`   | `false`     | Print the full list of slots an adapter leaves to the default style. Also enabled by `UNISKIN_DEBUG=1`. |
+| `primary` | adapter's   | Primary colour: hex, `rgb()`, `hsl()` or `oklch()`. Foreground, hover, soft and focus ring follow it. |
+| `primary-foreground` | by contrast | Text colour on `primary`. Required when `primary` is a `var()` or a named colour. |
+
+Tailwind utilities override Uniskin classes, including their hover and state styles.
+
+If your theme sets variables such as `--primary` on a wrapper rather than on
+`:root`, add `data-ui-theme` to that element (`data-<prefix>-theme` with a custom
+prefix) so the components inside follow it.
 
 ## Vocabulary
 

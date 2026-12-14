@@ -339,3 +339,38 @@ describe("cli misc", () => {
     expect(await main(["init", "--nope"], h.io, root)).toBe(1);
   });
 });
+
+describe("init: --primary", () => {
+  it("writes the options into the @plugin block", async () => {
+    const css = project(root);
+    const h = harness();
+    expect(await main(["init", "--adapter", "shadcn", "--primary", "#7c3aed"], h.io, root)).toBe(0);
+    expect(read(css)).toContain('@plugin "uniskin" { adapter: "shadcn"; primary: #7c3aed; }');
+  });
+
+  it("works with the default adapter and an explicit foreground", async () => {
+    const css = project(root);
+    const argv = ["init", "--yes", "--primary", "var(--brand)", "--primary-foreground", "#fff"];
+    expect(await main(argv, harness().io, root)).toBe(0);
+    expect(read(css)).toContain('@plugin "uniskin" { primary: var(--brand); primary-foreground: #fff; }');
+  });
+
+  it.each([
+    [["--primary", "red; } body { color: red"], "Invalid colour"],
+    [["--primary", "var(--brand)"], "--primary-foreground"],
+    [["--primary-foreground", "#fff"], "needs --primary"],
+  ])("rejects %j", async (args, message) => {
+    const css = project(root);
+    const h = harness();
+    expect(await main(["init", "--yes", ...args], h.io, root)).toBe(1);
+    expect(h.err.join()).toContain(message);
+    expect(read(css)).toBe(BASE_CSS);
+  });
+
+  it("says how to set it when uniskin is already configured", async () => {
+    project(root, { css: '@import "tailwindcss";\n@plugin "uniskin";\n' });
+    const h = harness();
+    await main(["init", "--primary", "#7c3aed"], h.io, root);
+    expect(h.out.join("\n")).toContain('add "primary: #7c3aed;"');
+  });
+});

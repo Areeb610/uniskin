@@ -37,16 +37,21 @@ const rgb = (css: string) => {
   return c;
 };
 
-/** Body of the first top-level `selector { ... }` rule, braces balanced. */
+/** Bodies of every `selector { ... }` rule (one rule may be emitted in several blocks). */
 function ruleBody(css: string, selector: string): string {
-  const start = css.indexOf(`${selector} {`);
-  if (start === -1) return "";
-  let depth = 0;
-  for (let i = css.indexOf("{", start); i < css.length; i++) {
-    if (css[i] === "{") depth++;
-    if (css[i] === "}" && --depth === 0) return css.slice(css.indexOf("{", start) + 1, i);
+  let body = "";
+  for (let start = css.indexOf(`${selector} {`); start !== -1; start = css.indexOf(`${selector} {`, start + 1)) {
+    const open = css.indexOf("{", start);
+    let depth = 0;
+    for (let i = open; i < css.length; i++) {
+      if (css[i] === "{") depth++;
+      if (css[i] === "}" && --depth === 0) {
+        body += css.slice(open + 1, i);
+        break;
+      }
+    }
   }
-  return "";
+  return body;
 }
 
 /** Max per-channel difference in 8-bit steps. */

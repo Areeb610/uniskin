@@ -73,14 +73,18 @@ exports[`compiled skins > daisyui > .ui-button base rule matches snapshot 1`] = 
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
     &:hover {
       background-color: var(--ui-c);
-      @supports (color: color-mix(in lab, red, red)) {
-        background-color: color-mix(in oklab, var(--ui-c) 90%, black);
-      }
-      border-color: var(--ui-c);
-      @supports (color: color-mix(in lab, red, red)) {
-        border-color: color-mix(in oklab, var(--ui-c) 90%, black);
-      }
     }
+    @supports (color: color-mix(in lab, red, red)) {
+    &:hover {
+        background-color: color-mix(in oklab, var(--ui-c) 90%, black);
+    }    }
+    &:hover {
+      border-color: var(--ui-c);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+    &:hover {
+        border-color: color-mix(in oklab, var(--ui-c) 90%, black);
+    }    }
     &:focus-visible {
       outline: 2px solid var(--ui-c-text);
       outline-offset: 2px;
@@ -251,8 +255,12 @@ exports[`compiled skins > shadcn > .ui-button base rule matches snapshot 1`] = `
     &:focus-visible {
       outline: none;
       outline-offset: 2px;
-      box-shadow: 0 0 0 1px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.5);
+      box-shadow: 0 0 0 1px hsl(var(--background)), 0 0 0 4px var(--ui-brand, hsl(var(--ring)));
     }
+    @supports (color: color-mix(in lab, red, red)) {
+    &:focus-visible {
+        box-shadow: 0 0 0 1px hsl(var(--background)), 0 0 0 4px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent);
+    }    }
     height: 2.25rem;
     box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   }"
