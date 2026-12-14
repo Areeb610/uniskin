@@ -1,0 +1,51 @@
+/*
+ * Grid and Typography with MUI v5 defaults. Plain CSS in the components layer,
+ * so your Tailwind utilities still override it.
+ */
+@layer components {
+  .usk-grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    width: calc(100% + var(--usk-col, 0px));
+    margin-top: calc(-1 * var(--usk-row, 0px));
+    margin-left: calc(-1 * var(--usk-col, 0px));
+  }
+  .usk-grid-item {
+    box-sizing: border-box;
+    margin: 0;
+    padding-top: var(--usk-pt, 0px);
+    padding-left: var(--usk-pl, 0px);
+    flex-grow: var(--usk-g-xs, 0);
+    flex-basis: var(--usk-w-xs, auto);
+    max-width: var(--usk-m-xs, none);
+  }
+  @media (min-width: 600px) {
+    .usk-grid-item { flex-grow: var(--usk-g-sm, 0); flex-basis: var(--usk-w-sm, auto); max-width: var(--usk-m-sm, none); }
+  }
+  @media (min-width: 900px) {
+    .usk-grid-item { flex-grow: var(--usk-g-md, 0); flex-basis: var(--usk-w-md, auto); max-width: var(--usk-m-md, none); }
+  }
+  @media (min-width: 1200px) {
+    .usk-grid-item { flex-grow: var(--usk-g-lg, 0); flex-basis: var(--usk-w-lg, auto); max-width: var(--usk-m-lg, none); }
+  }
+  @media (min-width: 1536px) {
+    .usk-grid-item { flex-grow: var(--usk-g-xl, 0); flex-basis: var(--usk-w-xl, auto); max-width: var(--usk-m-xl, none); }
+  }
+
+  .usk-type { margin: 0; font-family: var(--usk-font, "Roboto", "Helvetica", "Arial", sans-serif); }
+  .usk-h1 { font-weight: 300; font-size: 6rem; line-height: 1.167; letter-spacing: -0.01562em; }
+  .usk-h2 { font-weight: 300; font-size: 3.75rem; line-height: 1.2; letter-spacing: -0.00833em; }
+  .usk-h3 { font-weight: 400; font-size: 3rem; line-height: 1.167; }
+  .usk-h4 { font-weight: 400; font-size: 2.125rem; line-height: 1.235; letter-spacing: 0.00735em; }
+  .usk-h5 { font-weight: 400; font-size: 1.5rem; line-height: 1.334; }
+  .usk-h6 { font-weight: 500; font-size: 1.25rem; line-height: 1.6; letter-spacing: 0.0075em; }
+  .usk-subtitle1 { font-weight: 400; font-size: 1rem; line-height: 1.75; letter-spacing: 0.00938em; }
+  .usk-subtitle2 { font-weight: 500; font-size: 0.875rem; line-height: 1.57; letter-spacing: 0.00714em; }
+  .usk-body1 { font-weight: 400; font-size: 1rem; line-height: 1.5; letter-spacing: 0.00938em; }
+  .usk-body2 { font-weight: 400; font-size: 0.875rem; line-height: 1.43; letter-spacing: 0.01071em; }
+  .usk-caption { font-weight: 400; font-size: 0.75rem; line-height: 1.66; letter-spacing: 0.03333em; }
+  .usk-overline { font-weight: 400; font-size: 0.75rem; line-height: 2.66; letter-spacing: 0.08333em; text-transform: uppercase; }
+  .usk-gutter { margin-bottom: 0.35em; }
+  .usk-nowrap { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

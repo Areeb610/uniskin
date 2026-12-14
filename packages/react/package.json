@@ -1,0 +1,42 @@
+{
+  "name": "@uniskin/react",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React components with MUI-style props, rendered with Uniskin ui-* classes",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mui-theme.css": "./mui-theme.css",
+    "./layout.css": "./layout.css"
+  },
+  "files": [
+    "dist",
+    "mui-theme.css",
+    "layout.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^18.2 || ^19",
+    "react-dom": "^18.2 || ^19",
+    "uniskin": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "react": "^19",
+    "react-dom": "^19",
+    "typescript": "^5.9.3",
+    "uniskin": "workspace:*",
+    "vitest": "^3.2.4"
+  }
+}

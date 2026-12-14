@@ -1,0 +1,80 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { INTENTS, SIZES, STATES, STYLES, VOCABULARY } from "uniskin/adapter";
+import * as ui from "../src/index";
+
+const KNOWN = new Set([...VOCABULARY, ...INTENTS, ...STYLES, ...SIZES, ...STATES].map((n) => `ui-${n}`));
+
+const everything = renderToStaticMarkup(
+  <>
+    <ui.Button variant="outlined" color="error" size="small" loading>Delete</ui.Button>
+    <ui.Button variant="tonal" color="info" size="large" href="/x">Go</ui.Button>
+    <ui.Card><ui.CardHeader title="T" subheader="S" /><ui.CardContent /><ui.CardActions /></ui.Card>
+    <ui.Alert severity="warning" onClose={() => {}}>Late</ui.Alert>
+    <ui.Chip label="Paid" color="success" size="small" onDelete={() => {}} />
+    <ui.CircularProgress /><ui.LinearProgress value={5} variant="determinate" />
+    <ui.Skeleton /><ui.Skeleton variant="circular" /><ui.Skeleton variant="rounded" />
+    <ui.TextField label="Name" helperText="Required" error />
+    <ui.TextField select size="small"><option>A</option></ui.TextField>
+    <ui.TextField multiline startAdornment="$" />
+    <ui.Checkbox /><ui.Radio /><ui.Switch /><ui.Divider />
+    <ui.Dialog open={false}><ui.DialogTitle>T</ui.DialogTitle></ui.Dialog>
+    <ui.Tabs value="a" onChange={() => {}}><ui.Tab value="a" label="A" /></ui.Tabs>
+    <ui.TableContainer><ui.Table><ui.TableBody><ui.TableRow><ui.TableCell /></ui.TableRow></ui.TableBody></ui.Table></ui.TableContainer>
+  </>,
+);
+
+describe("@uniskin/react", () => {
+  it("only emits documented ui-* classes", () => {
+    const used = [...everything.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1]!.split(" ")).filter((c) => c.startsWith("ui-"));
+    expect(used.length).toBeGreaterThan(20);
+    expect([...new Set(used.filter((c) => !KNOWN.has(c)))]).toEqual([]);
+  });
+
+  it("maps MUI props to classes and accessible state", () => {
+    expect(everything).toContain('class="ui-button ui-outline ui-danger ui-sm ui-loading"');
+    expect(everything).toContain('aria-busy="true"');
+    expect(everything).toContain('href="/x"');
+    expect(everything).toContain('aria-invalid="true"');
+  });
+});
+
+describe("Grid", () => {
+  const html = renderToStaticMarkup(
+    <ui.Grid container columnSpacing={2} rowSpacing={1}>
+      <ui.Grid item xs={12} md={6} className="p-0">
+        <ui.Grid container>
+          <ui.Grid item xs={4} />
+        </ui.Grid>
+      </ui.Grid>
+    </ui.Grid>,
+  );
+
+  it("carries spans up through the breakpoints, as MUI does", () => {
+    expect(html).toMatch(/--usk-w-xs:100%;[^"]*--usk-w-sm:100%;[^"]*--usk-w-md:50%;[^"]*--usk-w-xl:50%/);
+  });
+
+  it("gives items the container's gaps and keeps className", () => {
+    expect(html).toContain("--usk-col:calc(var(--mui-spacing, 8px) * 2)");
+    expect(html).toContain("--usk-pl:calc(var(--mui-spacing, 8px) * 2)");
+    expect(html).toContain('class="usk-grid-item p-0"');
+  });
+
+  it("does not let a nested item inherit its parent's span", () => {
+    expect(html).toMatch(/--usk-w-xs:33\.3333%/);
+    expect(html).toContain("--usk-pl:calc(var(--mui-spacing, 8px) * 0)");
+  });
+});
+
+describe("React 18 and forms", () => {
+  it("radios take name and checked state from their group", () => {
+    const html = renderToStaticMarkup(
+      <ui.RadioGroup name="size" value="l">
+        <ui.Radio value="s" />
+        <ui.Radio value="l" />
+      </ui.RadioGroup>,
+    );
+    expect(html.match(/name="size"/g)).toHaveLength(2);
+    expect(html.match(/checked=""/g)).toHaveLength(1);
+  });
+});
