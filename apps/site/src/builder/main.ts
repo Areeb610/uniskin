@@ -17,6 +17,7 @@ import {
   DEFAULT_FONT,
   INTENT_KEYS,
   PRESETS,
+  fromBrand,
   audit,
   defaultState,
   failures,
@@ -604,6 +605,26 @@ document.addEventListener("click", (e) => {
     syncAll();
     t.focus();
   }
+});
+
+const brandInput = $<HTMLInputElement>("#brand");
+function applyBrand(): void {
+  const value = brandInput.value.trim().replace(/^#?/, "#");
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value) ? coerceHex(value) : null;
+  brandInput.toggleAttribute("aria-invalid", !hex);
+  if (!hex) brandInput.setAttribute("aria-invalid", "true");
+  if (!hex) {
+    showNotice("Enter a hex colour such as #e11d48.");
+    return;
+  }
+  notice.hidden = true;
+  state = fromBrand(state, hex);
+  preset = null;
+  syncAll();
+}
+$("#brand-apply").addEventListener("click", applyBrand);
+brandInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") applyBrand();
 });
 
 /** Shared roving-tabindex arrow-key behaviour for radiogroups / tablists. */
