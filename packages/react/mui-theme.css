@@ -1,7 +1,7 @@
 /*
  * Points Uniskin's tokens at a MUI theme that uses CSS variables, so both look
  * the same and light/dark follow MUI. Import after Tailwind, and set
- * `@plugin "uniskin" { darkMode: false; }`.
+ * `@plugin "uniskin" { dark: false; }`.
  */
 :root {
   --ui-primary: var(--mui-palette-primary-main);
