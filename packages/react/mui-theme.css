@@ -1,0 +1,27 @@
+/*
+ * Points Uniskin's tokens at a MUI theme that uses CSS variables, so both look
+ * the same and light/dark follow MUI. Import after Tailwind, and set
+ * `@plugin "uniskin" { darkMode: false; }`.
+ */
+:root {
+  --ui-primary: var(--mui-palette-primary-main);
+  --ui-primary-fg: var(--mui-palette-primary-contrastText);
+  --ui-secondary: var(--mui-palette-secondary-main);
+  --ui-secondary-fg: var(--mui-palette-secondary-contrastText);
+  --ui-success: var(--mui-palette-success-main);
+  --ui-success-fg: var(--mui-palette-success-contrastText);
+  --ui-warning: var(--mui-palette-warning-main);
+  --ui-warning-fg: var(--mui-palette-warning-contrastText);
+  --ui-danger: var(--mui-palette-error-main);
+  --ui-danger-fg: var(--mui-palette-error-contrastText);
+  --ui-neutral: var(--mui-palette-text-primary);
+  --ui-neutral-fg: var(--mui-palette-background-paper);
+  --ui-neutral-soft: var(--mui-palette-action-selected);
+  --ui-neutral-soft-fg: var(--mui-palette-text-primary);
+  --ui-surface: var(--mui-palette-background-paper);
+  --ui-surface-fg: var(--mui-palette-text-primary);
+  --ui-surface-muted: var(--mui-palette-action-hover);
+  --ui-border: var(--mui-palette-divider);
+  --ui-ring: var(--mui-palette-primary-main);
+  --ui-radius: var(--mui-shape-borderRadius);
+}
