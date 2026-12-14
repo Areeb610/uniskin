@@ -80,6 +80,7 @@ built-in adapters restyle it; shadcn and daisyUI intentionally leave some
 combinations to the default skin, while Bootstrap, Flowbite and Radix Themes
 define every component and every modifier (`checkAdapter` reports 399 of 399).
 Per-component markup, modifiers, native-attribute equivalents and accessibility notes: [docs/vocabulary.md](docs/vocabulary.md).
+Coding assistants can read a compact version at [/llms.txt](https://uniskin-css.vercel.app/llms.txt) once the site is next deployed.
 
 Notes:
 - `ui-modal` works on a `<div>`, a `<dialog>` (`open` / `showModal()`) or a
