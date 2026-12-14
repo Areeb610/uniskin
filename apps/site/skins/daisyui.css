@@ -7,4 +7,5 @@
 @plugin "uniskin" { adapter: "daisyui"; }
 
 @source "../frames";
+@source "../recipes/snippets";
 @source "../../../docs/vocabulary.md";

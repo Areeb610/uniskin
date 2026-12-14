@@ -596,3 +596,21 @@ h1, h2, h3 { line-height: 1.15; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---- recipes page ---- */
+.recipes { padding-block: 3rem 5rem; }
+.recipe { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.recipe-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; }
+.recipe-head h2 { margin: 0; font-family: var(--font-display); }
+.recipe-head p { margin: 0; flex: 1 1 16rem; color: var(--ink-2); }
+.recipe-copy {
+  font: 0.82rem var(--font-mono);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.recipe-frame { display: block; width: 100%; margin-block: 1rem 0.5rem; }
+.recipe summary { cursor: pointer; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-2); }

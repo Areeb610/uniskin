@@ -1,0 +1,32 @@
+<section class="grid gap-4" aria-labelledby="invoices-title">
+  <h2 id="invoices-title" class="m-0 text-lg font-semibold">Invoices</h2>
+  <div class="grid gap-3 sm:grid-cols-3">
+    <div class="ui-stat">
+      <span class="ui-stat-label">Outstanding</span>
+      <strong class="ui-stat-value">$4,280</strong>
+      <span class="ui-stat-hint">3 invoices</span>
+    </div>
+    <div class="ui-stat">
+      <span class="ui-stat-label">Overdue</span>
+      <strong class="ui-stat-value">$910</strong>
+      <span class="ui-stat-hint">1 invoice</span>
+    </div>
+    <div class="ui-stat">
+      <span class="ui-stat-label">Paid this month</span>
+      <strong class="ui-stat-value">$12,640</strong>
+      <span class="ui-stat-hint">9 invoices</span>
+    </div>
+  </div>
+  <div class="ui-table-wrap" role="region" aria-labelledby="invoices-title" tabindex="0">
+    <table class="ui-table">
+      <thead>
+        <tr><th scope="col">Invoice</th><th scope="col">Client</th><th scope="col">Status</th><th scope="col" class="text-end!">Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="whitespace-nowrap">INV-104</td><td>Acme</td><td><span class="ui-badge ui-success ui-soft">Paid</span></td><td class="text-end!">$1,200</td></tr>
+        <tr><td class="whitespace-nowrap">INV-105</td><td>Globex</td><td><span class="ui-badge ui-warning ui-soft">Pending</span></td><td class="text-end!">$3,370</td></tr>
+        <tr><td class="whitespace-nowrap">INV-106</td><td>Initech</td><td><span class="ui-badge ui-danger ui-soft">Overdue</span></td><td class="text-end!">$910</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
