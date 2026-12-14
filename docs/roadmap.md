@@ -11,7 +11,7 @@ Option B (Maintenance) is approved and underway in two focused PRs:
   `apps/playground` e2e; Firefox is left out of CI);
 - `docs/qa/` and `docs/site-qa/` screenshot policy (stop committing new
   screenshots, keep historical files in-tree, attach new QA shots to PRs/CI
-  artifacts) — next PR.
+  artifacts).
 
 Still queued / rejected:
 

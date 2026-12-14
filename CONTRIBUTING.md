@@ -86,6 +86,8 @@ run `npm publish` or `pnpm publish` from a contribution branch.
   **Follow-ups** in the PR body.
 - For UI changes, check light **and** dark mode, keyboard focus and
   `prefers-reduced-motion`, and attach screenshots at 360/768/1280 px.
+  Attach them to the PR; don't commit them. New images under `docs/qa/` and
+  `docs/site-qa/` are ignored by git, and written QA notes still belong there.
 - CI runs lint → build → test on Node 20 and 22 (Chromium), a WebKit
   browser job on Node 22, an install-check, and a Tailwind
   compatibility matrix. Keep it green; routine PRs shouldn't add CI jobs.

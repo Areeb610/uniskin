@@ -8,3 +8,8 @@ apps/site/public/adapters/
 apps/site/tests/__out__/
 apps/site/test-results/
 apps/site/playwright-report/
+# QA screenshots go on the pull request, not into the repo (older ones stay)
+docs/qa/**/*.png
+docs/qa/**/*.jpg
+docs/site-qa/**/*.png
+docs/site-qa/**/*.jpg
