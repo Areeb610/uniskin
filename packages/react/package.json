@@ -8,16 +8,28 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./mui-theme.css": "./mui-theme.css"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mui-theme.css": "./mui-theme.css",
+    "./layout.css": "./layout.css"
   },
-  "files": ["dist", "mui-theme.css"],
+  "files": [
+    "dist",
+    "mui-theme.css",
+    "layout.css"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },
-  "peerDependencies": { "react": "^19", "react-dom": "^19", "uniskin": "workspace:^" },
+  "peerDependencies": {
+    "react": "^18.2 || ^19",
+    "react-dom": "^18.2 || ^19",
+    "uniskin": "workspace:^"
+  },
   "devDependencies": {
     "@types/react": "^19",
     "@types/react-dom": "^19",

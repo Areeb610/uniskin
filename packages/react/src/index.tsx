@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  forwardRef,
   useContext,
   useEffect,
   useId,
@@ -10,16 +11,19 @@ import {
   type ComponentProps,
   type KeyboardEvent,
   type ReactNode,
+  type Ref,
   type SyntheticEvent,
 } from "react";
+import { useRadioGroup } from "./overlays.js";
+import { cx, mergeRefs } from "./shared.js";
+
+export * from "./layout.js";
+export { Avatar, InputAdornment, Paper, Popover, RadioGroup, Tooltip } from "./overlays.js";
+export type { PopoverProps, RadioGroupProps, TooltipProps } from "./overlays.js";
 
 export type Color = "primary" | "secondary" | "success" | "warning" | "error" | "info" | "default" | "inherit";
 export type Size = "small" | "medium" | "large";
 export type Variant = "contained" | "outlined" | "text" | "tonal";
-
-function cx(...parts: (string | false | null | undefined)[]): string {
-  return parts.filter(Boolean).join(" ");
-}
 
 /* Uniskin has no "info" intent; it uses primary. */
 const COLOR: Record<Color, string> = {
@@ -37,7 +41,7 @@ const STYLE: Record<Variant, string> = { contained: "", outlined: "ui-outline", 
 
 /* ------------------------------------------------------------------ actions */
 
-export interface ButtonProps extends Omit<ComponentProps<"button">, "color"> {
+export interface ButtonProps extends Omit<ComponentProps<"button">, "color" | "ref"> {
   variant?: Variant;
   color?: Color;
   size?: Size;
@@ -49,7 +53,8 @@ export interface ButtonProps extends Omit<ComponentProps<"button">, "color"> {
   href?: string;
 }
 
-export function Button({
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
   variant = "text",
   color = "primary",
   size = "medium",
@@ -63,7 +68,9 @@ export function Button({
   disabled,
   type = "button",
   ...rest
-}: ButtonProps) {
+},
+  ref,
+) {
   const classes = cx("ui-button", STYLE[variant], COLOR[color], SIZE[size], loading && "ui-loading", fullWidth && "w-full", className);
   const content = (
     <>
@@ -74,21 +81,21 @@ export function Button({
   );
   if (href && !disabled) {
     return (
-      <a {...(rest as ComponentProps<"a">)} className={classes} href={href}>
+      <a {...(rest as ComponentProps<"a">)} ref={ref as unknown as ComponentProps<"a">["ref"]} className={classes} href={href}>
         {content}
       </a>
     );
   }
   return (
-    <button {...rest} className={classes} type={type} disabled={disabled || loading} aria-busy={loading || undefined}>
+    <button {...rest} ref={ref} className={classes} type={type} disabled={disabled || loading} aria-busy={loading || undefined}>
       {content}
     </button>
   );
-}
+});
 
-export function IconButton({ color = "default", variant = "text", ...rest }: ButtonProps) {
-  return <Button {...rest} color={color} variant={variant} />;
-}
+export const IconButton = forwardRef<HTMLButtonElement, ButtonProps>(function IconButton({ color = "default", variant = "text", ...rest }, ref) {
+  return <Button {...rest} ref={ref} color={color} variant={variant} />;
+});
 
 /* ----------------------------------------------------------------- surfaces */
 
@@ -218,10 +225,15 @@ export interface TextFieldProps extends Omit<ComponentProps<"input">, "size" | "
   fullWidth?: boolean;
   startAdornment?: ReactNode;
   endAdornment?: ReactNode;
+  InputProps?: { startAdornment?: ReactNode; endAdornment?: ReactNode; readOnly?: boolean };
+  inputProps?: Record<string, unknown>;
+  /** same target as `ref`: the input, textarea or select */
+  inputRef?: Ref<HTMLInputElement>;
   onChange?: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
 }
 
-export function TextField({
+export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
+  {
   label,
   helperText,
   error,
@@ -230,17 +242,27 @@ export function TextField({
   select,
   size = "medium",
   fullWidth,
-  startAdornment,
-  endAdornment,
+  startAdornment: start,
+  endAdornment: end,
+  InputProps,
+  inputProps,
+  inputRef,
   className,
   children,
   id,
   ...rest
-}: TextFieldProps) {
+  },
+  ref,
+) {
+  const startAdornment = start ?? InputProps?.startAdornment;
+  const endAdornment = end ?? InputProps?.endAdornment;
   const generated = useId();
   const inputId = id ?? generated;
   const shared = {
     ...rest,
+    ...inputProps,
+    ref: mergeRefs(ref, inputRef),
+    readOnly: rest.readOnly ?? InputProps?.readOnly,
     id: inputId,
     "aria-invalid": error || undefined,
     "aria-describedby": helperText ? `${inputId}-help` : undefined,
@@ -278,26 +300,38 @@ export function TextField({
       ) : null}
     </div>
   );
-}
+});
 
-export interface ToggleProps extends Omit<ComponentProps<"input">, "size" | "color" | "onChange" | "type"> {
+export interface ToggleProps extends Omit<ComponentProps<"input">, "size" | "color" | "onChange" | "type" | "ref"> {
   color?: Color;
   size?: "small" | "medium";
   onChange?: (event: ChangeEvent<HTMLInputElement>, checked: boolean) => void;
 }
 
 function toggle(base: string, type: "checkbox" | "radio", role: "switch" | undefined) {
-  return function Toggle({ color = "primary", size = "medium", className, onChange, ...rest }: ToggleProps) {
+  return forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
+    { color = "primary", size = "medium", className, onChange, checked, name, value, ...rest },
+    ref,
+  ) {
+    const radios = useRadioGroup();
+    const group = type === "radio" ? radios : null;
     return (
       <input
         {...rest}
+        ref={ref}
         type={type}
         role={role}
+        name={name ?? group?.name}
+        value={value}
+        checked={checked ?? (group ? group.value === value : undefined)}
         className={cx(base, COLOR[color], size === "small" && "ui-sm", className)}
-        onChange={(event) => onChange?.(event, event.target.checked)}
+        onChange={(event) => {
+          onChange?.(event, event.target.checked);
+          group?.onChange?.(event, event.target.value);
+        }}
       />
     );
-  };
+  });
 }
 
 export const Checkbox = toggle("ui-checkbox", "checkbox", undefined);
@@ -396,11 +430,11 @@ export function Tabs({ value, onChange, className, children, ...rest }: TabsProp
     tabs[next]?.click();
   }
   return (
-    <TabsContext value={{ value, select: onChange }}>
+    <TabsContext.Provider value={{ value, select: onChange }}>
       <div {...rest} role="tablist" className={cx("ui-tabs", className)} onKeyDown={onKeyDown}>
         {children}
       </div>
-    </TabsContext>
+    </TabsContext.Provider>
   );
 }
 

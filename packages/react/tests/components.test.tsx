@@ -38,3 +38,43 @@ describe("@uniskin/react", () => {
     expect(everything).toContain('aria-invalid="true"');
   });
 });
+
+describe("Grid", () => {
+  const html = renderToStaticMarkup(
+    <ui.Grid container columnSpacing={2} rowSpacing={1}>
+      <ui.Grid item xs={12} md={6} className="p-0">
+        <ui.Grid container>
+          <ui.Grid item xs={4} />
+        </ui.Grid>
+      </ui.Grid>
+    </ui.Grid>,
+  );
+
+  it("carries spans up through the breakpoints, as MUI does", () => {
+    expect(html).toMatch(/--usk-w-xs:100%;[^"]*--usk-w-sm:100%;[^"]*--usk-w-md:50%;[^"]*--usk-w-xl:50%/);
+  });
+
+  it("gives items the container's gaps and keeps className", () => {
+    expect(html).toContain("--usk-col:calc(var(--mui-spacing, 8px) * 2)");
+    expect(html).toContain("--usk-pl:calc(var(--mui-spacing, 8px) * 2)");
+    expect(html).toContain('class="usk-grid-item p-0"');
+  });
+
+  it("does not let a nested item inherit its parent's span", () => {
+    expect(html).toMatch(/--usk-w-xs:33\.3333%/);
+    expect(html).toContain("--usk-pl:calc(var(--mui-spacing, 8px) * 0)");
+  });
+});
+
+describe("React 18 and forms", () => {
+  it("radios take name and checked state from their group", () => {
+    const html = renderToStaticMarkup(
+      <ui.RadioGroup name="size" value="l">
+        <ui.Radio value="s" />
+        <ui.Radio value="l" />
+      </ui.RadioGroup>,
+    );
+    expect(html.match(/name="size"/g)).toHaveLength(2);
+    expect(html.match(/checked=""/g)).toHaveLength(1);
+  });
+});
