@@ -4,11 +4,19 @@ Status: the 1.x line is stable and the 1.3.0 final-component program is
 published. The scope of each release was a plan, not a promise; the numbers
 changed along the way, as recorded below.
 
-**Paused since 2026-12-04.** Deferred until the project resumes:
+**Current focus (resumed 2026-12-09):** [ADR-006](decisions/006-after-components.md)
+Option B (Maintenance) is approved and underway in two focused PRs:
 
-- all three options in [ADR-006](decisions/006-after-components.md)
-  (adoption content, CI browser matrix, release automation) — none
-  approved, no implementation started;
+- CI browser matrix (`webkit` alongside Chromium for `apps/site` and
+  `apps/playground` e2e; Firefox is left out of CI);
+- `docs/qa/` and `docs/site-qa/` screenshot policy (stop committing new
+  screenshots, keep historical files in-tree, attach new QA shots to PRs/CI
+  artifacts) — next PR.
+
+Still queued / rejected:
+
+- Options A (adoption content) and C (release automation) in
+  [ADR-006](decisions/006-after-components.md) — queued after Option B;
 - automatic site deployment in any form — rejected by the owner; site
   deploys stay manual (see [releasing.md](releasing.md) step 6).
 
