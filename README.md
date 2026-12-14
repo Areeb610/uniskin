@@ -80,6 +80,7 @@ built-in adapters restyle it; shadcn and daisyUI intentionally leave some
 combinations to the default skin, while Bootstrap, Flowbite and Radix Themes
 define every component and every modifier (`checkAdapter` reports 399 of 399).
 Per-component markup, modifiers, native-attribute equivalents and accessibility notes: [docs/vocabulary.md](docs/vocabulary.md).
+The same screen in HTML, React, Vue and Svelte: [docs/frameworks](docs/frameworks/README.md).
 
 Notes:
 - `ui-modal` works on a `<div>`, a `<dialog>` (`open` / `showModal()`) or a
