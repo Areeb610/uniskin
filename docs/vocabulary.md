@@ -2012,6 +2012,51 @@ plain file input with a styled button and no drop region.
   through `aria-labelledby` or a label. Announce added files with a live region
   if the list changes.
 
+### `ui-chart-legend`, `ui-chart-swatch`, `ui-chart-tooltip`
+
+The pieces around a chart the consumer draws — the plot itself (SVG,
+canvas or a charting library) is not a component; its series colours are
+tokens: `--ui-chart-1` … `--ui-chart-8`, plus `--ui-chart-muted` for a
+de-emphasised series and `--ui-chart-grid` for hairline rules. Every
+adapter carries its own palette and each mark colour is at least 3:1
+against the surface in both modes.
+
+`ui-chart-legend` is a wrapping row of series labels. It assigns
+`--ui-chart-c` to its children in document order, cycling 1–8, so a
+`ui-chart-swatch` inside each item shows the matching series colour
+without extra markup; pin `--ui-chart-c` on an item to pick a different
+series. `ui-chart-swatch` is the colour key — a small square, a circle
+with `data-shape="circle"`. `ui-chart-tooltip` is the floating
+data-point surface, styled like a small popover.
+
+```html
+<div class="ui-chart-legend">
+  <span><i class="ui-chart-swatch"></i> This week</span>
+  <span style="--ui-chart-c:var(--ui-chart-muted)"><i class="ui-chart-swatch"></i> Last week</span>
+  <span style="--ui-chart-c:var(--ui-chart-3)"><i class="ui-chart-swatch" data-shape="circle"></i> Target</span>
+</div>
+
+<div class="ui-chart-tooltip" style="position:static">38 signups — Wed</div>
+```
+
+- **Series colours:** read `var(--ui-chart-1)` … `var(--ui-chart-8)` for
+  marks, `var(--ui-chart-muted)` for de-emphasised data and
+  `var(--ui-chart-grid)` for grid lines. The tokens adapt to light and
+  dark; see `docs/recipes/charts.md` for pulling them into a charting
+  library.
+- **Hooks:** `--ui-chart-c` (the swatch colour, auto-assigned per legend
+  item), `--ui-chart-legend-gap`, `--ui-chart-legend-fs`,
+  `--ui-chart-swatch-size`, `--ui-chart-swatch-radius`,
+  `--ui-chart-tooltip-bg`, `--ui-chart-tooltip-fg`,
+  `--ui-chart-tooltip-pad`, `--ui-chart-tooltip-min-w` and
+  `--ui-chart-tooltip-max-w`.
+- **Consumer provides:** the chart itself, an accessible description of
+  it (`role="img"` with a `<title>` on inline SVG, or a text alternative
+  nearby — the legend lists series names but is not a data table), and
+  the tooltip's position and show/hide (`[hidden]` hides it; it is not
+  anchored automatically). A legend item that should not follow the
+  1–8 cycle sets `--ui-chart-c` itself.
+
 ## Coverage matrix
 
 Supported modifiers in the built-in default skin (adapters may cover
@@ -2141,6 +2186,9 @@ fewer — anything omitted falls back to the default):
 | `ui-dropzone-hint`  | — | — | — | — |
 | `ui-dropzone-input` | — | — | — | — |
 | `ui-dropzone-file`  | — | — | — | — |
+| `ui-chart-legend`   | — | — | — | — |
+| `ui-chart-swatch`   | — | — | — | — |
+| `ui-chart-tooltip`  | — | — | — | — |
 
 ## Accessibility
 
