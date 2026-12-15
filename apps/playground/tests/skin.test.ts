@@ -107,6 +107,30 @@ const COMPONENTS: Record<string, Slots> = {
   pagination: { intents: true, sizes: true },
   "pagination-item": { states: ["disabled", "active"] },
   slider: { intents: true, sizes: true, states: ["disabled"] },
+  calendar: { intents: true, sizes: true },
+  "calendar-header": {},
+  "calendar-title": {},
+  "calendar-nav": {},
+  "calendar-grid": {},
+  "calendar-day": {},
+  rating: { intents: true, sizes: true, states: ["disabled"] },
+  "rating-star": {},
+  tree: { sizes: true },
+  "tree-group": {},
+  "tree-item": { intents: true, states: ["disabled", "active"] },
+  timeline: { sizes: true },
+  "timeline-item": {},
+  "timeline-marker": { intents: true },
+  "timeline-content": {},
+  "timeline-time": {},
+  "timeline-title": {},
+  "timeline-body": {},
+  dropzone: { intents: true, styles: ["ghost", "soft"], sizes: true, states: ["disabled", "active"] },
+  "dropzone-icon": {},
+  "dropzone-title": {},
+  "dropzone-hint": {},
+  "dropzone-input": {},
+  "dropzone-file": {},
 };
 
 const cssCache = new Map<string, string>();
@@ -1741,5 +1765,216 @@ describe("accessibility fixes", () => {
     const css = skin("default");
     expect(css).toContain("--ui-success: oklch(0.5 0.14 163)");
     expect(css).toContain("--ui-danger: oklch(0.56 0.2 27)");
+  });
+});
+
+describe("ui-calendar (vocabulary v1.29)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: a month grid with its surface, parts and size-only modifiers`, () => {
+      const css = skin(adapter);
+      const cal = ruleBlock(css, ".ui-calendar");
+      expect(cal).toContain("display: inline-block");
+      expect(cal).toContain("--ui-calendar-cell");
+      expect(cal).toContain("--ui-calendar-range-bg");
+      expect(cal).toContain("--ui-calendar-today-ring");
+      expect(cal).not.toContain("transition");
+      expect(ruleBlock(css, ".ui-calendar-grid")).toContain("table-layout: fixed");
+      expect(ruleBlock(css, ".ui-calendar-header")).toContain("justify-content: space-between");
+      expect(ruleBlock(css, ".ui-calendar-title")).toContain("text-align: center");
+      expect(ruleBlock(css, ".ui-calendar-nav")).toContain("cursor: pointer");
+      for (const size of ["sm", "lg"] as const)
+        expect(ruleBlock(css, `.ui-calendar.ui-${size}`)).toContain("--ui-calendar-cell");
+      for (const forbidden of ["outline", "ghost", "soft", "disabled", "loading", "active"]) {
+        expect(css).not.toContain(`.ui-calendar.ui-${forbidden}`);
+        expect(css).not.toContain(`.ui-calendar-day.ui-${forbidden}`);
+      }
+    });
+  }
+
+  it("day states come from attributes: selected, today, range, outside, marker and disabled", () => {
+    const day = ruleBlock(skin("default"), ".ui-calendar-day");
+    expect(day).toContain('&[aria-pressed="true"]');
+    expect(day).toContain('&[aria-current="date"]');
+    expect(day).toContain('&[data-range="middle"]');
+    expect(day).toContain('&[data-range="start"]');
+    expect(day).toContain('&[data-range="end"]');
+    expect(day).toContain("&[data-outside]");
+    expect(day).toContain("&[data-marker]::after");
+    expect(day).toContain("&:disabled");
+    expect(day).toContain("&:focus-visible");
+  });
+
+  it("sits inside a popover without a second frame, and draws RTL chevrons from one variable", () => {
+    const css = skin("default");
+    expect(css).toContain(".ui-popover .ui-calendar");
+    expect(ruleBlock(css, ".ui-calendar-nav")).toContain("--ui-calendar-nav-rot");
+    expect(ruleBlock(css, ".ui-calendar-nav")).toContain("rotate(var(--ui-calendar-nav-rot, 45deg))");
+  });
+
+  it("the transition is disabled under prefers-reduced-motion", () => {
+    expect(ruleBlock(skin("default"), ".ui-calendar-day")).toMatch(/prefers-reduced-motion: reduce\)\s*\{[^}]*transition: none/);
+    expect(ruleBlock(skin("default"), ".ui-calendar-nav")).toMatch(/prefers-reduced-motion: reduce\)\s*\{[^}]*transition: none/);
+  });
+
+  it('prefix: "uk" renames the calendar parts and the popover nesting', () => {
+    const css = compileWithFiles({ "index.html": '<div class="uk-calendar uk-sm"><button class="uk-calendar-day" aria-pressed="true">1</button></div>' }, 'prefix: "uk";');
+    expect(css).toContain(".uk-calendar");
+    expect(css).toContain(".uk-calendar-day");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-rating (vocabulary v1.30)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: read-only stars use a value gradient, and the interactive form is radio-driven`, () => {
+      const css = skin(adapter);
+      const root = ruleBlock(css, ".ui-rating");
+      expect(root).toContain("--ui-rating-size");
+      expect(root).toContain("--ui-rating-fill");
+      expect(root).toContain("--ui-rating-empty");
+      expect(root).toContain("--ui-rating-value");
+      expect(root).toContain("linear-gradient");
+      expect(root).toContain("background-clip: text");
+      expect(root).toContain("forced-colors: active");
+      expect(root).toContain(":has(input:checked)");
+      expect(ruleBlock(css, ".ui-rating-star")).toContain("&:hover");
+      expect(ruleBlock(css, ".ui-rating-star")).toContain("appearance: none");
+      expect(ruleBlock(css, ".ui-rating-star")).toContain("& > input:focus-visible");
+      expect(ruleBlock(css, ".ui-rating.ui-sm")).toContain("--ui-rating-size");
+      expect(ruleBlock(css, ".ui-rating.ui-lg")).toContain("--ui-rating-size");
+    });
+  }
+
+  it("disabled dims the group and stops pointer input", () => {
+    const block = ruleBlock(skin("default"), ".ui-rating");
+    expect(block).toContain(":disabled");
+    expect(ruleBlock(skin("default"), ".ui-rating.ui-disabled")).toContain("pointer-events: none");
+  });
+
+  it("reads its hooks with fallbacks in the default theme", () => {
+    expect(ruleBlock(skin("default"), ".ui-rating")).toContain("var(--ui-rating-value, 0)");
+  });
+
+  it('prefix: "uk" renames the rating and its star part', () => {
+    const css = compileWithFiles({ "index.html": '<span class="uk-rating" role="img" style="--ui-rating-value:3.5"></span><label class="uk-rating-star"><input type="radio"></label>' }, 'prefix: "uk";');
+    expect(css).toContain(".uk-rating");
+    expect(css).toContain(".uk-rating-star");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-tree (vocabulary v1.31)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: indents by nesting, hides a collapsed group and points the chevron`, () => {
+      const css = skin(adapter);
+      const group = ruleBlock(css, ".ui-tree-group");
+      expect(group).toContain("margin-inline: var(--ui-tree-indent) 0");
+      expect(css).toContain('.ui-tree-item[aria-expanded="false"] + .ui-tree-group');
+      expect(css).toContain("details[open] > .ui-tree-item::before");
+      expect(ruleBlock(css, ".ui-tree-item")).toContain("&:focus-visible");
+      expect(ruleBlock(css, ".ui-tree-item")).toContain("border-inline-start: 2px solid transparent");
+      expect(ruleBlock(css, ".ui-tree")).toContain("--ui-tree-indent");
+      for (const size of ["sm", "lg"] as const) expect(ruleBlock(css, `.ui-tree.ui-${size}`)).toContain("--ui-tree-item-py");
+    });
+  }
+
+  it("connectors are an option on the root and draw a line down each group", () => {
+    const css = skin("default");
+    expect(css).toContain(".ui-tree[data-connectors] .ui-tree-group");
+    expect(ruleBlock(css, ".ui-tree")).toContain("--ui-tree-line");
+  });
+
+  it("the selected item uses weight plus a bar, not colour alone", () => {
+    const active = ruleBlock(skin("default"), ".ui-tree-item");
+    expect(active).toContain("font-weight: 600");
+    expect(active).toContain("border-inline-start-color: var(--ui-c-text)");
+  });
+
+  it("RTL flips the closed chevron through one variable", () => {
+    expect(ruleBlock(skin("default"), ".ui-tree-item")).toContain("--ui-tree-chevron: 135deg");
+  });
+
+  it('prefix: "uk" renames the tree parts and the aria-expanded selector', () => {
+    const css = compileWithFiles({ "index.html": '<ul class="uk-tree"><li><button class="uk-tree-item" aria-expanded="false">a</button><ul class="uk-tree-group"></ul></li></ul>' }, 'prefix: "uk";');
+    expect(css).toContain(".uk-tree-item");
+    expect(css).toContain('.uk-tree-item[aria-expanded="false"] + .uk-tree-group');
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-timeline (vocabulary v1.32)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: a grid item with a connector and sized, marker-coloured parts`, () => {
+      const css = skin(adapter);
+      expect(ruleBlock(css, ".ui-timeline-item")).toContain("grid-template-columns: var(--ui-timeline-marker-size) minmax(0, 1fr)");
+      expect(ruleBlock(css, ".ui-timeline-item::before")).toContain("inset-block-end: 0");
+      expect(css).toContain(".ui-timeline-item:last-child::before");
+      expect(ruleBlock(css, ".ui-timeline-marker")).toContain("border-radius: 9999px");
+      expect(ruleBlock(css, ".ui-timeline-marker")).toContain("--ui-timeline-marker-bg");
+      expect(ruleBlock(css, ".ui-timeline")).toContain("--ui-timeline-gap");
+      for (const size of ["sm", "lg"] as const) expect(ruleBlock(css, `.ui-timeline.ui-${size}`)).toContain("--ui-timeline-marker-size");
+    });
+  }
+
+  it("alternate and horizontal layouts use logical placement only", () => {
+    const css = skin("default");
+    expect(css).toContain('.ui-timeline[data-layout="alternate"] > .ui-timeline-item > .ui-timeline-content');
+    expect(css).toContain('.ui-timeline[data-orientation="horizontal"] > .ui-timeline-item::before');
+    const alt = ruleBlock(css, '.ui-timeline[data-layout="alternate"] > .ui-timeline-item:nth-child(odd) > .ui-timeline-content');
+    expect(alt).toContain("grid-column: 1");
+    expect(alt).toContain("text-align: end");
+    expect(ruleBlock(css, ".ui-timeline-item::before")).toContain("inset-inline-start");
+  });
+
+  it("markers take the intent colour, and no transition needs a reduced-motion override", () => {
+    const marker = ruleBlock(skin("default"), ".ui-timeline-marker.ui-danger");
+    expect(marker).toContain("--ui-c");
+    expect(ruleBlock(skin("default"), ".ui-timeline-marker")).not.toContain("transition");
+  });
+
+  it('prefix: "uk" renames the timeline parts', () => {
+    const css = compileWithFiles({ "index.html": '<ol class="uk-timeline" data-layout="alternate"><li class="uk-timeline-item"><span class="uk-timeline-marker"></span><div class="uk-timeline-content"><p class="uk-timeline-title">a</p></div></li></ol>' }, 'prefix: "uk";');
+    expect(css).toContain(".uk-timeline-marker");
+    expect(css).toContain(".uk-timeline-item::before");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-dropzone (vocabulary v1.33)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: a dashed region whose native input fills it, with drag and invalid states`, () => {
+      const css = skin(adapter);
+      const zone = ruleBlock(css, ".ui-dropzone");
+      expect(zone).toContain("border: 2px dashed var(--ui-dropzone-border)");
+      expect(zone).toContain("&[data-dragging]");
+      expect(zone).toContain('.ui-dropzone-input[aria-invalid="true"]');
+      expect(zone).toContain(".ui-dropzone-input:disabled");
+      const input = ruleBlock(css, ".ui-dropzone-input");
+      expect(input).toContain("position: absolute");
+      expect(input).toContain("inset: 0");
+      expect(input).toContain("&:focus-visible");
+      expect(ruleBlock(css, ".ui-dropzone-file")).toContain("display: flex");
+      for (const size of ["sm", "lg"] as const) expect(ruleBlock(css, `.ui-dropzone.ui-${size}`)).toContain("--ui-dropzone-pad");
+      expect(css).toContain(".ui-dropzone.ui-soft");
+      expect(css).toContain(".ui-dropzone.ui-ghost");
+    });
+  }
+
+  it("the drag-over state is data-dragging or ui-active, and disabled stops input", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-dropzone")).toContain("background-color: var(--ui-dropzone-drag-bg)");
+    expect(css).toContain(".ui-dropzone.ui-active");
+    expect(ruleBlock(css, ".ui-dropzone.ui-disabled")).toContain("pointer-events: none");
+  });
+
+  it("the drag highlight stops under prefers-reduced-motion", () => {
+    expect(ruleBlock(skin("default"), ".ui-dropzone")).toMatch(/prefers-reduced-motion: reduce\)\s*\{[^}]*transition: none/);
+  });
+
+  it('prefix: "uk" renames the dropzone parts and the invalid selector', () => {
+    const css = compileWithFiles({ "index.html": '<div class="uk-dropzone"><input class="uk-dropzone-input" type="file" aria-invalid="true"></div>' }, 'prefix: "uk";');
+    expect(css).toContain(".uk-dropzone-input");
+    expect(css).toContain('.uk-dropzone-input[aria-invalid="true"]');
+    expect(css).not.toMatch(/\.ui-/);
   });
 });
