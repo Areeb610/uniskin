@@ -1,4 +1,4 @@
-import path from "node:path";
+﻿import path from "node:path";
 import { defaultAdapter, defaultKeyframes } from "./default-theme.js";
 import { DEFAULT_PREFIX, buildRules, type DarkStrategy } from "./emit.js";
 import { mergeAdapter, resolveAdapter, warnUnsupported } from "./merge.js";
@@ -7,14 +7,14 @@ import { withPrimary } from "./primary.js";
 export interface UniskinOptions {
   /**
    * Which adapter to use: `"default"`, a package shorthand (`"shadcn"`,
-   * `"daisyui"` → `@uniskin/shadcn`, `@uniskin/daisyui`), any package
+   * `"daisyui"` �+' `@uniskin/shadcn`, `@uniskin/daisyui`), any package
    * name, or a path to a local adapter file (`"./my-adapter.js"`).
    * Paths and package names resolve relative to the stylesheet that
-   * declared `@plugin` — falling back to the process cwd when uniskin is
+   * declared `@plugin` �?" falling back to the process cwd when uniskin is
    * invoked directly from JavaScript.
    */
   adapter?: string;
-  /** Class prefix. Defaults to `"ui"` → classes like `ui-button`. */
+  /** Class prefix. Defaults to `"ui"` �+' classes like `ui-button`. */
   prefix?: string;
   /**
    * The primary colour: hex, `rgb()`, `hsl()` or `oklch()`. Unset keeps the
@@ -40,6 +40,18 @@ export interface UniskinOptions {
 }
 
 const BUILTIN_ADAPTERS = new Set(["default", "shadcn", "daisyui", "bootstrap", "flowbite", "radix"]);
+const KNOWN_OPTIONS = new Set(["adapter", "prefix", "primary", "primary-foreground", "dark", "debug"]);
+const OPTION_SUGGESTIONS: Record<string, string> = {
+  darkmode: "dark",
+  dark_mode: "dark",
+  "dark-mode": "dark",
+  prefx: "prefix",
+  prefex: "prefix",
+  adaptor: "adapter",
+  primaryforeground: "primary-foreground",
+  primary_foreground: "primary-foreground",
+  primaryForeground: "primary-foreground",
+};
 
 function isDebug(option: unknown): boolean {
   if (option === true || option === "true") return true;
@@ -59,7 +71,7 @@ interface PluginApi {
 /**
  * Tailwind v4 invokes a `@plugin` options function as
  * `details.plugin(details.options)`, so `this` is Tailwind's plugin-details
- * record. Its `src` is the `@plugin` at-rule's source location —
+ * record. Its `src` is the `@plugin` at-rule's source location �?"
  * `src[0].file` is the stylesheet that declared the plugin, which makes it
  * the correct base for resolving relative adapter paths and package names
  * (monorepo subfolders included). Direct JS callers and `@plugin` without
@@ -80,7 +92,7 @@ function stylesheetDir(details: unknown): string | undefined {
         "does not have the shape [source, index, length] that Tailwind v4 " +
         "passes to @plugin options functions. If this Tailwind version changed " +
         "its plugin internals, relative adapter paths cannot be resolved from " +
-        'the stylesheet — pass an absolute path or use `adapter: "default"`, ' +
+        'the stylesheet �?" pass an absolute path or use `adapter: "default"`, ' +
         "and please report the Tailwind version so uniskin can adapt.",
     );
   if (!Array.isArray(src)) throw malformed();
@@ -93,7 +105,18 @@ function stylesheetDir(details: unknown): string | undefined {
   return file.length > 0 ? path.dirname(path.resolve(file)) : undefined;
 }
 
+function warnUnknownOptions(options: Record<string, unknown>): void {
+  if (process.env.NODE_ENV === "production") return;
+  for (const key of Object.keys(options)) {
+    if (KNOWN_OPTIONS.has(key)) continue;
+    const suggestion = OPTION_SUGGESTIONS[key] ?? OPTION_SUGGESTIONS[key.toLowerCase()];
+    const hint = suggestion ? ` — did you mean "${suggestion}"?` : "";
+    console.warn(`[uniskin] Unknown option "${key}"${hint}. Ignored.`);
+  }
+}
+
 function uniskin(this: unknown, options: UniskinOptions = {}) {
+  warnUnknownOptions(options as Record<string, unknown>);
   const prefix = (options.prefix ?? DEFAULT_PREFIX).replace(/-+$/, "") || DEFAULT_PREFIX;
   const adapter = resolveAdapter(options.adapter ?? "default", {
     base: stylesheetDir(this),
