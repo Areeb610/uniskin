@@ -158,6 +158,10 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "dropzone-hint": NONE,
   "dropzone-input": NONE,
   "dropzone-file": NONE,
+  /* the group carries sizes and the outline style; panels and handles are parts */
+  resizable: { ...NONE, styles: ["outline"], sizes: SIZES },
+  "resizable-panel": NONE,
+  "resizable-handle": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */
