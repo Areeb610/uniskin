@@ -2012,6 +2012,110 @@ plain file input with a styled button and no drop region.
   through `aria-labelledby` or a label. Announce added files with a live region
   if the list changes.
 
+### `ui-editor`, `ui-editor-toolbar`, `ui-editor-button`, `ui-editor-separator`, `ui-editor-content`
+
+The frame, toolbar, command buttons and editable region of a rich-text
+editor. Uniskin styles the parts and never ships editor logic: the consumer
+supplies the editable element (a `contenteditable` region or any editor
+library's root), the commands and the selection handling.
+
+```html
+<div class="ui-editor">
+  <div class="ui-editor-toolbar" role="toolbar" aria-label="Formatting">
+    <button type="button" class="ui-editor-button" aria-pressed="true" aria-label="Bold">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/></svg>
+    </button>
+    <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="Italic">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg>
+    </button>
+    <div class="ui-editor-separator" role="separator" aria-orientation="vertical"></div>
+    <button type="button" class="ui-editor-button" aria-label="Undo" disabled>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+    </button>
+  </div>
+  <div class="ui-editor-content" contenteditable="true" role="textbox" aria-multiline="true"
+       aria-label="Article body" data-placeholder="Start writing…"></div>
+</div>
+```
+
+- **Classes:** `ui-editor` on the frame; `ui-editor-toolbar` on the toolbar;
+  `ui-editor-button` on each command; `ui-editor-separator` between groups;
+  `ui-editor-content` on the editable region.
+- **Intents:** on `ui-editor` only. The intent colours the frame's focused
+  border and its halo. The editable region's focus ring always uses the skin's
+  ring colour, so it clears 3:1 whichever intent the frame takes.
+- **Styles:** none. **Sizes:** none on the frame; `ui-editor-button` takes
+  `ui-sm` and `ui-lg`.
+- **State:** `ui-editor` takes `ui-disabled`, which dims it and blocks pointer
+  input. The invalid and read-only markers go on the editable region
+  (`ui-editor-content`, with `role="textbox"`): `aria-invalid="true"` gives
+  the frame the danger boundary, as `ui-field` does for a text input, and
+  `aria-readonly="true"` gives it a muted surface.
+- **Toolbar:** `ui-editor-toolbar` wraps onto a second row on narrow
+  screens. Its buttons never shrink below their size.
+- **Button:** `ui-editor-button` is a toggle-like command. `aria-pressed="true"`
+  (or `ui-active` from script) takes the soft intent tint and an inset bottom
+  edge, so the pressed state is not colour alone. It is icon-only: give every
+  button an `aria-label` and an `aria-hidden` icon, not visible glyph text.
+  Commands that are not toggles (undo, redo) simply omit `aria-pressed`.
+- **Content:** `ui-editor-content` has a minimum and optional maximum height
+  and scrolls past the maximum. The placeholder is `attr(data-placeholder)`,
+  shown while the region is `:empty`; editors that keep a line break inside
+  an empty region set the `is-empty` class instead.
+- **Hooks:** `--ui-editor-min-h` (default `8rem`) and `--ui-editor-max-h` on
+  `ui-editor-content`; `--ui-editor-pad-y` and `--ui-editor-pad-x` for its
+  padding; `--ui-editor-caret` (caret colour) and `--ui-editor-selection`
+  (selection background); `--ui-editor-toolbar-bg` and
+  `--ui-editor-toolbar-border` on `ui-editor-toolbar`.
+- **Consumer provides:** the editable element and its `role="textbox"`
+  with a name, the `aria-pressed` toggling for the marks, the commands, the
+  keyboard shortcuts (Uniskin does not handle keys), and the `is-empty`
+  class when the editor uses one. Keep the toolbar's accessible name
+  (`aria-label`) and the separator's `aria-orientation` in step with the
+  layout.
+
+### `ui-prose`
+
+Typography for rich content: the output of an editor, or an article body.
+Headings h1 to h6, paragraphs, nested lists, task lists, block quotes,
+inline and block code, rules, links, tables, images and figures all take
+the skin's tokens, so dark mode follows the skin without a variant.
+
+```html
+<article class="ui-prose">
+  <h2>Release notes</h2>
+  <p>Read the <a href="#changes">full changelog</a> before upgrading.</p>
+  <ul>
+    <li>Faster rendering</li>
+    <li>Nested lists
+      <ul><li>Second level</li></ul>
+    </li>
+  </ul>
+  <ul>
+    <li><input type="checkbox" checked disabled> Migrate the config</li>
+    <li><input type="checkbox" disabled> Update the theme</li>
+  </ul>
+  <blockquote><p>Measure first, then optimise.</p></blockquote>
+  <pre><code>npm install uniskin</code></pre>
+</article>
+```
+
+- **Classes:** `ui-prose` on the container.
+- **Intents:** all seven. They set the colour of links (`--ui-prose-link`).
+  Unset is the primary link colour.
+- **Sizes:** `ui-sm` and `ui-lg` set the base text size; headings scale from
+  it in `em`.
+- **Measure:** `--ui-prose-w` caps the line length (default `75ch`).
+- **Hooks:** `--ui-prose-w`, `--ui-prose-link` (link colour; intents set it)
+  and `--ui-prose-quote-border` (block quote rule, default `--ui-border`).
+  Inline and block code read `--ui-font-mono`, falling back to the system
+  monospace stack.
+- **Task lists:** a list whose items start with a checkbox loses its bullets
+  and aligns the box with the first line; the consumer keeps the checkbox
+  state.
+- **Consumer provides:** the markup. Prose does not style anything outside
+  the container, and it has no state modifiers.
+
 ## Coverage matrix
 
 Supported modifiers in the built-in default skin (adapters may cover
@@ -2141,6 +2245,12 @@ fewer — anything omitted falls back to the default):
 | `ui-dropzone-hint`  | — | — | — | — |
 | `ui-dropzone-input` | — | — | — | — |
 | `ui-dropzone-file`  | — | — | — | — |
+| `ui-editor`      | ✓ | — | — | disabled |
+| `ui-editor-toolbar` | — | — | — | — |
+| `ui-editor-button` | ✓ | — | ✓ | disabled active |
+| `ui-editor-separator` | — | — | — | — |
+| `ui-editor-content` | — | — | — | — |
+| `ui-prose`       | ✓ | — | ✓ | — |
 
 ## Accessibility
 
