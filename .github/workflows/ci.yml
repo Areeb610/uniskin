@@ -70,7 +70,16 @@ jobs:
       - run: pnpm lint
       - run: pnpm -r build
       - run: pnpm --filter site build
-      - run: pnpm -r test
+      # Browser results do not depend on the Node version, so the Chromium
+      # suites run once, on 22; Node 20 runs the unit tests.
+      - name: Unit and browser tests
+        if: matrix.node == 22
+        run: pnpm -r test
+      - name: Unit tests
+        if: matrix.node == 20
+        run: |
+          pnpm --filter './packages/*' test
+          pnpm --filter site --filter playground test:unit
 
   # Runs the site and playground Playwright suites on WebKit so
   # engine-specific layout or focus bugs (Chromium runs in `test` above) are
@@ -99,9 +108,10 @@ jobs:
       - name: Run playground e2e (${{ matrix.browser }})
         run: pnpm --filter playground exec playwright test --project=${{ matrix.browser }}
 
-  # Runs the playground suite against a Tailwind version matrix to catch
-  # breakage in the internals uniskin relies on (the @plugin `this.src`
-  # context and how plugin utilities are serialized).
+  # Runs the playground compile tests against a Tailwind version matrix to
+  # catch breakage in the internals uniskin relies on (the @plugin `this.src`
+  # context and how plugin utilities are serialized). The version pinned in
+  # apps/playground/package.json (4.3.5) is already covered by `test`.
   tailwind-compat:
     runs-on: ubuntu-latest
     permissions:
@@ -114,8 +124,6 @@ jobs:
           # Measured floor: ≤4.3.2 emits compound utilities nested rather
           # than as the flat `.ui-x.ui-y` selectors the suite asserts.
           - "4.3.3"
-          # The version pinned in apps/playground/package.json.
-          - "4.3.5"
           - "latest"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -163,7 +171,7 @@ jobs:
             console.log("@tailwindcss/node", ver("@tailwindcss/node"));
             console.log("@tailwindcss/oxide", ver("@tailwindcss/oxide"));
           '
-      - run: pnpm --filter playground test
+      - run: pnpm --filter playground test:unit
 
   install-check:
     runs-on: ubuntu-latest
