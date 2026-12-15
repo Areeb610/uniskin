@@ -39,6 +39,10 @@ release.
 - **The default theme's exports.** `uniskin` exports the plugin; the default
   theme object is not a supported import.
 - **Playground, site and examples** under `apps/`.
+- **`@uniskin/react`.** The package in `packages/react` is experimental and
+  internal: it is private, unpublished, not part of the fixed changeset group
+  or release smoke tests, and may change or be removed without a semver
+  release.
 
 ## Deprecation
 
