@@ -747,6 +747,151 @@ describe("darkRootSelector", () => {
   });
 });
 
+/** Rule text with the quotes of attribute selectors left readable. */
+const flat = (value: unknown): string => JSON.stringify(value).replace(/\\"/g, '"');
+
+describe("ui-scroll-area", () => {
+  it("emits a thin themed scroller with focus ring and webkit fallbacks, and no modifier slots", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    const area = utilities[".ui-scroll-area"];
+    expect(area).toMatchObject({
+      overflow: "auto",
+      "scrollbar-width": "thin",
+      "scrollbar-color": "var(--ui-scroll-area-thumb) var(--ui-scroll-area-track)",
+    });
+    expect(flat(area)).toContain("::-webkit-scrollbar");
+    expect(area?.["&:focus-visible"]).toMatchObject({ outline: "2px solid var(--ui-ring)" });
+    expect(Object.keys(utilities).filter((key) => key.startsWith(".ui-scroll-area."))).toEqual([]);
+  });
+
+  it("switches orientation and hints on data attributes, with logical-safe symmetric hints", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    const area = flat(utilities[".ui-scroll-area"]);
+    expect(area).toContain('[data-orientation="horizontal"]');
+    expect(area).toContain("[data-hints]");
+    expect(area).toContain("background-attachment");
+    expect(area).toContain("to right");
+    expect(area).toContain("to left");
+  });
+
+  it("compiles under a custom prefix", () => {
+    const { utilities } = buildRules(defaultAdapter, "uk", defaultKeyframes);
+    expect(utilities[".uk-scroll-area"]).toBeDefined();
+    expect(utilities[".ui-scroll-area"]).toBeUndefined();
+  });
+});
+
+describe("ui-aspect-ratio", () => {
+  it("holds a ratio from the hook with 16 / 9 as the fallback, and crops children", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    const box = utilities[".ui-aspect-ratio"];
+    expect(box).toMatchObject({ "aspect-ratio": "var(--ui-aspect-ratio, var(--ui-aspect-w, 16) / var(--ui-aspect-h, 9))", overflow: "hidden" });
+    expect(flat(box)).toContain("object-fit");
+    expect(flat(box)).toContain('[data-fit="contain"]');
+    expect(Object.keys(utilities).filter((key) => key.startsWith(".ui-aspect-ratio."))).toEqual([]);
+  });
+
+  it("compiles under a custom prefix", () => {
+    const { utilities } = buildRules(defaultAdapter, "uk", defaultKeyframes);
+    expect(utilities[".uk-aspect-ratio"]).toBeDefined();
+  });
+});
+
+describe("ui-carousel", () => {
+  it("is a horizontal scroll-snap track with snapping slides and a peek-aware slide width", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-carousel-track"]).toMatchObject({
+      display: "flex",
+      "overflow-x": "auto",
+      "overflow-y": "hidden",
+      "scroll-snap-type": "x mandatory",
+      "scroll-behavior": "smooth",
+    });
+    expect(utilities[".ui-carousel-slide"]).toMatchObject({ "scroll-snap-align": "start" });
+    expect(flat(utilities[".ui-carousel-slide"])).toContain("--ui-carousel-peek");
+    expect(flat(utilities[".ui-carousel-track"])).toContain("--ui-carousel-gap");
+  });
+
+  it("turns off the smooth scroll under reduced motion", () => {
+    const track = buildRules(defaultAdapter, "ui", defaultKeyframes).utilities[".ui-carousel-track"];
+    expect(track?.[REDUCED_MOTION]).toMatchObject({ "scroll-behavior": "auto" });
+  });
+
+  it("places prev and next on logical inline edges, so RTL flips them", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-carousel-prev"]).toMatchObject({ "inset-inline-start": "0.5rem", position: "absolute" });
+    expect(utilities[".ui-carousel-next"]).toMatchObject({ "inset-inline-end": "0.5rem", position: "absolute" });
+    expect(flat(utilities[".ui-carousel-prev"])).not.toMatch(/\bleft:/);
+  });
+
+  it("gives prev, next and dots disabled and current states", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(Object.keys(utilities).some((key) => key.includes(".ui-carousel-prev.ui-disabled"))).toBe(true);
+    expect(Object.keys(utilities).some((key) => key.includes(".ui-carousel-next.ui-disabled"))).toBe(true);
+    expect(flat(utilities[".ui-carousel-dot"])).toContain('[aria-current="true"]');
+    expect(Object.keys(utilities).some((key) => key.includes(".ui-carousel-dot.ui-active"))).toBe(true);
+  });
+
+  it("compiles every part under a custom prefix", () => {
+    const { utilities } = buildRules(defaultAdapter, "uk", defaultKeyframes);
+    for (const name of ["carousel", "carousel-track", "carousel-slide", "carousel-prev", "carousel-next", "carousel-dots", "carousel-dot"]) {
+      expect(utilities[`.uk-${name}`]).toBeDefined();
+      expect(utilities[`.ui-${name}`]).toBeUndefined();
+    }
+  });
+});
+
+describe("ui-menubar", () => {
+  it("emits a horizontal bar with the five intents, ghost and soft styles and size slots", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-menubar"]).toMatchObject({ display: "flex", "flex-wrap": "wrap", "border-radius": "var(--ui-radius)" });
+    for (const intent of ["primary", "secondary", "success", "warning", "danger"])
+      expect(utilities[`.ui-menubar.ui-${intent}`]).toBeDefined();
+    expect(utilities[".ui-menubar.ui-ghost"]).toMatchObject({ "--ui-menubar-bg": "transparent" });
+    expect(utilities[".ui-menubar.ui-soft"]).toMatchObject({ "--ui-menubar-bg": "var(--ui-surface-muted)" });
+    expect(utilities[".ui-menubar.ui-sm"]).toMatchObject({ "--ui-menubar-fs": "0.8125rem" });
+    expect(utilities[".ui-menubar.ui-lg"]).toMatchObject({ "--ui-menubar-fs": "1.0625rem" });
+  });
+
+  it("marks the open trigger with aria-expanded, ui-active and a caret that turns over", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    const trigger = utilities[".ui-menubar-trigger"];
+    expect(trigger).toMatchObject({ "background-color": "transparent", border: "0", cursor: "pointer" });
+    expect(flat(trigger)).toContain('[aria-expanded="true"]');
+    expect(flat(trigger)).toContain("[aria-haspopup]::after");
+    expect(flat(trigger)).toContain("rotate(180deg)");
+    expect(Object.keys(utilities).some((key) => key.includes(".ui-menubar-trigger.ui-active"))).toBe(true);
+    expect(Object.keys(utilities).some((key) => key.includes(".ui-menubar-trigger.ui-disabled"))).toBe(true);
+  });
+
+  it("keeps focus rings and disables the caret and colour fades under reduced motion", () => {
+    const trigger = buildRules(defaultAdapter, "ui", defaultKeyframes).utilities[".ui-menubar-trigger"];
+    expect(trigger?.["&:focus-visible"]).toMatchObject({ outline: "2px solid var(--ui-ring)" });
+    expect(trigger?.[REDUCED_MOTION]).toMatchObject({ transition: "none" });
+    expect(flat(trigger?.[REDUCED_MOTION])).toContain("[aria-haspopup]::after");
+  });
+
+  it("separators stay horizontal by default and become a vertical rule on aria-orientation", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-menu-separator"]).toMatchObject({ height: "1px" });
+    expect(flat(utilities[".ui-menu-separator"])).toContain('[aria-orientation="vertical"]');
+  });
+
+  it("compiles under a custom prefix", () => {
+    const { utilities } = buildRules(defaultAdapter, "uk", defaultKeyframes);
+    expect(utilities[".uk-menubar"]).toBeDefined();
+    expect(utilities[".uk-menubar-trigger"]).toBeDefined();
+    expect(Object.keys(utilities).some((key) => key.includes(".uk-menubar-trigger.uk-active"))).toBe(true);
+  });
+});
+
+describe("ui-navbar flyout trigger", () => {
+  it("sheds button chrome on ui-navbar-link so a <button> flyout trigger matches the links", () => {
+    const link = buildRules(defaultAdapter, "ui", defaultKeyframes).utilities[".ui-navbar-link"];
+    expect(link).toMatchObject({ appearance: "none", border: "0", "background-color": "transparent", cursor: "pointer" });
+  });
+});
+
 describe("adapter variants", () => {
   const adapter = defineAdapter({
     name: "app",

@@ -95,6 +95,17 @@ const COMPONENTS: Record<string, Slots> = {
   "navbar-nav": {},
   "navbar-link": { states: ["disabled", "active"] },
   "navbar-actions": {},
+  "scroll-area": {},
+  "aspect-ratio": {},
+  carousel: {},
+  "carousel-track": {},
+  "carousel-slide": {},
+  "carousel-prev": { states: ["disabled"] },
+  "carousel-next": { states: ["disabled"] },
+  "carousel-dots": {},
+  "carousel-dot": { states: ["active"] },
+  menubar: { intents: true, styles: ["ghost", "soft"], sizes: true },
+  "menubar-trigger": { states: ["disabled", "active"] },
   avatar: { intents: true, styles: ["outline", "soft"], sizes: true },
   skeleton: { sizes: true },
   "skeleton-text": { sizes: true },
@@ -1649,6 +1660,127 @@ describe("ui-navbar navigation", () => {
     expect(ruleBlock(skin("bootstrap"), ".ui-navbar")).toContain("--ui-navbar-max-w: 71.25rem");
     expect(ruleBlock(skin("flowbite"), ".ui-navbar-link")).toContain("font-weight: 500");
     expect(ruleBlock(skin("radix"), ".ui-navbar-link")).toContain("font-size: var(--font-size-2, 14px)");
+  });
+});
+
+describe("ui-scroll-area (decision 005 batch, component 1)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: a themed thin scroller with a focus ring, webkit fallbacks and no transitions`, () => {
+      const area = ruleBlock(skin(adapter), ".ui-scroll-area");
+      expect(area).toContain("scrollbar-width: thin");
+      expect(area).toContain("scrollbar-color: var(--ui-scroll-area-thumb)");
+      expect(area).toContain("&::-webkit-scrollbar");
+      expect(area).toContain("&:focus-visible");
+      expect(area).not.toContain("transition");
+      expect(area).not.toMatch(/\b(left|right):/);
+    });
+  }
+
+  it("horizontal and hint variants key off data attributes, not modifier classes", () => {
+    const css = skin("default");
+    expect(css).toContain('.ui-scroll-area[data-orientation="horizontal"]');
+    expect(css).toContain(".ui-scroll-area[data-hints]");
+    expect(css).not.toContain(".ui-scroll-area.ui-");
+  });
+
+  it('prefix: "uk" renames the scroll area', () => {
+    const css = compileWithFiles({ "index.html": '<div class="uk-scroll-area" data-hints></div>' }, 'prefix: "uk";');
+    expect(css).toContain(".uk-scroll-area");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-aspect-ratio (decision 005 batch, component 2)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: holds the hook ratio, crops media children and contains on data-fit`, () => {
+      const css = skin(adapter);
+      expect(ruleBlock(css, ".ui-aspect-ratio")).toContain("aspect-ratio: var(--ui-aspect-ratio, var(--ui-aspect-w, 16) / var(--ui-aspect-h, 9))");
+      expect(ruleBlock(css, ".ui-aspect-ratio")).toContain("object-fit: cover");
+      expect(css).toContain('.ui-aspect-ratio[data-fit="contain"]');
+    });
+  }
+
+  it("default ratio is 16 / 9 and adapters do not set the ratio hook", () => {
+    expect(ruleBlock(skin("default"), ".ui-aspect-ratio")).toContain("var(--ui-aspect-w, 16) / var(--ui-aspect-h, 9)");
+    for (const adapter of ADAPTERS.slice(1)) expect(ruleBlock(skin(adapter), ".ui-aspect-ratio")).not.toContain("--ui-aspect-ratio:");
+  });
+
+  it('prefix: "uk" renames the box and its media selectors', () => {
+    const css = compileWithFiles({ "index.html": '<div class="uk-aspect-ratio"><img src="a.png" alt=""></div>' }, 'prefix: "uk";');
+    expect(css).toContain(".uk-aspect-ratio > img");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-carousel (decision 005 batch, component 3)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: a horizontal snap track with logical controls, dots and reduced motion`, () => {
+      const css = skin(adapter);
+      expect(ruleBlock(css, ".ui-carousel-track")).toContain("scroll-snap-type: x mandatory");
+      expect(ruleBlock(css, ".ui-carousel-track")).toContain("scroll-behavior: smooth");
+      expect(ruleBlock(css, ".ui-carousel-track")).toMatch(/prefers-reduced-motion: reduce\)\s*\{[^}]*scroll-behavior: auto/);
+      expect(ruleBlock(css, ".ui-carousel-slide")).toContain("scroll-snap-align: start");
+      expect(ruleBlock(css, ".ui-carousel-prev")).toContain("inset-inline-start: 0.5rem");
+      expect(ruleBlock(css, ".ui-carousel-next")).toContain("inset-inline-end: 0.5rem");
+      expect(ruleBlock(css, ".ui-carousel-dot")).toContain('&[aria-current="true"]');
+      expect(css).toContain(".ui-carousel-dot.ui-active");
+      expect(css).toContain(".ui-carousel-prev:disabled");
+    });
+  }
+
+  it("peek and gap are consumer hooks read with fallbacks, so no adapter sets them", () => {
+    const slide = ruleBlock(skin("default"), ".ui-carousel-slide");
+    expect(slide).toContain("var(--ui-carousel-peek, 0px)");
+    expect(slide).toContain("var(--ui-carousel-gap, 0px)");
+    for (const adapter of ADAPTERS.slice(1)) {
+      expect(ruleBlock(skin(adapter), ".ui-carousel")).not.toContain("--ui-carousel-peek:");
+      expect(ruleBlock(skin(adapter), ".ui-carousel")).not.toContain("--ui-carousel-gap:");
+    }
+  });
+
+  it('prefix: "uk" renames every part and the nested aria selectors', () => {
+    const css = compileWithFiles(
+      { "index.html": '<section class="uk-carousel"><div class="uk-carousel-track"><div class="uk-carousel-slide"></div></div><button class="uk-carousel-prev"></button><button class="uk-carousel-next"></button><div class="uk-carousel-dots"><button class="uk-carousel-dot"></button></div></section>' },
+      'prefix: "uk";',
+    );
+    for (const c of [".uk-carousel", ".uk-carousel-track", ".uk-carousel-slide", ".uk-carousel-prev", ".uk-carousel-next", ".uk-carousel-dots", ".uk-carousel-dot"])
+      expect(css).toContain(c);
+    expect(css).not.toMatch(/\.ui-carousel/);
+  });
+});
+
+describe("ui-menubar (decision 005 batch, component 4)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: a horizontal bar whose triggers show open state by aria-expanded, with a focus ring`, () => {
+      const css = skin(adapter);
+      expect(ruleBlock(css, ".ui-menubar")).toContain("display: flex");
+      const trigger = ruleBlock(css, ".ui-menubar-trigger");
+      expect(trigger).toContain('&[aria-expanded="true"]');
+      expect(trigger).toContain("&[aria-haspopup]::after");
+      expect(trigger).toContain("&:focus-visible");
+      expect(trigger).toMatch(/prefers-reduced-motion: reduce\)\s*\{[^}]*transition: none/);
+      expect(trigger).not.toMatch(/\b(left|right):/);
+      for (const intent of ["primary", "secondary", "success", "warning", "danger"]) expect(css).toContain(`.ui-menubar.ui-${intent}`);
+    });
+  }
+
+  it("the separator is horizontal in a menu and a vertical rule on aria-orientation", () => {
+    expect(ruleBlock(skin("default"), ".ui-menu-separator")).toContain('&[aria-orientation="vertical"]');
+  });
+
+  it("adapters reuse the dropdown panels instead of styling their own", () => {
+    expect(skin("shadcn")).toContain(".ui-menubar-trigger");
+    expect(ruleBlock(skin("shadcn"), ".ui-menubar")).toContain("--ui-menubar-open-bg: hsl(var(--accent))");
+  });
+
+  it('prefix: "uk" renames the bar, trigger and the caret selectors', () => {
+    const css = compileWithFiles(
+      { "index.html": '<div class="uk-menubar" role="menubar"><button class="uk-menubar-trigger" aria-expanded="true">a</button></div>' },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-menubar");
+    expect(css).toContain(".uk-menubar-trigger");
+    expect(css).not.toMatch(/\.ui-menubar/);
   });
 });
 

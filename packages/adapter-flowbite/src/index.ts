@@ -666,6 +666,61 @@ export default defineAdapter({
     },
     "navbar-actions": { base: { gap: "0.5rem" } },
 
+    /* ---- scroll area, aspect ratio, carousel and menubar: Flowbite surfaces and 0.5rem radii */
+    "scroll-area": {
+      base: {
+        "--ui-scroll-area-bg": "var(--ui-surface)",
+        "--ui-scroll-area-thumb": "color-mix(in oklab, var(--ui-surface-fg) 30%, transparent)",
+        "--ui-scroll-area-edge": "var(--ui-border)",
+        "border-radius": "0.5rem",
+      },
+    },
+    "aspect-ratio": {
+      base: { "--ui-aspect-bg": "var(--ui-surface-muted)", "--ui-aspect-radius": "0.5rem" },
+    },
+    carousel: {
+      base: { "--ui-carousel-dot-active": "var(--ui-surface-fg)", "--ui-carousel-control-size": "2.25rem" },
+    },
+    "carousel-track": {},
+    "carousel-slide": {},
+    "carousel-prev": {
+      base: { "--ui-carousel-control-bg": "var(--ui-surface)", "border-color": "var(--ui-border)" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-next": {
+      base: { "--ui-carousel-control-bg": "var(--ui-surface)", "border-color": "var(--ui-border)" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-dots": {},
+    "carousel-dot": {
+      base: { "--ui-carousel-dot-size": "0.5rem" },
+      states: { active: { color: "var(--ui-surface-fg)" } },
+    },
+    menubar: {
+      base: {
+        "--ui-menubar-bg": "var(--ui-surface)",
+        "--ui-menubar-border": "var(--ui-border)",
+        "--ui-menubar-hover-bg": "var(--ui-surface-muted)",
+        "--ui-menubar-open-bg": "color-mix(in oklab, var(--ui-surface-fg) 12%, transparent)",
+        "border-radius": "0.5rem",
+      },
+      styles: {
+        ghost: { "--ui-menubar-bg": "transparent", "--ui-menubar-border": "transparent" },
+        soft: { "--ui-menubar-bg": "var(--ui-surface-muted)" },
+      },
+      sizes: {
+        sm: { "--ui-menubar-fs": "0.75rem", "--ui-menubar-trigger-py": "0.25rem", "--ui-menubar-trigger-px": "0.5rem" },
+        lg: { "--ui-menubar-fs": "1rem", "--ui-menubar-trigger-py": "0.5rem", "--ui-menubar-trigger-px": "1rem" },
+      },
+    },
+    "menubar-trigger": {
+      base: { "font-weight": "500", "border-radius": "0.375rem" },
+      states: {
+        disabled: { opacity: "0.5", "pointer-events": "none" },
+        active: { "font-weight": "600" },
+      },
+    },
+
     /* ---- avatar: rounded-full, gray placeholder --------------------- */
     avatar: {
       base: { "--ui-avatar-size": "2.5rem", "font-weight": "500" },

@@ -2,7 +2,9 @@ import { expect, test } from "@playwright/test";
 import { ADAPTERS, MODES, inspectElement, openPlayground, tabKeys } from "./helpers.js";
 
 const FOCUSABLE = [
-  "button:not([disabled])",
+  // roving tabindex (ui-menubar): only one trigger is a tab stop; the others
+  // are reached with arrow keys, asserted in e2e/menubar.spec.ts
+  "button:not([disabled]):not([tabindex='-1'])",
   "a[href]",
   // native radios: Tab only enters a group once, at the checked radio —
   // the others are reached with arrow keys (asserted separately below)

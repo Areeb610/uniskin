@@ -730,6 +730,65 @@ export default defineAdapter({
     },
     "navbar-actions": { base: { gap: "0.5rem" } },
 
+    /* ---- scroll area, aspect ratio, carousel and menubar: Bootstrap body colours and radii */
+    "scroll-area": {
+      base: {
+        "--ui-scroll-area-bg": "var(--bs-body-bg, var(--ui-surface))",
+        "--ui-scroll-area-thumb": "color-mix(in oklab, var(--bs-body-color, var(--ui-surface-fg)) 30%, transparent)",
+        "--ui-scroll-area-edge": "var(--bs-border-color, var(--ui-border))",
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+      },
+    },
+    "aspect-ratio": {
+      base: {
+        "--ui-aspect-bg": "var(--bs-secondary-bg, var(--ui-surface-muted))",
+        "--ui-aspect-radius": "var(--bs-border-radius, 0.375rem)",
+      },
+    },
+    carousel: {
+      base: { "--ui-carousel-dot-active": "var(--bs-body-color, var(--ui-surface-fg))" },
+    },
+    "carousel-track": {},
+    "carousel-slide": {},
+    "carousel-prev": {
+      base: { "--ui-carousel-control-bg": "var(--bs-body-bg, var(--ui-surface))", "border-color": "var(--bs-border-color, var(--ui-border))" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-next": {
+      base: { "--ui-carousel-control-bg": "var(--bs-body-bg, var(--ui-surface))", "border-color": "var(--bs-border-color, var(--ui-border))" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-dots": {},
+    "carousel-dot": {
+      base: { "--ui-carousel-dot-size": "0.5rem" },
+      states: { active: { color: "var(--bs-body-color, var(--ui-surface-fg))" } },
+    },
+    menubar: {
+      base: {
+        "--ui-menubar-bg": "var(--bs-body-bg, var(--ui-surface))",
+        "--ui-menubar-border": "var(--bs-border-color, var(--ui-border))",
+        "--ui-menubar-hover-bg": "var(--bs-tertiary-bg, var(--ui-surface-muted))",
+        "--ui-menubar-open-bg": "var(--bs-secondary-bg, var(--ui-surface-muted))",
+        "--ui-menubar-fs": "0.875rem",
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+      },
+      styles: {
+        ghost: { "--ui-menubar-bg": "transparent", "--ui-menubar-border": "transparent" },
+        soft: { "--ui-menubar-bg": "var(--bs-tertiary-bg, var(--ui-surface-muted))" },
+      },
+      sizes: {
+        sm: { "--ui-menubar-fs": "0.875rem", "--ui-menubar-trigger-py": "0.25rem", "--ui-menubar-trigger-px": "0.5rem" },
+        lg: { "--ui-menubar-fs": "1.125rem", "--ui-menubar-trigger-py": "0.5rem", "--ui-menubar-trigger-px": "1rem" },
+      },
+    },
+    "menubar-trigger": {
+      base: { "font-weight": "400", "border-radius": "var(--bs-border-radius-sm, 0.25rem)" },
+      states: {
+        disabled: { opacity: "0.65", "pointer-events": "none" },
+        active: { "font-weight": "600" },
+      },
+    },
+
     /* ---- avatar (Bootstrap has none: .rounded-circle on a .bg-* box) */
     avatar: {
       base: { "--ui-avatar-size": "2.5rem", "font-weight": "400" },

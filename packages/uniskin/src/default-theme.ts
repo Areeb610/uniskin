@@ -67,6 +67,36 @@ const focusRing: CssRuleObject = {
   "outline-offset": "2px",
 };
 
+/* ---- carousel controls: round buttons pinned to the track's inline edges ---- */
+
+const carouselControl = (side: "inset-inline-start" | "inset-inline-end") => ({
+  base: {
+    position: "absolute",
+    "inset-block-start": "50%",
+    [side]: "0.5rem",
+    "box-sizing": "border-box",
+    display: "inline-flex",
+    "align-items": "center",
+    "justify-content": "center",
+    width: "var(--ui-carousel-control-size, 2.5rem)",
+    height: "var(--ui-carousel-control-size, 2.5rem)",
+    margin: "0",
+    padding: "0",
+    transform: "translateY(-50%)",
+    border: "1px solid var(--ui-border)",
+    "border-radius": "9999px",
+    color: "var(--ui-surface-fg)",
+    "background-color": "var(--ui-carousel-control-bg, var(--ui-surface))",
+    "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.15)",
+    cursor: "pointer",
+    "&:hover": { "background-color": "var(--ui-surface-muted)" },
+    "&:focus-visible": focusRing,
+  } satisfies CssRuleObject,
+  states: {
+    disabled: { opacity: "0.45", cursor: "not-allowed", "pointer-events": "none" },
+  } satisfies Partial<Record<"disabled", CssRuleObject>>,
+});
+
 /* ---- slider: pseudo-element parts shared by WebKit/Blink and Firefox ---- */
 
 const sliderFillGradient =
@@ -1944,6 +1974,8 @@ export const defaultAdapter = defineAdapter({
         border: "0",
         "background-color": "var(--ui-border)",
         "align-self": "stretch",
+        /* a vertical rule between menubar triggers */
+        '&[aria-orientation="vertical"]': { width: "1px", height: "auto", margin: "0.25rem 0.25rem" },
       },
     },
     /* ui-list / ui-list-item: static rows or native link/button rows. It is
@@ -2386,6 +2418,12 @@ export const defaultAdapter = defineAdapter({
     "navbar-link": {
       base: {
         position: "relative",
+        /* a <button> flyout trigger must shed UA chrome; links are unaffected */
+        appearance: "none",
+        margin: "0",
+        border: "0",
+        "background-color": "transparent",
+        cursor: "pointer",
         display: "inline-flex",
         "align-items": "center",
         "justify-content": "center",
@@ -2423,6 +2461,290 @@ export const defaultAdapter = defineAdapter({
         gap: "0.5rem",
         "min-width": "0",
         "margin-inline-start": "auto",
+      },
+    },
+
+    /* ui-scroll-area: a bounded scroll container with slim, themed scrollbars.
+       Vertical by default; data-orientation="horizontal" lays children out in
+       a non-wrapping row that scrolls inline. data-hints adds shadows at the
+       scrolling edges (background-attachment, so no script). It is a scroll
+       region: give it tabindex="0" and a label so the keyboard can reach it. */
+    "scroll-area": {
+      base: {
+        "--ui-scroll-area-bg": "var(--ui-surface)",
+        "--ui-scroll-area-thumb": "color-mix(in oklab, var(--ui-surface-fg) 30%, transparent)",
+        "--ui-scroll-area-track": "transparent",
+        "--ui-scroll-area-size": "0.5rem",
+        "--ui-scroll-area-edge": "color-mix(in oklab, var(--ui-surface-fg) 16%, transparent)",
+        "--ui-scroll-area-gap": "0.75rem",
+        display: "block",
+        "box-sizing": "border-box",
+        "max-width": "100%",
+        overflow: "auto",
+        "overscroll-behavior": "contain",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-scroll-area-bg)",
+        "scrollbar-width": "thin",
+        "scrollbar-color": "var(--ui-scroll-area-thumb) var(--ui-scroll-area-track)",
+        "&::-webkit-scrollbar": {
+          width: "var(--ui-scroll-area-size)",
+          height: "var(--ui-scroll-area-size)",
+        },
+        "&::-webkit-scrollbar-track": { background: "var(--ui-scroll-area-track)" },
+        "&::-webkit-scrollbar-thumb": {
+          "background-color": "var(--ui-scroll-area-thumb)",
+          "border-radius": "9999px",
+          border: "2px solid transparent",
+          "background-clip": "padding-box",
+        },
+        "&::-webkit-scrollbar-corner": { background: "transparent" },
+        "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
+        /* vertical edge hints: an opaque cover that scrolls with the content,
+           over a shadow fixed to the viewport edge */
+        "&[data-hints]": {
+          "background-image": [
+            "linear-gradient(var(--ui-scroll-area-bg) 30%, transparent)",
+            "linear-gradient(transparent, var(--ui-scroll-area-bg) 70%)",
+            "linear-gradient(var(--ui-scroll-area-edge), transparent)",
+            "linear-gradient(transparent, var(--ui-scroll-area-edge))",
+          ].join(", "),
+          "background-position": "center top, center bottom, center top, center bottom",
+          "background-size": "100% 2.5rem, 100% 2.5rem, 100% 0.75rem, 100% 0.75rem",
+          "background-repeat": "no-repeat",
+          "background-attachment": "local, local, scroll, scroll",
+        },
+        /* horizontal: a row that scrolls inline; both edges get hints, so the
+           result is the same in LTR and RTL */
+        '&[data-orientation="horizontal"]': {
+          display: "flex",
+          "flex-wrap": "nowrap",
+          gap: "var(--ui-scroll-area-gap)",
+          "overflow-x": "auto",
+          "overflow-y": "hidden",
+          "& > *": { "flex-shrink": "0" },
+        },
+        '&[data-orientation="horizontal"][data-hints]': {
+          "background-image": [
+            "linear-gradient(to right, var(--ui-scroll-area-bg) 30%, transparent)",
+            "linear-gradient(to left, var(--ui-scroll-area-bg) 30%, transparent)",
+            "linear-gradient(to right, var(--ui-scroll-area-edge), transparent)",
+            "linear-gradient(to left, var(--ui-scroll-area-edge), transparent)",
+          ].join(", "),
+          "background-position": "left center, right center, left center, right center",
+          "background-size": "2.5rem 100%, 2.5rem 100%, 0.75rem 100%, 0.75rem 100%",
+          "background-repeat": "no-repeat",
+          "background-attachment": "local, local, scroll, scroll",
+        },
+      },
+    },
+
+    /* ui-aspect-ratio: a box that holds one ratio and crops (or contains) its
+       media child. The ratio is --ui-aspect-ratio (e.g. 4 / 3) or, when that
+       is unset, the pair --ui-aspect-w / --ui-aspect-h. Default 16 / 9. */
+    "aspect-ratio": {
+      base: {
+        "--ui-aspect-bg": "var(--ui-surface-muted)",
+        position: "relative",
+        display: "block",
+        "box-sizing": "border-box",
+        width: "100%",
+        "aspect-ratio": "var(--ui-aspect-ratio, var(--ui-aspect-w, 16) / var(--ui-aspect-h, 9))",
+        overflow: "hidden",
+        "border-radius": "var(--ui-aspect-radius, 0)",
+        "background-color": "var(--ui-aspect-bg)",
+        "& > img, & > video, & > iframe, & > svg, & > canvas, & > picture": {
+          position: "absolute",
+          inset: "0",
+          width: "100%",
+          height: "100%",
+          "max-width": "none",
+          "object-fit": "cover",
+        },
+        "& > picture > img": { width: "100%", height: "100%", "object-fit": "cover" },
+        '&[data-fit="contain"] > img, &[data-fit="contain"] > video, &[data-fit="contain"] > picture > img': {
+          "object-fit": "contain",
+        },
+      },
+    },
+
+    /* ui-carousel: a horizontal scroll-snap carousel. The track is the scroll
+       container and works with plain scrolling and the keyboard (it must be
+       focusable: tabindex="0"). Prev/next buttons and dots are optional and
+       wired by the consumer. --ui-carousel-peek shows a sliver of the next
+       slide; --ui-carousel-gap spaces slides. Both are set by the consumer,
+       so they have no default here. */
+    carousel: {
+      base: {
+        position: "relative",
+        display: "block",
+        "box-sizing": "border-box",
+        width: "100%",
+        color: "var(--ui-surface-fg)",
+        "font-family": "var(--ui-font-sans)",
+      },
+    },
+    "carousel-track": {
+      base: {
+        display: "flex",
+        "flex-wrap": "nowrap",
+        gap: "var(--ui-carousel-gap, 0px)",
+        "box-sizing": "border-box",
+        "overflow-x": "auto",
+        "overflow-y": "hidden",
+        "overscroll-behavior-x": "contain",
+        "scroll-snap-type": "x mandatory",
+        "scroll-behavior": "smooth",
+        "scrollbar-width": "thin",
+        "scrollbar-color": "color-mix(in oklab, var(--ui-surface-fg) 30%, transparent) transparent",
+        "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
+        "@media (prefers-reduced-motion: reduce)": { "scroll-behavior": "auto" },
+      },
+    },
+    "carousel-slide": {
+      base: {
+        flex: "0 0 calc(100% - var(--ui-carousel-peek, 0px) - var(--ui-carousel-gap, 0px))",
+        "min-width": "0",
+        "box-sizing": "border-box",
+        "scroll-snap-align": "start",
+        "scroll-snap-stop": "always",
+      },
+    },
+    "carousel-prev": carouselControl("inset-inline-start"),
+    "carousel-next": carouselControl("inset-inline-end"),
+    "carousel-dots": {
+      base: {
+        display: "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        "justify-content": "center",
+        gap: "0.25rem",
+        "margin-block-start": "0.5rem",
+      },
+    },
+    "carousel-dot": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "box-sizing": "border-box",
+        width: "1.5rem",
+        height: "1.5rem",
+        margin: "0",
+        padding: "0",
+        border: "0",
+        "border-radius": "9999px",
+        "background-color": "transparent",
+        color: "var(--ui-carousel-dot-color, color-mix(in oklab, var(--ui-surface-fg) 35%, transparent))",
+        cursor: "pointer",
+        "&::before": {
+          content: '""',
+          width: "var(--ui-carousel-dot-size, 0.5rem)",
+          height: "var(--ui-carousel-dot-size, 0.5rem)",
+          "border-radius": "9999px",
+          "background-color": "currentcolor",
+        },
+        '&[aria-current="true"]': { color: "var(--ui-carousel-dot-active, var(--ui-surface-fg))" },
+        "&:focus-visible": focusRing,
+      },
+      states: {
+        active: { color: "var(--ui-carousel-dot-active, var(--ui-surface-fg))" },
+      },
+    },
+
+    /* ui-menubar / ui-menubar-trigger: a horizontal application menu bar. Each
+       trigger opens a ui-dropdown + ui-menu panel (see the vocabulary docs).
+       Open state: aria-expanded="true" on the trigger, or ui-active. A caret
+       turns over when open, so the state never depends on colour alone. */
+    menubar: {
+      base: {
+        ...neutralVars,
+        "--ui-menubar-bg": "var(--ui-surface)",
+        "--ui-menubar-border": "var(--ui-border)",
+        display: "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        gap: "0.125rem",
+        "box-sizing": "border-box",
+        padding: "0.25rem",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-menubar-bg)",
+        border: "1px solid var(--ui-menubar-border)",
+        "border-radius": "var(--ui-radius)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-menubar-fs, 0.9375rem)",
+        "line-height": "1.25",
+      },
+      intents,
+      styles: {
+        ghost: { "--ui-menubar-bg": "transparent", "--ui-menubar-border": "transparent" },
+        soft: { "--ui-menubar-bg": "var(--ui-surface-muted)" },
+      },
+      sizes: {
+        sm: {
+          "--ui-menubar-fs": "0.8125rem",
+          "--ui-menubar-trigger-py": "0.25rem",
+          "--ui-menubar-trigger-px": "0.5rem",
+        },
+        lg: {
+          "--ui-menubar-fs": "1.0625rem",
+          "--ui-menubar-trigger-py": "0.5rem",
+          "--ui-menubar-trigger-px": "0.75rem",
+        },
+      },
+    },
+    "menubar-trigger": {
+      base: {
+        appearance: "none",
+        display: "inline-flex",
+        "align-items": "center",
+        gap: "0.25rem",
+        "box-sizing": "border-box",
+        margin: "0",
+        padding: "var(--ui-menubar-trigger-py, 0.375rem) var(--ui-menubar-trigger-px, 0.625rem)",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "font-weight": "500",
+        "line-height": "1.25",
+        "text-decoration": "none",
+        color: "inherit",
+        "background-color": "transparent",
+        border: "0",
+        "border-radius": "calc(var(--ui-radius) * 0.75)",
+        cursor: "pointer",
+        transition: transition(["background-color", "color"]),
+        /* a caret marks a trigger that opens a panel (aria-haspopup) */
+        '&[aria-haspopup]::after': {
+          content: '""',
+          width: "0",
+          height: "0",
+          "border-inline": "0.3em solid transparent",
+          "border-block-start": "0.35em solid currentcolor",
+          "margin-inline-start": "0.125rem",
+          transition: "transform 0.15s ease",
+        },
+        "&:hover": {
+          "background-color": "var(--ui-menubar-hover-bg, color-mix(in oklab, var(--ui-c-text) 8%, transparent))",
+        },
+        /* the open trigger takes the intent's soft pair, which is built for legible text */
+        '&[aria-expanded="true"], &.ui-active': {
+          color: "var(--ui-c-soft-fg)",
+          "background-color": "var(--ui-menubar-open-bg, var(--ui-c-soft))",
+          "font-weight": "600",
+        },
+        '&[aria-haspopup][aria-expanded="true"]::after': { transform: "rotate(180deg)" },
+        "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "-2px" },
+        "@media (prefers-reduced-motion: reduce)": {
+          transition: "none",
+          '&[aria-haspopup]::after': { transition: "none" },
+        },
+      },
+      states: {
+        disabled: { opacity: "0.45", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          color: "var(--ui-c-soft-fg)",
+          "background-color": "var(--ui-menubar-open-bg, var(--ui-c-soft))",
+          "font-weight": "600",
+        },
       },
     },
 

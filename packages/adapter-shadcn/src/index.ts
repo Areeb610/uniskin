@@ -457,6 +457,64 @@ export default defineAdapter({
     },
     "navbar-actions": { base: { gap: "0.5rem" } },
 
+    /* shadcn ScrollArea: a thin muted thumb on a transparent track, in the card radius */
+    "scroll-area": {
+      base: {
+        "--ui-scroll-area-bg": "hsl(var(--background))",
+        "--ui-scroll-area-thumb": "color-mix(in oklab, hsl(var(--muted-foreground)) 45%, transparent)",
+        "--ui-scroll-area-edge": "hsl(var(--border))",
+        "border-radius": "calc(var(--radius) - 2px)",
+      },
+    },
+    /* shadcn AspectRatio: a bare muted box in the card radius */
+    "aspect-ratio": {
+      base: { "--ui-aspect-bg": "hsl(var(--muted))", "--ui-aspect-radius": "calc(var(--radius) - 2px)" },
+    },
+    /* shadcn Carousel: outline round controls and a foreground dot indicator */
+    carousel: {
+      base: {
+        "--ui-carousel-control-size": "2rem",
+        "--ui-carousel-dot-active": "hsl(var(--foreground))",
+        "--ui-carousel-dot-color": "color-mix(in oklab, hsl(var(--foreground)) 25%, transparent)",
+      },
+    },
+    "carousel-prev": {
+      base: { "--ui-carousel-control-bg": "hsl(var(--background))", "border-color": "hsl(var(--input))" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-next": {
+      base: { "--ui-carousel-control-bg": "hsl(var(--background))", "border-color": "hsl(var(--input))" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    /* shadcn's track and slide are the default flex row; only the dots need spacing */
+    "carousel-track": {},
+    "carousel-slide": {},
+    "carousel-dots": { base: { gap: "0.375rem" } },
+    "carousel-dot": { base: { "--ui-carousel-dot-size": "0.375rem" }, states: { active: { color: "hsl(var(--foreground))" } } },
+    /* shadcn Menubar: a bordered bar with shadow-xs; triggers take the accent fill when hovered or open */
+    menubar: {
+      base: {
+        "--ui-menubar-bg": "hsl(var(--background))",
+        "--ui-menubar-border": "hsl(var(--border))",
+        "--ui-menubar-hover-bg": "hsl(var(--accent))",
+        "--ui-menubar-open-bg": "hsl(var(--accent))",
+        "border-radius": "calc(var(--ui-radius) - 2px)",
+        "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      },
+      styles: {
+        ghost: { "--ui-menubar-bg": "transparent", "--ui-menubar-border": "transparent" },
+        soft: { "--ui-menubar-bg": "hsl(var(--muted))" },
+      },
+      sizes: {
+        sm: { "--ui-menubar-fs": "0.8125rem" },
+        lg: { "--ui-menubar-fs": "0.9375rem" },
+      },
+    },
+    "menubar-trigger": {
+      base: { "border-radius": "calc(var(--ui-radius) - 4px)", "font-weight": "500" },
+      states: { disabled: { opacity: "0.5" }, active: { "font-weight": "600" } },
+    },
+
     /* shadcn Avatar fallback: muted fill; Skeleton: animate-pulse on accent */
     avatar: {
       base: {

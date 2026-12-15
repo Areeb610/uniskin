@@ -1307,6 +1307,23 @@
         </nav>
       </div>
 
+      <nav class="ui-navbar ui-soft" id="navbar-flyout" aria-label="Flyout example">
+        <div class="ui-navbar-inner">
+          <a class="ui-navbar-brand" href="#navbar-demo">Uniskin</a>
+          <ul class="ui-navbar-nav" id="navbar-flyout-nav">
+            <li class="ui-dropdown" id="flyout-products" data-placement="bottom-start">
+              <button class="ui-navbar-link" type="button" id="flyout-products-btn" aria-expanded="false" aria-controls="flyout-products-panel">Products</button>
+              <nav class="ui-menu" id="flyout-products-panel" aria-label="Products">
+                <a class="ui-menu-item" href="#navbar-flyout">Scheduling</a>
+                <a class="ui-menu-item" href="#navbar-flyout">Reporting</a>
+                <a class="ui-menu-item" href="#navbar-flyout">Integrations</a>
+              </nav>
+            </li>
+            <li><a class="ui-navbar-link" href="#navbar-flyout" aria-current="page">Pricing</a></li>
+            <li><a class="ui-navbar-link" href="#navbar-flyout">Docs</a></li>
+          </ul>
+        </div>
+      </nav>
       <dialog class="ui-modal" id="navbar-drawer" data-placement="start" aria-label="Main menu">
         <div class="ui-modal-box">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem">
@@ -1326,6 +1343,231 @@
         const dlg = document.getElementById("navbar-drawer");
         document.getElementById("navbar-drawer-open").addEventListener("click", () => dlg.showModal());
         dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+        const fly = document.getElementById("flyout-products");
+        const flyBtn = document.getElementById("flyout-products-btn");
+        flyBtn.addEventListener("click", () => flyBtn.setAttribute("aria-expanded", String(flyBtn.getAttribute("aria-expanded") !== "true")));
+        fly.addEventListener("keydown", (e) => { if (e.key === "Escape") { flyBtn.setAttribute("aria-expanded", "false"); flyBtn.focus(); } });
+        document.addEventListener("click", (e) => { if (!fly.contains(e.target)) flyBtn.setAttribute("aria-expanded", "false"); });
+      })();
+    </script>
+
+    <h2 class="group">Scroll area</h2>
+    <div id="scroll-demo" style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));align-items:start">
+      <div>
+        <p class="ui-field-hint" style="margin:0 0 .4rem">Vertical, no hints</p>
+        <div class="ui-scroll-area" id="scroll-plain" role="region" aria-label="Plain list" tabindex="0" style="max-height:9rem;max-width:20rem">
+          <p>First paragraph of a long note that needs a scroll bar to read in full.</p>
+          <p>Second paragraph, which goes on for a while so the region overflows.</p>
+          <p>Third paragraph, the last line of the note.</p>
+          <p>Fourth paragraph, only reachable by scrolling.</p>
+        </div>
+      </div>
+      <div>
+        <p class="ui-field-hint" style="margin:0 0 .4rem">Vertical with edge hints</p>
+        <div class="ui-scroll-area" id="scroll-hints" role="region" aria-label="Notes with hints" tabindex="0" data-hints style="max-height:9rem;max-width:20rem">
+          <p>First paragraph of a long note that needs a scroll bar to read in full.</p>
+          <p>Second paragraph, which goes on for a while so the region overflows.</p>
+          <p>Third paragraph, the last line of the note.</p>
+          <p>Fourth paragraph, only reachable by scrolling.</p>
+        </div>
+      </div>
+      <div>
+        <p class="ui-field-hint" style="margin:0 0 .4rem">Horizontal row with hints</p>
+        <div class="ui-scroll-area" id="scroll-row" role="region" aria-label="Recent projects" tabindex="0" data-orientation="horizontal" data-hints style="max-width:20rem;--ui-scroll-area-gap:.5rem;padding:.25rem 0">
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">Atlas</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">Beacon</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">Cobalt</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">Delta</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">Ember</div>
+        </div>
+      </div>
+      <div dir="rtl" lang="ar">
+        <p class="ui-field-hint" style="margin:0 0 .4rem">Horizontal row, RTL</p>
+        <div class="ui-scroll-area" id="scroll-rtl" role="region" aria-label="المشاريع" tabindex="0" data-orientation="horizontal" data-hints style="max-width:20rem;--ui-scroll-area-gap:.5rem;padding:.25rem 0">
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">أطلس</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">بيكون</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">كوبالت</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">دلتا</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">إمبر</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="group">Aspect ratio</h2>
+    <div id="aspect-demo" style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:start">
+      <figure style="margin:0"><div class="ui-aspect-ratio" id="ar-default"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Default 16 by 9 box"><rect width="4" height="3" fill="#6b7280" /></svg></div><figcaption class="ui-field-hint">Default 16 / 9</figcaption></figure>
+      <figure style="margin:0"><div class="ui-aspect-ratio" id="ar-square" style="--ui-aspect-ratio: 1 / 1"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Square box"><rect width="4" height="3" fill="#0e7490" /></svg></div><figcaption class="ui-field-hint">--ui-aspect-ratio: 1 / 1</figcaption></figure>
+      <figure style="margin:0"><div class="ui-aspect-ratio" id="ar-wh" style="--ui-aspect-w: 4; --ui-aspect-h: 3"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Four by three box"><rect width="4" height="3" fill="#b45309" /></svg></div><figcaption class="ui-field-hint">--ui-aspect-w: 4; --ui-aspect-h: 3</figcaption></figure>
+      <figure style="margin:0"><div class="ui-aspect-ratio" id="ar-cover" style="--ui-aspect-ratio: 1 / 1; --ui-aspect-radius: var(--ui-radius)"><img id="ar-cover-img" alt="Wide teal banner cropped to a square" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 3'%3E%3Crect width='8' height='3' fill='%230e7490'/%3E%3Ccircle cx='6' cy='1.5' r='1' fill='%23fbbf24'/%3E%3C/svg%3E" /></div><figcaption class="ui-field-hint">Image cropped (cover)</figcaption></figure>
+      <figure style="margin:0"><div class="ui-aspect-ratio" id="ar-contain" style="--ui-aspect-ratio: 1 / 1" data-fit="contain"><img id="ar-contain-img" alt="Wide teal banner shown whole" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 3'%3E%3Crect width='8' height='3' fill='%230e7490'/%3E%3Ccircle cx='6' cy='1.5' r='1' fill='%23fbbf24'/%3E%3C/svg%3E" /></div><figcaption class="ui-field-hint">Image contained (data-fit)</figcaption></figure>
+      <figure style="margin:0" dir="rtl" lang="ar"><div class="ui-aspect-ratio" id="ar-rtl" style="--ui-aspect-ratio: 4 / 3"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="مربع"><rect width="4" height="3" fill="#166534" /></svg></div><figcaption class="ui-field-hint">RTL 4 / 3</figcaption></figure>
+    </div>
+
+    <h2 class="group">Carousel</h2>
+    <div id="carousel-demo" style="display:grid;gap:2rem;max-width:34rem">
+      <section class="ui-carousel" id="carousel-basic" role="region" aria-roledescription="carousel" aria-label="Featured examples">
+        <div class="ui-carousel-track" id="carousel-basic-track" tabindex="0" aria-label="Featured slides">
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3" id="car-s1"><div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Harbour"><rect width="4" height="3" fill="#0e7490" /></svg></div></div>
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" id="car-s2"><div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Market"><rect width="4" height="3" fill="#b45309" /></svg></div></div>
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" id="car-s3"><div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Forest"><rect width="4" height="3" fill="#166534" /></svg></div></div>
+        </div>
+        <button class="ui-carousel-prev" type="button" aria-label="Previous slide" id="carousel-prev">&lsaquo;</button>
+        <button class="ui-carousel-next" type="button" aria-label="Next slide" id="carousel-next">&rsaquo;</button>
+        <div class="ui-carousel-dots" id="carousel-dots">
+          <button class="ui-carousel-dot" type="button" aria-label="Show slide 1" aria-current="true"></button>
+          <button class="ui-carousel-dot" type="button" aria-label="Show slide 2"></button>
+          <button class="ui-carousel-dot" type="button" aria-label="Show slide 3"></button>
+        </div>
+      </section>
+      <section class="ui-carousel" id="carousel-peek" role="region" aria-roledescription="carousel" aria-label="Peek example" style="--ui-carousel-peek: 3rem; --ui-carousel-gap: 0.75rem">
+        <div class="ui-carousel-track" tabindex="0" aria-label="Peek slides">
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="ui-aspect-ratio" style="--ui-aspect-ratio: 4 / 3"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="One"><rect width="4" height="3" fill="#7c3aed" /></svg></div></div>
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="ui-aspect-ratio" style="--ui-aspect-ratio: 4 / 3"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Two"><rect width="4" height="3" fill="#be185d" /></svg></div></div>
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="ui-aspect-ratio" style="--ui-aspect-ratio: 4 / 3"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Three"><rect width="4" height="3" fill="#0369a1" /></svg></div></div>
+        </div>
+      </section>
+      <section class="ui-carousel" id="carousel-rtl" dir="rtl" lang="ar" role="region" aria-roledescription="carousel" aria-label="مثال">
+        <div class="ui-carousel-track" tabindex="0" aria-label="الشرائح">
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 من 2"><div class="ui-aspect-ratio" style="--ui-aspect-ratio: 16 / 9"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="أول"><rect width="4" height="3" fill="#0e7490" /></svg></div></div>
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 من 2"><div class="ui-aspect-ratio" style="--ui-aspect-ratio: 16 / 9"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ثان"><rect width="4" height="3" fill="#b45309" /></svg></div></div>
+        </div>
+        <button class="ui-carousel-prev" type="button" aria-label="الشريحة السابقة">&rsaquo;</button>
+        <button class="ui-carousel-next" type="button" aria-label="الشريحة التالية">&lsaquo;</button>
+      </section>
+    </div>
+
+    <script>
+      (() => {
+        const root = document.getElementById("carousel-basic");
+        const track = root.querySelector(".ui-carousel-track");
+        const slides = [...root.querySelectorAll(".ui-carousel-slide")];
+        const dots = [...root.querySelectorAll(".ui-carousel-dot")];
+        const prev = root.querySelector(".ui-carousel-prev");
+        const next = root.querySelector(".ui-carousel-next");
+        const current = () => {
+          const base = track.getBoundingClientRect().left;
+          let best = 0;
+          slides.forEach((s, i) => { if (Math.abs(s.getBoundingClientRect().left - base) < Math.abs(slides[best].getBoundingClientRect().left - base)) best = i; });
+          return best;
+        };
+        const go = (i) => {
+          const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView({ inline: "start", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+        };
+        const sync = () => {
+          const i = current();
+          dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+          prev.disabled = i === 0;
+          next.disabled = i === slides.length - 1;
+        };
+        prev.addEventListener("click", () => go(current() - 1));
+        next.addEventListener("click", () => go(current() + 1));
+        dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+        track.addEventListener("scroll", sync, { passive: true });
+        sync();
+      })();
+    </script>
+
+    <h2 class="group">Menubar</h2>
+    <div id="menubar-demo" style="display:grid;gap:1.5rem;min-height:14rem">
+      <div class="ui-menubar" id="menubar-basic" role="menubar" aria-label="Application">
+        <div class="ui-dropdown" role="none">
+          <button class="ui-menubar-trigger" id="mb-file" role="menuitem" aria-haspopup="menu" aria-expanded="false" tabindex="0">File</button>
+          <div class="ui-menu" id="mb-file-menu" role="menu" aria-label="File">
+            <button class="ui-menu-item" role="menuitem">New</button>
+            <button class="ui-menu-item" role="menuitem">Open</button>
+            <hr class="ui-menu-separator" role="separator">
+            <button class="ui-menu-item" role="menuitem">Save</button>
+          </div>
+        </div>
+        <div class="ui-dropdown" role="none">
+          <button class="ui-menubar-trigger" id="mb-edit" role="menuitem" aria-haspopup="menu" aria-expanded="false" tabindex="-1">Edit</button>
+          <div class="ui-menu" id="mb-edit-menu" role="menu" aria-label="Edit">
+            <button class="ui-menu-item" role="menuitem">Undo</button>
+            <button class="ui-menu-item" role="menuitem">Redo</button>
+            <button class="ui-menu-item ui-disabled" role="menuitem" aria-disabled="true">Paste</button>
+          </div>
+        </div>
+        <hr class="ui-menu-separator" role="separator" aria-orientation="vertical">
+        <button class="ui-menubar-trigger" id="mb-view" role="menuitem" tabindex="-1">View</button>
+        <button class="ui-menubar-trigger" id="mb-off" role="menuitem" disabled tabindex="-1">Tools</button>
+      </div>
+      <div class="ui-menubar ui-primary ui-soft ui-sm" id="menubar-intent" role="menubar" aria-label="Primary soft small">
+        <div class="ui-dropdown ui-active" role="none">
+          <button class="ui-menubar-trigger" id="mbi-file" role="menuitem" aria-haspopup="menu" aria-expanded="true" tabindex="0">Insert</button>
+          <div class="ui-menu ui-sm" role="menu" aria-label="Insert">
+            <button class="ui-menu-item" role="menuitem">Table</button>
+            <button class="ui-menu-item" role="menuitem">Image</button>
+          </div>
+        </div>
+        <button class="ui-menubar-trigger" role="menuitem" tabindex="-1">Format</button>
+      </div>
+      <div class="ui-menubar ui-ghost" id="menubar-ghost" role="menubar" aria-label="Ghost">
+        <button class="ui-menubar-trigger" role="menuitem" tabindex="0">Home</button>
+        <button class="ui-menubar-trigger" role="menuitem" tabindex="-1">Insert</button>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const bars = document.querySelectorAll('[role="menubar"]');
+        const triggersOf = (bar) => [...bar.querySelectorAll(".ui-menubar-trigger")];
+        const panelOf = (t) => t.parentElement.querySelector(":scope > .ui-menu");
+        const items = (panel) => [...panel.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"]):not([disabled])')];
+        const closeAll = (bar) => triggersOf(bar).forEach((t) => t.setAttribute("aria-expanded", "false"));
+        const openTrigger = (t, focus) => {
+          const bar = t.closest('[role="menubar"]');
+          closeAll(bar);
+          triggersOf(bar).forEach((x) => (x.tabIndex = x === t ? 0 : -1));
+          const panel = panelOf(t);
+          if (!panel) return;
+          t.setAttribute("aria-expanded", "true");
+          if (focus) (focus === "last" ? items(panel).at(-1) : items(panel)[0])?.focus();
+        };
+        bars.forEach((bar) => {
+          bar.addEventListener("click", (e) => {
+            const t = e.target.closest(".ui-menubar-trigger");
+            if (!t || t.disabled) return;
+            const open = t.getAttribute("aria-expanded") === "true";
+            open ? closeAll(bar) : openTrigger(t, false);
+          });
+          bar.addEventListener("keydown", (e) => {
+            const t = e.target.closest(".ui-menubar-trigger");
+            const panel = t ? panelOf(t) : e.target.closest(".ui-menu");
+            const list = triggersOf(bar).filter((x) => !x.disabled);
+            if (t) {
+              const i = list.indexOf(t);
+              // APG: with a panel open, arrows open the next panel; when closed they only move focus
+              const move = (d) => { const wasOpen = t.getAttribute("aria-expanded") === "true"; const n = list[(i + d + list.length) % list.length]; n.focus(); if (!wasOpen) return; if (panelOf(n)) openTrigger(n, "first"); else closeAll(bar); };
+              if (e.key === "ArrowRight") { e.preventDefault(); return move(1); }
+              if (e.key === "ArrowLeft") { e.preventDefault(); return move(-1); }
+              if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
+                if (panelOf(t)) { e.preventDefault(); openTrigger(t, "first"); }
+              }
+              if (e.key === "ArrowUp" && panelOf(t)) { e.preventDefault(); openTrigger(t, "last"); }
+              if (e.key === "Escape") closeAll(bar);
+              return;
+            }
+            if (!panel) return;
+            const own = items(panel);
+            const j = own.indexOf(document.activeElement);
+            const trigger = panel.parentElement.querySelector(".ui-menubar-trigger");
+            const go = { ArrowDown: own[(j + 1) % own.length], ArrowUp: own[(j - 1 + own.length) % own.length], Home: own[0], End: own.at(-1) }[e.key];
+            if (go) { e.preventDefault(); return go.focus(); }
+            if (e.key === "Escape") { e.preventDefault(); closeAll(bar); trigger.focus(); }
+            if (e.key === "Tab") closeAll(bar);
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              const list = triggersOf(bar).filter((x) => !x.disabled);
+              const i = list.indexOf(trigger);
+              const n = list[(i + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length];
+              n.focus();
+              if (panelOf(n)) openTrigger(n, "first");
+            }
+          });
+        });
+        document.addEventListener("click", (e) => {
+          bars.forEach((bar) => { if (!bar.contains(e.target)) closeAll(bar); });
+        });
       })();
     </script>
 

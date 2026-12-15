@@ -393,6 +393,62 @@ export default defineAdapter({
     },
     "navbar-actions": { base: { gap: "0.5rem" } },
 
+    /* daisyUI scroll and carousel: scrollbar on base-content at low opacity; round btn-sized controls */
+    "scroll-area": {
+      base: {
+        "--ui-scroll-area-bg": "var(--color-base-100, oklch(100% 0 0))",
+        "--ui-scroll-area-thumb": "color-mix(in oklab, var(--color-base-content, currentcolor) 30%, transparent)",
+        "--ui-scroll-area-edge": "var(--color-base-300, oklch(95% 0 0))",
+        "border-radius": "var(--radius-field, 0.25rem)",
+      },
+    },
+    /* daisyUI figure/card media: base-200 placeholder in the box radius */
+    "aspect-ratio": {
+      base: { "--ui-aspect-bg": "var(--color-base-200, oklch(98% 0 0))", "--ui-aspect-radius": "var(--radius-box, 1rem)" },
+    },
+    carousel: {
+      base: {
+        "--ui-carousel-control-size": "calc(var(--size-field, 0.25rem) * 10)",
+        "--ui-carousel-dot-active": "var(--color-base-content, oklch(21% 0.006 285.885))",
+        "--ui-carousel-dot-color": "color-mix(in oklab, var(--color-base-content, currentcolor) 30%, transparent)",
+      },
+    },
+    "carousel-prev": {
+      base: { "--ui-carousel-control-bg": "var(--color-base-100, oklch(100% 0 0))", "border-color": "var(--color-base-300, oklch(95% 0 0))", "box-shadow": "none" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-next": {
+      base: { "--ui-carousel-control-bg": "var(--color-base-100, oklch(100% 0 0))", "border-color": "var(--color-base-300, oklch(95% 0 0))", "box-shadow": "none" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    /* daisyUI carousels hide their scrollbar; the track still scrolls and snaps */
+    "carousel-track": { base: { "scrollbar-width": "none" } },
+    "carousel-slide": {},
+    "carousel-dots": { base: { gap: "0.5rem" } },
+    "carousel-dot": { base: { "--ui-carousel-dot-size": "0.5rem" }, states: { active: { color: "var(--color-base-content, oklch(21% 0.006 285.885))" } } },
+    /* daisyUI horizontal menu: base-200 bar, base-300 hover and open fill, field radius */
+    menubar: {
+      base: {
+        "--ui-menubar-bg": "var(--color-base-200, oklch(97% 0 0))",
+        "--ui-menubar-border": "transparent",
+        "--ui-menubar-hover-bg": "var(--color-base-300, oklch(95% 0 0))",
+        "--ui-menubar-open-bg": "var(--color-base-300, oklch(95% 0 0))",
+        "border-radius": "var(--radius-field, 0.25rem)",
+      },
+      styles: {
+        ghost: { "--ui-menubar-bg": "transparent", "--ui-menubar-border": "transparent" },
+        soft: { "--ui-menubar-bg": "var(--color-base-300, oklch(95% 0 0))" },
+      },
+      sizes: {
+        sm: { "--ui-menubar-fs": "0.8125rem", "--ui-menubar-trigger-py": "0.25rem", "--ui-menubar-trigger-px": "0.5rem" },
+        lg: { "--ui-menubar-fs": "1rem", "--ui-menubar-trigger-py": "0.5rem", "--ui-menubar-trigger-px": "0.875rem" },
+      },
+    },
+    "menubar-trigger": {
+      base: { "border-radius": "var(--radius-field, 0.25rem)" },
+      states: { disabled: { opacity: "0.5" }, active: { "font-weight": "600" } },
+    },
+
     /* daisyUI avatar placeholder: neutral fill, rounded-full; skeleton on base-300 */
     avatar: {
       base: {

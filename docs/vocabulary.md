@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.28, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.29, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -1067,6 +1067,35 @@ add menu roles:
 </details>
 ```
 
+A navigation flyout is a set of top-level links, one or more of which opens a
+panel of links. Compose it from the navbar and dropdown parts: the trigger is
+a `button` with `ui-navbar-link` and `aria-expanded`, and the panel is a
+`<nav class="ui-menu">` of `ui-menu-item` links. Because these are navigation
+links, not menu commands, do not add `role="menu"` or `aria-haspopup`. The
+panel opens from `aria-expanded="true"` on the trigger; you own the toggling,
+Escape and click-outside handling, as with the disclosure above.
+
+```html
+<nav class="ui-navbar ui-primary" aria-label="Main">
+  <div class="ui-navbar-inner">
+    <a class="ui-navbar-brand" href="/">Uniskin</a>
+    <ul class="ui-navbar-nav">
+      <li class="ui-dropdown" data-placement="bottom-start">
+        <button class="ui-navbar-link" type="button" aria-expanded="true" aria-controls="flyout-products">Products</button>
+        <nav class="ui-menu" id="flyout-products" aria-label="Products">
+          <a class="ui-menu-item" href="/products/scheduling">Scheduling</a>
+          <a class="ui-menu-item" href="/products/reporting">Reporting</a>
+        </nav>
+      </li>
+      <li><a class="ui-navbar-link" href="/pricing" aria-current="page">Pricing</a></li>
+    </ul>
+  </div>
+</nav>
+```
+
+Existing parts are enough for a flyout, so no panel part was added. The
+button trigger sheds its browser chrome through `ui-navbar-link`.
+
 A drawer can compose the existing modal-as-drawer pattern. The consumer owns
 `showModal()`/`close()` or the framework binding; focus containment and
 Escape remain the native `<dialog>` behaviour:
@@ -1081,6 +1110,222 @@ Escape remain the native `<dialog>` behaviour:
   </div>
 </dialog>
 ```
+
+### `ui-scroll-area`
+
+A bounded scroll container with slim, themed scrollbars. It is a scroll
+region: give it a label and make it focusable, because a keyboard user can
+only scroll what they can focus.
+
+```html
+<div class="ui-scroll-area" role="region" aria-label="Release notes" tabindex="0" data-hints style="max-height: 9rem">
+  <p>Version 2.4 adds scheduled exports and a faster search index.</p>
+  <p>Version 2.3 fixes the invoice totals for multi-currency accounts.</p>
+  <p>Version 2.2 introduces keyboard shortcuts for the editor.</p>
+  <p>Version 2.1 improves table sorting on touch devices.</p>
+</div>
+```
+
+- **Parts:** none. `ui-scroll-area` is the only class; it has no intents,
+  styles, sizes or states.
+- **Orientation:** vertical by default. `data-orientation="horizontal"` makes
+  the children a non-wrapping row that scrolls inline; each child keeps its
+  width and the gap is `--ui-scroll-area-gap`.
+- **Edge hints:** `data-hints` draws a shadow at each scrolling edge. The
+  shadow is fixed to the viewport edge and an opaque cover scrolls with the
+  content, so a shadow appears only when there is more content in that
+  direction. It needs no script. Horizontal hints are drawn at both ends, so
+  they read the same in LTR and RTL.
+- **Scrollbars:** `scrollbar-width: thin` and `scrollbar-color` come from
+  `--ui-scroll-area-thumb` and `--ui-scroll-area-track`. Engines that ignore
+  `scrollbar-color` use the `::-webkit-scrollbar` rules, sized by
+  `--ui-scroll-area-size`.
+- **Focus:** `:focus-visible` draws a 2px ring. A focused region scrolls with
+  the arrow, Page and Home/End keys.
+- **Hooks:** `--ui-scroll-area-bg` (the surface the hints fade into; it must
+  match the background behind the region), `--ui-scroll-area-thumb`,
+  `--ui-scroll-area-track`, `--ui-scroll-area-size`,
+  `--ui-scroll-area-edge` (the shadow colour), `--ui-scroll-area-gap`.
+- **Motion:** nothing animates, so there is no reduced-motion override to
+  disable.
+- **Consumer provides:** a bounded height or width (`max-height`, a grid row
+  or a parent that constrains it), `role="region"` with an accessible name,
+  `tabindex="0"`, and the content. Uniskin never sets the size.
+
+### `ui-aspect-ratio`
+
+A box that holds one ratio and crops, or contains, the media inside it.
+
+```html
+<div class="ui-aspect-ratio" style="--ui-aspect-ratio: 4 / 3; max-width: 20rem">
+  <svg viewBox="0 0 4 3" role="img" aria-label="Placeholder landscape" preserveAspectRatio="xMidYMid slice">
+    <rect width="4" height="3" fill="#6b7280" />
+    <circle cx="3" cy="0.9" r="0.45" fill="#fbbf24" />
+    <path d="M0 3 L1.4 1.7 L2.5 2.6 L3.2 2.0 L4 3 Z" fill="#374151" />
+  </svg>
+</div>
+```
+
+- **Parts:** none. There are no intents, styles, sizes or states.
+- **Ratio:** `--ui-aspect-ratio` takes any `aspect-ratio` value, such as
+  `4 / 3`. When it is unset, the pair `--ui-aspect-w` and `--ui-aspect-h`
+  is used, so `--ui-aspect-w: 4; --ui-aspect-h: 3` also gives 4:3. The
+  default is `16 / 9`. Common helper values: `1 / 1` (square), `4 / 3`,
+  `3 / 2`, `16 / 9` (video), `21 / 9` (cinema), `9 / 16` (portrait).
+- **Media:** a direct child `img`, `video`, `iframe`, `svg`, `canvas` or
+  `picture` fills the box. Images and video crop with `object-fit: cover`.
+  `data-fit="contain"` shows the whole image instead, letterboxed on
+  `--ui-aspect-bg`.
+- **Hooks:** `--ui-aspect-ratio`, `--ui-aspect-w`, `--ui-aspect-h`,
+  `--ui-aspect-bg` (the letterbox and placeholder colour),
+  `--ui-aspect-radius`.
+- **Consumer provides:** the media and its text alternative (`alt` on an
+  image, `title` on an iframe, `aria-label` on an SVG), and a ratio that
+  matches the media, so cropping is intended.
+
+### `ui-carousel`, `ui-carousel-track`, `ui-carousel-slide`, `ui-carousel-prev`, `ui-carousel-next`, `ui-carousel-dots`, `ui-carousel-dot`
+
+A horizontal scroll-snap carousel. The track is a native scroller, so
+trackpads, touch, the scrollbar and the keyboard all work with no script.
+Controls and dots are optional and wired by you.
+
+```html
+<section class="ui-carousel" role="region" aria-roledescription="carousel" aria-label="Featured">
+  <div class="ui-carousel-track" tabindex="0" aria-label="Featured slides">
+    <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+      <div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" role="img" aria-label="Harbour"><rect width="4" height="3" fill="#0e7490" /></svg></div>
+    </div>
+    <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+      <div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" role="img" aria-label="Market"><rect width="4" height="3" fill="#b45309" /></svg></div>
+    </div>
+    <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+      <div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" role="img" aria-label="Forest"><rect width="4" height="3" fill="#166534" /></svg></div>
+    </div>
+  </div>
+  <button class="ui-carousel-prev" type="button" aria-label="Previous slide">&lsaquo;</button>
+  <button class="ui-carousel-next" type="button" aria-label="Next slide">&rsaquo;</button>
+  <div class="ui-carousel-dots">
+    <button class="ui-carousel-dot" type="button" aria-label="Show slide 1" aria-current="true"></button>
+    <button class="ui-carousel-dot" type="button" aria-label="Show slide 2"></button>
+    <button class="ui-carousel-dot" type="button" aria-label="Show slide 3"></button>
+  </div>
+</section>
+```
+
+- **Parts:** `ui-carousel` is the root (`position: relative`).
+  `ui-carousel-track` is the scroll container and snap port.
+  `ui-carousel-slide` is one snap point per slide, taking the full width
+  less any peek. `ui-carousel-prev` and `ui-carousel-next` are round
+  controls pinned to the track's inline start and end, so in RTL prev sits on
+  the right. The arrow glyph is yours: mirror it for RTL, for example
+  `:dir(rtl) .ui-carousel-prev svg { transform: scaleX(-1) }`.
+  `ui-carousel-dots` is the indicator row and `ui-carousel-dot` one indicator.
+  Put a media box (`ui-aspect-ratio`) or any other content directly inside
+  each slide.
+- **Horizontal only.** The track scrolls on the inline axis; it has no
+  vertical mode.
+- **Peek:** `--ui-carousel-peek` shows that much of the next slide. Set
+  `--ui-carousel-gap` with it, because the visible sliver is the peek. For
+  example `style="--ui-carousel-peek: 3rem; --ui-carousel-gap: 0.75rem"` on
+  the root or the track.
+- **States:** `ui-disabled` (also `:disabled`, `aria-disabled="true"`) on a
+  control at the start or end of the run. `ui-active` or
+  `aria-current="true"` on the current dot.
+- **Motion:** the track has `scroll-behavior: smooth` for programmatic
+  scrolling, which is switched to `auto` under `prefers-reduced-motion`.
+- **Focus:** the track and the controls have a `:focus-visible` ring.
+- **Hooks:** `--ui-carousel-gap`, `--ui-carousel-peek`,
+  `--ui-carousel-control-size`, `--ui-carousel-control-bg`,
+  `--ui-carousel-dot-color`, `--ui-carousel-dot-active`,
+  `--ui-carousel-dot-size`.
+- **Consumer provides, in JavaScript:**
+  - the track's `tabindex="0"` and label, so the keyboard can reach it;
+  - the prev and next wiring, for example
+    `track.scrollBy({ left: direction * track.clientWidth })`, where
+    `direction` is `-1` for prev and `1` for next, negated when
+    `getComputedStyle(track).direction` is `rtl`, or
+    `slide.scrollIntoView({ inline: "start", block: "nearest" })`;
+  - the dots, the `disabled` state of the controls and `aria-current`,
+    updated from the track's scroll position (a scroll listener or an
+    `IntersectionObserver`);
+  - any autoplay. It must pause on hover and focus, offer a pause control,
+    and not run under `prefers-reduced-motion` (WCAG 2.2.2).
+
+Without script the carousel is a plain horizontal scroller. Its controls and
+dots do nothing until wired, so render them from script, or hide them until
+it runs.
+
+### `ui-menubar`, `ui-menubar-trigger`
+
+A horizontal application menu bar. Each trigger opens a panel made of the
+dropdown parts, so panels use `ui-dropdown`, `ui-menu` and `ui-menu-item`
+exactly as described above. **Uniskin ships no JavaScript:** the menubar's
+keyboard behaviour is yours, or a headless library's.
+
+```html
+<div class="ui-menubar" role="menubar" aria-label="Application">
+  <div class="ui-dropdown" role="none">
+    <button class="ui-menubar-trigger" role="menuitem" aria-haspopup="menu" aria-expanded="false">File</button>
+    <div class="ui-menu" role="menu" aria-label="File">
+      <button class="ui-menu-item" role="menuitem">New</button>
+      <button class="ui-menu-item" role="menuitem">Open</button>
+      <hr class="ui-menu-separator" role="separator">
+      <button class="ui-menu-item" role="menuitem">Save</button>
+    </div>
+  </div>
+  <div class="ui-dropdown" role="none">
+    <button class="ui-menubar-trigger" role="menuitem" aria-haspopup="menu" aria-expanded="false">Edit</button>
+    <div class="ui-menu" role="menu" aria-label="Edit">
+      <button class="ui-menu-item" role="menuitem">Undo</button>
+      <button class="ui-menu-item ui-disabled" role="menuitem" aria-disabled="true">Redo</button>
+    </div>
+  </div>
+  <hr class="ui-menu-separator" role="separator" aria-orientation="vertical">
+  <button class="ui-menubar-trigger" role="menuitem">Help</button>
+</div>
+```
+
+- **Parts:** `ui-menubar` is the bar. `ui-menubar-trigger` is a top-level
+  button. The separator between triggers is `ui-menu-separator` with
+  `aria-orientation="vertical"`, which draws a vertical rule; the horizontal
+  rule inside a panel is unchanged.
+- **Intents:** all five on `ui-menubar` accent the trigger hover tint, and
+  the open and active trigger takes the intent's soft pair (`--ui-c-soft`
+  and `--ui-c-soft-fg`), so its text stays legible. Unset is neutral.
+- **Styles:** `ui-ghost` drops the bar's border and fill; `ui-soft` uses a
+  muted fill. There is no `ui-outline`.
+- **Sizes:** `ui-sm` and `ui-lg` on `ui-menubar` set the trigger padding and
+  font size.
+- **Trigger states:** open is `aria-expanded="true"` on the trigger (or
+  `ui-active`). The panel shows through the dropdown's own rule. A caret (on
+  triggers with `aria-haspopup`) turns over when open, so open never relies on
+  colour alone. `ui-disabled` (also
+  `:disabled` and `aria-disabled="true"`) dims a trigger.
+- **Focus:** `:focus-visible` draws a 2px ring on triggers and items.
+- **Hooks:** `--ui-menubar-bg`, `--ui-menubar-border`, `--ui-menubar-fs`
+  (sizes set it), `--ui-menubar-trigger-py`, `--ui-menubar-trigger-px`
+  (sizes set them), `--ui-menubar-hover-bg` and `--ui-menubar-open-bg`.
+- **Motion:** the caret turn and colour fades stop under
+  `prefers-reduced-motion`. The panel's own fade is the dropdown's, which is
+  disabled the same way.
+- **Consumer provides:** the roles shown above (`menubar`, `menuitem` on each
+  trigger with `aria-haspopup` and `aria-expanded`, `role="none"` on the
+  dropdown wrapper, `menu`/`menuitem`/`separator` in panels) and this
+  keyboard contract, from the WAI-ARIA menubar pattern:
+  - one trigger is tabbable (roving tabindex); Left and Right move between
+    triggers and wrap;
+  - Enter, Space and ArrowDown open the panel and focus its first item;
+  - inside a panel, ArrowUp and ArrowDown move and wrap, Home and End jump,
+    and Escape closes the panel and returns focus to its trigger;
+  - Left and Right from inside a panel move to the adjacent trigger and open
+    its panel;
+  - a click outside closes the panel; only one panel is open at a time.
+
+  The playground's menubar demo has a short working handler. Radix
+  `Menubar` does all of this and sets `data-highlighted`.
+- **Not for site navigation.** A menubar is a set of application commands.
+  For site navigation with flyout panels, use `ui-navbar` with `ui-dropdown`
+  and `ui-menu`, as shown in the navbar section above.
 
 ### `ui-avatar`
 
@@ -1368,6 +1613,17 @@ fewer — anything omitted falls back to the default):
 | `ui-navbar-nav`  | — | — | — | — |
 | `ui-navbar-link` | — | — | — | disabled active |
 | `ui-navbar-actions` | — | — | — | — |
+| `ui-scroll-area` | — | — | — | — |
+| `ui-aspect-ratio` | — | — | — | — |
+| `ui-carousel`    | — | — | — | — |
+| `ui-carousel-track` | — | — | — | — |
+| `ui-carousel-slide` | — | — | — | — |
+| `ui-carousel-prev` | — | — | — | disabled |
+| `ui-carousel-next` | — | — | — | disabled |
+| `ui-carousel-dots` | — | — | — | — |
+| `ui-carousel-dot` | — | — | — | active |
+| `ui-menubar`     | ✓ | ghost soft | ✓ | — |
+| `ui-menubar-trigger` | — | — | — | disabled active |
 | `ui-avatar`      | ✓ | outline soft | ✓ | — |
 | `ui-skeleton`    | — | — | ✓ | — |
 | `ui-skeleton-text` | — | — | ✓ | — |

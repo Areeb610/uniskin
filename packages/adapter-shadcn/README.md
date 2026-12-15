@@ -53,6 +53,7 @@ version of `uniskin` as a peer.
 - `ui-empty` follows `Empty`/`EmptyTitle`/`EmptyDescription` centred typography with actions in a wrapped row.
 - `ui-steps` uses compact connected circles with muted upcoming labels and accent current/completed markers.
 - `ui-navbar` follows the shadcn site header/NavigationMenu composition with a bordered bar, muted links, accent hover and a clear inset current mark.
+- `ui-scroll-area` uses ScrollArea's thin muted thumb; `ui-carousel` uses outline round controls; `ui-menubar` follows the shadcn Menubar bar with accent-filled triggers.
 
 ## Customise
 

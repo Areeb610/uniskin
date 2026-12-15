@@ -706,6 +706,61 @@ export default defineAdapter({
     },
     "navbar-actions": { base: { gap: "var(--space-2, 8px)" } },
 
+    /* ---- scroll area, aspect ratio, carousel and menubar: Themes surfaces, radius-3 corners */
+    "scroll-area": {
+      base: {
+        "--ui-scroll-area-bg": "var(--ui-surface)",
+        "--ui-scroll-area-thumb": "color-mix(in oklab, var(--ui-surface-fg) 30%, transparent)",
+        "--ui-scroll-area-edge": "var(--ui-border)",
+        "border-radius": "var(--radius-3, 6px)",
+      },
+    },
+    "aspect-ratio": {
+      base: { "--ui-aspect-bg": "var(--ui-surface-muted)", "--ui-aspect-radius": "var(--radius-3, 6px)" },
+    },
+    carousel: {
+      base: { "--ui-carousel-dot-active": "var(--ui-surface-fg)", "--ui-carousel-control-size": "var(--space-7, 40px)" },
+    },
+    "carousel-track": {},
+    "carousel-slide": {},
+    "carousel-prev": {
+      base: { "--ui-carousel-control-bg": "var(--ui-surface)", "border-color": "var(--ui-border)" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-next": {
+      base: { "--ui-carousel-control-bg": "var(--ui-surface)", "border-color": "var(--ui-border)" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-dots": {},
+    "carousel-dot": {
+      base: { "--ui-carousel-dot-size": "var(--space-2, 8px)" },
+      states: { active: { color: "var(--ui-surface-fg)" } },
+    },
+    menubar: {
+      base: {
+        "--ui-menubar-bg": "var(--ui-surface)",
+        "--ui-menubar-border": "var(--ui-border)",
+        "--ui-menubar-hover-bg": "color-mix(in oklab, var(--ui-surface-fg) 8%, transparent)",
+        "--ui-menubar-open-bg": "color-mix(in oklab, var(--ui-surface-fg) 14%, transparent)",
+        "border-radius": "var(--radius-3, 6px)",
+      },
+      styles: {
+        ghost: { "--ui-menubar-bg": "transparent", "--ui-menubar-border": "transparent" },
+        soft: { "--ui-menubar-bg": "var(--ui-surface-muted)" },
+      },
+      sizes: {
+        sm: { "--ui-menubar-fs": "var(--font-size-1, 12px)", "--ui-menubar-trigger-py": "4px", "--ui-menubar-trigger-px": "var(--space-2, 8px)" },
+        lg: { "--ui-menubar-fs": "var(--font-size-3, 16px)", "--ui-menubar-trigger-py": "8px", "--ui-menubar-trigger-px": "var(--space-3, 12px)" },
+      },
+    },
+    "menubar-trigger": {
+      base: { "font-weight": "500", "border-radius": "var(--radius-2, 4px)" },
+      states: {
+        disabled: { opacity: "0.5", "pointer-events": "none" },
+        active: { "font-weight": "600" },
+      },
+    },
+
     /* ---- Avatar (soft): size 3 = 40px ------------------------------- */
     avatar: {
       base: { "--ui-avatar-size": "40px", "font-weight": "500" },

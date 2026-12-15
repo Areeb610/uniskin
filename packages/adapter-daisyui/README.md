@@ -56,6 +56,7 @@ version of `uniskin` as a peer.
 - `ui-empty` uses centred hero-like typography with a muted description and wrapped actions.
 - `ui-steps` follows `steps`/`step` geometry while keeping Uniskin’s numeric and check-mark cues.
 - `ui-navbar` follows `navbar` and horizontal `menu` geometry with base-surface treatments and theme-accented current links.
+- `ui-scroll-area`, `ui-carousel` and `ui-menubar` follow daisyUI's base-surface scrollbars, round controls and horizontal menu.
 
 ## Customise
 

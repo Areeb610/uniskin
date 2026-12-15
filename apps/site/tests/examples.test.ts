@@ -65,5 +65,15 @@ describe("components section examples", () => {
     expect(examples.find((e) => e.id === "steps")?.classes).toEqual(["ui-steps", "ui-step"]);
     expect(examples.find((e) => e.id === "navbar")?.layout).toBe("block");
     expect(examples.find((e) => e.id === "navbar")?.classes).toEqual(["ui-navbar", "ui-navbar-inner", "ui-navbar-brand", "ui-navbar-nav", "ui-navbar-link", "ui-navbar-actions"]);
+    expect(examples.find((e) => e.id === "scroll-area")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "scroll-area")?.classes).toEqual(["ui-scroll-area"]);
+    expect(examples.find((e) => e.id === "aspect-ratio")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "aspect-ratio")?.classes).toEqual(["ui-aspect-ratio"]);
+    expect(examples.find((e) => e.id === "carousel")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "carousel")?.classes).toEqual([
+      "ui-carousel", "ui-carousel-track", "ui-carousel-slide", "ui-carousel-prev", "ui-carousel-next", "ui-carousel-dots", "ui-carousel-dot",
+    ]);
+    expect(examples.find((e) => e.id === "menubar")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "menubar")?.classes).toEqual(["ui-menubar", "ui-menubar-trigger"]);
   });
 });
