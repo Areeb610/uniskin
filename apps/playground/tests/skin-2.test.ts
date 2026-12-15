@@ -678,3 +678,41 @@ describe("@uniskin/bootstrap", () => {
     expect(skin("bootstrap")).toContain(".ui-button");
   });
 });
+
+describe("ui-table states (sortable, sticky, drag)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: sortable headers, a sticky column, and drag/drop cues`, () => {
+      const css = skin(adapter);
+      const sort = ruleBlock(css, ".ui-table-sort");
+      expect(sort).toContain("cursor: pointer");
+      expect(sort).toContain('&[aria-sort="ascending"]::after');
+      expect(sort).toContain('&[aria-sort="descending"]::after');
+      const table = ruleBlock(css, ".ui-table");
+      expect(table).toContain('&[data-sticky="column"] th:first-child');
+      expect(table).toContain('&[data-sticky="column"] td:first-child');
+      expect(table).toContain("tr[data-dragging]");
+      expect(table).toContain("tr.ui-drop-indicator");
+      /* the selected row's non-colour cue */
+      expect(table).toContain("[aria-selected='true'] > td:first-child");
+      expect(table).toContain("inset 0.25rem 0 0 var(--ui-c-text)");
+      const handle = ruleBlock(css, ".ui-drag-handle");
+      expect(handle).toContain("cursor: grab");
+      expect(handle).toContain("radial-gradient");
+      const drop = ruleBlock(css, ".ui-drop-indicator");
+      expect(drop).toContain("block-size: 2px");
+      expect(drop).toContain("var(--ui-c-text)");
+    });
+  }
+
+  it('prefix: "uk" renames the new parts and keeps the data attributes', () => {
+    const css = compileWithFiles(
+      { "index.html": '<table class="uk-table" data-sticky="column"><tr><th class="uk-table-sort" aria-sort="ascending">a</th></tr><tr><td><span class="uk-drag-handle"></span></td></tr></table><hr class="uk-drop-indicator">' },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-table-sort");
+    expect(css).toContain(".uk-drag-handle");
+    expect(css).toContain(".uk-drop-indicator");
+    expect(css).toContain('[data-sticky="column"]');
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
