@@ -156,6 +156,17 @@ export const COMPONENTS: Record<string, Slots> = {
   "dropzone-hint": {},
   "dropzone-input": {},
   "dropzone-file": {},
+  tag: { intents: true, styles: ["outline", "soft"], sizes: true, states: ["disabled", "active"] },
+  "tag-remove": {},
+  combobox: FULL,
+  "combobox-input": {},
+  "combobox-trigger": {},
+  "combobox-clear": {},
+  "combobox-list": {},
+  "combobox-option": { intents: true, states: ["disabled"] },
+  "combobox-group": {},
+  "combobox-heading": {},
+  "combobox-empty": {},
 };
 
 export const cssCache = new Map<string, string>();
