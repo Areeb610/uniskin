@@ -10,7 +10,7 @@ Needs Tailwind CSS 4.3.3 or later and React 18.2 or later. Every `@import` must 
 @import "tailwindcss";
 @import "@uniskin/react/layout.css"; /* Grid and Typography */
 @import "@uniskin/react/mui-theme.css"; /* only if your MUI theme uses CSS variables */
-@plugin "uniskin" { darkMode: false; }
+@plugin "uniskin" { dark: false; }
 @source "../node_modules/@uniskin/react/dist";
 ```
 
@@ -19,7 +19,7 @@ import { Button } from "@uniskin/react"; // was: "@mui/material/Button"
 ```
 
 A shadcn app should use the shadcn skin instead of the MUI theme file:
-`@plugin "uniskin" { adapter: "@uniskin/shadcn"; darkMode: class; }`.
+`@plugin "uniskin" { adapter: "@uniskin/shadcn"; dark: "class"; }`.
 
 **Included:** Grid (MUI v5 `item xs md`), Box, Typography, Paper, Avatar,
 RadioGroup, InputAdornment, Tooltip, Popover, Popper, Modal, Backdrop, Fade,
