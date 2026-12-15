@@ -156,6 +156,9 @@ export const COMPONENTS: Record<string, Slots> = {
   "dropzone-hint": {},
   "dropzone-input": {},
   "dropzone-file": {},
+  "time-picker": { sizes: true },
+  "time-picker-column": {},
+  "time-picker-option": { states: ["disabled", "active"] },
 };
 
 export const cssCache = new Map<string, string>();

@@ -338,6 +338,9 @@ is harmless:
 | `ui-tree` | `--ui-tree-item-py`, `--ui-tree-item-fs` (sizes set them), `--ui-tree-item-px`, `--ui-tree-indent`, `--ui-tree-line` (connector colour under `data-connectors`), `--ui-tree-hover-bg` (row hover), `--ui-tree-chevron` (closed chevron rotation; the default theme sets it for RTL). Rows use logical borders for the active bar |
 | `ui-timeline` | `--ui-timeline-marker-size`, `--ui-timeline-gap`, `--ui-timeline-fs` (sizes set them), `--ui-timeline-line` (connector colour), `--ui-timeline-muted` (time and body text), `--ui-timeline-marker-bg` (overrides the intent colour on `ui-timeline-marker`). Alternate and horizontal layouts keep the logical placement, so do not replace their grid or flex rules with physical sides |
 | `ui-dropzone` | `--ui-dropzone-border`, `--ui-dropzone-bg`, `--ui-dropzone-gap`, `--ui-dropzone-radius`, `--ui-dropzone-drag-bg`, `--ui-dropzone-drag-border`, `--ui-dropzone-invalid` (falls back to `--ui-danger-text`, then `--ui-danger`), `--ui-dropzone-pad` and `--ui-dropzone-min-h` (sizes set them). Keep the boundary at 3:1 or stronger against the surface, because it is the only cue that the area is a target |
+| `ui-time-picker` | `--ui-time-picker-opt`, `--ui-time-picker-h`, `--ui-time-picker-col-w`, `--ui-time-picker-fs` (sizes set them), `--ui-time-picker-radius` (row and column corners). Option selection reads `aria-selected` and `ui-active`, disabled rows `aria-disabled` and `ui-disabled` |
+| `ui-time-picker-column` | No hooks: the column is a scroll container. Restyle the scrollbar with `scrollbar-color` if needed |
+| `ui-time-picker-option` | No hooks: states are `aria-selected`, `aria-disabled` and `ui-active` / `ui-disabled`. Pin the selected colours with `--ui-c` and `--ui-on-c` |
 
 `ui-radio` and `ui-checkbox` also match `[aria-checked]` (headless
 libraries), so nest your checked-state overrides under the same

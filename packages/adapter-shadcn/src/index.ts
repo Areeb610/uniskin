@@ -962,6 +962,23 @@ export default defineAdapter({
     },
     "dropzone-title": { base: { "font-weight": "500" } },
     "dropzone-hint": { base: { "font-size": "0.75rem" } },
+    /* shadcn: primary selected row and the rounded select */
+    "time-picker": {
+      base: { "--ui-time-picker-radius": "calc(var(--radius) - 2px)", "border-radius": "calc(var(--radius) - 2px)" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1rem" },
+      },
+    },
+    "time-picker-column": {
+      base: { "font-variant-numeric": "tabular-nums" },
+    },
+    "time-picker-option": {
+      states: {
+        active: { "background-color": "hsl(var(--primary))", color: "hsl(var(--primary-foreground))", "font-weight": "600" },
+        disabled: { opacity: "0.4", "text-decoration": "line-through" },
+      },
+    },
     "calendar-header": {
       base: {
         gap: "0.25rem",

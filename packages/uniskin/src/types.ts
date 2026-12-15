@@ -195,6 +195,9 @@ export const VOCABULARY = [
   "dropzone-hint",
   "dropzone-input",
   "dropzone-file",
+  "time-picker",
+  "time-picker-column",
+  "time-picker-option",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

@@ -1116,6 +1116,23 @@ export default defineAdapter({
         active: { "background-color": "var(--ui-dropzone-drag-bg)" },
       },
     },
+    /* Bootstrap: spinner rows on the list-group solid active row */
+    "time-picker": {
+      base: { "--ui-time-picker-radius": "var(--bs-border-radius, 0.375rem)", "border-radius": "var(--bs-border-radius, 0.375rem)" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1rem" },
+      },
+    },
+    "time-picker-column": {
+      base: { "font-variant-numeric": "tabular-nums" },
+    },
+    "time-picker-option": {
+      states: {
+        active: { "background-color": "var(--ui-c)", color: "var(--ui-on-c)", "font-weight": "500" },
+        disabled: { opacity: "0.4", "text-decoration": "line-through" },
+      },
+    },
     "calendar-header": {
       base: {
         gap: "0.5rem",

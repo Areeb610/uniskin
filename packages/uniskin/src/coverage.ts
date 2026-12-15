@@ -158,6 +158,11 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "dropzone-hint": NONE,
   "dropzone-input": NONE,
   "dropzone-file": NONE,
+  /* the picker is a scrollable spinner: sizes set its height and option rows, and
+     an option is selected (aria-selected or ui-active) or disabled */
+  "time-picker": { ...NONE, sizes: SIZES },
+  "time-picker-column": NONE,
+  "time-picker-option": { ...NONE, states: ["disabled", "active"] },
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

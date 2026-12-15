@@ -2012,6 +2012,61 @@ plain file input with a styled button and no drop region.
   through `aria-labelledby` or a label. Announce added files with a live region
   if the list changes.
 
+### `ui-time-picker`, `ui-time-picker-column`, `ui-time-picker-option`
+
+A scrollable spinner for picking a time of day: one column per field (hour,
+minute, and a period for 12-hour time), each a list of rows that snaps to the
+middle. Uniskin draws the columns, the rows and the selected and disabled rows;
+the consumer supplies the values, the scrolling and the keyboard. It works on
+its own and inside a `ui-popover`.
+
+```html
+<div class="ui-time-picker" role="group" aria-label="Time, 12-hour">
+  <div class="ui-time-picker-column" role="listbox" tabindex="0" aria-label="Hour" aria-activedescendant="tp-h-3">
+    <div class="ui-time-picker-option" role="option" id="tp-h-2" aria-selected="false">2</div>
+    <div class="ui-time-picker-option" role="option" id="tp-h-3" aria-selected="true">3</div>
+    <div class="ui-time-picker-option" role="option" id="tp-h-4" aria-selected="false" aria-disabled="true">4</div>
+  </div>
+  <div class="ui-time-picker-column" role="listbox" tabindex="0" aria-label="Minute">
+    <div class="ui-time-picker-option" role="option" id="tp-m-00" aria-selected="true">00</div>
+    <div class="ui-time-picker-option" role="option" id="tp-m-15" aria-selected="false">15</div>
+  </div>
+  <div class="ui-time-picker-column" role="listbox" tabindex="0" aria-label="AM or PM">
+    <div class="ui-time-picker-option" role="option" id="tp-p-am" aria-selected="false">AM</div>
+    <div class="ui-time-picker-option" role="option" id="tp-p-pm" aria-selected="true">PM</div>
+  </div>
+</div>
+```
+
+- **Parts:** `ui-time-picker` is the root, a `role="group"` with a label. Each
+  `ui-time-picker-column` is a `role="listbox"` that scrolls, and each
+  `ui-time-picker-option` is a `role="option"` row.
+- **Sizes:** `ui-sm` and `ui-lg` on the root set the row height, the column width
+  and the type. Parts have no size classes.
+- **Selected and disabled:** `aria-selected="true"` (or `ui-active`) marks the
+  chosen row, and `aria-disabled="true"` (or `ui-disabled`) dims and strikes
+  through a row that cannot be picked. Both are attributes, so they are announced
+  as well as drawn.
+- **Snapping:** each column snaps a row to its centre (`scroll-snap-type: y
+  mandatory`). Rows have a fixed height, so the first and last rows can reach the
+  centre band.
+- **Keyboard (consumer):** each column is one tab stop (`tabindex="0"`), and
+  `aria-activedescendant` names the highlighted row. Arrow Up and Down move the
+  highlight and skip disabled rows, Home and End go to the first and last enabled
+  row, Page Up and Page Down move by ten, Enter or Space selects, and Escape closes
+  a popover. Update `aria-activedescendant` and scroll the new row into view as the
+  highlight moves.
+- **Rendering:** inside a `ui-popover` the root drops its own surface and border,
+  so the popover draws the frame once.
+- **Hooks:** `--ui-time-picker-opt` (row height), `--ui-time-picker-h` (visible
+  height), `--ui-time-picker-col-w` (column width), `--ui-time-picker-fs` (type
+  size) and `--ui-time-picker-radius` (row and column corners). Sizes set the
+  first four.
+- **Consumer provides:** the values and their order, the 12-hour to 24-hour
+  conversion (the period is just another column), the column labels, the selection
+  state, the scroll-to-selection on open, and the keyboard handling above. The
+  picker draws the spinner; it does not read or write a time.
+
 ## Coverage matrix
 
 Supported modifiers in the built-in default skin (adapters may cover
@@ -2141,6 +2196,9 @@ fewer — anything omitted falls back to the default):
 | `ui-dropzone-hint`  | — | — | — | — |
 | `ui-dropzone-input` | — | — | — | — |
 | `ui-dropzone-file`  | — | — | — | — |
+| `ui-time-picker`    | — | — | ✓ | — |
+| `ui-time-picker-column` | — | — | — | — |
+| `ui-time-picker-option` | — | — | — | disabled active |
 
 ## Accessibility
 
