@@ -5,7 +5,7 @@ changesets, and the conventions PRs are expected to follow.
 
 ## Prerequisites
 
-- **Node 22** recommended (CI also tests on Node 20).
+- **Node 22 or 24** (both run in CI; publishable packages declare `engines.node: ">=22"`).
 - **pnpm 11.13.1** — pinned via `packageManager`; run `corepack enable`
   or let pnpm bootstrap it on first use.
 
@@ -88,9 +88,10 @@ run `npm publish` or `pnpm publish` from a contribution branch.
   `prefers-reduced-motion`, and attach screenshots at 360/768/1280 px.
   Attach them to the PR; don't commit them. New images under `docs/qa/` and
   `docs/site-qa/` are ignored by git, and written QA notes still belong there.
-- CI runs lint → build → test on Node 20 (unit) and 22 (unit and Chromium), a WebKit
-  browser job on Node 22, an install-check, and a Tailwind
-  compatibility matrix. Keep it green; routine PRs shouldn't add CI jobs.
+- CI runs lint → build → test on Node 22 and 24, Chromium/Firefox/WebKit
+  browser jobs, an install-check, and a Tailwind compatibility matrix.
+  Playwright QA screenshots are uploaded as CI artifacts; keep it green and
+  routine PRs shouldn't add CI jobs.
 - Don't merge your own PR — a maintainer reviews and merges.
 
 What is planned for each release up to 1.0.0 is in

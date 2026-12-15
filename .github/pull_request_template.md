@@ -15,7 +15,7 @@
 
 ## Screenshots (UI changes)
 
-<!-- 360 / 768 / 1280 px, light and dark -->
+<!-- 360 / 768 / 1280 px, light and dark. Attach files to this PR; do not commit new PNGs under docs/qa/ or docs/site-qa/ (historical QA screenshots stay in git). CI artifacts may also contain Playwright output. -->
 
 ## Follow-ups
 
