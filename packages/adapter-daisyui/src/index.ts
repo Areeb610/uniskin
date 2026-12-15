@@ -87,6 +87,12 @@ export default defineAdapter({
     "--ui-warning-fg": "var(--color-warning-content, oklch(41% 0.112 45.904))",
     "--ui-danger": "var(--color-error, oklch(71% 0.194 13.428))",
     "--ui-danger-fg": "var(--color-error-content, oklch(27% 0.105 12.094))",
+    "--ui-info": "var(--color-info, oklch(74% 0.16 232.661))",
+    "--ui-info-fg": "var(--color-info-content, oklch(29% 0.066 243.157))",
+    "--ui-info-text": "color-mix(in oklab, var(--ui-info) 55%, var(--ui-surface-fg))",
+    /* base-content on base-100, so it flips with every daisyUI theme */
+    "--ui-dark": "var(--color-base-content, oklch(21% 0.006 285.885))",
+    "--ui-dark-fg": "var(--color-base-100, oklch(100% 0 0))",
 
     /* daisyUI's bright intent colours are too light to read as text or focus
        rings on a light page: use a darkened mix (against base-content) wherever
@@ -434,6 +440,8 @@ export default defineAdapter({
         success: spinnerIntent,
         warning: spinnerIntent,
         danger: spinnerIntent,
+        info: spinnerIntent,
+        dark: spinnerIntent,
       },
       sizes: {
         sm: { "--ui-spinner-size": "1rem", "--ui-spinner-width": "2px" },
@@ -501,6 +509,8 @@ export default defineAdapter({
         success: alertIntent,
         warning: alertIntent,
         danger: alertIntent,
+        info: alertIntent,
+        dark: alertIntent,
       },
     },
     "modal-box": {

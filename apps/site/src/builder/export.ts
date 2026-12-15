@@ -136,8 +136,12 @@ export function componentOverrides(s: SkinState): Record<string, Rule> | undefin
   return Object.keys(out).length ? out : undefined;
 }
 
-/** Translucent layers the builder does not edit; `darkTokens` replaces the defaults, so keep them. */
-const OVERLAY_TOKENS: TokenMap = {
+/** Tokens the builder does not edit; `darkTokens` replaces the defaults, so keep them. */
+const CARRIED_DARK_TOKENS: TokenMap = {
+  "--ui-info": DEFAULT_DARK_OKLCH["--ui-info"],
+  "--ui-info-fg": DEFAULT_DARK_OKLCH["--ui-info-fg"],
+  "--ui-dark": DEFAULT_DARK_OKLCH["--ui-dark"],
+  "--ui-dark-fg": DEFAULT_DARK_OKLCH["--ui-dark-fg"],
   "--ui-overlay": DEFAULT_DARK_OKLCH["--ui-overlay"],
   "--ui-overlay-soft": DEFAULT_DARK_OKLCH["--ui-overlay-soft"],
 };
@@ -147,7 +151,7 @@ export function toAdapter(s: SkinState): ExportedAdapter {
   return {
     name: slug(s.name),
     tokens: { ...shapeTokens(s), ...paletteTokens(s.light) },
-    darkTokens: { ...paletteTokens(s.dark), ...OVERLAY_TOKENS },
+    darkTokens: { ...paletteTokens(s.dark), ...CARRIED_DARK_TOKENS },
     ...(components ? { components } : {}),
   };
 }

@@ -112,12 +112,16 @@ describe("colour maths", () => {
 describe("token exporter", () => {
   it("default state reproduces the default theme's colours", () => {
     const a = toAdapter(defaultState());
+    /* the builder has no editor for these: light falls back to the default
+       theme, dark is carried through (darkTokens replaces the defaults) */
+    const unedited = /^--ui-(info|dark)(-fg)?$/;
     for (const [k, v] of Object.entries(DEFAULT_LIGHT_OKLCH)) {
-      expect(delta(a.tokens[k], v), k).toBeLessThanOrEqual(1);
+      if (unedited.test(k)) expect(a.tokens[k], k).toBeUndefined();
+      else expect(delta(a.tokens[k], v), k).toBeLessThanOrEqual(1);
     }
     for (const [k, v] of Object.entries(DEFAULT_DARK_OKLCH)) {
       // translucent overlays are passed through verbatim, not colour-converted
-      if (k.startsWith("--ui-overlay")) expect(a.darkTokens[k], k).toBe(v);
+      if (k.startsWith("--ui-overlay") || unedited.test(k)) expect(a.darkTokens[k], k).toBe(v);
       else expect(delta(a.darkTokens[k], v), k).toBeLessThanOrEqual(1);
     }
     expect(a.tokens["--ui-radius"]).toBe("0.5rem");

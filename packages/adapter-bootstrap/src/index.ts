@@ -74,6 +74,16 @@ const light = {
   "--ui-text-lg": "1.25rem",
   "--ui-overlay": "rgb(0 0 0 / 0.5)",
   "--ui-overlay-soft": "rgb(255 255 255 / 0.6)",
+  "--ui-info": "var(--bs-info, #0dcaf0)",
+  "--ui-info-fg": "#000",
+  "--ui-info-hover": "#31d2f2",
+  "--ui-info-soft": "var(--bs-info-bg-subtle, #cff4fc)",
+  "--ui-info-soft-fg": "var(--bs-info-text-emphasis, #055160)",
+  "--ui-dark": "var(--bs-dark, #212529)",
+  "--ui-dark-fg": "#fff",
+  "--ui-dark-hover": "#424649",
+  "--ui-dark-soft": "var(--bs-dark-bg-subtle, #ced4da)",
+  "--ui-dark-soft-fg": "var(--bs-dark-text-emphasis, #495057)",
 };
 
 /* Bootstrap's dark theme (data-bs-theme="dark"). Fills keep the same colours;
@@ -113,6 +123,15 @@ const dark = {
   /* Bootstrap's blue is under 3:1 against its dark muted surfaces; its own
      dark link colour keeps the focus ring visible on them */
   "--ui-ring": "var(--bs-primary-text-emphasis, #6ea8fe)",
+  "--ui-info-text": "var(--bs-info-text-emphasis, #6edff6)",
+  "--ui-info-soft": "var(--bs-info-bg-subtle, #032830)",
+  "--ui-info-soft-fg": "var(--bs-info-text-emphasis, #6edff6)",
+  "--ui-dark": "var(--bs-light, #f8f9fa)",
+  "--ui-dark-fg": "#000",
+  "--ui-dark-hover": "#d3d4d5",
+  "--ui-dark-text": "#f8f9fa",
+  "--ui-dark-soft": "var(--bs-light-bg-subtle, #343a40)",
+  "--ui-dark-soft-fg": "var(--bs-light-text-emphasis, #f8f9fa)",
 };
 
 /* the text colour of each intent on a light page: the fill itself is already
@@ -122,6 +141,7 @@ const lightOnly = {
   "--ui-secondary-text": "#5c636a",
   "--ui-success-text": "#146c43",
   "--ui-danger-text": "#b02a37",
+  "--ui-info-text": "#055160",
 };
 
 /* ---- shared fragments ------------------------------------------------- */
@@ -435,6 +455,8 @@ export default defineAdapter({
         success: alertIntent,
         warning: alertIntent,
         danger: alertIntent,
+        info: alertIntent,
+        dark: alertIntent,
       },
       styles: {
         outline: { "background-color": "transparent", color: "var(--ui-c-text)", "border-color": "var(--ui-c-border, var(--ui-c))" },
@@ -766,6 +788,8 @@ export default defineAdapter({
         success: spinnerIntent,
         warning: spinnerIntent,
         danger: spinnerIntent,
+        info: spinnerIntent,
+        dark: spinnerIntent,
       },
       sizes: {
         sm: { "--ui-spinner-size": "1rem", "--ui-spinner-width": "0.2rem" },

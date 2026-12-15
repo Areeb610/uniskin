@@ -82,6 +82,20 @@ const light = {
   "--ui-text-lg": "var(--font-size-3, 16px)",
   "--ui-overlay": "rgb(0 0 0 / 0.4)",
   "--ui-overlay-soft": "rgb(255 255 255 / 0.6)",
+  "--ui-info": s("cyan", 11, "#107d98"),
+  "--ui-info-fg": "#fff",
+  "--ui-info-hover": s("cyan", 12, "#0d3c48"),
+  "--ui-info-soft": s("cyan", 3, "#def7f9"),
+  "--ui-info-soft-fg": s("cyan", 12, "#0d3c48"),
+  "--ui-info-text": s("cyan", 11, "#107d98"),
+  "--ui-info-border": s("cyan", 11, "#107d98"),
+  "--ui-dark": s("gray", 12, "#202020"),
+  "--ui-dark-fg": s("gray", 1, "#fcfcfc"),
+  "--ui-dark-hover": s("gray", 11, "#646464"),
+  "--ui-dark-soft": s("gray", 3, "#f0f0f0"),
+  "--ui-dark-soft-fg": s("gray", 12, "#202020"),
+  "--ui-dark-text": s("gray", 12, "#202020"),
+  "--ui-dark-border": s("gray", 12, "#202020"),
 };
 
 const dark = {
@@ -130,6 +144,20 @@ const dark = {
   "--ui-ring": s("blue", 11, "#9eb1ff"),
   "--ui-overlay": "rgb(0 0 0 / 0.6)",
   "--ui-overlay-soft": "rgb(25 25 25 / 0.6)",
+  "--ui-info": s("cyan", 9, "#00a2c7"),
+  "--ui-info-fg": s("cyan", 1, "#0b161a"),
+  "--ui-info-hover": s("cyan", 10, "#23afd0"),
+  "--ui-info-soft": s("cyan", 3, "#082c36"),
+  "--ui-info-soft-fg": s("cyan", 11, "#4ccce6"),
+  "--ui-info-text": s("cyan", 11, "#4ccce6"),
+  "--ui-info-border": s("cyan", 9, "#00a2c7"),
+  "--ui-dark": s("gray", 12, "#eeeeee"),
+  "--ui-dark-fg": s("gray", 1, "#111111"),
+  "--ui-dark-hover": s("gray", 11, "#b4b4b4"),
+  "--ui-dark-soft": s("gray", 3, "#222222"),
+  "--ui-dark-soft-fg": s("gray", 12, "#eeeeee"),
+  "--ui-dark-text": s("gray", 12, "#eeeeee"),
+  "--ui-dark-border": s("gray", 12, "#eeeeee"),
 };
 
 /* ---- shared fragments ------------------------------------------------- */
@@ -412,7 +440,7 @@ export default defineAdapter({
     /* ---- Callout (soft): 12px padding, radius-3 --------------------- */
     alert: {
       base: { padding: "var(--space-3, 12px)", "font-size": "var(--font-size-2, 14px)", "border-radius": "var(--radius-3, 6px)", "border-width": "1px", "border-color": "transparent" },
-      intents: { primary: alertIntent, secondary: alertIntent, success: alertIntent, warning: alertIntent, danger: alertIntent },
+      intents: { primary: alertIntent, secondary: alertIntent, success: alertIntent, warning: alertIntent, danger: alertIntent, info: alertIntent, dark: alertIntent },
       styles: {
         outline: { "background-color": "transparent", color: "var(--ui-c-text)", "border-color": "var(--ui-c-border, var(--ui-c))" },
         ghost: { "background-color": "transparent", "border-color": "transparent" },
@@ -727,6 +755,8 @@ export default defineAdapter({
         success: spinnerIntent,
         warning: spinnerIntent,
         danger: spinnerIntent,
+        info: spinnerIntent,
+        dark: spinnerIntent,
       },
       sizes: {
         sm: { "--ui-spinner-size": "16px", "--ui-spinner-width": "2px" },

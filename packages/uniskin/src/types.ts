@@ -20,7 +20,7 @@ export interface CssRuleObject {
 }
 
 /** Intent modifiers: `.ui-primary`, `.ui-secondary`, … */
-export const INTENTS = ["primary", "secondary", "success", "warning", "danger"] as const;
+export const INTENTS = ["primary", "secondary", "success", "warning", "danger", "info", "dark"] as const;
 export type Intent = (typeof INTENTS)[number];
 
 /** Style modifiers: `.ui-outline`, `.ui-ghost`, `.ui-soft` (`solid` is the default). */
@@ -45,6 +45,7 @@ export type StateModifier = (typeof STATES)[number];
  * - `sizes.sm`         → `.ui-button.ui-sm`
  * - `states.disabled`  → `.ui-button.ui-disabled`, `.ui-button:disabled`,
  *                        `.ui-button[aria-disabled="true"]`
+ * - `variants.save`    → `.ui-button.ui-save` (a name of your own)
  */
 export interface ComponentDef {
   /** Rules for `.ui-<name>`. */
@@ -61,6 +62,13 @@ export interface ComponentDef {
    * `[aria-selected]`, `[aria-pressed]`).
    */
   states?: Partial<Record<StateModifier, CssRuleObject>>;
+  /**
+   * Rules for `.ui-<name>.ui-<variant>`, for colours and looks of your own
+   * (`save`, `brand`). Names are lowercase letters, digits and dashes, and
+   * must not be a built-in modifier. Like intents, a variant usually just
+   * sets `--ui-*` vars.
+   */
+  variants?: Partial<Record<string, CssRuleObject>>;
 }
 
 /** Component names shipped in vocabulary v1. */

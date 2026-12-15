@@ -54,6 +54,8 @@ const uiMap = {
   /* shadcn's destructive is ~3.6:1 as text on white: error messages and
      invalid borders use a deeper red (>= 4.5:1; dark mode pins a lighter one) */
   "--ui-danger-text": "hsl(0 72% 42%)",
+  "--ui-dark": "hsl(var(--foreground))",
+  "--ui-dark-fg": "hsl(var(--background))",
 };
 
 /**
@@ -107,6 +109,8 @@ export default defineAdapter({
     "--ui-success-fg": "oklch(0.15 0.03 163)",
     "--ui-warning": "oklch(0.82 0.15 85)",
     "--ui-warning-fg": "oklch(0.2 0.04 90)",
+    "--ui-info": "oklch(0.74 0.12 232)",
+    "--ui-info-fg": "oklch(0.16 0.03 232)",
     /* shadcn's dark destructive is deliberately deep (30% lightness) — too dark
        to read as soft text, so pin a lighter red pair for ui-danger ui-soft */
     "--ui-danger-soft": "color-mix(in oklab, hsl(0 72% 51%) 22%, hsl(var(--card)))",
@@ -502,6 +506,8 @@ export default defineAdapter({
         success: spinnerIntent,
         warning: spinnerIntent,
         danger: spinnerIntent,
+        info: spinnerIntent,
+        dark: spinnerIntent,
       },
       sizes: {
         sm: { "--ui-spinner-size": "0.75rem", "--ui-spinner-width": "2px" },
@@ -573,6 +579,8 @@ export default defineAdapter({
         success: alertIntent,
         warning: alertIntent,
         danger: alertIntent,
+        info: alertIntent,
+        dark: alertIntent,
       },
       styles: { ghost: { color: "hsl(var(--foreground))" } },
     },

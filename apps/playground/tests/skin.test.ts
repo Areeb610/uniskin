@@ -7,7 +7,7 @@ import { compileAdapter, compileAdapterStderr, compileWithFiles } from "./compil
 
 const ADAPTERS = ["default", "shadcn", "daisyui", "bootstrap", "flowbite", "radix"] as const;
 
-const INTENTS = ["primary", "secondary", "success", "warning", "danger"] as const;
+const INTENTS = ["primary", "secondary", "success", "warning", "danger", "info", "dark"] as const;
 const STYLES = ["outline", "ghost", "soft"] as const;
 const SIZES = ["sm", "lg"] as const;
 /** Native equivalents emitted alongside each `.ui-<state>` class. */

@@ -7,6 +7,8 @@ const INTENT_MIX: Record<Intent, [number, number]> = {
   success: [16, 55],
   warning: [22, 45],
   danger: [12, 70],
+  info: [16, 55],
+  dark: [10, 80],
 };
 
 /** Share of the intent colour kept when it is used as text (rest = surface text).
@@ -31,7 +33,10 @@ function intentVars(intent: Intent): CssRuleObject {
     "--ui-c-soft-fg": `var(--ui-${intent}-soft-fg, color-mix(in oklab, var(--ui-${intent}) ${fg}%, var(--ui-surface-fg)))`,
     /* optional pins for systems with hand-picked steps (e.g. a 12-step scale);
        the fallbacks reproduce the derived look, so unset = no change */
-    "--ui-c-hover": `var(--ui-${intent}-hover, color-mix(in oklab, var(--ui-c) 85%, black))`,
+    "--ui-c-hover": `var(--ui-${intent}-hover, color-mix(in oklab, var(--ui-c) 85%, ${
+      /* darkening a near-black fill shows nothing, so `dark` moves toward the surface */
+      intent === "dark" ? "var(--ui-surface)" : "black"
+    }))`,
     "--ui-c-border": `var(--ui-${intent}-border, var(--ui-c))`,
     "--ui-c-soft-hover": `var(--ui-${intent}-soft-hover, var(--ui-c))`,
   };
@@ -374,6 +379,11 @@ export const defaultAdapter = defineAdapter({
     "--ui-warning-fg": "oklch(0.28 0.04 90)",
     "--ui-danger": "oklch(0.56 0.2 27)",
     "--ui-danger-fg": "oklch(0.98 0 0)",
+    "--ui-info": "oklch(0.52 0.11 232)",
+    "--ui-info-fg": "oklch(0.98 0 0)",
+    /* the strongest contrast with the page: flips to near-white in dark mode */
+    "--ui-dark": "oklch(0.24 0.02 265)",
+    "--ui-dark-fg": "oklch(0.98 0 0)",
 
     /* surfaces */
     "--ui-surface": "oklch(1 0 0)",
@@ -406,6 +416,10 @@ export const defaultAdapter = defineAdapter({
     "--ui-warning-fg": "oklch(0.2 0.04 90)",
     "--ui-danger": "oklch(0.68 0.19 27)",
     "--ui-danger-fg": "oklch(0.15 0.03 27)",
+    "--ui-info": "oklch(0.74 0.12 232)",
+    "--ui-info-fg": "oklch(0.16 0.03 232)",
+    "--ui-dark": "oklch(0.93 0.005 265)",
+    "--ui-dark-fg": "oklch(0.2 0.02 265)",
 
     "--ui-surface": "oklch(0.21 0.015 265)",
     "--ui-surface-fg": "oklch(0.95 0.005 265)",
