@@ -197,6 +197,15 @@ export const VOCABULARY = [
   "dropzone-file",
   "tag",
   "tag-remove",
+  "combobox",
+  "combobox-input",
+  "combobox-trigger",
+  "combobox-clear",
+  "combobox-list",
+  "combobox-option",
+  "combobox-group",
+  "combobox-heading",
+  "combobox-empty",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

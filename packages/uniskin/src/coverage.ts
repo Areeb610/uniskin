@@ -161,6 +161,17 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   /* a removable chip; the remove control is a real button the consumer labels */
   tag: { ...NONE, intents: INTENTS, styles: ["outline", "soft"], sizes: SIZES, states: ["disabled", "active"] },
   "tag-remove": NONE,
+  /* the field is a surface like ui-select; the popup opens by data-open or ui-active */
+  combobox: ALL,
+  "combobox-input": NONE,
+  "combobox-trigger": NONE,
+  "combobox-clear": NONE,
+  "combobox-list": NONE,
+  /* highlight (data-highlighted, ui-active) and selection (aria-selected) are nested in base */
+  "combobox-option": { ...NONE, intents: INTENTS, states: ["disabled"] },
+  "combobox-group": NONE,
+  "combobox-heading": NONE,
+  "combobox-empty": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */
