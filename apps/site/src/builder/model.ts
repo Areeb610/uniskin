@@ -119,10 +119,19 @@ export const DEFAULT_DARK_OKLCH = {
   "--ui-surface-muted": "oklch(0.26 0.015 265)",
   "--ui-border": "oklch(0.34 0.015 265)",
   "--ui-ring": "oklch(0.7 0.15 262)",
-  /* not part of the palette editor: translucent layers, carried through so
-     an exported darkTokens (which replaces the defaults) keeps them */
+  /* not part of the palette editor: translucent layers and the chart
+     palette, carried through so an exported darkTokens (which replaces the
+     defaults) keeps them */
   "--ui-overlay": "rgb(0 0 0 / 0.5)",
   "--ui-overlay-soft": "rgb(255 255 255 / 0.6)",
+  "--ui-chart-1": "oklch(0.72 0.16 265)",
+  "--ui-chart-2": "oklch(0.75 0.14 163)",
+  "--ui-chart-3": "oklch(0.78 0.14 60)",
+  "--ui-chart-4": "oklch(0.74 0.11 230)",
+  "--ui-chart-5": "oklch(0.74 0.17 345)",
+  "--ui-chart-6": "oklch(0.75 0.09 195)",
+  "--ui-chart-7": "oklch(0.74 0.16 295)",
+  "--ui-chart-8": "oklch(0.78 0.12 110)",
 } as const;
 
 export const DEFAULT_FONT =
