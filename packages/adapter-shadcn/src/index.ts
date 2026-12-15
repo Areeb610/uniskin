@@ -733,5 +733,168 @@ export default defineAdapter({
         "--ui-input-addon-border": "hsl(var(--input))",
       },
     },
+    /* shadcn: react-day-picker treatment, a card grid with a primary selected
+       day, an accent range band and muted outside days. */
+    calendar: {
+      base: {
+        "--ui-calendar-radius": "calc(var(--radius) - 2px)",
+        "--ui-calendar-range-bg": "hsl(var(--accent))",
+        "--ui-calendar-range-fg": "hsl(var(--accent-foreground))",
+        "--ui-calendar-outside-fg": "hsl(var(--muted-foreground))",
+        "border-radius": "var(--radius)",
+        "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      },
+      sizes: {
+        sm: { "--ui-calendar-cell": "1.75rem" },
+        lg: { "--ui-calendar-cell": "2.5rem" },
+      },
+    },
+    /* shadcn has no rating; its foreground tone keeps stars on-palette */
+    rating: {
+      base: {
+        "--ui-rating-fill": "hsl(var(--foreground))",
+        "--ui-rating-empty": "hsl(var(--border))",
+      },
+      sizes: {
+        sm: { "--ui-rating-size": "1rem" },
+        lg: { "--ui-rating-size": "1.5rem" },
+      },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    /* shadcn tree: accent hover and selected rows with rounded corners */
+    tree: {
+      base: { "--ui-tree-line": "hsl(var(--border))" },
+      sizes: {
+        sm: { "--ui-tree-item-py": "0.25rem" },
+        lg: { "--ui-tree-item-py": "0.5rem" },
+      },
+    },
+    "tree-item": {
+      base: {
+        "--ui-tree-hover-bg": "hsl(var(--accent))",
+        "border-radius": "calc(var(--radius) - 2px)",
+      },
+      states: {
+        active: { "background-color": "hsl(var(--accent))", color: "hsl(var(--accent-foreground))" },
+      },
+    },
+    /* shadcn timeline: muted text, a border-coloured connector and a
+       background-ringed marker */
+    timeline: {
+      base: {
+        "--ui-timeline-line": "hsl(var(--border))",
+        "--ui-timeline-muted": "hsl(var(--muted-foreground))",
+      },
+      sizes: {
+        sm: { "--ui-timeline-marker-size": "0.5rem" },
+        lg: { "--ui-timeline-marker-size": "1rem" },
+      },
+    },
+    "timeline-marker": {
+      base: { "box-shadow": "0 0 0 4px hsl(var(--background))" },
+    },
+    /* shadcn dropzone: dashed boundary darker than --input for 3:1, accent drag
+       state and a muted soft fill */
+    dropzone: {
+      base: {
+        "--ui-dropzone-radius": "var(--radius)",
+        "--ui-dropzone-border": "color-mix(in oklab, hsl(var(--foreground)) 45%, hsl(var(--background)))",
+        "--ui-dropzone-drag-bg": "hsl(var(--accent))",
+        "--ui-dropzone-drag-border": "hsl(var(--primary))",
+      },
+      styles: {
+        soft: { "--ui-dropzone-bg": "hsl(var(--muted) / 0.6)" },
+        ghost: { "border-width": "1px" },
+      },
+      sizes: {
+        sm: { "--ui-dropzone-pad": "1rem", "--ui-dropzone-min-h": "6rem" },
+        lg: { "--ui-dropzone-pad": "2.5rem", "--ui-dropzone-min-h": "13rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5" },
+        active: { "background-color": "hsl(var(--accent))", "border-color": "hsl(var(--primary))" },
+      },
+    },
+    "dropzone-title": { base: { "font-weight": "500" } },
+    "dropzone-hint": { base: { "font-size": "0.75rem" } },
+    "calendar-header": {
+      base: {
+        gap: "0.25rem",
+      },
+    },
+    "calendar-title": {
+      base: {
+        "font-size": "0.875rem",
+      },
+    },
+    "calendar-nav": {
+      base: {
+        "border-radius": "calc(var(--radius) - 2px)",
+      },
+    },
+    "calendar-grid": {
+      base: {
+        "& th": {
+          "font-weight": "400",
+        },
+      },
+    },
+    "calendar-day": {
+      base: {
+        "border-radius": "calc(var(--radius) - 2px)",
+      },
+    },
+    "rating-star": {
+      base: {
+        padding: "0 0.125em",
+      },
+    },
+    "tree-group": {
+      base: {
+        "margin-block": "0.125rem",
+      },
+    },
+    "timeline-item": {
+      base: {
+        "column-gap": "var(--ui-timeline-gap)",
+      },
+    },
+    "timeline-content": {
+      base: {
+        gap: "0.125rem",
+      },
+    },
+    "timeline-time": {
+      base: {
+        "font-size": "0.75em",
+      },
+    },
+    "timeline-title": {
+      base: {
+        "font-weight": "500",
+      },
+    },
+    "timeline-body": {
+      base: {
+        "font-size": "0.875em",
+      },
+    },
+    "dropzone-icon": {
+      base: {
+        color: "hsl(var(--muted-foreground))",
+      },
+    },
+    "dropzone-input": {
+      base: {
+        "border-radius": "var(--radius)",
+      },
+    },
+    "dropzone-file": {
+      base: {
+        "border-color": "hsl(var(--input))",
+        "border-radius": "calc(var(--radius) - 2px)",
+        "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      },
+    },
   },
 });
