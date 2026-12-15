@@ -1779,6 +1779,17 @@ selection. It works on its own as a surface and inside a `ui-popover`.
   `data-outside` mutes days from the adjacent months; `data-marker` draws an
   event dot; `disabled` (or `aria-disabled` on a button) dims a day that cannot
   be picked. Days use `:focus-visible` rings.
+- **Week numbers:** add `data-week-numbers` to `ui-calendar-grid` and a leading
+  column: an empty corner `<th>` in the header row, then a `<th scope="row">` with
+  the ISO week number at the start of each row. The grid widens by
+  `--ui-calendar-week-w` (default `2rem`), and the week cells keep the quiet type
+  of the weekday headers.
+- **Range preview:** `data-range="preview"` marks the days between a range start
+  and the pointer. It is drawn lighter than a committed range, so the two never
+  read the same. Set it from script on hover and clear it on leave.
+- **Header select and footer:** `ui-calendar-select` replaces the title with a
+  month or year list, and `ui-calendar-footer` holds the Today and Clear
+  actions. Both are documented below.
 - **Navigation:** `ui-calendar-nav` draws a chevron that points the way the
   button moves. The previous button is the default; add `data-direction="next"`
   to the other. Both flip in RTL with no extra markup.
@@ -1789,8 +1800,9 @@ selection. It works on its own as a surface and inside a `ui-popover`.
 - **Hooks:** `--ui-calendar-cell` and `--ui-calendar-fs` (sizes set them),
   `--ui-calendar-radius`, `--ui-calendar-range-bg`, `--ui-calendar-range-fg`,
   `--ui-calendar-today-ring`, `--ui-calendar-marker`,
-  `--ui-calendar-outside-fg`, and `--ui-calendar-nav-rot` (the chevron
-  rotation; the default theme sets it for RTL).
+  `--ui-calendar-outside-fg`, `--ui-calendar-week-w` (the week-number column),
+  `--ui-calendar-preview-bg` (the hover preview band), and `--ui-calendar-nav-rot`
+  (the chevron rotation; the default theme sets it for RTL).
 - **Consumer provides:** the month and its dates, `aria-labelledby` for the
   group, the previous and next handlers (buttons alone do nothing), roving
   focus and arrow-key movement between days if the grid should behave as a
@@ -2067,6 +2079,53 @@ its own and inside a `ui-popover`.
   state, the scroll-to-selection on open, and the keyboard handling above. The
   picker draws the spinner; it does not read or write a time.
 
+### `ui-calendar-select`
+
+A compact `<select>` for jumping to a month or a year from the calendar header.
+It is styled to match the calendar and sized by it, so it sits in the header
+beside the navigation buttons.
+
+```html
+<div class="ui-calendar-header">
+  <button type="button" class="ui-calendar-nav" aria-label="Previous month"></button>
+  <select class="ui-calendar-select" aria-label="Month">
+    <option>November</option>
+    <option selected>December</option>
+  </select>
+  <select class="ui-calendar-select" aria-label="Year">
+    <option>2025</option>
+    <option selected>2026</option>
+  </select>
+  <button type="button" class="ui-calendar-nav" data-direction="next" aria-label="Next month"></button>
+</div>
+```
+
+- **Use:** place one or two selects in `ui-calendar-header` in place of the title.
+  Give each a label, because the native list is announced by it.
+- **Look:** a bordered, bold control in the calendar's type size and radius. It
+  takes the same focus ring and disabled look as the navigation buttons.
+- **Consumer provides:** the month and year lists, the change handler, and
+  re-rendering the grid when the selection changes.
+
+### `ui-calendar-footer`
+
+A row under the grid for the actions a date picker usually offers: Today, Clear
+and Done. A top rule separates it from the days.
+
+```html
+<div class="ui-calendar-footer">
+  <button type="button" class="ui-button ui-ghost ui-sm">Today</button>
+  <button type="button" class="ui-button ui-ghost ui-sm">Clear</button>
+  <button type="button" class="ui-button ui-primary ui-sm">Done</button>
+</div>
+```
+
+- **Parts:** none. The actions are ordinary `ui-button`s; give the one that
+  commits `ui-primary`.
+- **Rendering:** items are spread across the row, the rule uses `--ui-border`,
+  and the text follows the calendar size.
+- **Consumer provides:** what each action does.
+
 ## Coverage matrix
 
 Supported modifiers in the built-in default skin (adapters may cover
@@ -2199,6 +2258,8 @@ fewer — anything omitted falls back to the default):
 | `ui-time-picker`    | — | — | ✓ | — |
 | `ui-time-picker-column` | — | — | — | — |
 | `ui-time-picker-option` | — | — | — | disabled active |
+| `ui-calendar-select` | — | — | — | — |
+| `ui-calendar-footer` | — | — | — | — |
 
 ## Accessibility
 
@@ -2324,3 +2385,46 @@ rest — no class toggling needed for the active tab:
 The `<div>` modal above still needs the focus/`aria-modal` work listed
 under `ui-modal` — Alpine toggles visibility, not semantics. For
 production dialogs prefer `<dialog>` or a headless library.
+
+### Recipe: a date field
+
+A date field is a composition, not a new class: a `ui-field` wraps a
+`ui-input-group` that joins a `ui-input` to a ghost `ui-button`, and the
+button opens a `ui-popover` holding a `ui-calendar` (and, for a date-time
+field, a `ui-time-picker` beside it). Inside the popover the calendar and
+the picker drop their own frame — padding, border and radius — so the panel
+reads as one surface.
+
+```html
+<div class="ui-field">
+  <label class="ui-field-label" for="due-date">Due date</label>
+  <div class="ui-input-group">
+    <input class="ui-input" id="due-date" type="text" inputmode="numeric"
+           autocomplete="off" placeholder="YYYY-MM-DD" value="2026-12-15">
+    <button type="button" class="ui-button ui-ghost" popovertarget="due-date-pop"
+            aria-label="Choose a date">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="ui-popover" id="due-date-pop" popover="auto" aria-label="Choose a date">
+    <div class="ui-calendar ui-sm" role="group" aria-labelledby="due-date-title">
+      <!-- header + ui-calendar-grid -->
+    </div>
+  </div>
+</div>
+```
+
+- **Date:** one `ui-input`, one button, one popover with a `ui-calendar`.
+- **Range:** two `ui-input` children in the same group (label them "Start
+  date" / "End date"), one button; the calendar marks `data-range` spans.
+- **Date and time:** wrap the calendar and a `ui-time-picker` in a flex row
+  inside the popover and widen it with `--ui-popover-max-w` (the default
+  `20rem` is made for a single panel).
+- **Trigger:** a `ui-button ui-ghost` keeps the input-group join; give it an
+  inline SVG icon and an `aria-label`, never a bare glyph.
+- **Consumer provides:** the open/close handling (native `popover` covers
+  it), typing validation, writing picked values back to the inputs, the
+  `aria-label`s, and `popovertarget` pointing at the popover.
