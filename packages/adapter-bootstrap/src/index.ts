@@ -910,6 +910,53 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "0.875rem", color: "color-mix(in oklab, var(--ui-surface-fg) 80%, var(--ui-surface))" } },
     "command-empty": { base: { "font-size": "1rem" } },
+    /* .badge-like chip with a close button; the combobox is a .form-select field */
+    tag: {
+      base: {
+        "--ui-tag-radius": "var(--bs-border-radius, 0.375rem)",
+        "font-size": "0.875rem",
+        "font-weight": "400",
+        padding: "0.25rem 0.5rem",
+      },
+      styles: {
+        outline: { "border-width": "1px", "background-color": "transparent" },
+        soft: { "background-color": "var(--ui-c-soft)", color: "var(--ui-c-soft-fg)", "border-color": "transparent" },
+      },
+      sizes: { sm: { "font-size": "0.75rem", padding: "0.125rem 0.375rem" }, lg: { "font-size": "1rem", padding: "0.375rem 0.625rem" } },
+      states: opacityStates,
+    },
+    "tag-remove": { base: { opacity: "0.6" } },
+    combobox: {
+      base: {
+        "border-color": `var(--ui-field-c, ${controlBorder})`,
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+        "background-color": "var(--ui-surface)",
+        "font-size": "1rem",
+        "&:focus-within": { outline: "0", "border-color": "var(--ui-field-c, var(--ui-ring))", "box-shadow": fieldRing },
+        "&[data-open], &.ui-active": { "border-color": "var(--ui-field-c, var(--ui-ring))", "box-shadow": fieldRing },
+      },
+      styles: controlStyles,
+      sizes: controlSizes,
+      states: controlStates,
+    },
+    "combobox-input": { base: { "font-size": "inherit" } },
+    "combobox-trigger": { base: { opacity: "0.75" } },
+    "combobox-clear": { base: { opacity: "0.75" } },
+    "combobox-list": {
+      base: {
+        "--ui-combobox-max-h": "16rem",
+        "--ui-combobox-border": "var(--bs-border-color-translucent, rgb(0 0 0 / 0.175))",
+        "--ui-combobox-shadow": "var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15))",
+        "font-size": "1rem",
+      },
+    },
+    "combobox-option": {
+      base: { "font-size": "1rem" },
+      states: { disabled: opacityStates.disabled },
+    },
+    "combobox-group": { base: {} },
+    "combobox-heading": { base: { "font-size": "0.875rem", "font-weight": "400" } },
+    "combobox-empty": { base: { "font-size": "1rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--bs-tertiary-bg, var(--ui-neutral-soft))",
