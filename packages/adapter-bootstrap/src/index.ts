@@ -511,6 +511,23 @@ export default defineAdapter({
     "accordion-item": { base: { "background-color": "var(--ui-surface)" } },
     "accordion-trigger": { base: { "font-size": "1rem", "font-weight": "400" } },
     "accordion-panel": { base: { "font-size": "1rem" } },
+    /* Bootstrap collapse: the accordion's translucent border and surface,
+       with a plain (not semibold) trigger */
+    collapsible: {
+      base: {
+        "--ui-collapsible-border": "var(--bs-border-color-translucent, rgb(0 0 0 / 0.175))",
+        "--ui-collapsible-hover": "var(--ui-surface-muted)",
+        "--ui-collapsible-pad-x": "1.25rem",
+        "--ui-collapsible-pad-y": "1rem",
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "0.75rem", "--ui-collapsible-pad-y": "0.5rem" },
+        lg: { "--ui-collapsible-pad-x": "1.5rem", "--ui-collapsible-pad-y": "1.25rem" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-size": "1rem", "font-weight": "400" } },
+    "collapsible-panel": { base: { "font-size": "1rem" } },
 
     /* ---- .progress / .progress-bar ---------------------------------- */
     progress: {
@@ -827,6 +844,72 @@ export default defineAdapter({
       },
     },
     /* Bootstrap kbd documentation key: compact, tertiary fill, small radius */
+    /* Bootstrap dropdown-menu look: translucent border, lg radius, bootstrap shadow */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "18rem",
+        "--ui-hover-card-pad": "1rem",
+        "--ui-hover-card-shadow": "var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15))",
+        "border-color": "var(--bs-border-color-translucent, rgb(0 0 0 / 0.175))",
+        "border-radius": "var(--bs-border-radius-lg, 0.5rem)",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "14rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "26rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
+    /* Bootstrap btn-outline toggles: the .active pair of btn-check, pressed in the soft tint */
+    toggle: {
+      base: {
+        "--ui-toggle-border": "var(--bs-border-color, #dee2e6)",
+        "--ui-toggle-hover": "var(--ui-surface-muted)",
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+        "font-weight": "400",
+      },
+      sizes: {
+        sm: { padding: "0.25rem 0.5rem", "font-size": "0.875rem", "border-radius": "var(--bs-border-radius-sm, 0.25rem)" },
+        lg: { padding: "0.5rem 1rem", "font-size": "1.25rem", "border-radius": "var(--bs-border-radius-lg, 0.5rem)" },
+      },
+      states: {
+        disabled: { opacity: "0.65", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "background-color": "var(--ui-c-soft, var(--ui-surface-muted))",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "font-weight": "500",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "var(--bs-border-radius, 0.375rem)" } },
+    /* Bootstrap dropdown-menu surface: translucent border, lg radius, bootstrap shadow */
+    command: {
+      base: {
+        "--ui-command-border": "var(--bs-border-color-translucent, rgb(0 0 0 / 0.175))",
+        "--ui-command-hover": "var(--ui-surface-muted)",
+        "--ui-command-shadow": "var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15))",
+        "border-radius": "var(--bs-border-radius-lg, 0.5rem)",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { "font-size": "1rem" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-size": "0.875rem", "font-weight": "400" } },
+    "command-item": {
+      base: { "font-size": "1rem" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-surface-muted)" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "0.875rem", color: "color-mix(in oklab, var(--ui-surface-fg) 80%, var(--ui-surface))" } },
+    "command-empty": { base: { "font-size": "1rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--bs-tertiary-bg, var(--ui-neutral-soft))",

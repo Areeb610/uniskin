@@ -72,6 +72,25 @@ const COMPONENTS: Record<string, Slots> = {
   "accordion-item": {},
   "accordion-trigger": {},
   "accordion-panel": {},
+  /* one show/hide region: the root carries intents (open trigger tint) and sizes */
+  collapsible: { intents: true, sizes: true },
+  "collapsible-trigger": {},
+  "collapsible-panel": {},
+  /* the wrapper is the anchor; the content takes sizes and a forced-open state */
+  "hover-card": {},
+  "hover-card-content": { sizes: true, states: ["active"] },
+  /* a pressed toggle: aria-pressed, or ui-active from script */
+  toggle: { intents: true, sizes: true, states: ["disabled", "active"] },
+  "toggle-group": {},
+  /* a palette surface: the consumer supplies filtering and keys; items take intents and states */
+  command: { sizes: true },
+  "command-input": {},
+  "command-list": {},
+  "command-group": {},
+  "command-heading": {},
+  "command-item": { intents: true, states: ["disabled", "active"] },
+  "command-shortcut": {},
+  "command-empty": {},
   /* native <progress>: no states (indeterminate is the :indeterminate pseudo-class) */
   progress: { intents: true, styles: ["outline", "ghost"], sizes: true },
   tooltip: { intents: true, styles: ["outline", "soft"], sizes: true, states: ["active"] },
@@ -928,6 +947,216 @@ describe("ui-accordion (roadmap 0.5.0)", () => {
     expect(css).toContain(".uk-accordion");
     expect(css).toContain(".uk-accordion-item[open] > .uk-accordion-trigger");
     expect(css).toContain("@keyframes uk-accordion-reveal");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-collapsible (vocabulary v1.29)", () => {
+  for (const adapter of ADAPTERS) {
+    describe(adapter, () => {
+      it("hides the native marker and draws a CSS chevron on the trigger", () => {
+        const block = ruleBlock(skin(adapter), ".ui-collapsible-trigger");
+        expect(block).toContain("::-webkit-details-marker");
+        expect(block).toContain("list-style: none");
+        expect(block).toContain("&::after");
+        expect(block).toContain(":focus-visible");
+      });
+
+      it("reads the open state from [open] on a details root and aria-expanded on a button trigger", () => {
+        const css = skin(adapter);
+        expect(ruleBlock(css, ".ui-collapsible")).toContain("&[open] > .ui-collapsible-trigger::after");
+        expect(ruleBlock(css, ".ui-collapsible-trigger")).toContain('&[aria-expanded="true"]::after');
+      });
+
+      it("restates the hidden attribute so the panel's display does not override it", () => {
+        expect(ruleBlock(skin(adapter), ".ui-collapsible-panel")).toContain("&[hidden]");
+      });
+    });
+  }
+
+  it("reveal animation and the trigger transitions switch off under reduced motion", () => {
+    const css = skin("default");
+    expect(css).toMatch(/@keyframes ui-collapsible-reveal/);
+    expect(ruleBlock(css, ".ui-collapsible-panel")).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{[^}]*animation: none/,
+    );
+    expect(ruleBlock(css, ".ui-collapsible-trigger")).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{[^}]*transition: none/,
+    );
+  });
+
+  it("hooks are read with fallbacks in the default theme", () => {
+    const css = skin("default");
+    for (const hook of ["--ui-collapsible-pad-x", "--ui-collapsible-pad-y"])
+      expect(ruleBlock(css, ".ui-collapsible-trigger")).toContain(`var(${hook},`);
+    expect(ruleBlock(css, ".ui-collapsible")).toContain("var(--ui-collapsible-border,");
+    expect(ruleBlock(css, ".ui-collapsible-trigger")).toContain("var(--ui-collapsible-hover,");
+  });
+
+  it("sizes set the padding variables and intents only set colour variables", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-collapsible.ui-sm")).toContain("--ui-collapsible-pad-y: 0.5rem");
+    expect(ruleBlock(css, ".ui-collapsible.ui-lg")).toContain("--ui-collapsible-pad-y: 1rem");
+    expect(ruleBlock(css, ".ui-collapsible.ui-primary")).toContain("--ui-c-text:");
+    expect(ruleBlock(css, ".ui-collapsible.ui-primary")).not.toContain("border-color");
+  });
+
+  it('prefix: "uk" renames the classes, nested references and the reveal keyframes', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-collapsible"><button class="uk-collapsible-trigger" aria-expanded="false">a</button><div class="uk-collapsible-panel" hidden>b</div></div>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-collapsible-trigger[aria-expanded=\"true\"]::after");
+    expect(css).toContain("@keyframes uk-collapsible-reveal");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-hover-card (vocabulary v1.30)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the content is hidden until the wrapper is hovered or focused`, () => {
+      const css = skin(adapter);
+      const content = ruleBlock(css, ".ui-hover-card-content");
+      expect(content).toContain("visibility: hidden");
+      expect(content).toContain("opacity: 0");
+      expect(ruleBlock(css, ".ui-hover-card")).toContain("&:hover > .ui-hover-card-content");
+      expect(ruleBlock(css, ".ui-hover-card")).toContain("&:focus-within > .ui-hover-card-content");
+      expect(css).toContain(".ui-hover-card-content.ui-active");
+    });
+  }
+
+  it("placements are logical attribute selectors, with start and end flipping in RTL", () => {
+    const content = ruleBlock(skin("default"), ".ui-hover-card-content");
+    expect(content).toContain('&[data-placement="top"]');
+    expect(content).toContain('&[data-placement="start"]');
+    expect(content).toContain("inset-inline-end: calc(100% + var(--ui-hover-card-gap, 0.5rem))");
+    expect(content).toContain('&[data-placement="end"]');
+    expect(content).toContain("inset-inline-start: calc(100% + var(--ui-hover-card-gap, 0.5rem))");
+    expect(content).not.toMatch(/\bleft:|\bright:/);
+  });
+
+  it("hover opens after a delay, focus opens at once, and the fade is off under reduced motion", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-hover-card")).toContain("transition-delay: 0.3s");
+    expect(ruleBlock(css, ".ui-hover-card")).toContain("transition-delay: 0s");
+    expect(ruleBlock(css, ".ui-hover-card-content")).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{[^}]*transition: none/,
+    );
+  });
+
+  it("hooks are read with fallbacks in the default theme", () => {
+    const content = ruleBlock(skin("default"), ".ui-hover-card-content");
+    for (const hook of ["--ui-hover-card-w", "--ui-hover-card-pad", "--ui-hover-card-gap", "--ui-hover-card-shadow"])
+      expect(content).toContain(`var(${hook},`);
+  });
+
+  it('prefix: "uk" renames the wrapper, content and nested hover selectors', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<span class="uk-hover-card"><a href="#">a</a><span class="uk-hover-card-content" data-placement="top">b</span></span>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-hover-card:hover > .uk-hover-card-content");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-toggle and ui-toggle-group (vocabulary v1.31)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: a pressed toggle keeps its look over hover`, () => {
+      const css = skin(adapter);
+      /* the hover fill only applies to unpressed toggles, so it cannot repaint a pressed one */
+      expect(css).toMatch(/\.ui-toggle:hover:not\(\.ui-active\):not\(\[aria-pressed="?true"?\]\)/);
+      expect(ruleBlock(css, ".ui-toggle")).toContain('&[aria-pressed="true"]');
+    });
+  }
+
+  it("the default pressed state adds weight and an inset edge as well as the soft fill", () => {
+    const css = skin("default");
+    const block = ruleBlock(css, ".ui-toggle");
+    expect(block).toContain("font-weight: 600");
+    expect(block).toContain("inset 0 -2px 0");
+    expect(block).toContain("var(--ui-c-soft)");
+  });
+
+  it("a toggle group joins its children like a button group and raises the pressed child", () => {
+    const css = skin("default");
+    const group = ruleBlock(css, ".ui-toggle-group");
+    expect(group).toContain("& > .ui-toggle");
+    expect(group).toContain("margin-inline-start: -1px");
+    expect(group).toContain("z-index: 1");
+    expect(group).toContain('&[data-orientation="vertical"]');
+    expect(group).toContain("var(--ui-toggle-group-radius,");
+  });
+
+  it("hooks are read with fallbacks in the default theme", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-toggle")).toContain("var(--ui-toggle-border,");
+    expect(ruleBlock(css, ".ui-toggle")).toContain("var(--ui-toggle-hover,");
+  });
+
+  it('prefix: "uk" renames the toggle group, the child reference and the pressed selectors', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-toggle-group" role="group"><button class="uk-toggle" aria-pressed="true">a</button><button class="uk-toggle uk-primary">b</button></div>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-toggle-group > .uk-toggle");
+    expect(css).toContain(".uk-toggle.uk-active");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-command (vocabulary v1.32)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the highlight has a fill and an inline-start bar, not colour alone`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-command-item[data-highlighted]");
+      expect(ruleBlock(css, ".ui-command-item")).toContain("border-inline-start: 2px solid transparent");
+      expect(ruleBlock(css, ".ui-command-item")).toContain("border-inline-start-color");
+    });
+  }
+
+  it("the list scrolls inside a maximum height, and hidden items and empty states really hide", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-command-list")).toContain("overflow-y: auto");
+    expect(ruleBlock(css, ".ui-command-list")).toContain("var(--ui-command-max-h,");
+    expect(ruleBlock(css, ".ui-command-item")).toContain("&[hidden]");
+    expect(ruleBlock(css, ".ui-command-group")).toContain("&[hidden]");
+    expect(ruleBlock(css, ".ui-command-empty")).toContain("&[hidden]");
+  });
+
+  it("the item disabled state blocks pointer input; intents only set the label colour variable", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-command-item")).toContain("pointer-events: none");
+    expect(ruleBlock(css, ".ui-command-item.ui-danger")).toContain("--ui-c-text:");
+    expect(ruleBlock(css, ".ui-command-item.ui-danger")).not.toContain("border-color");
+  });
+
+  it("hooks are read with fallbacks in the default theme", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-command")).toContain("var(--ui-command-w,");
+    expect(ruleBlock(css, ".ui-command")).toContain("var(--ui-command-border,");
+    expect(ruleBlock(css, ".ui-command-item")).toContain("var(--ui-command-hover,");
+  });
+
+  it('prefix: "uk" renames the palette parts and the highlight selectors', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-command"><div class="uk-command-input"><input></div><div class="uk-command-list"><button class="uk-command-item" data-highlighted>a</button></div><p class="uk-command-empty" hidden>b</p></div>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-command-item[data-highlighted]");
+    expect(css).toContain(".uk-command-empty[hidden]");
     expect(css).not.toMatch(/\.ui-/);
   });
 });

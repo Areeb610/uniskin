@@ -156,6 +156,21 @@ export const VOCABULARY = [
   "modal-box",
   "tabs",
   "tab",
+  "collapsible",
+  "collapsible-trigger",
+  "collapsible-panel",
+  "hover-card",
+  "hover-card-content",
+  "toggle",
+  "toggle-group",
+  "command",
+  "command-input",
+  "command-list",
+  "command-group",
+  "command-heading",
+  "command-item",
+  "command-shortcut",
+  "command-empty",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

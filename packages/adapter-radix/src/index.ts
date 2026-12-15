@@ -495,6 +495,23 @@ export default defineAdapter({
     "accordion-item": { base: { "background-color": "var(--ui-surface)" } },
     "accordion-trigger": { base: { "font-weight": "500", "font-size": "var(--font-size-2, 14px)" } },
     "accordion-panel": { base: { "font-size": "var(--font-size-2, 14px)" } },
+    /* Radix Themes disclosure: scale-3 radius box, gray border, accent-free
+       trigger at size 2 */
+    collapsible: {
+      base: {
+        "--ui-collapsible-pad-x": "var(--space-3, 12px)",
+        "--ui-collapsible-pad-y": "var(--space-3, 12px)",
+        "--ui-collapsible-border": "var(--ui-border)",
+        "--ui-collapsible-hover": "var(--ui-surface-muted)",
+        "border-radius": "var(--radius-3, 6px)",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "var(--space-2, 8px)", "--ui-collapsible-pad-y": "var(--space-2, 8px)" },
+        lg: { "--ui-collapsible-pad-x": "var(--space-4, 16px)", "--ui-collapsible-pad-y": "var(--space-4, 16px)" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-weight": "500", "font-size": "var(--font-size-2, 14px)" } },
+    "collapsible-panel": { base: { "font-size": "var(--font-size-2, 14px)" } },
 
     /* ---- Progress size 2: 6px, gray track, accent bar --------------- */
     progress: {
@@ -790,6 +807,71 @@ export default defineAdapter({
       },
     },
     /* Radix Themes kbd: gray-3 fill, radius-1 key */
+    /* Radix HoverCard.Content: radius-4, space-3 padding, elevated shadow */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "20rem",
+        "--ui-hover-card-pad": "var(--space-3, 12px)",
+        "--ui-hover-card-shadow": "0 10px 30px -12px rgb(0 0 0 / 0.3)",
+        "border-radius": "var(--radius-4, 8px)",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "16rem", "--ui-hover-card-pad": "var(--space-2, 8px)" },
+        lg: { "--ui-hover-card-w": "24rem", "--ui-hover-card-pad": "var(--space-4, 16px)" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
+    /* Radix Themes toggle at size 2: surface border, soft accent when on */
+    toggle: {
+      base: {
+        "--ui-toggle-border": "var(--ui-border)",
+        "--ui-toggle-hover": "var(--ui-surface-muted)",
+        "border-radius": "var(--radius-2, 4px)",
+        "font-weight": "500",
+      },
+      sizes: {
+        sm: { "min-height": "var(--space-5, 24px)", padding: "0 var(--space-2, 8px)", "font-size": "var(--font-size-1, 12px)" },
+        lg: { "min-height": "var(--space-7, 40px)", padding: "0 var(--space-3, 12px)", "font-size": "var(--font-size-3, 16px)" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "font-weight": "600",
+          "background-color": "var(--ui-c-soft, var(--ui-surface-muted))",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "var(--radius-2, 4px)" } },
+    /* Radix Themes dropdown: radius-4, gray border, space-2 rows, accent-free highlight */
+    command: {
+      base: {
+        "--ui-command-border": "var(--ui-border)",
+        "--ui-command-hover": "var(--ui-surface-muted)",
+        "--ui-command-shadow": "0 10px 30px -12px rgb(0 0 0 / 0.3)",
+        "border-radius": "var(--radius-4, 8px)",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { "font-size": "var(--font-size-2, 14px)" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-size": "var(--font-size-1, 12px)", "font-weight": "500" } },
+    "command-item": {
+      base: { "font-size": "var(--font-size-2, 14px)" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-surface-muted)" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "var(--font-size-1, 12px)" } },
+    "command-empty": { base: { "font-size": "var(--font-size-2, 14px)" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",

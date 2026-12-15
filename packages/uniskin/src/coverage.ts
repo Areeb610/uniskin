@@ -115,6 +115,25 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "pagination-item": { ...NONE, states: ["disabled", "active"] },
   slider: { ...NONE, intents: INTENTS, sizes: SIZES, states: ["disabled"] },
   progress: { ...NONE, intents: INTENTS, styles: ["outline", "ghost"], sizes: SIZES },
+  /* the trigger and panel are parts; the root carries the intent tint and sizes */
+  collapsible: { ...NONE, intents: INTENTS, sizes: SIZES },
+  "collapsible-trigger": NONE,
+  "collapsible-panel": NONE,
+  /* the wrapper is the anchor; the content is a surface with sizes and a forced-open state */
+  "hover-card": NONE,
+  "hover-card-content": { ...NONE, sizes: SIZES, states: ["active"] },
+  /* pressed is the active state: aria-pressed, or ui-active from script */
+  toggle: { ...NONE, intents: INTENTS, sizes: SIZES, states: ["disabled", "active"] },
+  "toggle-group": NONE,
+  /* a command palette is a surface: the consumer supplies filtering and keys */
+  command: { ...NONE, sizes: SIZES },
+  "command-input": NONE,
+  "command-list": NONE,
+  "command-group": NONE,
+  "command-heading": NONE,
+  "command-item": { ...NONE, intents: INTENTS, states: ["disabled", "active"] },
+  "command-shortcut": NONE,
+  "command-empty": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

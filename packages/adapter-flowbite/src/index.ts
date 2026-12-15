@@ -452,6 +452,22 @@ export default defineAdapter({
     "accordion-item": { base: { "background-color": "var(--ui-surface)" } },
     "accordion-trigger": { base: { "font-weight": "500", "font-size": "1rem" } },
     "accordion-panel": { base: { "font-size": "1rem" } },
+    /* Flowbite collapse: gray-200 bordered box, rounded-xl, gray hover */
+    collapsible: {
+      base: {
+        "--ui-collapsible-border": "var(--ui-border)",
+        "--ui-collapsible-hover": "var(--ui-surface-muted)",
+        "--ui-collapsible-pad-x": "1.25rem",
+        "--ui-collapsible-pad-y": "1.25rem",
+        "border-radius": "0.75rem",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "0.75rem", "--ui-collapsible-pad-y": "0.75rem" },
+        lg: { "--ui-collapsible-pad-x": "1.75rem", "--ui-collapsible-pad-y": "1.5rem" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-weight": "500", "font-size": "1rem" } },
+    "collapsible-panel": { base: { "font-size": "1rem" } },
 
     /* ---- progress: h-2.5 gray-200 track, blue-600 bar --------------- */
     progress: {
@@ -754,6 +770,71 @@ export default defineAdapter({
       },
     },
     /* Flowbite kbd: gray fill, semibold label, rounded-md key */
+    /* Flowbite popover: rounded-lg, gray-200 border, shadow-md */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "16rem",
+        "--ui-hover-card-pad": "1rem",
+        "--ui-hover-card-shadow": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "border-radius": "0.5rem",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "12rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "24rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
+    /* Flowbite toggle buttons: white bordered rounded-lg, gray hover, blue-100 when pressed */
+    toggle: {
+      base: {
+        "--ui-toggle-border": "var(--ui-border)",
+        "--ui-toggle-hover": "var(--ui-surface-muted)",
+        "border-radius": "0.5rem",
+        "font-weight": "500",
+      },
+      sizes: {
+        sm: { padding: "0.375rem 0.75rem", "font-size": "0.75rem" },
+        lg: { padding: "0.75rem 1.25rem", "font-size": "1rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "font-weight": "600",
+          "background-color": "var(--ui-c-soft, var(--ui-surface-muted))",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "0.5rem" } },
+    /* Flowbite modal-style command: rounded-lg, gray-200 border, shadow-md, gray-100 highlight */
+    command: {
+      base: {
+        "--ui-command-border": "var(--ui-border)",
+        "--ui-command-hover": "color-mix(in oklab, var(--ui-surface-fg) 10%, var(--ui-surface))",
+        "--ui-command-shadow": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "border-radius": "0.5rem",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { "font-size": "1rem" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-size": "0.75rem", "font-weight": "500" } },
+    "command-item": {
+      base: { "font-size": "0.875rem" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "color-mix(in oklab, var(--ui-surface-fg) 10%, var(--ui-surface))" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "0.75rem", color: "color-mix(in oklab, var(--ui-surface-fg) 80%, var(--ui-surface))" } },
+    "command-empty": { base: { "font-size": "0.875rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",

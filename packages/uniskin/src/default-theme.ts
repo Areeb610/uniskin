@@ -3317,6 +3317,399 @@ export const defaultAdapter = defineAdapter({
         },
       },
     },
+    /* ui-collapsible: one show/hide region. The root is a native <details>
+       or a plain wrapper around a trigger <button aria-expanded> and a panel
+       with `hidden`. The trigger is a full-width row with a CSS chevron; the
+       open state reads [open] on the root or aria-expanded on the trigger. */
+    collapsible: {
+      base: {
+        ...neutralVars,
+        display: "block",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.25",
+        color: "var(--ui-surface-fg)",
+        border: "1px solid var(--ui-collapsible-border, var(--ui-border))",
+        "border-radius": "var(--ui-radius)",
+        overflow: "hidden",
+        "&[open] > .ui-collapsible-trigger": {
+          color: "color-mix(in oklab, var(--ui-c-text) 75%, var(--ui-surface-fg))",
+        },
+        "&[open] > .ui-collapsible-trigger::after": {
+          transform: "translateY(0.15em) rotate(-135deg)",
+        },
+      },
+      intents,
+      sizes: {
+        sm: {
+          "font-size": "var(--ui-text-sm)",
+          "--ui-collapsible-pad-y": "0.5rem",
+          "--ui-collapsible-pad-x": "0.75rem",
+        },
+        lg: {
+          "font-size": "var(--ui-text-lg)",
+          "--ui-collapsible-pad-y": "1rem",
+          "--ui-collapsible-pad-x": "1.25rem",
+        },
+      },
+    },
+    "collapsible-trigger": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        gap: "1rem",
+        width: "100%",
+        margin: "0",
+        border: "0",
+        "border-radius": "0",
+        "background-color": "transparent",
+        color: "var(--ui-surface-fg)",
+        font: "inherit",
+        "font-weight": "500",
+        "text-align": "start",
+        padding: "var(--ui-collapsible-pad-y, 0.75rem) var(--ui-collapsible-pad-x, 1rem)",
+        cursor: "pointer",
+        "list-style": "none",
+        "user-select": "none",
+        transition: transition(["background-color", "color"]),
+        "&::-webkit-details-marker": { display: "none" },
+        "&::marker": { content: '""' },
+        /* chevron drawn from borders, not an icon font */
+        "&::after": {
+          content: '""',
+          flex: "none",
+          width: "0.5em",
+          height: "0.5em",
+          "border-right": "2px solid currentColor",
+          "border-bottom": "2px solid currentColor",
+          transform: "translateY(-0.15em) rotate(45deg)",
+          transition: "transform 0.15s ease",
+        },
+        "&:hover": { "background-color": "var(--ui-collapsible-hover, var(--ui-surface-muted))" },
+        "&[aria-expanded=\"true\"]": {
+          color: "color-mix(in oklab, var(--ui-c-text) 75%, var(--ui-surface-fg))",
+        },
+        "&[aria-expanded=\"true\"]::after": { transform: "translateY(0.15em) rotate(-135deg)" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        "@media (prefers-reduced-motion: reduce)": {
+          transition: "none",
+          "&::after": { transition: "none" },
+        },
+      },
+    },
+    /* the region itself. `hidden` removes it (the attribute is restated because
+       display: block would otherwise override the UA rule). */
+    "collapsible-panel": {
+      base: {
+        padding: "0 var(--ui-collapsible-pad-x, 1rem) var(--ui-collapsible-pad-y, 0.75rem)",
+        "font-size": "var(--ui-text-sm)",
+        "line-height": "1.55",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 78%, var(--ui-surface))",
+        animation: "ui-collapsible-reveal 0.18s ease-out",
+        "&[hidden]": { display: "none" },
+      },
+    },
+    /* ui-hover-card: a rich preview shown while the anchor is hovered or
+       holds focus. The wrapper is the positioning context; the content is a
+       surface panel placed with data-placement, as ui-tooltip is. Hover opens
+       after a short delay and closing waits so the pointer can cross the gap;
+       focus opens at once so keyboard users can reach the links inside. */
+    "hover-card": {
+      base: {
+        position: "relative",
+        display: "inline-block",
+        "&:hover > .ui-hover-card-content": {
+          visibility: "visible",
+          opacity: "1",
+          "transition-delay": "0.3s",
+        },
+        "&:focus-within > .ui-hover-card-content": {
+          visibility: "visible",
+          opacity: "1",
+          "transition-delay": "0s",
+        },
+      },
+    },
+    "hover-card-content": {
+      base: {
+        position: "absolute",
+        "z-index": "30",
+        top: "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        "inset-inline-start": "0",
+        "box-sizing": "border-box",
+        width: "var(--ui-hover-card-w, 20rem)",
+        "max-width": "calc(100vw - 2rem)",
+        padding: "var(--ui-hover-card-pad, 1rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-sm)",
+        "line-height": "1.5",
+        "text-align": "start",
+        "white-space": "normal",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "var(--ui-radius)",
+        "box-shadow": "var(--ui-hover-card-shadow, 0 10px 24px -10px rgb(0 0 0 / 0.35))",
+        /* hidden until the wrapper is hovered or focused; closing lingers briefly */
+        visibility: "hidden",
+        opacity: "0",
+        transition: "opacity 0.15s ease, visibility 0s linear 0.15s",
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+        "&[hidden]": { display: "none" },
+        /* a transparent bridge over the gap keeps the hover unbroken */
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          inset: "calc(var(--ui-hover-card-gap, 0.5rem) * -1)",
+          "z-index": "-1",
+        },
+        /* placements: bottom (default, start-aligned), top, start and end */
+        '&[data-placement="top"]': {
+          top: "auto",
+          bottom: "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        },
+        '&[data-placement="start"]': {
+          top: "0",
+          "inset-inline-start": "auto",
+          "inset-inline-end": "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        },
+        '&[data-placement="end"]': {
+          top: "0",
+          "inset-inline-start": "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        },
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "16rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "28rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: {
+        /* forced open for script-driven use; the hover and focus rules do the rest */
+        active: { visibility: "visible", opacity: "1" },
+      },
+    },
+    /* ui-toggle: a button that holds a pressed state. Unpressed it is a quiet
+       bordered control; pressed (aria-pressed="true" or ui-active) it takes the
+       intent's soft tint, a heavier label and an inset bottom edge, so the
+       state is never colour alone. Intents only set the --ui-c* variables. */
+    toggle: {
+      base: {
+        ...neutralVars,
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        gap: "0.5rem",
+        "font-family": "var(--ui-font-sans)",
+        "font-weight": "500",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.25",
+        padding: "0.5rem 1rem",
+        "border-radius": "var(--ui-radius)",
+        border: "1px solid var(--ui-toggle-border, var(--ui-border))",
+        "background-color": "transparent",
+        color: "var(--ui-surface-fg)",
+        cursor: "pointer",
+        "user-select": "none",
+        transition: transition(["background-color", "color", "border-color", "box-shadow"]),
+        /* a pressed toggle keeps its own fill when hovered */
+        "&:hover:not(.ui-active):not([aria-pressed=\"true\"])": {
+          "background-color": "var(--ui-toggle-hover, var(--ui-surface-muted))",
+        },
+        "&:focus-visible": focusRing,
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      sizes: {
+        sm: { "font-size": "var(--ui-text-sm)", padding: "0.375rem 0.75rem" },
+        lg: { "font-size": "var(--ui-text-lg)", padding: "0.75rem 1.5rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "background-color": "var(--ui-c-soft)",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "font-weight": "600",
+          "box-shadow": "inset 0 -2px 0 var(--ui-c-text)",
+        },
+      },
+    },
+    /* a joined row of toggles: the same geometry as ui-button-group, on .ui-toggle */
+    "toggle-group": {
+      base: {
+        display: "inline-flex",
+        "align-items": "stretch",
+        "vertical-align": "middle",
+        "border-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+        isolation: "isolate",
+        "& > .ui-toggle": {
+          position: "relative",
+          "z-index": "0",
+          flex: "0 1 auto",
+          "min-width": "0",
+          "border-radius": "0",
+        },
+        '&:not([data-orientation="vertical"]) > .ui-toggle:first-child': {
+          "border-start-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          "border-end-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+        },
+        '&:not([data-orientation="vertical"]) > .ui-toggle:last-child': {
+          "border-start-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          "border-end-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+        },
+        "& > .ui-toggle:only-child": { "border-radius": "var(--ui-toggle-group-radius, var(--ui-radius))" },
+        '&:not([data-orientation="vertical"]) > .ui-toggle + .ui-toggle': { "margin-inline-start": "-1px" },
+        "& > .ui-toggle:hover, & > .ui-toggle.ui-active, & > .ui-toggle[aria-pressed=\"true\"], & > .ui-toggle:disabled, & > .ui-toggle.ui-disabled, & > .ui-toggle[aria-disabled=\"true\"]": {
+          "z-index": "1",
+        },
+        "& > .ui-toggle:focus-visible": { "z-index": "2" },
+        '&[data-orientation="vertical"]': {
+          "flex-direction": "column",
+          "& > .ui-toggle:first-child": {
+            "border-start-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+            "border-start-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          },
+          "& > .ui-toggle:last-child": {
+            "border-end-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+            "border-end-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          },
+          "& > .ui-toggle + .ui-toggle": { "margin-top": "-1px" },
+        },
+      },
+    },
+    /* ui-command: a command-palette surface. Layout and look only: a search
+       row, a scrolling list of groups, headings, items with a highlighted
+       item, shortcut hints and an empty state. The consumer supplies the
+       filtering, the highlight and the keyboard handling. */
+    command: {
+      base: {
+        ...neutralVars,
+        display: "flex",
+        "flex-direction": "column",
+        "box-sizing": "border-box",
+        width: "var(--ui-command-w, 32rem)",
+        "max-width": "calc(100vw - 2rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-command-border, var(--ui-border))",
+        "border-radius": "var(--ui-radius)",
+        "box-shadow": "var(--ui-command-shadow, 0 16px 40px -12px rgb(0 0 0 / 0.35))",
+        overflow: "hidden",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "24rem", "font-size": "var(--ui-text-sm)" },
+        lg: { "--ui-command-w": "40rem", "font-size": "var(--ui-text-lg)" },
+      },
+    },
+    "command-input": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        gap: "0.5rem",
+        padding: "0.75rem 1rem",
+        "border-bottom": "1px solid var(--ui-command-border, var(--ui-border))",
+        "& input": {
+          flex: "1 1 auto",
+          "min-width": "0",
+          margin: "0",
+          padding: "0.125rem 0",
+          border: "0",
+          "background-color": "transparent",
+          color: "inherit",
+          font: "inherit",
+        },
+        "& input::placeholder": {
+          color: "color-mix(in oklab, var(--ui-surface-fg) 62%, var(--ui-surface))",
+        },
+        /* the input keeps a visible ring; the row only supplies the space for it */
+        "& input:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
+      },
+    },
+    "command-list": {
+      base: {
+        "max-height": "var(--ui-command-max-h, 20rem)",
+        "overflow-y": "auto",
+        "overscroll-behavior": "contain",
+        padding: "0.25rem",
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+      },
+    },
+    "command-group": { base: { display: "block", "&[hidden]": { display: "none" } } },
+    "command-heading": {
+      base: {
+        padding: "0.5rem 0.75rem 0.25rem",
+        "font-size": "0.75rem",
+        "font-weight": "600",
+        "letter-spacing": "0.02em",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+      },
+    },
+    /* an item is a native button or link. The highlighted item (data-highlighted,
+       aria-selected or ui-active) gets a fill and an inline-start bar, so the
+       highlight is not colour alone. Intents set --ui-c-text for the label. */
+    "command-item": {
+      base: {
+        "--ui-c-text": "var(--ui-surface-fg)",
+        display: "flex",
+        "align-items": "center",
+        gap: "0.625rem",
+        width: "100%",
+        "box-sizing": "border-box",
+        margin: "0",
+        padding: "0.5rem 0.75rem",
+        border: "0",
+        "border-inline-start": "2px solid transparent",
+        "border-radius": "calc(var(--ui-radius) * 0.75)",
+        "background-color": "transparent",
+        color: "var(--ui-c-text)",
+        font: "inherit",
+        "text-align": "start",
+        "text-decoration": "none",
+        cursor: "pointer",
+        "user-select": "none",
+        transition: transition(["background-color", "border-color"]),
+        "&:hover, &[data-highlighted]": {
+          "background-color": "var(--ui-command-hover, var(--ui-surface-muted))",
+          "border-inline-start-color": "var(--ui-c-text)",
+        },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        "&[hidden]": { display: "none" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "background-color": "var(--ui-command-hover, var(--ui-surface-muted))",
+          "border-inline-start-color": "var(--ui-c-text)",
+        },
+      },
+    },
+    /* shortcut hints sit at the inline end of an item, in tabular figures */
+    "command-shortcut": {
+      base: {
+        "margin-inline-start": "auto",
+        display: "inline-flex",
+        gap: "0.25rem",
+        "font-size": "0.75rem",
+        "letter-spacing": "0.08em",
+        "font-variant-numeric": "tabular-nums",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+      },
+    },
+    /* shown by the consumer when nothing matches; hidden with the hidden attribute */
+    "command-empty": {
+      base: {
+        padding: "2rem 1rem",
+        "text-align": "center",
+        "font-size": "var(--ui-text-sm)",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+        "&[hidden]": { display: "none" },
+      },
+    },
   },
 });
 
@@ -3345,6 +3738,10 @@ export const defaultKeyframes: Record<string, CssRuleObject> = {
     to: { "background-position": "100% 0" },
   },
   "accordion-reveal": {
+    from: { opacity: "0", transform: "translateY(-0.25rem)" },
+    to: { opacity: "1", transform: "none" },
+  },
+  "collapsible-reveal": {
     from: { opacity: "0", transform: "translateY(-0.25rem)" },
     to: { opacity: "1", transform: "none" },
   },

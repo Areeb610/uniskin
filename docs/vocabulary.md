@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.29, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.41, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -106,6 +106,45 @@ child buttons, links or submit inputs.
   Disabled children use `:disabled` or `aria-disabled` truthfully. Keep
   labels short or handle wrapping outside the component; a joined group does
   not wrap internally because wrapped rows make the joined radius ambiguous.
+
+### `ui-toggle`, `ui-toggle-group`
+
+A button that holds a pressed state, such as a toolbar's bold or a filter that
+stays on. `ui-toggle` is a `<button>` whose pressed state is `aria-pressed`;
+`ui-toggle-group` joins several of them the way `ui-button-group` joins
+buttons. A toggle group is not a single-choice set: for "one of these"
+choices, use radio inputs or a radio-group pattern instead of `aria-pressed`
+on each button.
+
+```html
+<div class="ui-toggle-group" role="group" aria-label="Text style">
+  <button type="button" class="ui-toggle" aria-pressed="true">Bold</button>
+  <button type="button" class="ui-toggle" aria-pressed="false">Italic</button>
+  <button type="button" class="ui-toggle ui-primary" aria-pressed="false">Underline</button>
+</div>
+```
+
+- **Classes:** `ui-toggle` on each `<button>`; `ui-toggle-group` on the wrapper.
+- **Intents:** all five. They set the pressed fill and edge colour. Unset is
+  neutral.
+- **Styles:** none. A toggle is one look; a pressed toggle is the soft intent
+  tint, not a separate style.
+- **Sizes:** `ui-sm`, `ui-lg`, on each toggle. The group has no size of its
+  own.
+- **State:** pressed is `aria-pressed="true"`, which Uniskin maps to
+  `ui-active`; a script may also set `ui-active`. A pressed toggle gets the
+  soft tint, a heavier label and an inset bottom edge, so the state is not
+  colour alone. Hover does not repaint a pressed toggle. `ui-disabled`, or the
+  `disabled` attribute, dims it and blocks pointer input.
+- **Group:** `data-orientation="vertical"` stacks the toggles. The joins follow
+  the inline direction, so the group flips in RTL. A pressed or hovered child
+  rises above its neighbours, as in `ui-button-group`.
+- **Hooks:** `--ui-toggle-border` and `--ui-toggle-hover` on `ui-toggle`;
+  `--ui-toggle-group-radius` on `ui-toggle-group` (the outer corners).
+- **Consumer provides:** the `aria-pressed` toggling (Uniskin does not change
+  the state), a visible text label, and an accessible name for the group
+  (`role="group"` plus `aria-label`). A toggle that submits a form needs
+  `type="button"` unless submitting is the intent.
 
 ### `ui-link`
 
@@ -664,6 +703,51 @@ classes are parts.
   accessible name). `<details name="group">` makes an exclusive group
   where the browser supports it; browser support is partial, so treat
   it as an enhancement.
+
+### `ui-collapsible`, `ui-collapsible-trigger`, `ui-collapsible-panel`
+
+A single show/hide region, for example "Show details" under a row or a
+"More filters" panel. Use the native form when you can: a `<details>` gives
+open/close, Enter and Space, and the expanded state for free. The button form
+is for a region that must be controlled by script, such as one that toggles
+with a shared button. Unlike `ui-accordion` there is no list of items and no
+exclusive group: one collapsible is one region.
+
+```html
+<details class="ui-collapsible">
+  <summary class="ui-collapsible-trigger">Show shipping details</summary>
+  <div class="ui-collapsible-panel">Ships in 2 to 3 working days.</div>
+</details>
+
+<div class="ui-collapsible ui-sm">
+  <button class="ui-collapsible-trigger" aria-expanded="false" aria-controls="filters-panel">Filters</button>
+  <div class="ui-collapsible-panel" id="filters-panel" hidden>Region, price and stock.</div>
+</div>
+```
+
+- **Parts:** `ui-collapsible-trigger` on the `<summary>` or on a
+  `<button>`; `ui-collapsible-panel` on the content element. The root
+  `ui-collapsible` is the bordered box and carries the modifiers. It is the
+  `<details>` element itself in the native form (the `[open]` attribute must
+  be on the root), or a plain `<div>` around a button trigger.
+- **Intents:** all five; they tint the open trigger text (`--ui-c-text`).
+  Unset is neutral.
+- **Styles:** none. One bordered box is the only look.
+- **Sizes:** `ui-sm`, `ui-lg`; they set trigger and panel padding and the
+  root font size.
+- **State:** the open state is read from the element: `[open]` on a
+  `<details>` root, or `aria-expanded="true"` on a button trigger. The
+  chevron rotates and the panel fades in (off under reduced motion). The
+  panel is hidden with the `hidden` attribute, which Uniskin restates so the
+  panel's `display` never overrides it. There are no `ui-disabled` or
+  `ui-loading` states; disable a button trigger with the `disabled` attribute.
+- **Hooks:** `--ui-collapsible-border`, `--ui-collapsible-hover`,
+  `--ui-collapsible-pad-x`, `--ui-collapsible-pad-y` (sizes set the last two).
+- **Consumer provides:** the button form's `aria-expanded` and `hidden`
+  toggling, and `aria-controls` pointing at the panel's `id`. The
+  `<summary>` or button text is the accessible name, so make it describe the
+  content. Do not put `ui-collapsible` on a `<div>` that is clicked to open
+  it: that is not a control.
 
 ### `ui-progress`
 
@@ -1428,6 +1512,49 @@ for interactive content that a tooltip must not hold.
   (`aria-label` or `aria-labelledby`) when it is more than short text.
   Use `popover="manual"` if it must not light-dismiss.
 
+### `ui-hover-card`, `ui-hover-card-content`
+
+A preview card that opens while its anchor is hovered or holds focus: a
+profile summary, a product preview. Unlike `ui-tooltip` it may hold links and
+buttons, so it is not a tooltip and does not use `role="tooltip"`.
+
+```html
+<span class="ui-hover-card">
+  <a href="/people/ada">Ada Lovelace</a>
+  <span class="ui-hover-card-content" data-placement="bottom">
+    <strong>Ada Lovelace</strong>
+    <span>Analytical engine notes. Mathematician.</span>
+    <a href="/people/ada/projects">View projects</a>
+  </span>
+</span>
+```
+
+- **Parts:** `ui-hover-card` on the wrapper that contains the anchor and the
+  content; it is the positioning context and the hover and focus source.
+  `ui-hover-card-content` on the card panel.
+- **Intents and styles:** none. The card is a neutral surface that takes the
+  page's text and background colours.
+- **Sizes:** `ui-sm`, `ui-lg` on the content; they set the width and padding.
+- **State:** `ui-active` on the content forces it open for script-driven use.
+  Hover opens the card after a short delay and closing lingers briefly so the
+  pointer can cross the gap; focus opens it at once. The fade is off under
+  reduced motion.
+- **Placement:** `data-placement="top | bottom | start | end"` on the content.
+  The default is below the anchor, start-aligned. `start` and `end` follow the
+  writing direction, so they flip in RTL. Positioning is relative to the
+  anchor and has no collision handling; point to a positioning library if the
+  card can leave the viewport.
+- **Hooks:** `--ui-hover-card-w`, `--ui-hover-card-pad` (sizes set both),
+  `--ui-hover-card-gap` (distance from the anchor), `--ui-hover-card-shadow`.
+- **Consumer provides:** a focusable anchor (a link or a button) so keyboard
+  users can reach the card at all. Keep the content inside the wrapper, right
+  after the anchor, so focus stays inside the card while the user moves into
+  its links. Hover does not exist on touch screens, so the anchor must also
+  work as a plain link. Escape to dismiss is not CSS: a hover card that must
+  close on Escape needs a script that removes `ui-active` and blurs the
+  anchor (WCAG 1.4.13). Do not give the card `role="tooltip"`; use
+  `aria-describedby` only when the card is a plain description of the anchor.
+
 ### `ui-kbd`
 
 An inline keyboard-key indicator for the native `<kbd>` element. It uses a
@@ -1546,6 +1673,66 @@ A native `<input type="range">`, so the keyboard, the value, `min`, `max`,
   does not style `<input type="range" orient="vertical">` or a two-thumb
   range.
 
+### `ui-command`, `ui-command-input`, `ui-command-list`, `ui-command-group`, `ui-command-heading`, `ui-command-item`, `ui-command-shortcut`, `ui-command-empty`
+
+A command-palette surface: a search row above a scrolling list of grouped
+commands, with a highlighted item, shortcut hints and an empty state. Uniskin
+styles the surface only. Filtering, moving the highlight, Enter and Escape
+belong to your script or a headless library; without them the palette is a
+static list.
+
+```html
+<div class="ui-command">
+  <div class="ui-command-input">
+    <input type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list"
+           aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command">
+  </div>
+  <div class="ui-command-list" role="listbox" id="cmd-list" aria-label="Commands">
+    <div class="ui-command-group" role="group" aria-labelledby="cmd-suggest">
+      <div class="ui-command-heading" id="cmd-suggest">Suggestions</div>
+      <button type="button" class="ui-command-item" role="option" aria-selected="true">
+        Open project
+        <span class="ui-command-shortcut"><kbd class="ui-kbd ui-sm">Ctrl</kbd> <kbd class="ui-kbd ui-sm">O</kbd></span>
+      </button>
+      <button type="button" class="ui-command-item" role="option" aria-selected="false">Search files</button>
+    </div>
+    <div class="ui-command-group" role="group" aria-labelledby="cmd-manage">
+      <div class="ui-command-heading" id="cmd-manage">Manage</div>
+      <button type="button" class="ui-command-item ui-danger" role="option" aria-selected="false">Delete project</button>
+    </div>
+  </div>
+  <p class="ui-command-empty" hidden>No commands match.</p>
+</div>
+```
+
+- **Parts:** `ui-command-input` on the search row (it wraps the `<input>`);
+  `ui-command-list` on the scrolling region; `ui-command-group` on each
+  section; `ui-command-heading` on its label; `ui-command-item` on each
+  command (a `<button>`, a link, or a `<div>`); `ui-command-shortcut` on a
+  key hint inside an item; `ui-command-empty` on the empty-state message.
+- **Intents:** on `ui-command-item` only, all five. They tint the item label
+  (`--ui-c-text`), for example `ui-danger` on a destructive command.
+- **Styles:** none.
+- **Sizes:** `ui-sm`, `ui-lg` on `ui-command`; they set the width and the type
+  size.
+- **States:** on `ui-command-item`, `ui-disabled` (or the `disabled` attribute
+  on a button) dims it and blocks pointer input. The highlighted item is
+  `aria-selected="true"`, `data-highlighted` or `ui-active`; any of them draws
+  the fill and the inline-start bar. The bar keeps the highlight visible
+  without colour.
+- **Empty state:** `ui-command-empty` is hidden with the `hidden` attribute.
+  Show it from script when a filter leaves no items.
+- **Hooks:** `--ui-command-w` and `--ui-command-max-h` (the list's maximum
+  height, default `20rem`), `--ui-command-border`, `--ui-command-shadow`,
+  `--ui-command-hover` (the highlight fill).
+- **Consumer provides:** the ARIA wiring shown above (`role="combobox"` on the
+  input, `aria-controls` to the listbox, `aria-selected` on the highlighted
+  option, and `aria-activedescendant` if focus stays in the input), the
+  filtering, the arrow, Enter and Escape handling, and the `hidden` toggle for
+  the empty state (announce its appearance with a live region). For a modal
+  palette, put `ui-command` inside a `<dialog class="ui-modal">`, so focus
+  containment and Escape come from the dialog.
+
 ## Coverage matrix
 
 Supported modifiers in the built-in default skin (adapters may cover
@@ -1555,6 +1742,8 @@ fewer — anything omitted falls back to the default):
 |------------------|:-------:|:------:|:-----:|:------:|
 | `ui-button`      | ✓ | outline ghost soft | ✓ | disabled loading active |
 | `ui-button-group` | — | — | — | — |
+| `ui-toggle`      | ✓ | — | ✓ | disabled active |
+| `ui-toggle-group` | — | — | — | — |
 | `ui-link`        | ✓ | — | ✓ | disabled active |
 | `ui-file`        | ✓ | outline ghost soft | ✓ | disabled loading active |
 | `ui-input`       | ✓ | outline ghost soft | ✓ | disabled loading active |
@@ -1636,6 +1825,19 @@ fewer — anything omitted falls back to the default):
 | `ui-pagination`  | ✓ | — | ✓ | — |
 | `ui-pagination-item` | — | — | — | disabled active |
 | `ui-slider`      | ✓ | — | ✓ | disabled |
+| `ui-command`     | — | — | ✓ | — |
+| `ui-command-input` | — | — | — | — |
+| `ui-command-list` | — | — | — | — |
+| `ui-command-group` | — | — | — | — |
+| `ui-command-heading` | — | — | — | — |
+| `ui-command-item` | ✓ | — | — | disabled active |
+| `ui-command-shortcut` | — | — | — | — |
+| `ui-command-empty` | — | — | — | — |
+| `ui-collapsible` | ✓ | — | ✓ | — |
+| `ui-collapsible-trigger` | — | — | — | — |
+| `ui-collapsible-panel` | — | — | — | — |
+| `ui-hover-card` | — | — | — | — |
+| `ui-hover-card-content` | — | — | ✓ | active |
 
 ## Accessibility
 

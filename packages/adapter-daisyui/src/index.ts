@@ -477,6 +477,72 @@ export default defineAdapter({
       },
     },
     /* daisyUI kbd: base-200 fill, rounded-field */
+    /* daisy card: base-100 surface, base-300 border, rounded-box */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "18rem",
+        "--ui-hover-card-pad": "1rem",
+        "--ui-hover-card-shadow": "0 8px 20px -8px rgb(0 0 0 / 0.3)",
+        "border-radius": "var(--radius-box, 1rem)",
+        "border-color": "var(--color-base-300, oklch(90% 0 0))",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "14rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "26rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
+    /* daisy btn toggles: base-300 border, rounded-field; a pressed toggle reads as an active btn */
+    toggle: {
+      base: {
+        "--ui-toggle-border": "var(--color-base-300, oklch(90% 0 0))",
+        "--ui-toggle-hover": "var(--color-base-200, oklch(98% 0 0))",
+        "border-radius": "var(--radius-field, 0.5rem)",
+      },
+      sizes: {
+        sm: { padding: "0.375rem 0.75rem" },
+        lg: { padding: "0.75rem 1.25rem" },
+      },
+      states: {
+        disabled: { opacity: "0.4", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "font-weight": "600",
+          "background-color": "var(--color-base-300, oklch(90% 0 0))",
+          color: "var(--color-base-content, oklch(20% 0 0))",
+          "border-color": "var(--color-base-300, oklch(90% 0 0))",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "var(--radius-field, 0.5rem)" } },
+    /* daisy menu inside a card: base-100 surface, base-300 border, rounded-box */
+    command: {
+      base: {
+        "--ui-command-border": "var(--color-base-300, oklch(90% 0 0))",
+        "--ui-command-hover": "var(--color-base-200, oklch(98% 0 0))",
+        "--ui-command-shadow": "0 8px 20px -8px rgb(0 0 0 / 0.3)",
+        "border-radius": "var(--radius-box, 1rem)",
+        "background-color": "var(--color-base-100, oklch(100% 0 0))",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { "min-height": "3rem" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-weight": "600" } },
+    "command-item": {
+      base: { "border-radius": "var(--radius-field, 0.5rem)" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--color-base-200, oklch(98% 0 0))" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "0.75rem", color: "var(--color-base-content, oklch(20% 0 0))" } },
+    "command-empty": { base: { "font-size": "0.875rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--color-base-200, oklch(98% 0 0))",
@@ -551,6 +617,21 @@ export default defineAdapter({
       },
     },
     "accordion-trigger": { base: { "font-weight": "600" } },
+    /* daisy collapse: base-300 border, rounded-box, semibold title, arrow */
+    collapsible: {
+      base: {
+        "--ui-collapsible-border": "var(--color-base-300, oklch(90% 0 0))",
+        "--ui-collapsible-hover": "var(--color-base-200, oklch(98% 0 0))",
+        "--ui-collapsible-pad-x": "1.25rem",
+        "--ui-collapsible-pad-y": "1rem",
+        "border-radius": "var(--radius-box, 1rem)",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "1rem", "--ui-collapsible-pad-y": "0.625rem" },
+        lg: { "--ui-collapsible-pad-x": "1.5rem", "--ui-collapsible-pad-y": "1.25rem" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-weight": "600" } },
     alert: {
       base: {
         "border-radius": "var(--radius-box, 1rem)",

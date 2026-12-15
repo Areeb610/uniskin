@@ -544,6 +544,68 @@ export default defineAdapter({
       },
     },
     /* shadcn Kbd: muted fill, small radius, foreground text kept at AA */
+    /* shadcn HoverCardContent: w-64 p-4, rounded-md border bg-popover shadow-md */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "16rem",
+        "--ui-hover-card-pad": "1rem",
+        "--ui-hover-card-shadow": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "border-radius": "var(--ui-radius)",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "12rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "24rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
+    /* shadcn Toggle: transparent, muted hover, accent fill when on */
+    toggle: {
+      base: { "--ui-toggle-border": "transparent", "--ui-toggle-hover": "hsl(var(--muted))", height: "2.25rem", "font-size": "0.875rem" },
+      sizes: {
+        sm: { height: "2rem", padding: "0 0.625rem", "font-size": "0.8125rem" },
+        lg: { height: "2.5rem", padding: "0 1.25rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "font-weight": "600",
+          "background-color": "hsl(var(--accent))",
+          color: "hsl(var(--accent-foreground))",
+          "border-color": "transparent",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "var(--ui-radius)" } },
+    /* shadcn Command: popover surface, rounded-lg, bordered search row, accent highlight */
+    command: {
+      base: {
+        "--ui-command-border": "hsl(var(--border))",
+        "--ui-command-hover": "hsl(var(--accent))",
+        "--ui-command-shadow": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "border-radius": "var(--ui-radius)",
+        "background-color": "hsl(var(--popover))",
+        color: "hsl(var(--popover-foreground))",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { height: "2.75rem" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-size": "0.75rem", "font-weight": "500", color: "hsl(var(--foreground) / 0.8)" } },
+    "command-item": {
+      base: { "font-size": "0.875rem" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "hsl(var(--accent))" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "0.75rem", "letter-spacing": "0.1em", color: "hsl(var(--foreground) / 0.8)" } },
+    "command-empty": { base: { "font-size": "0.875rem", color: "hsl(var(--foreground) / 0.8)" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "hsl(var(--muted))",
@@ -623,6 +685,23 @@ export default defineAdapter({
       },
     },
     "accordion-panel": { base: { "font-size": "0.875rem" } },
+    /* shadcn Collapsible: bordered radius box, accent hover, the trigger
+       keeps the body text size and the panel reads as muted text */
+    collapsible: {
+      base: {
+        "--ui-collapsible-border": "hsl(var(--border))",
+        "--ui-collapsible-hover": "hsl(var(--accent))",
+        "--ui-collapsible-pad-x": "1rem",
+        "--ui-collapsible-pad-y": "0.75rem",
+        "border-radius": "var(--ui-radius)",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "0.75rem", "--ui-collapsible-pad-y": "0.5rem" },
+        lg: { "--ui-collapsible-pad-x": "1.25rem", "--ui-collapsible-pad-y": "1rem" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-size": "0.875rem" } },
+    "collapsible-panel": { base: { "font-size": "0.875rem", color: "hsl(var(--muted-foreground))" } },
     alert: {
       base: {
         "--ui-c": "hsl(var(--card))",

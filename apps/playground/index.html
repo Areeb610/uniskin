@@ -223,6 +223,66 @@
       </div>
     </section>
 
+    <h2 class="group">Toggle</h2>
+    <section id="toggle-demo" aria-label="Toggle examples" style="display:grid;gap:1rem;max-width:46rem">
+      <div>
+        <h3 style="margin:0 0 .5rem">Toggle group (text style)</h3>
+        <div class="ui-toggle-group" role="group" aria-label="Text style" id="toggle-group-main">
+          <button type="button" class="ui-toggle" id="toggle-bold" aria-pressed="true">Bold</button>
+          <button type="button" class="ui-toggle" id="toggle-italic" aria-pressed="false">Italic</button>
+          <button type="button" class="ui-toggle" id="toggle-underline" aria-pressed="false">Underline</button>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem">Intents, pressed and not pressed</h3>
+        <div class="row">
+          <button type="button" class="ui-toggle ui-primary" aria-pressed="true">Primary on</button>
+          <button type="button" class="ui-toggle ui-primary" aria-pressed="false">Primary off</button>
+          <button type="button" class="ui-toggle ui-secondary" aria-pressed="true">Secondary on</button>
+          <button type="button" class="ui-toggle ui-success" aria-pressed="true">Success on</button>
+          <button type="button" class="ui-toggle ui-warning" aria-pressed="true">Warning on</button>
+          <button type="button" class="ui-toggle ui-danger" aria-pressed="true">Danger on</button>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem">Sizes and states</h3>
+        <div class="row">
+          <button type="button" class="ui-toggle ui-sm" aria-pressed="true">Small on</button>
+          <button type="button" class="ui-toggle ui-lg" aria-pressed="false">Large off</button>
+          <button type="button" class="ui-toggle ui-active" id="toggle-forced">Forced active class</button>
+          <button type="button" class="ui-toggle" disabled aria-pressed="true">Disabled on</button>
+          <button type="button" class="ui-toggle" disabled aria-pressed="false">Disabled off</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0 0 .5rem">Vertical</h3>
+          <div class="ui-toggle-group" role="group" aria-label="Alignment" data-orientation="vertical">
+            <button type="button" class="ui-toggle ui-sm" aria-pressed="false">Top</button>
+            <button type="button" class="ui-toggle ui-sm" aria-pressed="true">Middle</button>
+            <button type="button" class="ui-toggle ui-sm" aria-pressed="false">Bottom</button>
+          </div>
+        </div>
+        <div dir="rtl" lang="ar">
+          <h3 style="margin:0 0 .5rem">RTL</h3>
+          <div class="ui-toggle-group" role="group" aria-label="المحاذاة">
+            <button type="button" class="ui-toggle" aria-pressed="true">يمين</button>
+            <button type="button" class="ui-toggle" aria-pressed="false">وسط</button>
+            <button type="button" class="ui-toggle" aria-pressed="false">يسار</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      (() => {
+        document.querySelectorAll("#toggle-group-main .ui-toggle").forEach((button) => {
+          button.addEventListener("click", () => {
+            button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+          });
+        });
+      })();
+    </script>
+
     <h2 class="group">Links</h2>
     <section id="link-demo" aria-label="Link examples" style="display:grid;gap:.65rem;max-width:42rem">
       <p id="link-prose" style="margin:0;font-size:1.05rem;line-height:1.6">
@@ -903,6 +963,69 @@
     </div>
     </div>
 
+    <h2 class="group">Collapsible</h2>
+    <section id="collapsible-demo" aria-label="Collapsible examples" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;align-items:start">
+      <div>
+        <h3>Native details (open)</h3>
+        <details class="ui-collapsible" id="collapsible-native" open style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">Shipping details</summary>
+          <div class="ui-collapsible-panel">Ships in 2 to 3 working days.</div>
+        </details>
+      </div>
+      <div>
+        <h3>Native details (closed)</h3>
+        <details class="ui-collapsible ui-sm" id="collapsible-native-closed" style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">Returns policy</summary>
+          <div class="ui-collapsible-panel">Thirty days, unused items only.</div>
+        </details>
+      </div>
+      <div>
+        <h3>Button with aria-expanded</h3>
+        <div class="ui-collapsible ui-sm" id="collapsible-button" style="max-width:26rem">
+          <button class="ui-collapsible-trigger" id="collapsible-button-trigger" type="button" aria-expanded="false" aria-controls="collapsible-button-panel">Filters</button>
+          <div class="ui-collapsible-panel" id="collapsible-button-panel" hidden>Region, price and stock.</div>
+        </div>
+      </div>
+      <div>
+        <h3>Primary large, open</h3>
+        <details class="ui-collapsible ui-primary ui-lg" id="collapsible-primary" open style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">Delivery window</summary>
+          <div class="ui-collapsible-panel">Morning or evening slots.</div>
+        </details>
+      </div>
+      <div>
+        <h3>Success and danger</h3>
+        <div style="display:grid;gap:.75rem;max-width:26rem">
+          <details class="ui-collapsible ui-success" id="collapsible-success" open>
+            <summary class="ui-collapsible-trigger">Payment received</summary>
+            <div class="ui-collapsible-panel">Receipt sent by email.</div>
+          </details>
+          <details class="ui-collapsible ui-danger ui-sm" id="collapsible-danger">
+            <summary class="ui-collapsible-trigger">Cancel subscription</summary>
+            <div class="ui-collapsible-panel">Access ends at the end of the period.</div>
+          </details>
+        </div>
+      </div>
+      <div dir="rtl" lang="ar">
+        <h3>RTL</h3>
+        <details class="ui-collapsible" id="collapsible-rtl" open style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">تفاصيل الشحن</summary>
+          <div class="ui-collapsible-panel">التوصيل خلال يومين إلى ثلاثة أيام عمل.</div>
+        </details>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const trigger = document.getElementById("collapsible-button-trigger");
+        const panel = document.getElementById("collapsible-button-panel");
+        trigger.addEventListener("click", () => {
+          const open = trigger.getAttribute("aria-expanded") !== "true";
+          trigger.setAttribute("aria-expanded", String(open));
+          panel.hidden = !open;
+        });
+      })();
+    </script>
+
     <h2 class="group">Progress</h2>
     <div style="display:grid;gap:.75rem;max-width:26rem">
       <progress class="ui-progress" id="prog-main" value="60" max="100" aria-label="Upload progress"></progress>
@@ -944,6 +1067,47 @@
       <span class="ui-tooltip-anchor"><button class="ui-button ui-sm" aria-describedby="tip-15">sm</button><span class="ui-tooltip ui-sm ui-active" id="tip-15" role="tooltip">Ctrl+S</span></span>
       <span class="ui-tooltip-anchor"><button class="ui-button ui-sm" aria-describedby="tip-16">lg</button><span class="ui-tooltip ui-lg ui-active" id="tip-16" role="tooltip">Ctrl+S</span></span>
     </div>
+
+    <h2 class="group">Hover card</h2>
+    <section id="hover-card-demo" aria-label="Hover card examples" style="display:grid;gap:1.5rem">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;align-items:center">
+        <div style="min-height:9rem;display:flex;align-items:center;justify-content:center">
+          <span class="ui-hover-card" id="hc-basic">
+            <a class="ui-link" href="#hover-card-demo" id="hc-basic-anchor">Ada Lovelace</a>
+            <span class="ui-hover-card-content" id="hc-basic-content">
+              <strong>Ada Lovelace</strong>
+              <span>Analytical engine notes and mathematics.</span>
+              <a class="ui-link" href="#hover-card-demo">View projects</a>
+            </span>
+          </span>
+        </div>
+        <div style="min-height:9rem;display:flex;align-items:center;justify-content:center;gap:1.5rem">
+          <span class="ui-hover-card">
+            <a class="ui-link" href="#hover-card-demo">Small card</a>
+            <span class="ui-hover-card-content ui-sm ui-active" data-placement="bottom">Compact preview with a short summary.</span>
+          </span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem">
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:center">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-top-anchor">top</a><span class="ui-hover-card-content ui-active" data-placement="top" id="hc-top">Placed above the anchor.</span></span>
+        </div>
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:center">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-bottom-anchor">bottom</a><span class="ui-hover-card-content ui-active" data-placement="bottom" id="hc-bottom">Placed below the anchor.</span></span>
+        </div>
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:flex-end;padding-inline:1rem">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-start-anchor">start</a><span class="ui-hover-card-content ui-active" data-placement="start" id="hc-start">Placed at the start side.</span></span>
+        </div>
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:flex-start;padding-inline:1rem">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-end-anchor">end</a><span class="ui-hover-card-content ui-active" data-placement="end" id="hc-end">Placed at the end side.</span></span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem">
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:flex-start;padding-inline:1rem" dir="rtl" lang="ar">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-rtl-anchor">بطاقة</a><span class="ui-hover-card-content ui-active" data-placement="start" id="hc-rtl-start">معاينة على جانب البداية.</span></span>
+        </div>
+      </div>
+    </section>
 
     <h2 class="group">Toast</h2>
     <p style="margin:0 0 .5rem">Live: inserts into a persistent live region (bottom-end).</p>
@@ -1663,6 +1827,89 @@
       <nav aria-label="Pagination primary"><ul class="ui-pagination ui-primary ui-sm"><li><a class="ui-pagination-item" href="#nav-demo">1</a></li><li><a class="ui-pagination-item" href="#nav-demo" aria-current="page">2</a></li><li><a class="ui-pagination-item ui-active" href="#nav-demo">3</a></li></ul></nav>
       <nav aria-label="Pagination danger"><ul class="ui-pagination ui-danger ui-lg"><li><a class="ui-pagination-item" href="#nav-demo" aria-current="page">1</a></li><li><a class="ui-pagination-item" href="#nav-demo">2</a></li></ul></nav>
     </div>
+
+    <h2 class="group">Command palette</h2>
+    <section id="command-demo" aria-label="Command palette examples" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.5rem;align-items:start">
+      <div>
+        <h3 style="margin:0 0 .5rem">Filter with the arrow keys</h3>
+        <div class="ui-command" id="cmd-main">
+          <div class="ui-command-input">
+            <input type="text" id="cmd-input" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command" autocomplete="off">
+          </div>
+          <div class="ui-command-list" role="listbox" id="cmd-list" aria-label="Commands">
+            <div class="ui-command-group" role="group" aria-labelledby="cmd-suggest">
+              <div class="ui-command-heading" id="cmd-suggest">Suggestions</div>
+              <button type="button" class="ui-command-item" role="option" id="cmd-item-1" aria-selected="false">Open project<span class="ui-command-shortcut"><kbd class="ui-kbd ui-sm">Ctrl</kbd> <kbd class="ui-kbd ui-sm">O</kbd></span></button>
+              <button type="button" class="ui-command-item" role="option" id="cmd-item-2" aria-selected="false">Search files<span class="ui-command-shortcut"><kbd class="ui-kbd ui-sm">Ctrl</kbd> <kbd class="ui-kbd ui-sm">P</kbd></span></button>
+              <button type="button" class="ui-command-item" role="option" id="cmd-item-3" aria-selected="false">Toggle theme</button>
+            </div>
+            <div class="ui-command-group" role="group" aria-labelledby="cmd-manage">
+              <div class="ui-command-heading" id="cmd-manage">Manage</div>
+              <button type="button" class="ui-command-item" role="option" id="cmd-item-4" aria-selected="false">Invite members</button>
+              <button type="button" class="ui-command-item ui-danger" role="option" id="cmd-item-5" aria-selected="false">Delete project</button>
+              <button type="button" class="ui-command-item" role="option" id="cmd-item-6" aria-selected="false" aria-disabled="true" disabled>Transfer ownership</button>
+            </div>
+          </div>
+          <p class="ui-command-empty" id="cmd-empty" hidden>No commands match.</p>
+        </div>
+      </div>
+      <div style="display:grid;gap:1rem">
+        <div>
+          <h3 style="margin:0 0 .5rem">Small, highlighted row</h3>
+          <div class="ui-command ui-sm" aria-label="Small palette">
+            <div class="ui-command-input"><input type="text" aria-label="Small search" placeholder="Search" value="pro"></div>
+            <div class="ui-command-list" role="listbox" aria-label="Small results">
+              <div class="ui-command-group" role="group" aria-labelledby="cmd-small-h">
+                <div class="ui-command-heading" id="cmd-small-h">Projects</div>
+                <div class="ui-command-item" role="option" aria-selected="true" data-highlighted>Project Atlas<span class="ui-command-shortcut"><kbd class="ui-kbd ui-sm">Enter</kbd></span></div>
+                <div class="ui-command-item" role="option" aria-selected="false">Project Beacon</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 .5rem">Large and RTL</h3>
+          <div class="ui-command ui-lg" dir="rtl" lang="ar" aria-label="RTL palette">
+            <div class="ui-command-input"><input type="text" aria-label="بحث" placeholder="ابحث"></div>
+            <div class="ui-command-list" role="listbox" aria-label="النتائج">
+              <div class="ui-command-item" role="option" aria-selected="true">فتح المشروع</div>
+              <div class="ui-command-item" role="option" aria-selected="false">البحث في الملفات</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const input = document.getElementById("cmd-input");
+        const list = document.getElementById("cmd-list");
+        const empty = document.getElementById("cmd-empty");
+        const options = () => [...list.querySelectorAll(".ui-command-item")];
+        const visibleOptions = () => options().filter((item) => !item.hidden && !item.disabled);
+        const highlight = (item) => {
+          options().forEach((el) => el.setAttribute("aria-selected", String(el === item)));
+          if (item) input.setAttribute("aria-activedescendant", item.id);
+          else input.removeAttribute("aria-activedescendant");
+        };
+        input.addEventListener("input", () => {
+          const query = input.value.trim().toLowerCase();
+          options().forEach((item) => { item.hidden = !item.textContent.toLowerCase().includes(query); });
+          list.querySelectorAll(".ui-command-group").forEach((group) => {
+            group.hidden = ![...group.querySelectorAll(".ui-command-item")].some((item) => !item.hidden);
+          });
+          empty.hidden = visibleOptions().length > 0;
+          highlight(visibleOptions()[0]);
+        });
+        input.addEventListener("keydown", (event) => {
+          const shown = visibleOptions();
+          if (!shown.length) return;
+          const at = shown.findIndex((el) => el.getAttribute("aria-selected") === "true");
+          if (event.key === "ArrowDown") { event.preventDefault(); highlight(shown[(at + 1) % shown.length]); }
+          if (event.key === "ArrowUp") { event.preventDefault(); highlight(shown[(at - 1 + shown.length) % shown.length]); }
+        });
+        highlight(visibleOptions()[0]);
+      })();
+    </script>
 
     <h2 class="group">Slider</h2>
     <div id="slider-demo" style="display:grid;gap:1.25rem;max-width:24rem">
