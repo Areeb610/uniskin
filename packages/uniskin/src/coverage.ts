@@ -158,6 +158,14 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "dropzone-hint": NONE,
   "dropzone-input": NONE,
   "dropzone-file": NONE,
+  /* the frame takes an intent for its focus ring; invalid and read-only follow aria */
+  editor: { ...NONE, intents: INTENTS, states: ["disabled"] },
+  "editor-toolbar": NONE,
+  /* aria-pressed is the active state; icon-only, so the consumer names each button */
+  "editor-button": { ...NONE, intents: INTENTS, sizes: SIZES, states: ["disabled", "active"] },
+  "editor-separator": NONE,
+  "editor-content": NONE,
+  prose: { ...NONE, intents: INTENTS, sizes: SIZES },
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

@@ -4320,6 +4320,237 @@ export const defaultAdapter = defineAdapter({
         "&[hidden]": { display: "none" },
       },
     },
+    /* ui-editor: the frame of a rich-text editor. Focus within lights the frame
+       (the intent sets --ui-c); an invalid or read-only editor reads like a field.
+       The consumer supplies the editable region, the commands and the state. */
+    editor: {
+      base: {
+        "--ui-c": "var(--ui-ring)",
+        display: "flex",
+        "flex-direction": "column",
+        "box-sizing": "border-box",
+        "min-inline-size": "0",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "var(--ui-radius)",
+        transition: transition(["border-color", "box-shadow"]),
+        "&:focus-within": {
+          "border-color": "var(--ui-c)",
+          "box-shadow": "0 0 0 3px color-mix(in oklab, var(--ui-c) 25%, transparent)",
+        },
+        /* the markers sit on the editable region (role="textbox"), so the frame reads them with :has */
+        '&:has(> .ui-editor-content[aria-readonly="true"])': { "background-color": "var(--ui-surface-muted)" },
+        /* the extra :not() lifts specificity over intent and focus rules, as in ui-field */
+        '&:has(> .ui-editor-content[aria-invalid="true"]:not([aria-invalid="false"]))': {
+          "--ui-c": "var(--ui-danger-text, var(--ui-danger))",
+          "border-color": "var(--ui-danger-text, var(--ui-danger))",
+        },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+      },
+    },
+    /* the toolbar is a wrapping row of buttons and separators along the top edge */
+    "editor-toolbar": {
+      base: {
+        display: "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        gap: "0.25rem",
+        padding: "0.375rem 0.5rem",
+        "background-color": "var(--ui-editor-toolbar-bg, var(--ui-surface-muted))",
+        "border-block-end": "1px solid var(--ui-editor-toolbar-border, var(--ui-border))",
+        "border-start-start-radius": "calc(var(--ui-radius) - 1px)",
+        "border-start-end-radius": "calc(var(--ui-radius) - 1px)",
+      },
+    },
+    /* a toggle-like command: aria-pressed takes the soft intent tint plus an inset
+       bottom edge, so the pressed state is not colour alone. Icon-only, so the
+       consumer supplies an accessible name (aria-label) on every button. */
+    "editor-button": {
+      base: {
+        ...neutralVars,
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "inline-size": "2rem",
+        "block-size": "2rem",
+        margin: "0",
+        padding: "0",
+        "font-family": "inherit",
+        "border-radius": "calc(var(--ui-radius) - 2px)",
+        border: "1px solid transparent",
+        "background-color": "transparent",
+        color: "var(--ui-surface-fg)",
+        cursor: "pointer",
+        "user-select": "none",
+        transition: transition(["background-color", "color", "border-color", "box-shadow"]),
+        "& svg": { "inline-size": "1.125rem", "block-size": "1.125rem", "flex-shrink": "0" },
+        "&:hover:not(.ui-active):not([aria-pressed=\"true\"])": {
+          "background-color": "var(--ui-surface-muted)",
+        },
+        "&:focus-visible": focusRing,
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      sizes: {
+        sm: { "inline-size": "1.75rem", "block-size": "1.75rem" },
+        lg: { "inline-size": "2.5rem", "block-size": "2.5rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "background-color": "var(--ui-c-soft)",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "box-shadow": "inset 0 -2px 0 var(--ui-c-text)",
+        },
+      },
+    },
+    /* a vertical rule between groups of commands; a row of toolbar buttons is horizontal */
+    "editor-separator": {
+      base: {
+        "flex-shrink": "0",
+        "align-self": "stretch",
+        "inline-size": "1px",
+        "min-block-size": "1.25rem",
+        "margin-inline": "0.25rem",
+        "background-color": "var(--ui-border)",
+      },
+    },
+    /* the editable region. Its min-height, padding and caret are hooks; the
+       placeholder shows on an empty region (`data-placeholder` with :empty, or
+       the `is-empty` class for editors that keep a line break inside). */
+    "editor-content": {
+      base: {
+        position: "relative",
+        display: "block",
+        "box-sizing": "border-box",
+        "min-block-size": "var(--ui-editor-min-h, 8rem)",
+        "max-block-size": "var(--ui-editor-max-h, none)",
+        "overflow-y": "auto",
+        padding: "var(--ui-editor-pad-y, 0.75rem) var(--ui-editor-pad-x, 1rem)",
+        "line-height": "1.6",
+        "overflow-wrap": "anywhere",
+        outline: "none",
+        /* the region takes focus, so it carries a ring in the skin's ring colour (not the intent, which can fall below 3:1) */
+        "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "-2px" },
+        "caret-color": "var(--ui-editor-caret, var(--ui-surface-fg))",
+        "&::selection": {
+          "background-color": "var(--ui-editor-selection, color-mix(in oklab, var(--ui-ring) 28%, transparent))",
+        },
+        "&[data-placeholder]:empty::before, &.is-empty::before": {
+          content: "attr(data-placeholder)",
+          position: "absolute",
+          "inset-block-start": "var(--ui-editor-pad-y, 0.75rem)",
+          "inset-inline-start": "var(--ui-editor-pad-x, 1rem)",
+          color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+          "pointer-events": "none",
+          "user-select": "none",
+        },
+      },
+    },
+    /* typography for rich content: an editor's output or an article body. Every
+       colour is a token, so dark mode follows the skin without a variant. */
+    prose: {
+      base: {
+        ...neutralVars,
+        display: "block",
+        "box-sizing": "border-box",
+        "max-inline-size": "var(--ui-prose-w, 75ch)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.7",
+        color: "var(--ui-surface-fg)",
+        "overflow-wrap": "break-word",
+        "& > :first-child": { "margin-block-start": "0" },
+        "& > :last-child": { "margin-block-end": "0" },
+        "& :is(h1, h2, h3, h4, h5, h6)": {
+          margin: "1.5em 0 0.5em",
+          color: "var(--ui-surface-fg)",
+          "font-weight": "700",
+          "line-height": "1.25",
+          "letter-spacing": "-0.01em",
+        },
+        "& h1": { "font-size": "2.25em" },
+        "& h2": { "font-size": "1.75em" },
+        "& h3": { "font-size": "1.375em" },
+        "& h4": { "font-size": "1.125em" },
+        "& h5": { "font-size": "1em" },
+        "& h6": { "font-size": "0.875em", color: "color-mix(in oklab, var(--ui-surface-fg) 75%, var(--ui-surface))" },
+        "& p": { margin: "0 0 1em" },
+        "& :is(ul, ol)": { margin: "0 0 1em", "padding-inline-start": "1.5em" },
+        "& ul": { "list-style-type": "disc" },
+        "& ol": { "list-style-type": "decimal" },
+        "& ul ul": { "list-style-type": "circle", margin: "0.25em 0 0" },
+        "& ul ul ul": { "list-style-type": "square" },
+        "& li": { "margin-block": "0.25em" },
+        "& li > :is(ul, ol)": { margin: "0.25em 0 0" },
+        "& ul:has(> li > input[type=\"checkbox\"])": { "list-style": "none", "padding-inline-start": "0" },
+        "& li:has(> input[type=\"checkbox\"])": { display: "flex", gap: "0.5em", "align-items": "flex-start" },
+        "& input[type=\"checkbox\"]": { margin: "0.4em 0 0", "accent-color": "var(--ui-c-text)" },
+        "& blockquote": {
+          margin: "0 0 1em",
+          "padding-inline-start": "1rem",
+          "border-inline-start": "3px solid var(--ui-prose-quote-border, var(--ui-border))",
+          color: "color-mix(in oklab, var(--ui-surface-fg) 80%, var(--ui-surface))",
+        },
+        "& :not(pre) > code": {
+          "font-family": "var(--ui-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)",
+          "font-size": "0.9em",
+          padding: "0.1em 0.35em",
+          "border-radius": "calc(var(--ui-radius) * 0.5)",
+          "background-color": "var(--ui-surface-muted)",
+        },
+        "& pre": {
+          margin: "0 0 1em",
+          padding: "0.75rem 1rem",
+          "overflow-x": "auto",
+          border: "1px solid var(--ui-border)",
+          "border-radius": "var(--ui-radius)",
+          "background-color": "var(--ui-surface-muted)",
+          "font-size": "0.875em",
+          "line-height": "1.5",
+        },
+        "& pre code": { "font-family": "inherit", "font-size": "inherit", padding: "0", background: "none" },
+        "& hr": { border: "0", "border-block-start": "1px solid var(--ui-border)", margin: "2em 0" },
+        "& a": {
+          color: "var(--ui-prose-link, var(--ui-primary-text, color-mix(in oklab, var(--ui-primary) 80%, var(--ui-surface-fg))))",
+          "text-decoration": "underline",
+          "text-underline-offset": "0.2em",
+          "text-decoration-thickness": "1px",
+        },
+        "& a:hover": { "text-decoration-thickness": "2px" },
+        "& a:focus-visible": focusRing,
+        "& :is(img, video)": { "max-inline-size": "100%", "block-size": "auto", "border-radius": "var(--ui-radius)" },
+        "& figure": { margin: "0 0 1em" },
+        "& figcaption": {
+          "margin-block-start": "0.5em",
+          "font-size": "var(--ui-text-sm)",
+          "text-align": "center",
+          color: "color-mix(in oklab, var(--ui-surface-fg) 70%, var(--ui-surface))",
+        },
+        "& table": { "border-collapse": "collapse", "inline-size": "100%", margin: "0 0 1em", "font-size": "0.95em" },
+        "& :is(th, td)": {
+          padding: "0.5rem 0.75rem",
+          "border-block-end": "1px solid var(--ui-border)",
+          "text-align": "start",
+          "vertical-align": "top",
+        },
+        "& th": { "font-weight": "600", "background-color": "var(--ui-surface-muted)" },
+      },
+      intents: intentMap(() => ({ "--ui-prose-link": "var(--ui-c-text)" })),
+      sizes: {
+        sm: { "font-size": "var(--ui-text-sm)" },
+        lg: { "font-size": "var(--ui-text-lg)" },
+      },
+    },
   },
 });
 

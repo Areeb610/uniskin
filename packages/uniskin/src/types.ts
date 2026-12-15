@@ -195,6 +195,12 @@ export const VOCABULARY = [
   "dropzone-hint",
   "dropzone-input",
   "dropzone-file",
+  "editor",
+  "editor-toolbar",
+  "editor-button",
+  "editor-separator",
+  "editor-content",
+  "prose",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 
