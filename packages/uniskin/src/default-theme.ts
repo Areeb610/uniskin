@@ -4385,7 +4385,8 @@ export const defaultAdapter = defineAdapter({
         cursor: "pointer",
         transition: transition(["background-color"]),
         "&:hover": { "background-color": "color-mix(in oklab, currentColor 18%, transparent)" },
-        "&:focus-visible": { ...focusRing, "outline-offset": "1px" },
+        /* the ring is the chip's own text colour, so it holds 3:1 on every fill */
+        "&:focus-visible": { outline: "2px solid currentColor", "outline-offset": "1px" },
         "&:disabled": { cursor: "not-allowed" },
         "& svg": {
           width: "0.75em",
@@ -4414,12 +4415,7 @@ export const defaultAdapter = defineAdapter({
         "min-height": "2.625rem",
         padding: "0.25rem 0.375rem 0.25rem 0.5rem",
         cursor: "text",
-        "&:focus-within": {
-          outline: "2px solid var(--ui-ring)",
-          "outline-offset": "1px",
-          "border-color": "var(--ui-c)",
-          "box-shadow": "none",
-        },
+        "&:focus-within": { "border-color": "var(--ui-c)", "box-shadow": "none" },
         '&:has(> .ui-combobox-input[aria-invalid="true"])': {
           "--ui-field-c": "var(--ui-danger-text, var(--ui-danger))",
           "border-color": "var(--ui-danger-text, var(--ui-danger))",
@@ -4469,8 +4465,8 @@ export const defaultAdapter = defineAdapter({
             "margin-block-start": "-0.4375rem",
             "box-sizing": "border-box",
             "border-radius": "9999px",
-            border: "2px solid color-mix(in oklab, var(--ui-c-text) 25%, transparent)",
-            "border-block-start-color": "var(--ui-c-text)",
+            border: "2px solid color-mix(in oklab, var(--ui-surface-fg) 22%, transparent)",
+            "border-block-start-color": "var(--ui-surface-fg)",
             animation: "ui-spin 0.8s linear infinite",
             "pointer-events": "none",
           },
@@ -4488,7 +4484,8 @@ export const defaultAdapter = defineAdapter({
         "background-color": "transparent",
         color: "inherit",
         font: "inherit",
-        outline: "none",
+        /* the input carries its own ring, so the focus stays visible per control */
+        "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
         "&::placeholder": { color: comboMuted },
         "&:disabled": { cursor: "not-allowed" },
       },
@@ -4596,8 +4593,8 @@ export const defaultAdapter = defineAdapter({
       },
     },
     /* an option is a native button or a div with role="option". The
-       highlighted option (data-highlighted or ui-active, moved by the script
-       and named by aria-activedescendant) gets a fill and an inline-start bar.
+       highlighted option (data-highlighted, moved by the script and named by
+       aria-activedescendant) gets a fill and an inline-start bar.
        A selected option (aria-selected="true") gets a check mark and a heavier
        label, so selection is never colour alone. Intents set the label colour. */
     "combobox-option": {
@@ -4621,7 +4618,7 @@ export const defaultAdapter = defineAdapter({
         cursor: "pointer",
         "user-select": "none",
         transition: transition(["background-color", "border-color"]),
-        "&[data-highlighted], &.ui-active": {
+        "&[data-highlighted]": {
           "background-color": "var(--ui-combobox-hover, var(--ui-surface-muted))",
           "border-inline-start-color": "var(--ui-c-text)",
         },
