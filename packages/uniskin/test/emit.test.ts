@@ -965,3 +965,35 @@ describe("ui-calendar, ui-rating, ui-tree, ui-timeline, ui-dropzone (vocabulary 
     expect(ukCss).not.toMatch(/\.ui-/);
   });
 });
+
+describe("ui-tag and ui-combobox (vocabulary v1.34)", () => {
+  const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+  const css = JSON.stringify(utilities).replace(/\\"/g, "\"");
+
+  it("emits the chip as a flex row and its remove control with a text-coloured ring", () => {
+    expect(utilities[".ui-tag"]).toMatchObject({ display: "inline-flex", "white-space": "nowrap" });
+    expect(utilities[".ui-tag-remove"]).toMatchObject({ border: "0", cursor: "pointer" });
+    expect(css).toContain("2px solid currentColor");
+  });
+
+  it("emits the popup from data-open, ui-active or an expanded input, and hides it with visibility", () => {
+    expect(css).toContain("[data-open] > .ui-combobox-list");
+    expect(css).toContain("&.ui-active > .ui-combobox-list");
+    expect(css).toContain("[aria-expanded=\"true\"]) > .ui-combobox-list");
+    expect(utilities[".ui-combobox-list"]).toMatchObject({ position: "absolute", visibility: "hidden" });
+  });
+
+  it("emits the option highlight from data-highlighted and the selection from aria-selected", () => {
+    expect(css).toContain("[data-highlighted]");
+    expect(css).toContain("[aria-selected=\"true\"] > svg");
+  });
+
+  it("takes the uk- prefix through the chip and field parts", () => {
+    const uk = buildRules(defaultAdapter, "uk", defaultKeyframes).utilities;
+    const ukCss = JSON.stringify(uk);
+    expect(uk[".uk-tag-remove"]).toBeDefined();
+    expect(uk[".uk-combobox-option"]).toBeDefined();
+    expect(ukCss).toContain("[data-open] > .uk-combobox-list");
+    expect(ukCss).not.toMatch(/\.ui-/);
+  });
+});
