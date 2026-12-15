@@ -965,3 +965,30 @@ describe("ui-calendar, ui-rating, ui-tree, ui-timeline, ui-dropzone (vocabulary 
     expect(ukCss).not.toMatch(/\.ui-/);
   });
 });
+
+describe("ui-editor and ui-prose", () => {
+  it("emits the frame, toolbar, commands, separator and editable region", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(JSON.stringify(utilities[".ui-editor"])).toContain("&:focus-within");
+    expect(JSON.stringify(utilities[".ui-editor"])).toContain("aria-readonly");
+    expect(JSON.stringify(utilities[".ui-editor"])).toContain("aria-invalid");
+    expect(utilities[".ui-editor-toolbar"]).toMatchObject({ display: "flex", "flex-wrap": "wrap" });
+    expect(utilities[".ui-editor-separator"]).toMatchObject({ "inline-size": "1px" });
+    expect(JSON.stringify(utilities[".ui-editor-content"])).toContain("data-placeholder");
+  });
+
+  it("draws the pressed command with an inset edge, not colour alone", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    const button = JSON.stringify(utilities[".ui-editor-button"]);
+    expect(button).toContain("aria-pressed");
+    const active = Object.entries(utilities).find(([k]) => k.startsWith(".ui-editor-button.ui-active"))![1];
+    expect(active).toMatchObject({ "box-shadow": "inset 0 -2px 0 var(--ui-c-text)" });
+  });
+
+  it("emits prose typography and caps the measure", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-prose"]).toMatchObject({ "max-inline-size": "var(--ui-prose-w, 75ch)" });
+    expect(JSON.stringify(utilities[".ui-prose"])).toContain("& :is(h1, h2, h3, h4, h5, h6)");
+    expect(JSON.stringify(utilities[".ui-prose"])).toContain("& blockquote");
+  });
+});
