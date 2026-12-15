@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.41, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.38, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -1732,6 +1732,285 @@ static list.
   the empty state (announce its appearance with a live region). For a modal
   palette, put `ui-command` inside a `<dialog class="ui-modal">`, so focus
   containment and Escape come from the dialog.
+### `ui-calendar`, `ui-calendar-header`, `ui-calendar-title`, `ui-calendar-nav`, `ui-calendar-grid`, `ui-calendar-day`
+
+A month grid for picking dates. Uniskin draws the grid and every day state;
+the consumer supplies the month, the dates, the navigation behaviour and the
+selection. It works on its own as a surface and inside a `ui-popover`.
+
+```html
+<div class="ui-calendar ui-primary" role="group" aria-labelledby="cal-title">
+  <div class="ui-calendar-header">
+    <button type="button" class="ui-calendar-nav" aria-label="Previous month"></button>
+    <div class="ui-calendar-title" id="cal-title" aria-live="polite">December 2026</div>
+    <button type="button" class="ui-calendar-nav" data-direction="next" aria-label="Next month"></button>
+  </div>
+  <table class="ui-calendar-grid">
+    <thead>
+      <tr><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><button type="button" class="ui-calendar-day" data-outside>30</button></td>
+        <td><button type="button" class="ui-calendar-day" aria-current="date">1</button></td>
+      </tr>
+      <tr>
+        <td><button type="button" class="ui-calendar-day" data-range="start">2</button></td>
+        <td><button type="button" class="ui-calendar-day" data-range="end" aria-pressed="true" data-marker>3</button></td>
+        <td><button type="button" class="ui-calendar-day" disabled>4</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+- **Parts:** `ui-calendar` is the root (`role="group"` with a labelled title).
+  `ui-calendar-header` lays out the title and the two `ui-calendar-nav`
+  buttons; `ui-calendar-title` is the month label; `ui-calendar-grid` is the
+  `<table>` with weekday `<th>` headers; `ui-calendar-day` is a `<button>` in
+  each `<td>`.
+- **Intents:** all five on `ui-calendar` set the accent for the selected day,
+  the range ends and the event dot. Unset is neutral.
+- **Sizes:** `ui-sm` and `ui-lg` on `ui-calendar` change the day-cell size
+  and type. Parts have no size classes.
+- **Day states:** each is an attribute, so it is announced as well as drawn.
+  `aria-pressed="true"` is the selected day; `aria-current="date"` marks
+  today; `data-range="start"`, `"middle"` or `"end"` draws a range band;
+  `data-outside` mutes days from the adjacent months; `data-marker` draws an
+  event dot; `disabled` (or `aria-disabled` on a button) dims a day that cannot
+  be picked. Days use `:focus-visible` rings.
+- **Navigation:** `ui-calendar-nav` draws a chevron that points the way the
+  button moves. The previous button is the default; add `data-direction="next"`
+  to the other. Both flip in RTL with no extra markup.
+- **Rendering:** the root is a surface with a border and padding. Inside a
+  `ui-popover` the root drops its own surface, border and padding so the
+  popover draws the frame once. Day cells use logical positioning, and the
+  range band uses logical radii, so it reads correctly in RTL.
+- **Hooks:** `--ui-calendar-cell` and `--ui-calendar-fs` (sizes set them),
+  `--ui-calendar-radius`, `--ui-calendar-range-bg`, `--ui-calendar-range-fg`,
+  `--ui-calendar-today-ring`, `--ui-calendar-marker`,
+  `--ui-calendar-outside-fg`, and `--ui-calendar-nav-rot` (the chevron
+  rotation; the default theme sets it for RTL).
+- **Consumer provides:** the month and its dates, `aria-labelledby` for the
+  group, the previous and next handlers (buttons alone do nothing), roving
+  focus and arrow-key movement between days if the grid should behave as a
+  single tab stop, and the selection logic that sets `aria-pressed`. A date
+  picker is not a CSS-only component: this is the grid it draws. Announce a
+  month change through the `aria-live` title. Give each day an accessible
+  name (`aria-label` with the full date) and add visually hidden text such as
+  "has events" for `data-marker` if it matters.
+
+### `ui-rating`, `ui-rating-star`
+
+A star control, read-only or interactive. CSS draws the stars; the consumer
+supplies the value and, for the interactive form, the radios.
+
+```html
+<span class="ui-rating ui-primary" role="img" aria-label="3.5 out of 5" style="--ui-rating-value: 3.5"></span>
+
+<fieldset class="ui-rating ui-warning">
+  <legend>Rate this course</legend>
+  <label class="ui-rating-star"><input type="radio" name="rate" value="1"><span class="sr-only">1 star</span></label>
+  <label class="ui-rating-star"><input type="radio" name="rate" value="2"><span class="sr-only">2 stars</span></label>
+  <label class="ui-rating-star"><input type="radio" name="rate" value="3" checked><span class="sr-only">3 stars</span></label>
+  <label class="ui-rating-star"><input type="radio" name="rate" value="4"><span class="sr-only">4 stars</span></label>
+  <label class="ui-rating-star"><input type="radio" name="rate" value="5"><span class="sr-only">5 stars</span></label>
+</fieldset>
+```
+
+- **Read-only:** a `<span class="ui-rating" role="img">` with an accessible
+  `aria-label` (for example "3.5 out of 5") and `--ui-rating-value` set from 0
+  to 5. Half steps are allowed: 3.5 fills three and a half stars. The stars are
+  generated, so they are not read out; the label is.
+- **Interactive:** a `<fieldset class="ui-rating">` holding `ui-rating-star`
+  labels, each wrapping one native radio in the same `name` group, with a
+  visually hidden star name. The stars fill on hover and up to the checked
+  value. Arrow keys, Space and the single tab stop are the radio group's own
+  behaviour, so no JavaScript is needed. Do not set `--ui-rating-value` on the
+  interactive form.
+- **Intents:** all five set the fill colour. Unset is neutral.
+- **Sizes:** `ui-sm` and `ui-lg` set the star size.
+- **States:** `ui-disabled` (or `:disabled` on the fieldset) dims and blocks
+  pointer input. Each radio is disabled through its own `disabled` attribute
+  or through the fieldset.
+- **Rendering:** the read-only fill is a gradient clipped to the star glyphs,
+  so partial stars need no extra element. Forced-colours mode shows the glyph
+  in the system text colour with no fill, and the `aria-label` still carries
+  the value.
+- **Hooks:** `--ui-rating-size` (sizes set it), `--ui-rating-fill` (default
+  the accent text colour), `--ui-rating-empty` (unfilled star colour),
+  `--ui-rating-value` (set per element by the consumer; 0 to 5).
+- **Consumer provides:** a visible or `aria-label` name, the value (or the
+  checked radio), and for a read-only rating, the text of the value. A star
+  glyph conveys no meaning on its own, so keep the number in text when it
+  matters.
+
+### `ui-tree`, `ui-tree-group`, `ui-tree-item`
+
+A nested hierarchy with ARIA tree markup (`role="tree"`, `role="group"` and
+`role="treeitem"`). CSS draws the indentation, the expand chevron, the optional
+connector lines and the selected item. It uses no JavaScript.
+
+```html
+<ul class="ui-tree" role="tree" aria-label="Project files" data-connectors>
+  <li role="treeitem" aria-expanded="true">
+    <details open>
+      <summary class="ui-tree-item">src</summary>
+      <ul class="ui-tree-group" role="group">
+        <li role="none"><a class="ui-tree-item ui-active" role="treeitem" aria-selected="true" href="#index">index.ts</a></li>
+        <li role="none"><a class="ui-tree-item ui-disabled" role="treeitem" aria-disabled="true" href="#legacy">legacy.ts</a></li>
+      </ul>
+    </details>
+  </li>
+  <li role="none">
+    <button type="button" class="ui-tree-item" role="treeitem" aria-expanded="false">docs</button>
+    <ul class="ui-tree-group" role="group">
+      <li role="none"><a class="ui-tree-item" role="treeitem" href="#readme">readme.md</a></li>
+    </ul>
+  </li>
+</ul>
+```
+
+- **Parts:** `ui-tree` is the root `<ul role="tree">`. `ui-tree-item` is the
+  focusable row: a `<summary>` inside `<details>`, a `<button>` with
+  `aria-expanded`, or a link or leaf with `role="treeitem"`. A `<summary>` cannot
+  itself carry a tree role, so a `<details>` branch puts `role="treeitem"` and
+  `aria-expanded` on its `<li>` wrapper, which owns the group. `ui-tree-group`
+  is the child `<ul role="group">`, always the item's next sibling (inside the
+  same `<li>` or `<details>`).
+- **Expanding:** two mechanisms, both native-first. A `<details>` branch opens
+  with its `open` attribute, and the chevron follows `details[open]`. A
+  `<button>` branch uses `aria-expanded`: `"false"` hides the following
+  `ui-tree-group`, `"true"` points the chevron down. Leaves reserve the
+  chevron's width so labels line up.
+- **Connectors:** `data-connectors` on `ui-tree` draws a vertical line down
+  each group's inline-start edge. It is an option, not a style.
+- **Intents:** all five on `ui-tree-item` set the accent for the active row.
+  Unset is neutral.
+- **Sizes:** `ui-sm` and `ui-lg` on `ui-tree` change row padding and type.
+- **States:** `ui-active` (or `aria-selected="true"`) marks the selected item
+  with a tinted fill, a bolder label and an inline-start bar, so selection is
+  not colour alone. `ui-disabled` (or `:disabled` / `aria-disabled="true"`)
+  dims the row and blocks pointer input.
+- **Rendering:** indentation comes from nesting, so depth needs no class. The
+  chevron rotates for RTL. Focus uses a `:focus-visible` ring inside the row.
+- **Hooks:** `--ui-tree-indent`, `--ui-tree-item-py` and `--ui-tree-item-px`
+  (padding; sizes set the first and the font), `--ui-tree-item-fs` (sizes set
+  it), `--ui-tree-line` (connector colour), `--ui-tree-hover-bg`, and
+  `--ui-tree-chevron` (rotation of the closed chevron; the default theme sets
+  it for RTL).
+- **Consumer provides:** `role="tree"` on the root, `role="treeitem"` on each
+  row, `aria-level`, `aria-expanded` for button branches, one `aria-selected`
+  among the selectable rows, and `role="group"` on each child list. The
+  arrow-key model (Up, Down, Right and Left to open and close, Home and End,
+  typeahead) and roving `tabindex` are JavaScript the consumer owns. Without
+  it, rows are reachable with Tab and activate with Enter. Keep `aria-disabled`
+  rows out of the selection logic.
+
+### `ui-timeline`, `ui-timeline-item`, `ui-timeline-marker`, `ui-timeline-content`, `ui-timeline-time`, `ui-timeline-title`, `ui-timeline-body`
+
+An ordered sequence of events, with a marker, a connector, a time, a title
+and a body. It is a record of events, not progress: use `ui-steps` for a
+process you are moving through.
+
+```html
+<ol class="ui-timeline ui-sm" aria-label="Order history">
+  <li class="ui-timeline-item">
+    <span class="ui-timeline-marker ui-success" aria-hidden="true"></span>
+    <div class="ui-timeline-content">
+      <time class="ui-timeline-time" datetime="2026-12-01">1 Dec 2026, 09:12</time>
+      <p class="ui-timeline-title">Order placed</p>
+      <p class="ui-timeline-body">Two items, paid by card.</p>
+    </div>
+  </li>
+  <li class="ui-timeline-item">
+    <span class="ui-timeline-marker ui-warning" aria-hidden="true"></span>
+    <div class="ui-timeline-content">
+      <time class="ui-timeline-time" datetime="2026-12-04">4 Dec 2026</time>
+      <p class="ui-timeline-title">Address check needed</p>
+    </div>
+  </li>
+</ol>
+```
+
+- **Parts:** `ui-timeline` is the `<ol>`; each `ui-timeline-item` is an `<li>`
+  holding one `ui-timeline-marker` (a decorative `<span>`, `aria-hidden`) and
+  one `ui-timeline-content` with the time, title and body parts.
+- **Layout:** vertical by default. `data-orientation="horizontal"` on the
+  `<ol>` lays the items out in a row with a horizontal connector.
+  `data-layout="alternate"` puts odd items on the inline-start side and even
+  items on the inline-end side, around a centred marker column (vertical only).
+  Placement is logical, so RTL mirrors every layout with no second rule.
+- **Intents:** all five on `ui-timeline-marker` set the marker colour. Unset
+  is neutral. Put the intent on the marker, not the item.
+- **Sizes:** `ui-sm` and `ui-lg` on `ui-timeline` set the marker size, the gap
+  between items and the base type.
+- **Connectors:** each item's `::before` draws the line from under its marker
+  to the next item; the last item draws none. The marker is the only extra
+  element needed.
+- **Rendering:** the time is tabular and muted; the title is semibold; the body
+  is muted. Colours are never the only cue for an event: write the meaning in
+  the title or body.
+- **Hooks:** `--ui-timeline-marker-size`, `--ui-timeline-gap` and
+  `--ui-timeline-fs` (sizes set them), `--ui-timeline-line` (connector colour),
+  `--ui-timeline-muted` (time and body colour), and `--ui-timeline-marker-bg`
+  (overrides the intent colour on the marker).
+- **Consumer provides:** the `<ol>` and its order, real `<time datetime>`
+  values, and a title per item. A decorative marker is `aria-hidden`; if the
+  marker carries meaning, say it in the text. Loading more items, filtering and
+  live updates are the consumer's.
+
+### `ui-dropzone`, `ui-dropzone-icon`, `ui-dropzone-title`, `ui-dropzone-hint`, `ui-dropzone-input`, `ui-dropzone-file`
+
+A file-drop area: a dashed region with an icon, a title and a hint. A native
+file input fills the region, so it is focusable and opens the picker on click
+or Enter with no JavaScript. It is not the same as `ui-file`, which is a
+plain file input with a styled button and no drop region.
+
+```html
+<div class="ui-dropzone ui-primary">
+  <span class="ui-dropzone-icon" aria-hidden="true"><!-- icon svg --></span>
+  <p class="ui-dropzone-title" id="drop-title">Drop files here or choose files</p>
+  <p class="ui-dropzone-hint" id="drop-hint">PNG or JPEG, up to 2 MB each</p>
+  <input class="ui-dropzone-input" type="file" multiple aria-labelledby="drop-title" aria-describedby="drop-hint">
+</div>
+<ul>
+  <li class="ui-dropzone-file"><span>logo.png</span><button type="button" class="ui-button ui-ghost ui-sm">Remove</button></li>
+</ul>
+```
+
+- **Parts:** `ui-dropzone` is the region; `ui-dropzone-icon` is an optional
+  icon slot (decorative, `aria-hidden`); `ui-dropzone-title` and
+  `ui-dropzone-hint` are the text; `ui-dropzone-input` is the
+  `<input type="file">` that covers the region; `ui-dropzone-file` is one row
+  in the list of chosen files, placed after the region.
+- **Intents:** all five set the dashed border and the drag-over tint.
+  Unset is neutral.
+- **Styles:** `ui-soft` fills the region with a tint of the intent; `ui-ghost`
+  draws a thinner boundary and no fill. There is no `ui-outline`: the dashed
+  border already is the outline.
+- **Sizes:** `ui-sm` and `ui-lg` change the padding, the minimum height and the
+  type.
+- **States:** `ui-active`, or `data-dragging` on the region, shows the
+  drag-over state. The consumer sets it from `dragenter` and `dragleave` (and
+  clears it on `drop`). `ui-disabled` (or the input's `disabled`) dims the
+  region and blocks input.
+- **Invalid:** `aria-invalid="true"` on `ui-dropzone-input` switches the
+  boundary to the danger colour. Put the error text in a `ui-field-error`
+  connected with `aria-describedby`.
+- **Rendering:** the input covers the whole region, so clicks and drops land
+  on it and its focus ring is drawn around the region. Its native button and
+  filename text are hidden. Title and hint sit underneath.
+- **Hooks:** `--ui-dropzone-border`, `--ui-dropzone-bg`, `--ui-dropzone-pad`
+  and `--ui-dropzone-min-h` (sizes set the last two), `--ui-dropzone-gap`,
+  `--ui-dropzone-radius`, `--ui-dropzone-drag-bg`, `--ui-dropzone-drag-border`
+  and `--ui-dropzone-invalid`.
+- **Consumer provides:** the drag-and-drop handling that sets `data-dragging`
+  (the browser accepts a drop on the input without script, but the highlight
+  needs it), the file list and its removal, size and type checks (the `accept`
+  attribute is a hint, not validation), upload progress and an accessible name
+  through `aria-labelledby` or a label. Announce added files with a live region
+  if the list changes.
 
 ## Coverage matrix
 
@@ -1838,6 +2117,30 @@ fewer — anything omitted falls back to the default):
 | `ui-collapsible-panel` | — | — | — | — |
 | `ui-hover-card` | — | — | — | — |
 | `ui-hover-card-content` | — | — | ✓ | active |
+| `ui-calendar`       | ✓ | — | ✓ | — |
+| `ui-calendar-header` | — | — | — | — |
+| `ui-calendar-title` | — | — | — | — |
+| `ui-calendar-nav`   | — | — | — | — |
+| `ui-calendar-grid`  | — | — | — | — |
+| `ui-calendar-day`   | — | — | — | — |
+| `ui-rating`         | ✓ | — | ✓ | disabled |
+| `ui-rating-star`    | — | — | — | — |
+| `ui-tree`           | — | — | ✓ | — |
+| `ui-tree-group`     | — | — | — | — |
+| `ui-tree-item`      | ✓ | — | — | disabled active |
+| `ui-timeline`       | — | — | ✓ | — |
+| `ui-timeline-item`  | — | — | — | — |
+| `ui-timeline-marker` | ✓ | — | — | — |
+| `ui-timeline-content` | — | — | — | — |
+| `ui-timeline-time`  | — | — | — | — |
+| `ui-timeline-title` | — | — | — | — |
+| `ui-timeline-body`  | — | — | — | — |
+| `ui-dropzone`       | ✓ | ghost soft | ✓ | disabled active |
+| `ui-dropzone-icon`  | — | — | — | — |
+| `ui-dropzone-title` | — | — | — | — |
+| `ui-dropzone-hint`  | — | — | — | — |
+| `ui-dropzone-input` | — | — | — | — |
+| `ui-dropzone-file`  | — | — | — | — |
 
 ## Accessibility
 

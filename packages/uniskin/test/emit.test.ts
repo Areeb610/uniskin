@@ -916,3 +916,52 @@ describe("info and dark intents", () => {
     expect(utilities[".ui-button.ui-info"]["--ui-c-hover"]).toContain("black");
   });
 });
+
+describe("ui-calendar, ui-rating, ui-tree, ui-timeline, ui-dropzone (vocabulary v1.33)", () => {
+  const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+  /* the rules as plain text, so attribute selectors match without JSON escapes */
+  const css = JSON.stringify(utilities).replace(/\\"/g, "\"");
+
+  it("emits a grid surface with day states drawn from attributes", () => {
+    expect(utilities[".ui-calendar"]).toMatchObject({ display: "inline-block", "font-family": "var(--ui-font-sans)" });
+    expect(utilities[".ui-calendar-grid"]).toMatchObject({ "table-layout": "fixed", "border-collapse": "separate" });
+    expect(utilities[".ui-calendar-day"]).toMatchObject({ cursor: "pointer", "font-variant-numeric": "tabular-nums" });
+    expect(css).toContain("[aria-pressed=\"true\"]");
+    expect(css).toContain("[data-range=\"middle\"]");
+    expect(css).toContain("[data-marker]::after");
+  });
+
+  it("emits the rating fill as a gradient clipped to the stars, with a forced-colours fallback", () => {
+    expect(JSON.stringify(utilities[".ui-rating"])).toContain("--ui-rating-value");
+    expect(JSON.stringify(utilities[".ui-rating"])).toContain("forced-colors: active");
+    expect(utilities[".ui-rating-star"]).toMatchObject({ position: "relative", cursor: "pointer" });
+  });
+
+  it("emits tree indentation, the aria-expanded collapse and connectors", () => {
+    expect(utilities[".ui-tree-group"]).toMatchObject({ padding: "0", "list-style": "none" });
+    expect(css).toContain("[aria-expanded=\"false\"] + .ui-tree-group");
+    expect(css).toContain("[data-connectors] .ui-tree-group");
+  });
+
+  it("emits timeline items as a grid with a connector and logical alternate placement", () => {
+    expect(utilities[".ui-timeline-item"]).toMatchObject({ display: "grid", position: "relative" });
+    expect(utilities[".ui-timeline-marker"]).toMatchObject({ "border-radius": "9999px" });
+    expect(css).toContain("[data-layout=\"alternate\"]");
+    expect(css).toContain("inset-inline-start");
+  });
+
+  it("emits the dropzone input as a full-region overlay with no visible native button", () => {
+    expect(utilities[".ui-dropzone-input"]).toMatchObject({ position: "absolute", inset: "0", appearance: "none" });
+    expect(css).toContain("::file-selector-button");
+    expect(css).toContain("[aria-invalid=\"true\"]");
+  });
+
+  it("takes the ui-prefix through every new class, including the nested references", () => {
+    const uk = buildRules(defaultAdapter, "uk", defaultKeyframes).utilities;
+    const ukCss = JSON.stringify(uk);
+    expect(uk[".uk-calendar-day"]).toBeDefined();
+    expect(uk[".uk-dropzone-input"]).toBeDefined();
+    expect(ukCss).toContain(".uk-tree-group");
+    expect(ukCss).not.toMatch(/\.ui-/);
+  });
+});

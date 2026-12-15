@@ -34,7 +34,7 @@ and add the `@plugin` line shown above to your Tailwind v4 entry CSS.
 
 - **The whole vocabulary.** Every component and every documented modifier is
   defined for Radix Themes, not left to the default skin: `checkAdapter` from
-  `uniskin/conformance` reports 424 of 424 combinations.
+  `uniskin/conformance` reports 607 of 607 combinations.
 - **Radix Themes' own look.** 32px buttons and text fields at size 2, the
   12px/14px/16px type scale, `radius-2` to `radius-4`, the surface Card, the
   soft Badge and Callout, the dark-gray Tooltip, DropdownMenu with its solid
@@ -56,6 +56,7 @@ and add the `@plugin` line shown above to your Tailwind v4 entry CSS.
 - `ui-steps` uses Themes spacing, accent markers and secondary grey upcoming text.
 - `ui-navbar` combines a quiet Themes header with TabNav-like high-contrast current-link treatment.
 - `ui-scroll-area`, `ui-aspect-ratio`, `ui-carousel` and `ui-menubar` use Themes radius-3 corners and the surface palette.
+- `ui-calendar` uses Themes radius and spacing on a borderless grid. `ui-rating` uses grey 7 for empty stars, `ui-tree` uses Themes hover and row type, `ui-timeline` uses grey 6 connectors and Themes type, and `ui-dropzone` uses a grey 8 boundary with radius-3 corners.
 - **Accessibility checked.** The same axe, contrast and keyboard tests as the
   other skins pass in light and dark.
 

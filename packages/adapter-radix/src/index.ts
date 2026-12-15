@@ -999,5 +999,169 @@ export default defineAdapter({
         },
       },
     },
+    /* Radix Themes: radius-3 cards on the Themes scale, a Themes-style star
+       scale on grey 7, TabNav-like tree selection and Callout-like dropzone */
+    calendar: {
+      base: {
+        "--ui-calendar-radius": "var(--radius-3, 6px)",
+        "--ui-calendar-outside-fg": muted,
+        "border-radius": "var(--radius-4, 8px)",
+        "box-shadow": "none",
+      },
+      sizes: {
+        sm: { "--ui-calendar-cell": "1.75rem", "font-size": "var(--font-size-1, 12px)" },
+        lg: { "--ui-calendar-cell": "2.5rem", "font-size": "var(--font-size-3, 16px)" },
+      },
+    },
+    rating: {
+      base: { "--ui-rating-empty": s("gray", 7, "#bcbbc5") },
+      sizes: {
+        sm: { "--ui-rating-size": "var(--font-size-3, 16px)" },
+        lg: { "--ui-rating-size": "var(--font-size-6, 28px)" },
+      },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    tree: {
+      base: {
+        "--ui-tree-line": s("gray", 6, "#e0e1e6"),
+        "--ui-tree-item-fs": "var(--font-size-2, 14px)",
+        "--ui-tree-item-py": "var(--space-1, 4px)",
+        "--ui-tree-hover-bg": s("gray", 3, "#f1f0f3"),
+      },
+      sizes: {
+        sm: { "--ui-tree-item-py": "2px", "--ui-tree-item-fs": "var(--font-size-1, 12px)" },
+        lg: { "--ui-tree-item-py": "var(--space-2, 8px)", "--ui-tree-item-fs": "var(--font-size-3, 16px)" },
+      },
+    },
+    "tree-item": {
+      base: { "border-radius": "var(--radius-2, 4px)" },
+      states: {
+        disabled: { opacity: "0.5" },
+        active: { "font-weight": "600" },
+      },
+    },
+    timeline: {
+      base: {
+        "--ui-timeline-line": s("gray", 6, "#e0e1e6"),
+        "--ui-timeline-muted": muted,
+        "--ui-timeline-fs": "var(--font-size-2, 14px)",
+      },
+      sizes: {
+        sm: { "--ui-timeline-marker-size": "0.5rem", "--ui-timeline-fs": "var(--font-size-1, 12px)" },
+        lg: { "--ui-timeline-marker-size": "1rem", "--ui-timeline-fs": "var(--font-size-3, 16px)" },
+      },
+    },
+    dropzone: {
+      base: {
+        "--ui-dropzone-radius": "var(--radius-3, 6px)",
+        "--ui-dropzone-border": s("gray", 8, "#8d8d96"),
+        "--ui-dropzone-bg": s("gray", 2, "#fbfcfd"),
+      },
+      styles: {
+        soft: { "--ui-dropzone-bg": s("gray", 3, "#f1f0f3") },
+        ghost: { "border-width": "1px", "--ui-dropzone-bg": "transparent" },
+      },
+      sizes: {
+        sm: { "--ui-dropzone-pad": "var(--space-3, 12px)", "--ui-dropzone-min-h": "6rem", "font-size": "var(--font-size-1, 12px)" },
+        lg: { "--ui-dropzone-pad": "var(--space-6, 32px)", "--ui-dropzone-min-h": "13rem", "font-size": "var(--font-size-3, 16px)" },
+      },
+      states: {
+        disabled: { opacity: "0.5" },
+        active: { "background-color": "var(--ui-c-soft)", "border-color": "var(--ui-c-text)" },
+      },
+    },
+    "calendar-header": {
+      base: {
+        gap: "var(--space-2, 8px)",
+      },
+    },
+    "calendar-title": {
+      base: {
+        "font-size": "var(--font-size-2, 14px)",
+        "font-weight": "600",
+      },
+    },
+    "calendar-nav": {
+      base: {
+        "border-radius": "var(--radius-2, 4px)",
+        "border-color": "var(--ui-border)",
+      },
+    },
+    "calendar-grid": {
+      base: {
+        "& th": {
+          "font-weight": "500",
+        },
+      },
+    },
+    "calendar-day": {
+      base: {
+        "border-radius": "var(--radius-2, 4px)",
+      },
+    },
+    "rating-star": {
+      base: {
+        padding: "0 0.0625em",
+      },
+    },
+    "tree-group": {
+      base: {
+        "margin-block": "1px",
+      },
+    },
+    "timeline-item": {
+      base: {
+        "column-gap": "var(--space-3, 12px)",
+      },
+    },
+    "timeline-content": {
+      base: {
+        gap: "var(--space-1, 4px)",
+      },
+    },
+    "timeline-time": {
+      base: {
+        "font-size": "var(--font-size-1, 12px)",
+      },
+    },
+    "timeline-title": {
+      base: {
+        "font-weight": "600",
+      },
+    },
+    "timeline-body": {
+      base: {
+        "font-size": "var(--font-size-1, 12px)",
+      },
+    },
+    "dropzone-icon": {
+      base: {
+        color: "var(--ui-c-text)",
+      },
+    },
+    "dropzone-title": {
+      base: {
+        "font-weight": "600",
+      },
+    },
+    "dropzone-hint": {
+      base: {
+        "font-size": "var(--font-size-1, 12px)",
+      },
+    },
+    "dropzone-input": {
+      base: {
+        "border-radius": "inherit",
+      },
+    },
+    "dropzone-file": {
+      base: {
+        "border-radius": "var(--radius-2, 4px)",
+        "background-color": "var(--ui-surface)",
+      },
+    },
+    "timeline-marker": {
+      base: { "box-shadow": "0 0 0 4px var(--ui-surface)" },
+    },
   },
 });

@@ -75,5 +75,10 @@ describe("components section examples", () => {
     ]);
     expect(examples.find((e) => e.id === "menubar")?.layout).toBe("block");
     expect(examples.find((e) => e.id === "menubar")?.classes).toEqual(["ui-menubar", "ui-menubar-trigger"]);
+    expect(examples.find((e) => e.id === "calendar")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "calendar")?.classes).toEqual(["ui-calendar", "ui-calendar-header", "ui-calendar-title", "ui-calendar-nav", "ui-calendar-grid", "ui-calendar-day"]);
+    expect(examples.find((e) => e.id === "tree")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "timeline")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "dropzone")?.layout).toBe("block");
   });
 });

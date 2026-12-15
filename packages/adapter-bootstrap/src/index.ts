@@ -1052,5 +1052,164 @@ export default defineAdapter({
         },
       },
     },
+    /* Bootstrap: .calendar-style grid on the border and radius tokens, list-group
+       rows with a solid active row, and the form-control dashed boundary */
+    calendar: {
+      base: {
+        "--ui-calendar-radius": "var(--bs-border-radius, 0.375rem)",
+        "--ui-calendar-outside-fg": "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+        "border-radius": "var(--bs-border-radius-lg, 0.5rem)",
+      },
+      sizes: {
+        sm: { "--ui-calendar-cell": "1.75rem", "font-size": "0.875rem" },
+        lg: { "--ui-calendar-cell": "2.5rem", "font-size": "1rem" },
+      },
+    },
+    rating: {
+      base: { "--ui-rating-empty": "color-mix(in oklab, var(--ui-surface-fg) 30%, var(--ui-surface))" },
+      sizes: {
+        sm: { "--ui-rating-size": "1rem" },
+        lg: { "--ui-rating-size": "1.75rem" },
+      },
+      states: { disabled: { opacity: "0.65" } },
+    },
+    tree: {
+      base: { "--ui-tree-line": "var(--bs-border-color, #dee2e6)", "--ui-tree-item-fs": "1rem" },
+      sizes: {
+        sm: { "--ui-tree-item-py": "0.25rem", "--ui-tree-item-fs": "0.875rem" },
+        lg: { "--ui-tree-item-py": "0.5rem", "--ui-tree-item-fs": "1.25rem" },
+      },
+    },
+    "tree-item": {
+      base: { "border-radius": "var(--bs-border-radius, 0.375rem)" },
+      states: {
+        disabled: { opacity: "0.65" },
+        active: { "background-color": "var(--ui-c)", color: "var(--ui-on-c)", "border-inline-start-color": "var(--ui-c)" },
+      },
+    },
+    timeline: {
+      base: {
+        "--ui-timeline-line": "var(--bs-border-color, #dee2e6)",
+        "--ui-timeline-muted": "color-mix(in oklab, var(--ui-surface-fg) 70%, var(--ui-surface))",
+      },
+      sizes: {
+        sm: { "--ui-timeline-marker-size": "0.5rem", "--ui-timeline-fs": "0.875rem" },
+        lg: { "--ui-timeline-marker-size": "1rem", "--ui-timeline-fs": "1.25rem" },
+      },
+    },
+    dropzone: {
+      base: {
+        "--ui-dropzone-radius": "var(--bs-border-radius-lg, 0.5rem)",
+        "--ui-dropzone-border": "color-mix(in oklab, var(--ui-surface-fg) 60%, var(--ui-surface))",
+        "--ui-dropzone-drag-bg": "var(--bs-primary-bg-subtle, #cfe2ff)",
+        "--ui-dropzone-drag-border": "var(--ui-primary-text, #0a58ca)",
+      },
+      styles: {
+        soft: { "--ui-dropzone-bg": "var(--bs-tertiary-bg, #f8f9fa)" },
+        ghost: { "border-width": "1px" },
+      },
+      sizes: {
+        sm: { "--ui-dropzone-pad": "1rem", "--ui-dropzone-min-h": "6rem", "font-size": "0.875rem" },
+        lg: { "--ui-dropzone-pad": "2.5rem", "--ui-dropzone-min-h": "13rem", "font-size": "1.25rem" },
+      },
+      states: {
+        disabled: { opacity: "0.65" },
+        active: { "background-color": "var(--bs-primary-bg-subtle, #cfe2ff)" },
+      },
+    },
+    "calendar-header": {
+      base: {
+        gap: "0.5rem",
+        "margin-block-end": "0.75rem",
+      },
+    },
+    "calendar-title": {
+      base: {
+        "font-size": "1rem",
+        "font-weight": "500",
+      },
+    },
+    "calendar-nav": {
+      base: {
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+        "border-color": "var(--ui-border)",
+      },
+    },
+    "calendar-grid": {
+      base: {
+        "& th": {
+          "font-weight": "500",
+        },
+      },
+    },
+    "calendar-day": {
+      base: {
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+      },
+    },
+    "rating-star": {
+      base: {
+        padding: "0 0.125em",
+      },
+    },
+    "tree-group": {
+      base: {
+        "margin-block": "0.125rem",
+      },
+    },
+    "timeline-item": {
+      base: {
+        "column-gap": "var(--ui-timeline-gap)",
+      },
+    },
+    "timeline-content": {
+      base: {
+        gap: "0.25rem",
+      },
+    },
+    "timeline-time": {
+      base: {
+        "font-size": "0.8em",
+      },
+    },
+    "timeline-title": {
+      base: {
+        "font-weight": "500",
+      },
+    },
+    "timeline-body": {
+      base: {
+        "font-size": "0.9em",
+      },
+    },
+    "dropzone-icon": {
+      base: {
+        color: "var(--bs-primary, currentColor)",
+      },
+    },
+    "dropzone-title": {
+      base: {
+        "font-weight": "500",
+      },
+    },
+    "dropzone-hint": {
+      base: {
+        "font-size": "0.875em",
+      },
+    },
+    "dropzone-input": {
+      base: {
+        "border-radius": "inherit",
+      },
+    },
+    "dropzone-file": {
+      base: {
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+        "background-color": "var(--ui-surface)",
+      },
+    },
+    "timeline-marker": {
+      base: { "box-shadow": "0 0 0 4px var(--ui-surface)" },
+    },
   },
 });

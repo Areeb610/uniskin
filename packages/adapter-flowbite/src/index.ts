@@ -967,5 +967,163 @@ export default defineAdapter({
         },
       },
     },
+    /* Flowbite: rounded-lg calendar on the surface tokens, sidebar-style tree rows
+       with a muted active row, and a dashed dropzone on the muted surface */
+    calendar: {
+      base: {
+        "--ui-calendar-radius": "0.5rem",
+        "--ui-calendar-outside-fg": "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+        "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      },
+      sizes: {
+        sm: { "--ui-calendar-cell": "1.75rem", "font-size": "0.75rem" },
+        lg: { "--ui-calendar-cell": "2.5rem", "font-size": "1rem" },
+      },
+    },
+    rating: {
+      base: { "--ui-rating-empty": "color-mix(in oklab, var(--ui-surface-fg) 28%, var(--ui-surface))" },
+      sizes: {
+        sm: { "--ui-rating-size": "1rem" },
+        lg: { "--ui-rating-size": "1.75rem" },
+      },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    tree: {
+      base: { "--ui-tree-line": "var(--ui-border)" },
+      sizes: {
+        sm: { "--ui-tree-item-py": "0.25rem", "--ui-tree-item-fs": "0.875rem" },
+        lg: { "--ui-tree-item-py": "0.5rem", "--ui-tree-item-fs": "1rem" },
+      },
+    },
+    "tree-item": {
+      base: { "border-radius": "0.5rem" },
+      states: {
+        disabled: { opacity: "0.5" },
+        active: { "background-color": "var(--ui-surface-muted)", color: "var(--ui-surface-fg)" },
+      },
+    },
+    timeline: {
+      base: {
+        "--ui-timeline-line": "var(--ui-border)",
+        "--ui-timeline-muted": "color-mix(in oklab, var(--ui-surface-fg) 70%, var(--ui-surface))",
+      },
+      sizes: {
+        sm: { "--ui-timeline-marker-size": "0.5rem", "--ui-timeline-fs": "0.875rem" },
+        lg: { "--ui-timeline-marker-size": "1rem", "--ui-timeline-fs": "1rem" },
+      },
+    },
+    "timeline-marker": {
+      base: { "box-shadow": "0 0 0 4px var(--ui-surface)" },
+    },
+    dropzone: {
+      base: {
+        "--ui-dropzone-radius": "0.5rem",
+        "--ui-dropzone-border": "color-mix(in oklab, var(--ui-surface-fg) 60%, var(--ui-surface))",
+        "--ui-dropzone-bg": "var(--ui-surface-muted)",
+      },
+      styles: {
+        soft: { "--ui-dropzone-bg": "color-mix(in oklab, var(--ui-surface-muted) 60%, var(--ui-surface))" },
+        ghost: { "border-width": "1px", "--ui-dropzone-bg": "transparent" },
+      },
+      sizes: {
+        sm: { "--ui-dropzone-pad": "1rem", "--ui-dropzone-min-h": "6rem", "font-size": "0.75rem" },
+        lg: { "--ui-dropzone-pad": "2.5rem", "--ui-dropzone-min-h": "13rem", "font-size": "1rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5" },
+        active: { "background-color": "var(--ui-c-soft)", "border-color": "var(--ui-c-text)" },
+      },
+    },
+    "calendar-header": {
+      base: {
+        gap: "0.5rem",
+      },
+    },
+    "calendar-title": {
+      base: {
+        "font-size": "0.875rem",
+        "font-weight": "600",
+      },
+    },
+    "calendar-nav": {
+      base: {
+        "border-radius": "0.5rem",
+        "border-color": "var(--ui-border)",
+      },
+    },
+    "calendar-grid": {
+      base: {
+        "& th": {
+          "font-weight": "500",
+        },
+      },
+    },
+    "calendar-day": {
+      base: {
+        "border-radius": "0.5rem",
+      },
+    },
+    "rating-star": {
+      base: {
+        padding: "0 0.125em",
+      },
+    },
+    "tree-group": {
+      base: {
+        "margin-block": "0.125rem",
+      },
+    },
+    "timeline-item": {
+      base: {
+        "column-gap": "var(--ui-timeline-gap)",
+      },
+    },
+    "timeline-content": {
+      base: {
+        gap: "0.25rem",
+      },
+    },
+    "timeline-time": {
+      base: {
+        "font-size": "0.75em",
+        "font-weight": "500",
+      },
+    },
+    "timeline-title": {
+      base: {
+        "font-weight": "600",
+      },
+    },
+    "timeline-body": {
+      base: {
+        "font-size": "0.875em",
+      },
+    },
+    "dropzone-icon": {
+      base: {
+        color: "color-mix(in oklab, var(--ui-surface-fg) 60%, var(--ui-surface))",
+      },
+    },
+    "dropzone-title": {
+      base: {
+        "font-weight": "600",
+      },
+    },
+    "dropzone-hint": {
+      base: {
+        "font-size": "0.875rem",
+      },
+    },
+    "dropzone-input": {
+      base: {
+        "border-radius": "inherit",
+      },
+    },
+    "dropzone-file": {
+      base: {
+        "border-radius": "0.5rem",
+        "background-color": "var(--ui-surface)",
+      },
+    },
   },
 });
