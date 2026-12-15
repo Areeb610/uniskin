@@ -979,6 +979,13 @@ export default defineAdapter({
         disabled: { opacity: "0.4", "text-decoration": "line-through" },
       },
     },
+    /* the header select and footer take the calendar's radius and rule */
+    "calendar-select": {
+      base: { "border-radius": "calc(var(--radius) - 2px)", "box-shadow": "none" },
+    },
+    "calendar-footer": {
+      base: { "margin-block-start": "0.75rem", "padding-block-start": "0.75rem" },
+    },
     "calendar-header": {
       base: {
         gap: "0.25rem",
