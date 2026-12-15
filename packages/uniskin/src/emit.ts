@@ -95,6 +95,9 @@ export function buildRules(
       };
     }
   }
+  for (const [key, value] of Object.entries(scopedTokens(adapter, `[data-${prefix}-theme]`, dark))) {
+    base[key] = key.startsWith("@media") ? { ...(base[key] as object), ...(value as object) } : value;
+  }
   for (const [name, frames] of Object.entries(keyframes ?? {})) {
     base[`@keyframes ${p}${name}`] = frames;
   }
@@ -150,6 +153,35 @@ export function buildRules(
   }
 
   return { base, utilities };
+}
+
+/**
+ * Tokens that alias other variables (`hsl(var(--primary))`) resolve where they
+ * are declared. Declare them again on `scope`, so that an element carrying the
+ * attribute re-resolves them against the variables set on or above it.
+ */
+function scopedTokens(adapter: Adapter, scope: string, dark: DarkStrategy): Record<string, unknown> {
+  const light = adapter.tokens ?? {};
+  const darkTokens = (dark && adapter.darkTokens) || {};
+  const aliases = new Set(
+    [light, darkTokens].flatMap((t) => Object.keys(t).filter((k) => t[k]!.includes("var("))),
+  );
+  const pick = (tokens: Record<string, string>) =>
+    Object.fromEntries(Object.entries(tokens).filter(([key]) => aliases.has(key)));
+  const out: Record<string, unknown> = {};
+  const lightScope = pick(light);
+  const darkScope = pick(darkTokens);
+  if (Object.keys(lightScope).length > 0) out[scope] = lightScope;
+  if (Object.keys(darkScope).length > 0) {
+    const selector = adapter.darkRootSelector ?? DEFAULT_DARK_SELECTOR;
+    out[`:is(${selector}) ${scope}, ${scope}:is(${selector})`] = darkScope;
+    if (dark === "media") {
+      out["@media (prefers-color-scheme: dark)"] = {
+        [`:root:not(.light):not([data-theme="light"]) ${scope}`]: darkScope,
+      };
+    }
+  }
+  return out;
 }
 
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";

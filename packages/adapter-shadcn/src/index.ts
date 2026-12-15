@@ -10,8 +10,8 @@ const field = {
   "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
   "&:hover": { "border-color": "var(--ui-field-c, hsl(var(--input)))" },
   "&:focus-visible": {
-    "border-color": "var(--ui-field-c, hsl(var(--ring)))",
-    "box-shadow": "0 0 0 3px hsl(var(--ring) / 0.5)",
+    "border-color": "var(--ui-field-c, var(--ui-brand, hsl(var(--ring))))",
+    "box-shadow": "0 0 0 3px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
   },
 };
 const fieldHeights = {
@@ -37,8 +37,8 @@ const uiMap = {
   "--ui-danger-fg": "hsl(var(--destructive-foreground))",
   /* shadcn has no success/warning tokens — those stay on Uniskin's
      defaults (documented fallback behaviour) */
-  "--ui-neutral": "hsl(var(--primary))",
-  "--ui-neutral-fg": "hsl(var(--primary-foreground))",
+  "--ui-neutral": "var(--ui-brand, hsl(var(--primary)))",
+  "--ui-neutral-fg": "var(--ui-brand-fg, hsl(var(--primary-foreground)))",
   "--ui-neutral-soft": "hsl(var(--accent))",
   "--ui-neutral-soft-fg": "hsl(var(--accent-foreground))",
   "--ui-surface": "hsl(var(--card))",
@@ -149,7 +149,7 @@ export default defineAdapter({
         "border-radius": "calc(var(--radius) - 4px)",
         "&:focus-visible": {
           outline: "none",
-          "box-shadow": "0 0 0 1px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.5)",
+          "box-shadow": "0 0 0 1px hsl(var(--background)), 0 0 0 4px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
         },
       },
       intents: {
@@ -200,11 +200,11 @@ export default defineAdapter({
       base: {
         "--ui-check-size": "1rem",
         "border-radius": "4px",
-        "border-color": "hsl(var(--primary))",
+        "border-color": "var(--ui-brand, hsl(var(--primary)))",
         "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
         "&:focus-visible": {
           outline: "none",
-          "box-shadow": "0 0 0 3px hsl(var(--ring) / 0.5)",
+          "box-shadow": "0 0 0 3px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
         },
       },
     },
@@ -213,13 +213,13 @@ export default defineAdapter({
         "--ui-radio-size": "1rem",
         "--ui-radio-dot-size": "0.5em",
         "--ui-radio-dot": "var(--ui-c-text)",
-        "border-color": "hsl(var(--primary))",
+        "border-color": "var(--ui-brand, hsl(var(--primary)))",
         /* shadcn: ring stays transparent, a primary dot marks the choice */
         '&:checked, &[aria-checked="true"]': { "background-color": "transparent" },
         "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
         "&:focus-visible": {
           outline: "none",
-          "box-shadow": "0 0 0 3px hsl(var(--ring) / 0.5)",
+          "box-shadow": "0 0 0 3px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
         },
       },
     },
@@ -233,13 +233,13 @@ export default defineAdapter({
         "&::after": { "box-shadow": "0 1px 3px 0 rgb(0 0 0 / 0.25)" },
         "&:focus-visible": {
           outline: "none",
-          "box-shadow": "0 0 0 3px hsl(var(--ring) / 0.5)",
+          "box-shadow": "0 0 0 3px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
         },
       },
       states: {
         /* the default active halo would otherwise out-rank the focus ring */
         active: {
-          "&:focus-visible": { "box-shadow": "0 0 0 3px hsl(var(--ring) / 0.5)" },
+          "&:focus-visible": { "box-shadow": "0 0 0 3px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)" },
         },
       },
     },
@@ -512,8 +512,8 @@ export default defineAdapter({
       base: {
         /* shadcn TooltipContent: bg-primary text-primary-foreground
            rounded-md px-3 py-1.5 text-xs */
-        "--ui-c": "hsl(var(--primary))",
-        "--ui-on-c": "hsl(var(--primary-foreground))",
+        "--ui-c": "var(--ui-brand, hsl(var(--primary)))",
+        "--ui-on-c": "var(--ui-brand-fg, hsl(var(--primary-foreground)))",
         "--ui-tooltip-fs": "0.75rem",
         "--ui-tooltip-pad-y": "0.375rem",
         "--ui-tooltip-pad-x": "0.75rem",
@@ -524,7 +524,7 @@ export default defineAdapter({
     progress: {
       base: {
         /* shadcn Progress: bg-primary/20 track, bg-primary bar, h-2 */
-        "--ui-c-text": "hsl(var(--primary))",
+        "--ui-c-text": "var(--ui-brand, hsl(var(--primary)))",
         "--ui-progress-track": "color-mix(in oklab, var(--ui-c-text) 20%, hsl(var(--background)))",
       },
       /* shadcn's secondary is a near-white surface grey with no progress
@@ -618,13 +618,17 @@ export default defineAdapter({
         "&:focus-visible": {
           outline: "none",
           "box-shadow":
-            "0 0 0 1px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.5)",
+            "0 0 0 1px hsl(var(--background)), 0 0 0 4px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
         },
       },
       intents: {
         /* shadcn hover = bg-<intent>/90 (opacity, not a darker shade) */
-        primary: { "--ui-c-hover": "hsl(var(--primary) / 0.9)" },
-        danger: { "--ui-c-hover": "hsl(var(--destructive) / 0.9)" },
+        primary: {
+          "--ui-c-hover": "var(--ui-primary-hover, color-mix(in srgb, var(--ui-primary) 90%, transparent))",
+        },
+        danger: {
+          "--ui-c-hover": "var(--ui-danger-hover, color-mix(in srgb, var(--ui-danger) 90%, transparent))",
+        },
       },
       styles: {
         /* shadcn outline: neutral border + accent hover — intent colors
@@ -653,7 +657,7 @@ export default defineAdapter({
         active: {
           "&:focus-visible": {
             "box-shadow":
-              "inset 0 2px 4px rgb(0 0 0 / 0.2), 0 0 0 1px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.5)",
+              "inset 0 2px 4px rgb(0 0 0 / 0.2), 0 0 0 1px hsl(var(--background)), 0 0 0 4px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
           },
         },
       },
@@ -670,14 +674,14 @@ export default defineAdapter({
         "--ui-button-group-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
         "& > .ui-button": { "box-shadow": "none" },
         "& > .ui-button:focus-visible": {
-          "box-shadow": "0 0 0 1px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.5)",
+          "box-shadow": "0 0 0 1px hsl(var(--background)), 0 0 0 4px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
         },
         "& > .ui-button.ui-active, & > .ui-button[aria-pressed='true'], & > .ui-button[aria-selected='true']": {
           "box-shadow": "inset 0 2px 4px rgb(0 0 0 / 0.2)",
         },
         "& > .ui-button.ui-active:focus-visible, & > .ui-button[aria-pressed='true']:focus-visible, & > .ui-button[aria-selected='true']:focus-visible": {
           "box-shadow":
-            "inset 0 2px 4px rgb(0 0 0 / 0.2), 0 0 0 1px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.5)",
+            "inset 0 2px 4px rgb(0 0 0 / 0.2), 0 0 0 1px hsl(var(--background)), 0 0 0 4px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
         },
       },
     },
@@ -689,11 +693,11 @@ export default defineAdapter({
         "--ui-input-group-radius": "calc(var(--radius) - 2px)",
         "& > .ui-button": { "box-shadow": "none" },
         "& > .ui-button:focus-visible": {
-          "box-shadow": "0 0 0 1px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.5)",
+          "box-shadow": "0 0 0 1px hsl(var(--background)), 0 0 0 4px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
         },
         "& > .ui-button.ui-active:focus-visible, & > .ui-button[aria-pressed='true']:focus-visible, & > .ui-button[aria-selected='true']:focus-visible": {
           "box-shadow":
-            "inset 0 2px 4px rgb(0 0 0 / 0.2), 0 0 0 1px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.5)",
+            "inset 0 2px 4px rgb(0 0 0 / 0.2), 0 0 0 1px hsl(var(--background)), 0 0 0 4px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
         },
       },
       sizes: {

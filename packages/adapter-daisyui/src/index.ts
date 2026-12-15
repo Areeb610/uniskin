@@ -146,7 +146,7 @@ export default defineAdapter({
       intents: {
         /* daisyUI's dark primary content is only about 4.1:1; the file button
            uses white, and secondary uses a dark tone like success/warning do. */
-        primary: { "--ui-file-button-fg": "white" },
+        primary: { "--ui-file-button-fg": "var(--ui-brand-fg, white)" },
         secondary: { "--ui-file-button-fg": "oklch(0.2 0.02 354)" },
       },
       sizes: {
@@ -283,7 +283,7 @@ export default defineAdapter({
       base: {
         "--ui-list-item-hover-bg": "color-mix(in oklab, var(--color-base-200, oklch(97% 0 0)) 70%, var(--color-base-300, oklch(95% 0 0)))",
         "--ui-list-item-hover-fg": "var(--color-base-content, currentColor)",
-        "--ui-list-item-active-bg": "color-mix(in oklab, var(--color-primary, oklch(55% 0.2 260)) 14%, var(--color-base-100, white))",
+        "--ui-list-item-active-bg": "color-mix(in oklab, var(--ui-brand, var(--color-primary, oklch(55% 0.2 260))) 14%, var(--color-base-100, white))",
         "--ui-list-item-active-fg": "var(--color-base-content, currentColor)",
       },
       intents: {
@@ -340,7 +340,10 @@ export default defineAdapter({
       intents: {
         /* daisyUI's dark primary-content is a tinted near-white that falls
            just below 4.5:1 on its bright dark primary; use pure white there. */
-        primary: { "--ui-step-current-fg": "#fff", "--ui-step-completed-fg": "#fff" },
+        primary: {
+          "--ui-step-current-fg": "var(--ui-brand-fg, #fff)",
+          "--ui-step-completed-fg": "var(--ui-brand-fg, #fff)",
+        },
         /* Secondary is bright in both daisyUI themes; its light content colour
            is decorative upstream but too faint for the small numeric marker. */
         secondary: { "--ui-step-current-fg": "#000", "--ui-step-completed-fg": "#000" },

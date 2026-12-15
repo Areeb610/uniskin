@@ -116,29 +116,64 @@ function skin(adapter: string): string {
   return css;
 }
 
-/** Extract a rule block (`selector { … }`) via balanced-brace matching. */
-function ruleBlock(css: string, selector: string): string {
-  // a rule that starts its line: a nested `& .ui-x {` inside another rule
-  // would otherwise match `.ui-x {` as a substring
-  const m = new RegExp(`^[ \\t]*${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{`, "m").exec(css);
-  if (!m) throw new Error(`${selector} rule not found`);
-  const start = m.index + m[0].indexOf(selector);
-  let depth = 0;
-  for (let i = start; i < css.length; i++) {
-    if (css[i] === "{") depth++;
-    else if (css[i] === "}" && --depth === 0) return css.slice(start, i + 1);
+/**
+ * Everything emitted for `selector`, rebuilt as one nested block: the
+ * `uniskin` sublayer makes Tailwind write `.ui-x:hover` as its own rule where
+ * it used to nest `&:hover`, and repeat a selector across several blocks.
+ */
+function ruleBlock(
+  css: string,
+  selector: string,
+  keep: (nested: string) => boolean = () => true,
+): string {
+  const own = new RegExp(`^${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![-\\w])`);
+  const lines: string[] = [];
+  const stack: string[] = [];
+  let buffer = "";
+  let parens = 0;
+  let open = "";
+  const close = () => {
+    if (open) lines.push("    }".repeat(open.split("{").length - 1));
+    open = "";
+  };
+  for (const ch of css.replace(/\/\*[\s\S]*?\*\//g, "")) {
+    if (ch === "(") parens++;
+    if (ch === ")") parens--;
+    if (ch === "{") {
+      stack.push(buffer.trim());
+      buffer = "";
+    } else if (ch === "}" || (ch === ";" && parens === 0)) {
+      const declaration = buffer.trim();
+      buffer = "";
+      const at = stack.filter((c) => c.startsWith("@") && !c.startsWith("@layer"));
+      const rules = stack.filter((c) => !c.startsWith("@"));
+      const chain = rules.slice(1).reduce(
+        (parent, child) => (child.includes("&") ? child.replaceAll("&", parent) : `${parent} ${child}`),
+        rules[0] ?? "",
+      );
+      const parts = chain.split(/,(?![^(]*\))/).map((part) => part.trim());
+      const nested = parts.map((part) => part.replace(own, "&")).join(", ");
+      if (declaration && rules.length && parts.every((part) => own.test(part)) && keep(nested)) {
+        const context = [...at, ...(nested === "&" ? [] : [nested])];
+        const key = context.map((c) => `    ${c} {`).join("\n");
+        if (key !== open) {
+          close();
+          if (key) lines.push(key);
+          open = key;
+        }
+        lines.push(`${"  ".repeat(context.length + 2)}${declaration};`);
+      }
+      if (ch === "}") stack.pop();
+    } else buffer += ch;
   }
-  throw new Error(`unbalanced braces in ${selector}`);
+  close();
+  if (lines.length === 0) throw new Error(`${selector} rule not found`);
+  return [`${selector} {`, ...lines, "  }"].join("\n");
 }
 
-/**
- * A rule's own content only — Tailwind appends the injected `&.ui-*`
- * modifier rules inside the base block; the snapshot stops before them.
- */
+/** A rule's own content only: no modifier or state rules (the snapshot's scope). */
 function baseRule(css: string, selector: string): string {
-  const lines = ruleBlock(css, selector).split("\n");
-  const cut = lines.findIndex((l) => l.includes("&.ui-"));
-  return [...lines.slice(0, cut < 0 ? lines.length : cut), "  }"].join("\n");
+  return ruleBlock(css, selector, (nested) => !/^&(\.ui-|:disabled|\[aria-)/.test(nested));
 }
 
 describe("compiled skins", () => {
@@ -168,7 +203,9 @@ describe("compiled skins", () => {
           for (const state of Object.keys(STATES) as State[]) {
             const sel = `${base}.ui-${state}`;
             if (slots.states?.includes(state)) expect(css, sel).toContain(sel);
-            else expect(css, sel).not.toContain(sel);
+            // not a bare toContain: a base rule may use the state itself
+            // (`.ui-dropdown.ui-active > .ui-menu`)
+            else expect(css, sel).not.toMatch(new RegExp(`${sel.replaceAll(".", "\\.")}\\s*[,{]`));
             /* native equivalents are emitted nested inside the base block */
             if (slots.states?.includes(state))
               for (const native of STATES[state]) expect(block).toContain(`&${native}`);
@@ -995,7 +1032,7 @@ describe("ui-tooltip (roadmap 0.6.0)", () => {
       'prefix: "uk";',
     );
     expect(css).toContain(".uk-tooltip-anchor");
-    expect(css).toContain("&:hover > .uk-tooltip");
+    expect(ruleBlock(css, ".uk-tooltip-anchor")).toContain("&:hover > .uk-tooltip");
     expect(css).not.toMatch(/\.ui-/);
   });
 });
@@ -1287,8 +1324,10 @@ describe("ui-modal as a drawer (roadmap 0.8.0)", () => {
   });
 
   it("the slide transition is disabled under reduced motion", () => {
-    expect(ruleBlock(skin("default"), ".ui-modal")).toMatch(
-      /prefers-reduced-motion: reduce\)\s*\{[^}]*transition: none[^}]*\[data-placement\] > \.ui-modal-box[^}]*transition: none/s,
+    const block = ruleBlock(skin("default"), ".ui-modal");
+    expect(block).toMatch(/prefers-reduced-motion: reduce\) \{\s*transition: none/);
+    expect(block).toMatch(
+      /prefers-reduced-motion: reduce\) \{\s*&\[data-placement\] > \.ui-modal-box \{\s*transition: none/,
     );
   });
 });
@@ -1532,7 +1571,7 @@ describe("ui-steps progress", () => {
       expect(steps).toContain("counter-reset: ui-step");
       expect(steps).toContain("--ui-step-marker-size");
       expect(steps).toContain("--ui-step-line");
-      expect(css).toContain('&[data-orientation="vertical"]');
+      expect(steps).toContain('&[data-orientation="vertical"]');
 
       const step = ruleBlock(css, ".ui-step");
       expect(step).toContain("counter-increment: ui-step");
@@ -1683,7 +1722,7 @@ describe("accessibility fixes", () => {
   }
 
   it("default: text fields focus with a solid 2px ring-colour outline (not a faint shadow)", () => {
-    const css = skin("default");
+    const css = ruleBlock(skin("default"), ".ui-input");
     expect(css).toMatch(/&:focus-visible \{\s*outline: 2px solid var\(--ui-ring\);\s*outline-offset: 1px;/);
   });
 
@@ -1694,8 +1733,8 @@ describe("accessibility fixes", () => {
   });
 
   it("shadcn pressed outline buttons keep their focus ring", () => {
-    const css = skin("shadcn");
-    expect(css).toMatch(/\.ui-button\.ui-active \{[\s\S]{0,200}&:focus-visible \{\s*box-shadow: inset 0 2px 4px[^;]*0 0 0 4px/);
+    const css = ruleBlock(skin("shadcn"), ".ui-button.ui-active");
+    expect(css).toMatch(/&:focus-visible \{\s*box-shadow: inset 0 2px 4px[^;]*0 0 0 4px/);
   });
 
   it("the default light palette's success and danger fills are dark enough for light text", () => {

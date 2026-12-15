@@ -94,6 +94,85 @@ document.documentElement.classList.toggle("dark", wantsDark);
 document.documentElement.dataset.theme = wantsDark ? "dark" : "light";
 ```
 
+### Primary colour
+
+```css
+@plugin "uniskin" { primary: #7c3aed; }
+```
+
+Foreground, hover, soft and focus ring follow it. The text colour on it is
+white when white reaches WCAG AA (4.5:1), otherwise white or black, whichever
+contrasts more. This can be surprising: `primary: #2275FC` gets **black** text,
+because white on that blue is 4.18:1 and black is 5.02:1. To keep white, set it
+yourself (knowing normal-size text then misses AA), or darken the blue:
+
+```css
+@plugin "uniskin" { primary: #2275FC; primary-foreground: #fff; }
+```
+
+`uniskin init --primary` prints the colour it picked and both ratios.
+
+### Overriding with Tailwind utilities
+
+A utility beats the component's own rules, **including hover and active**. So
+`ui-button ui-primary bg-blue-600` stays the same blue on hover: CSS cannot
+derive a shade from a colour that another class set. Say what hover should be:
+
+```html
+<button class="ui-button ui-primary bg-blue-600 hover:bg-blue-700">Save</button>
+<button class="ui-button ui-primary bg-blue-600 hover:brightness-90 active:brightness-75">Save</button>
+```
+
+### Themes set on a wrapper
+
+If variables such as `--primary` are set on a wrapper instead of `:root`, add
+`data-ui-theme` to that element. With a custom `prefix` the attribute is
+`data-<prefix>-theme` (`prefix: "uk"` → `data-uk-theme`).
+
+### A custom intent
+
+To colour a button something other than the five intents, set the composition
+variables from an `@utility`:
+
+```css
+@utility intent-info {
+  --ui-c: hsl(var(--info));                 /* fill and border */
+  --ui-on-c: hsl(var(--info-foreground));   /* text on the fill */
+  --ui-c-text: var(--ui-c);                 /* outline and ghost text */
+  --ui-c-soft: color-mix(in oklab, var(--ui-c) 14%, var(--ui-surface));
+  --ui-c-soft-fg: color-mix(in oklab, var(--ui-c) 80%, var(--ui-surface-fg));
+}
+```
+
+```html
+<button class="ui-button intent-info">Details</button>
+```
+
+Hover follows `--ui-c`. Use `@utility`, not a class in `@layer components`,
+which would lose to the component. Some skins colour a style themselves
+(shadcn's outline and ghost stay neutral). The `--ui-c*` variables are
+[internal](stability.md#what-is-not-stable) and may change in a minor.
+
+### CSS linters
+
+Linters that do not know Tailwind's `@plugin` flag its options as unknown
+properties (Biome 1.9 `noUnknownProperty` flags `adapter`, `dark`, `primary`
+and `primary-foreground`). Turn the rule off for your Tailwind entry file in
+`biome.json`:
+
+```json
+{
+  "overrides": [
+    {
+      "include": ["**/globals.css"],
+      "linter": { "rules": { "correctness": { "noUnknownProperty": "off" } } }
+    }
+  ]
+}
+```
+
+Biome 2 renamed `include` to `includes`.
+
 ## 4. A first page
 
 States double as the native attributes — prefer the attribute so the state

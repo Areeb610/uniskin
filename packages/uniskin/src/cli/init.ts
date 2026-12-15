@@ -1,5 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { contrastOn } from "../color.js";
+import { primaryForeground } from "../primary.js";
 import {
   ADAPTERS,
   ADAPTER_PACKAGES,
@@ -21,6 +23,8 @@ import {
 export interface InitOptions {
   cwd: string;
   adapter?: string;
+  primary?: string;
+  primaryForeground?: string;
   css?: string;
   yes?: boolean;
   dryRun?: boolean;
@@ -37,12 +41,47 @@ export interface Io {
 
 export class CliError extends Error {}
 
+/** Which text colour was picked for `primary`, how it scores, and how to change it. */
+function foregroundNote(primary: string): string {
+  const { white, black } = contrastOn(primary)!;
+  const isWhite = primaryForeground(primary) === "#fff";
+  const [picked, other] = isWhite ? (["white", "black"] as const) : (["black", "white"] as const);
+  const ratio = { white, black };
+  return (
+    `text on ${primary}: ${picked} (${ratio[picked].toFixed(2)}:1; ${other} is ${ratio[other].toFixed(2)}:1, ` +
+    `WCAG AA needs 4.5:1). To change it, set primary-foreground: ${isWhite ? "#000" : "#fff"}; ` +
+    `in the @plugin "uniskin" block, or pass --primary-foreground.`
+  );
+}
+
 /** Returns a process exit code. Throws CliError for user-facing failures. */
 export async function init(opts: InitOptions, io: Io): Promise<number> {
   const cwd = path.resolve(opts.cwd);
 
   if (opts.adapter !== undefined && !ADAPTERS.includes(opts.adapter as AdapterChoice)) {
     throw new CliError(`Unknown adapter "${opts.adapter}". Choose one of: ${ADAPTERS.join(", ")}.`);
+  }
+
+  const colors = { primary: opts.primary, primaryForeground: opts.primaryForeground };
+  for (const value of Object.values(colors)) {
+    // these go into the stylesheet verbatim
+    if (value !== undefined && !/^[^;{}"'\n]+$/.test(value)) {
+      throw new CliError(`Invalid colour "${value}".`);
+    }
+  }
+  if (opts.primary !== undefined) {
+    try {
+      primaryForeground(opts.primary, opts.primaryForeground);
+    } catch {
+      throw new CliError(
+        `Cannot pick a readable foreground for "${opts.primary}". Use a hex, rgb(), hsl() or oklch() colour, or also pass --primary-foreground.`,
+      );
+    }
+  } else if (opts.primaryForeground !== undefined) {
+    throw new CliError("--primary-foreground needs --primary.");
+  }
+  if (opts.primary !== undefined && opts.primaryForeground === undefined) {
+    io.log(foregroundNote(opts.primary));
   }
 
   const tw = checkTailwind(cwd);
@@ -83,6 +122,9 @@ export async function init(opts: InitOptions, io: Io): Promise<number> {
 
   if (hasUniskinPlugin(original)) {
     io.log(`${relCss} already configures uniskin; nothing to do.`);
+    if (opts.primary !== undefined) {
+      io.log(`to set the primary colour, add "primary: ${opts.primary};" to its @plugin "uniskin" block.`);
+    }
     return 0;
   }
 
@@ -95,7 +137,7 @@ export async function init(opts: InitOptions, io: Io): Promise<number> {
 
   const pm = detectPackageManager(cwd);
   const missing = ADAPTER_PACKAGES[adapter].filter((p) => !isDeclared(cwd, p));
-  const result = insertPlugin(original, adapter);
+  const result = insertPlugin(original, adapter, colors);
 
   if (opts.dryRun) {
     io.log(`dry run (package manager: ${pm}) - no changes made.`);
@@ -120,6 +162,6 @@ export async function init(opts: InitOptions, io: Io): Promise<number> {
 
   writeFileSync(cssFile, result.content);
   io.log(`updated ${relCss}:`);
-  for (const l of pluginLines(adapter)) io.log(`  ${l}`);
+  for (const l of pluginLines(adapter, colors)) io.log(`  ${l}`);
   return 0;
 }

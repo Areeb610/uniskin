@@ -2,6 +2,7 @@ import path from "node:path";
 import { defaultAdapter, defaultKeyframes } from "./default-theme.js";
 import { DEFAULT_PREFIX, buildRules, type DarkStrategy } from "./emit.js";
 import { mergeAdapter, resolveAdapter, warnUnsupported } from "./merge.js";
+import { withPrimary } from "./primary.js";
 
 export interface UniskinOptions {
   /**
@@ -15,6 +16,14 @@ export interface UniskinOptions {
   adapter?: string;
   /** Class prefix. Defaults to `"ui"` → classes like `ui-button`. */
   prefix?: string;
+  /**
+   * The primary colour: hex, `rgb()`, `hsl()` or `oklch()`. Unset keeps the
+   * adapter's own. Foreground, hover, soft, border and focus ring follow it,
+   * in light and dark.
+   */
+  primary?: string;
+  /** Text colour on `primary`. Default: white or black, by contrast. */
+  "primary-foreground"?: string;
   /**
    * How dark mode is activated. `"media"` (default): `.dark` /
    * `[data-theme="dark"]` plus `prefers-color-scheme: dark` (opt out with
@@ -89,8 +98,12 @@ function uniskin(this: unknown, options: UniskinOptions = {}) {
   const adapter = resolveAdapter(options.adapter ?? "default", {
     base: stylesheetDir(this),
   });
-  const merged =
+  let merged =
     adapter.name === "default" ? defaultAdapter : mergeAdapter(defaultAdapter, adapter);
+  const { primary } = options;
+  if (primary !== undefined) {
+    merged = withPrimary(merged, String(primary), options["primary-foreground"]);
+  }
   warnUnsupported(adapter, {
     debug: isDebug(options.debug),
     builtin: BUILTIN_ADAPTERS.has(options.adapter ?? "default"),
@@ -100,7 +113,14 @@ function uniskin(this: unknown, options: UniskinOptions = {}) {
     handler({ addBase, addUtilities }: PluginApi) {
       const { base, utilities } = buildRules(merged, prefix, defaultKeyframes, options.dark ?? "media");
       addBase(base as CssInJs);
-      addUtilities(utilities as CssInJs);
+      // A sublayer of `utilities`: Tailwind's own utilities are not in it, so
+      // they override any uniskin rule whatever its specificity, while uniskin
+      // rules keep their order and specificity among themselves.
+      addUtilities(
+        Object.fromEntries(
+          Object.entries(utilities).map(([selector, rule]) => [selector, { "@layer uniskin": rule }]),
+        ),
+      );
     },
     config: {},
   };

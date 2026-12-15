@@ -21,22 +21,20 @@ export const ADAPTER_PACKAGES: Record<AdapterChoice, string[]> = {
   radix: ["uniskin", "@uniskin/radix"],
 };
 
-/** The `@plugin` lines for a choice. Only the documented `adapter` option is used. */
-export function pluginLines(adapter: AdapterChoice): string[] {
-  switch (adapter) {
-    case "default":
-      return ['@plugin "uniskin";'];
-    case "shadcn":
-      return ['@plugin "uniskin" { adapter: "shadcn"; }'];
-    case "daisyui":
-      return ['@plugin "daisyui";', '@plugin "uniskin" { adapter: "daisyui"; }'];
-    case "bootstrap":
-      return ['@plugin "uniskin" { adapter: "bootstrap"; }'];
-    case "flowbite":
-      return ['@plugin "uniskin" { adapter: "flowbite"; }'];
-    case "radix":
-      return ['@plugin "uniskin" { adapter: "radix"; }'];
-  }
+export interface ColorOptions {
+  primary?: string;
+  primaryForeground?: string;
+}
+
+/** The `@plugin` lines for a choice. */
+export function pluginLines(adapter: AdapterChoice, colors: ColorOptions = {}): string[] {
+  const options = [
+    adapter !== "default" && `adapter: "${adapter}";`,
+    colors.primary !== undefined && `primary: ${colors.primary};`,
+    colors.primaryForeground !== undefined && `primary-foreground: ${colors.primaryForeground};`,
+  ].filter(Boolean);
+  const uniskin = options.length ? `@plugin "uniskin" { ${options.join(" ")} }` : '@plugin "uniskin";';
+  return adapter === "daisyui" ? ['@plugin "daisyui";', uniskin] : [uniskin];
 }
 
 const UNISKIN_PLUGIN = /@plugin\s+["']uniskin["']/;
@@ -61,11 +59,11 @@ export interface InsertResult {
  * already has `@plugin "uniskin"` is returned untouched. Existing content is
  * never modified or reordered.
  */
-export function insertPlugin(css: string, adapter: AdapterChoice): InsertResult {
+export function insertPlugin(css: string, adapter: AdapterChoice, colors: ColorOptions = {}): InsertResult {
   if (hasUniskinPlugin(css)) return { content: css, changed: false, added: [] };
   const eol = css.includes("\r\n") ? "\r\n" : "\n";
   const hasDaisy = DAISY_PLUGIN.test(stripComments(css));
-  const lines = pluginLines(adapter).filter((l) => !(hasDaisy && DAISY_PLUGIN.test(l)));
+  const lines = pluginLines(adapter, colors).filter((l) => !(hasDaisy && DAISY_PLUGIN.test(l)));
   const masked = stripComments(css).split(/\r?\n/);
   let after = -1;
   masked.forEach((l, i) => {
