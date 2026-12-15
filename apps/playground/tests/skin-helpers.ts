@@ -159,6 +159,8 @@ export const COMPONENTS: Record<string, Slots> = {
   "time-picker": { sizes: true },
   "time-picker-column": {},
   "time-picker-option": { states: ["disabled", "active"] },
+  "calendar-select": {},
+  "calendar-footer": {},
 };
 
 export const cssCache = new Map<string, string>();

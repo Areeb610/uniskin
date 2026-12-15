@@ -709,3 +709,19 @@ describe("ui-time-picker (date and time pickers)", () => {
     expect(css).not.toMatch(/\.ui-time-picker/);
   });
 });
+
+describe("ui-calendar-select, ui-calendar-footer and the calendar week and preview additions", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the header select and the footer are styled`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-calendar-select");
+      expect(css).toContain(".ui-calendar-footer");
+    });
+  }
+
+  it("the calendar week column and hover preview are on the default skin", () => {
+    const css = skin("default");
+    expect(css).toContain('.ui-calendar-grid[data-week-numbers]');
+    expect(css).toContain('data-range="preview"');
+  });
+});
