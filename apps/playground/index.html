@@ -1000,6 +1000,47 @@
       <span class="ui-tooltip-anchor"><button class="ui-button ui-sm" aria-describedby="tip-16">lg</button><span class="ui-tooltip ui-lg ui-active" id="tip-16" role="tooltip">Ctrl+S</span></span>
     </div>
 
+    <h2 class="group">Hover card</h2>
+    <section id="hover-card-demo" aria-label="Hover card examples" style="display:grid;gap:1.5rem">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;align-items:center">
+        <div style="min-height:9rem;display:flex;align-items:center;justify-content:center">
+          <span class="ui-hover-card" id="hc-basic">
+            <a class="ui-link" href="#hover-card-demo" id="hc-basic-anchor">Ada Lovelace</a>
+            <span class="ui-hover-card-content" id="hc-basic-content">
+              <strong>Ada Lovelace</strong>
+              <span>Analytical engine notes and mathematics.</span>
+              <a class="ui-link" href="#hover-card-demo">View projects</a>
+            </span>
+          </span>
+        </div>
+        <div style="min-height:9rem;display:flex;align-items:center;justify-content:center;gap:1.5rem">
+          <span class="ui-hover-card">
+            <a class="ui-link" href="#hover-card-demo">Small card</a>
+            <span class="ui-hover-card-content ui-sm ui-active" data-placement="bottom">Compact preview with a short summary.</span>
+          </span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem">
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:center">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-top-anchor">top</a><span class="ui-hover-card-content ui-active" data-placement="top" id="hc-top">Placed above the anchor.</span></span>
+        </div>
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:center">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-bottom-anchor">bottom</a><span class="ui-hover-card-content ui-active" data-placement="bottom" id="hc-bottom">Placed below the anchor.</span></span>
+        </div>
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:flex-end;padding-inline:1rem">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-start-anchor">start</a><span class="ui-hover-card-content ui-active" data-placement="start" id="hc-start">Placed at the start side.</span></span>
+        </div>
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:flex-start;padding-inline:1rem">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-end-anchor">end</a><span class="ui-hover-card-content ui-active" data-placement="end" id="hc-end">Placed at the end side.</span></span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem">
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:flex-start;padding-inline:1rem" dir="rtl" lang="ar">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-rtl-anchor">بطاقة</a><span class="ui-hover-card-content ui-active" data-placement="start" id="hc-rtl-start">معاينة على جانب البداية.</span></span>
+        </div>
+      </div>
+    </section>
+
     <h2 class="group">Toast</h2>
     <p style="margin:0 0 .5rem">Live: inserts into a persistent live region (bottom-end).</p>
     <button class="ui-button ui-primary" id="toast-show">Show toast</button>

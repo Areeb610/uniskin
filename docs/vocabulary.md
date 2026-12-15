@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.29, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.30, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -1225,6 +1225,49 @@ for interactive content that a tooltip must not hold.
   (`aria-label` or `aria-labelledby`) when it is more than short text.
   Use `popover="manual"` if it must not light-dismiss.
 
+### `ui-hover-card`, `ui-hover-card-content`
+
+A preview card that opens while its anchor is hovered or holds focus: a
+profile summary, a product preview. Unlike `ui-tooltip` it may hold links and
+buttons, so it is not a tooltip and does not use `role="tooltip"`.
+
+```html
+<span class="ui-hover-card">
+  <a href="/people/ada">Ada Lovelace</a>
+  <span class="ui-hover-card-content" data-placement="bottom">
+    <strong>Ada Lovelace</strong>
+    <span>Analytical engine notes. Mathematician.</span>
+    <a href="/people/ada/projects">View projects</a>
+  </span>
+</span>
+```
+
+- **Parts:** `ui-hover-card` on the wrapper that contains the anchor and the
+  content; it is the positioning context and the hover and focus source.
+  `ui-hover-card-content` on the card panel.
+- **Intents and styles:** none. The card is a neutral surface that takes the
+  page's text and background colours.
+- **Sizes:** `ui-sm`, `ui-lg` on the content; they set the width and padding.
+- **State:** `ui-active` on the content forces it open for script-driven use.
+  Hover opens the card after a short delay and closing lingers briefly so the
+  pointer can cross the gap; focus opens it at once. The fade is off under
+  reduced motion.
+- **Placement:** `data-placement="top | bottom | start | end"` on the content.
+  The default is below the anchor, start-aligned. `start` and `end` follow the
+  writing direction, so they flip in RTL. Positioning is relative to the
+  anchor and has no collision handling; point to a positioning library if the
+  card can leave the viewport.
+- **Hooks:** `--ui-hover-card-w`, `--ui-hover-card-pad` (sizes set both),
+  `--ui-hover-card-gap` (distance from the anchor), `--ui-hover-card-shadow`.
+- **Consumer provides:** a focusable anchor (a link or a button) so keyboard
+  users can reach the card at all. Keep the content inside the wrapper, right
+  after the anchor, so focus stays inside the card while the user moves into
+  its links. Hover does not exist on touch screens, so the anchor must also
+  work as a plain link. Escape to dismiss is not CSS: a hover card that must
+  close on Escape needs a script that removes `ui-active` and blurs the
+  anchor (WCAG 1.4.13). Do not give the card `role="tooltip"`; use
+  `aria-describedby` only when the card is a plain description of the anchor.
+
 ### `ui-kbd`
 
 An inline keyboard-key indicator for the native `<kbd>` element. It uses a
@@ -1425,6 +1468,8 @@ fewer — anything omitted falls back to the default):
 | `ui-collapsible` | ✓ | — | ✓ | — |
 | `ui-collapsible-trigger` | — | — | — | — |
 | `ui-collapsible-panel` | — | — | — | — |
+| `ui-hover-card` | — | — | — | — |
+| `ui-hover-card-content` | — | — | ✓ | active |
 
 ## Accessibility
 

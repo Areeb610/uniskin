@@ -763,6 +763,22 @@ export default defineAdapter({
       },
     },
     /* Bootstrap kbd documentation key: compact, tertiary fill, small radius */
+    /* Bootstrap dropdown-menu look: translucent border, lg radius, bootstrap shadow */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "18rem",
+        "--ui-hover-card-pad": "1rem",
+        "--ui-hover-card-shadow": "var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15))",
+        "border-color": "var(--bs-border-color-translucent, rgb(0 0 0 / 0.175))",
+        "border-radius": "var(--bs-border-radius-lg, 0.5rem)",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "14rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "26rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--bs-tertiary-bg, var(--ui-neutral-soft))",

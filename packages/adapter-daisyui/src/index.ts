@@ -415,6 +415,22 @@ export default defineAdapter({
       },
     },
     /* daisyUI kbd: base-200 fill, rounded-field */
+    /* daisy card: base-100 surface, base-300 border, rounded-box */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "18rem",
+        "--ui-hover-card-pad": "1rem",
+        "--ui-hover-card-shadow": "0 8px 20px -8px rgb(0 0 0 / 0.3)",
+        "border-radius": "var(--radius-box, 1rem)",
+        "border-color": "var(--color-base-300, oklch(90% 0 0))",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "14rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "26rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--color-base-200, oklch(98% 0 0))",

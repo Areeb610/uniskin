@@ -108,6 +108,9 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   collapsible: { ...NONE, intents: INTENTS, sizes: SIZES },
   "collapsible-trigger": NONE,
   "collapsible-panel": NONE,
+  /* the wrapper is the anchor; the content is a surface with sizes and a forced-open state */
+  "hover-card": NONE,
+  "hover-card-content": { ...NONE, sizes: SIZES, states: ["active"] },
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

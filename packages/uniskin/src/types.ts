@@ -140,6 +140,8 @@ export const VOCABULARY = [
   "collapsible",
   "collapsible-trigger",
   "collapsible-panel",
+  "hover-card",
+  "hover-card-content",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

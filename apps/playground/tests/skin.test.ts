@@ -76,6 +76,9 @@ const COMPONENTS: Record<string, Slots> = {
   collapsible: { intents: true, sizes: true },
   "collapsible-trigger": {},
   "collapsible-panel": {},
+  /* the wrapper is the anchor; the content takes sizes and a forced-open state */
+  "hover-card": {},
+  "hover-card-content": { sizes: true, states: ["active"] },
   /* native <progress>: no states (indeterminate is the :indeterminate pseudo-class) */
   progress: { intents: true, styles: ["outline", "ghost"], sizes: true },
   tooltip: { intents: true, styles: ["outline", "soft"], sizes: true, states: ["active"] },
@@ -985,6 +988,57 @@ describe("ui-collapsible (vocabulary v1.29)", () => {
     );
     expect(css).toContain(".uk-collapsible-trigger[aria-expanded=\"true\"]::after");
     expect(css).toContain("@keyframes uk-collapsible-reveal");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-hover-card (vocabulary v1.30)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the content is hidden until the wrapper is hovered or focused`, () => {
+      const css = skin(adapter);
+      const content = ruleBlock(css, ".ui-hover-card-content");
+      expect(content).toContain("visibility: hidden");
+      expect(content).toContain("opacity: 0");
+      expect(ruleBlock(css, ".ui-hover-card")).toContain("&:hover > .ui-hover-card-content");
+      expect(ruleBlock(css, ".ui-hover-card")).toContain("&:focus-within > .ui-hover-card-content");
+      expect(css).toContain(".ui-hover-card-content.ui-active");
+    });
+  }
+
+  it("placements are logical attribute selectors, with start and end flipping in RTL", () => {
+    const content = ruleBlock(skin("default"), ".ui-hover-card-content");
+    expect(content).toContain('&[data-placement="top"]');
+    expect(content).toContain('&[data-placement="start"]');
+    expect(content).toContain("inset-inline-end: calc(100% + var(--ui-hover-card-gap, 0.5rem))");
+    expect(content).toContain('&[data-placement="end"]');
+    expect(content).toContain("inset-inline-start: calc(100% + var(--ui-hover-card-gap, 0.5rem))");
+    expect(content).not.toMatch(/\bleft:|\bright:/);
+  });
+
+  it("hover opens after a delay, focus opens at once, and the fade is off under reduced motion", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-hover-card")).toContain("transition-delay: 0.3s");
+    expect(ruleBlock(css, ".ui-hover-card")).toContain("transition-delay: 0s");
+    expect(ruleBlock(css, ".ui-hover-card-content")).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{[^}]*transition: none/,
+    );
+  });
+
+  it("hooks are read with fallbacks in the default theme", () => {
+    const content = ruleBlock(skin("default"), ".ui-hover-card-content");
+    for (const hook of ["--ui-hover-card-w", "--ui-hover-card-pad", "--ui-hover-card-gap", "--ui-hover-card-shadow"])
+      expect(content).toContain(`var(${hook},`);
+  });
+
+  it('prefix: "uk" renames the wrapper, content and nested hover selectors', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<span class="uk-hover-card"><a href="#">a</a><span class="uk-hover-card-content" data-placement="top">b</span></span>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-hover-card:hover > .uk-hover-card-content");
     expect(css).not.toMatch(/\.ui-/);
   });
 });

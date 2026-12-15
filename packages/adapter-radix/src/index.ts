@@ -724,6 +724,21 @@ export default defineAdapter({
       },
     },
     /* Radix Themes kbd: gray-3 fill, radius-1 key */
+    /* Radix HoverCard.Content: radius-4, space-3 padding, elevated shadow */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "20rem",
+        "--ui-hover-card-pad": "var(--space-3, 12px)",
+        "--ui-hover-card-shadow": "0 10px 30px -12px rgb(0 0 0 / 0.3)",
+        "border-radius": "var(--radius-4, 8px)",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "16rem", "--ui-hover-card-pad": "var(--space-2, 8px)" },
+        lg: { "--ui-hover-card-w": "24rem", "--ui-hover-card-pad": "var(--space-4, 16px)" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",

@@ -3074,6 +3074,84 @@ export const defaultAdapter = defineAdapter({
         "&[hidden]": { display: "none" },
       },
     },
+    /* ui-hover-card: a rich preview shown while the anchor is hovered or
+       holds focus. The wrapper is the positioning context; the content is a
+       surface panel placed with data-placement, as ui-tooltip is. Hover opens
+       after a short delay and closing waits so the pointer can cross the gap;
+       focus opens at once so keyboard users can reach the links inside. */
+    "hover-card": {
+      base: {
+        position: "relative",
+        display: "inline-block",
+        "&:hover > .ui-hover-card-content": {
+          visibility: "visible",
+          opacity: "1",
+          "transition-delay": "0.3s",
+        },
+        "&:focus-within > .ui-hover-card-content": {
+          visibility: "visible",
+          opacity: "1",
+          "transition-delay": "0s",
+        },
+      },
+    },
+    "hover-card-content": {
+      base: {
+        position: "absolute",
+        "z-index": "30",
+        top: "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        "inset-inline-start": "0",
+        "box-sizing": "border-box",
+        width: "var(--ui-hover-card-w, 20rem)",
+        "max-width": "calc(100vw - 2rem)",
+        padding: "var(--ui-hover-card-pad, 1rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-sm)",
+        "line-height": "1.5",
+        "text-align": "start",
+        "white-space": "normal",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "var(--ui-radius)",
+        "box-shadow": "var(--ui-hover-card-shadow, 0 10px 24px -10px rgb(0 0 0 / 0.35))",
+        /* hidden until the wrapper is hovered or focused; closing lingers briefly */
+        visibility: "hidden",
+        opacity: "0",
+        transition: "opacity 0.15s ease, visibility 0s linear 0.15s",
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+        "&[hidden]": { display: "none" },
+        /* a transparent bridge over the gap keeps the hover unbroken */
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          inset: "calc(var(--ui-hover-card-gap, 0.5rem) * -1)",
+          "z-index": "-1",
+        },
+        /* placements: bottom (default, start-aligned), top, start and end */
+        '&[data-placement="top"]': {
+          top: "auto",
+          bottom: "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        },
+        '&[data-placement="start"]': {
+          top: "0",
+          "inset-inline-start": "auto",
+          "inset-inline-end": "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        },
+        '&[data-placement="end"]': {
+          top: "0",
+          "inset-inline-start": "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        },
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "16rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "28rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: {
+        /* forced open for script-driven use; the hover and focus rules do the rest */
+        active: { visibility: "visible", opacity: "1" },
+      },
+    },
   },
 });
 

@@ -694,6 +694,21 @@ export default defineAdapter({
       },
     },
     /* Flowbite kbd: gray fill, semibold label, rounded-md key */
+    /* Flowbite popover: rounded-lg, gray-200 border, shadow-md */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "16rem",
+        "--ui-hover-card-pad": "1rem",
+        "--ui-hover-card-shadow": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "border-radius": "0.5rem",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "12rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "24rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",
