@@ -910,6 +910,38 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "0.875rem", color: "color-mix(in oklab, var(--ui-surface-fg) 80%, var(--ui-surface))" } },
     "command-empty": { base: { "font-size": "1rem" } },
+    /* Bootstrap editor: a form-control frame, a tertiary toolbar and outline-style toggle buttons */
+    editor: {
+      base: { "border-radius": "var(--bs-border-radius, 0.375rem)" },
+      states: { disabled: { opacity: "0.65", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "editor-toolbar": {
+      base: { "background-color": "var(--bs-tertiary-bg, var(--ui-surface-muted))", "border-block-end-color": "var(--bs-border-color, var(--ui-border))" },
+    },
+    "editor-button": {
+      base: { "border-radius": "var(--bs-border-radius-sm, 0.25rem)", "font-weight": "400" },
+      sizes: {
+        sm: { "inline-size": "1.875rem", "block-size": "1.875rem" },
+        lg: { "inline-size": "2.5rem", "block-size": "2.5rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-c-soft, var(--ui-surface-muted))", "color": "var(--ui-c-soft-fg)", "border-color": "var(--ui-c-border, var(--ui-c))", "box-shadow": "inset 0 -2px 0 var(--ui-c-text)" },
+      },
+    },
+    "editor-separator": {
+      base: { "background-color": "var(--bs-border-color, var(--ui-border))" },
+    },
+    "editor-content": {
+      base: { "--ui-editor-pad-y": "0.5rem", "--ui-editor-pad-x": "0.75rem" },
+    },
+    prose: {
+      base: { "font-family": "var(--bs-body-font-family, var(--ui-font-sans))" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1.25rem" },
+      },
+    },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--bs-tertiary-bg, var(--ui-neutral-soft))",

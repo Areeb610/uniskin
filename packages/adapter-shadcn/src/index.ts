@@ -606,6 +606,41 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "0.75rem", "letter-spacing": "0.1em", color: "hsl(var(--foreground) / 0.8)" } },
     "command-empty": { base: { "font-size": "0.875rem", color: "hsl(var(--foreground) / 0.8)" } },
+    /* shadcn editor: the card surface with a muted toolbar and accent-filled pressed buttons */
+    editor: {
+      base: { "border-radius": "var(--radius)" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "editor-toolbar": {
+      base: { "background-color": "hsl(var(--muted) / 0.5)", "border-block-end-color": "hsl(var(--border))" },
+    },
+    "editor-button": {
+      base: {
+        "border-radius": "calc(var(--radius) - 2px)", "font-size": "0.875rem",
+        "&:hover:not(.ui-active):not([aria-pressed=\"true\"])": { "background-color": "hsl(var(--accent))" },
+      },
+      sizes: {
+        sm: { "inline-size": "1.75rem", "block-size": "1.75rem" },
+        lg: { "inline-size": "2.25rem", "block-size": "2.25rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "hsl(var(--accent))", "color": "hsl(var(--accent-foreground))", "border-color": "transparent", "box-shadow": "none" },
+      },
+    },
+    "editor-separator": {
+      base: { "background-color": "hsl(var(--border))" },
+    },
+    "editor-content": {
+      base: { "--ui-editor-pad-y": "0.75rem", "--ui-editor-pad-x": "1rem", "font-size": "0.875rem" },
+    },
+    prose: {
+      base: { "font-family": "var(--ui-font-sans)" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1.125rem" },
+      },
+    },
     kbd: {
       base: {
         "--ui-kbd-bg": "hsl(var(--muted))",

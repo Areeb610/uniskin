@@ -872,6 +872,38 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "var(--font-size-1, 12px)" } },
     "command-empty": { base: { "font-size": "var(--font-size-2, 14px)" } },
+    /* Radix editor: size-2 radius frame, gray toolbar and accent-soft pressed buttons */
+    editor: {
+      base: { "border-radius": "var(--radius-3, 6px)" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "editor-toolbar": {
+      base: { "background-color": "var(--ui-surface-muted)", "border-block-end-color": "var(--ui-border)" },
+    },
+    "editor-button": {
+      base: { "border-radius": "var(--radius-2, 4px)", "font-weight": "500" },
+      sizes: {
+        sm: { "inline-size": "var(--space-5, 24px)", "block-size": "var(--space-5, 24px)" },
+        lg: { "inline-size": "var(--space-7, 40px)", "block-size": "var(--space-7, 40px)" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-c-soft, var(--ui-surface-muted))", "color": "var(--ui-c-soft-fg)", "border-color": "var(--ui-c-border, var(--ui-c))", "box-shadow": "inset 0 -2px 0 var(--ui-c-text)" },
+      },
+    },
+    "editor-separator": {
+      base: { "background-color": "var(--ui-border)" },
+    },
+    "editor-content": {
+      base: { "--ui-editor-pad-y": "var(--space-3, 12px)", "--ui-editor-pad-x": "var(--space-3, 12px)" },
+    },
+    prose: {
+      base: { "font-family": "var(--default-font-family, var(--ui-font-sans))" },
+      sizes: {
+        sm: { "font-size": "var(--font-size-2, 14px)" },
+        lg: { "font-size": "var(--font-size-3, 16px)" },
+      },
+    },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",

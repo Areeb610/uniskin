@@ -835,6 +835,38 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "0.75rem", color: "color-mix(in oklab, var(--ui-surface-fg) 80%, var(--ui-surface))" } },
     "command-empty": { base: { "font-size": "0.875rem" } },
+    /* Flowbite editor: a rounded white frame with a gray toolbar and blue-100 pressed buttons */
+    editor: {
+      base: { "border-radius": "0.5rem", "box-shadow": "0 1px 2px rgb(0 0 0 / 0.05)" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "editor-toolbar": {
+      base: { "background-color": "var(--ui-surface-muted)", "border-block-end-color": "var(--ui-border)" },
+    },
+    "editor-button": {
+      base: { "border-radius": "0.375rem", "font-weight": "500" },
+      sizes: {
+        sm: { "inline-size": "1.75rem", "block-size": "1.75rem" },
+        lg: { "inline-size": "2.5rem", "block-size": "2.5rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-c-soft, var(--ui-surface-muted))", "color": "var(--ui-c-soft-fg)", "border-color": "var(--ui-c-border, var(--ui-c))", "box-shadow": "inset 0 -2px 0 var(--ui-c-text)" },
+      },
+    },
+    "editor-separator": {
+      base: { "background-color": "var(--ui-border)" },
+    },
+    "editor-content": {
+      base: { "--ui-editor-pad-y": "0.625rem", "--ui-editor-pad-x": "0.875rem" },
+    },
+    prose: {
+      base: { "font-family": "var(--ui-font-sans)", "line-height": "1.65" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1.125rem" },
+      },
+    },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",
