@@ -195,6 +195,9 @@ export const VOCABULARY = [
   "dropzone-hint",
   "dropzone-input",
   "dropzone-file",
+  "chart-legend",
+  "chart-swatch",
+  "chart-tooltip",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

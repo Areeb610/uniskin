@@ -158,6 +158,9 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "dropzone-hint": NONE,
   "dropzone-input": NONE,
   "dropzone-file": NONE,
+  "chart-legend": NONE,
+  "chart-swatch": NONE,
+  "chart-tooltip": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */
