@@ -998,3 +998,18 @@ describe("ui-time-picker", () => {
     expect(Object.keys(utilities).some((k) => k.includes(".ui-"))).toBe(false);
   });
 });
+
+describe("ui-calendar additions", () => {
+  it("adds the week-number column to the grid and the hover preview band to the days", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(JSON.stringify(utilities[".ui-calendar-grid"])).toContain('&[data-week-numbers]');
+    expect(JSON.stringify(utilities[".ui-calendar-grid"])).toContain("--ui-calendar-week-w");
+    expect(utilities[".ui-calendar-day"]).toHaveProperty(['&[data-range="preview"]']);
+  });
+
+  it("emits the header select and the footer row", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-calendar-select"]).toMatchObject({ appearance: "none", "border-radius": "var(--ui-calendar-radius)" });
+    expect(utilities[".ui-calendar-footer"]).toMatchObject({ display: "flex", "justify-content": "space-between" });
+  });
+});
