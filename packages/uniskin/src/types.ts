@@ -142,6 +142,8 @@ export const VOCABULARY = [
   "collapsible-panel",
   "hover-card",
   "hover-card-content",
+  "toggle",
+  "toggle-group",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

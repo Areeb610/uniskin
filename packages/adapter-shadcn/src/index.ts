@@ -497,6 +497,25 @@ export default defineAdapter({
       },
       states: { active: { visibility: "visible", opacity: "1" } },
     },
+    /* shadcn Toggle: transparent, muted hover, accent fill when on */
+    toggle: {
+      base: { "--ui-toggle-border": "transparent", "--ui-toggle-hover": "hsl(var(--muted))", height: "2.25rem", "font-size": "0.875rem" },
+      sizes: {
+        sm: { height: "2rem", padding: "0 0.625rem", "font-size": "0.8125rem" },
+        lg: { height: "2.5rem", padding: "0 1.25rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "font-weight": "600",
+          "background-color": "hsl(var(--accent))",
+          color: "hsl(var(--accent-foreground))",
+          "border-color": "transparent",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "var(--ui-radius)" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "hsl(var(--muted))",

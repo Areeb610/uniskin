@@ -779,6 +779,30 @@ export default defineAdapter({
       },
       states: { active: { visibility: "visible", opacity: "1" } },
     },
+    /* Bootstrap btn-outline toggles: the .active pair of btn-check, pressed in the soft tint */
+    toggle: {
+      base: {
+        "--ui-toggle-border": "var(--bs-border-color, #dee2e6)",
+        "--ui-toggle-hover": "var(--ui-surface-muted)",
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+        "font-weight": "400",
+      },
+      sizes: {
+        sm: { padding: "0.25rem 0.5rem", "font-size": "0.875rem", "border-radius": "var(--bs-border-radius-sm, 0.25rem)" },
+        lg: { padding: "0.5rem 1rem", "font-size": "1.25rem", "border-radius": "var(--bs-border-radius-lg, 0.5rem)" },
+      },
+      states: {
+        disabled: { opacity: "0.65", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "background-color": "var(--ui-c-soft, var(--ui-surface-muted))",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "font-weight": "500",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "var(--bs-border-radius, 0.375rem)" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--bs-tertiary-bg, var(--ui-neutral-soft))",

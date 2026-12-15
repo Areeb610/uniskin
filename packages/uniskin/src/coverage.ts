@@ -111,6 +111,9 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   /* the wrapper is the anchor; the content is a surface with sizes and a forced-open state */
   "hover-card": NONE,
   "hover-card-content": { ...NONE, sizes: SIZES, states: ["active"] },
+  /* pressed is the active state: aria-pressed, or ui-active from script */
+  toggle: { ...NONE, intents: INTENTS, sizes: SIZES, states: ["disabled", "active"] },
+  "toggle-group": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

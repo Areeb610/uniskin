@@ -739,6 +739,30 @@ export default defineAdapter({
       },
       states: { active: { visibility: "visible", opacity: "1" } },
     },
+    /* Radix Themes toggle at size 2: surface border, soft accent when on */
+    toggle: {
+      base: {
+        "--ui-toggle-border": "var(--ui-border)",
+        "--ui-toggle-hover": "var(--ui-surface-muted)",
+        "border-radius": "var(--radius-2, 4px)",
+        "font-weight": "500",
+      },
+      sizes: {
+        sm: { "min-height": "var(--space-5, 24px)", padding: "0 var(--space-2, 8px)", "font-size": "var(--font-size-1, 12px)" },
+        lg: { "min-height": "var(--space-7, 40px)", padding: "0 var(--space-3, 12px)", "font-size": "var(--font-size-3, 16px)" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "font-weight": "600",
+          "background-color": "var(--ui-c-soft, var(--ui-surface-muted))",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "var(--radius-2, 4px)" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",

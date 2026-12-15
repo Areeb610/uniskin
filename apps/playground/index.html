@@ -215,6 +215,66 @@
       </div>
     </section>
 
+    <h2 class="group">Toggle</h2>
+    <section id="toggle-demo" aria-label="Toggle examples" style="display:grid;gap:1rem;max-width:46rem">
+      <div>
+        <h3 style="margin:0 0 .5rem">Toggle group (text style)</h3>
+        <div class="ui-toggle-group" role="group" aria-label="Text style" id="toggle-group-main">
+          <button type="button" class="ui-toggle" id="toggle-bold" aria-pressed="true">Bold</button>
+          <button type="button" class="ui-toggle" id="toggle-italic" aria-pressed="false">Italic</button>
+          <button type="button" class="ui-toggle" id="toggle-underline" aria-pressed="false">Underline</button>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem">Intents, pressed and not pressed</h3>
+        <div class="row">
+          <button type="button" class="ui-toggle ui-primary" aria-pressed="true">Primary on</button>
+          <button type="button" class="ui-toggle ui-primary" aria-pressed="false">Primary off</button>
+          <button type="button" class="ui-toggle ui-secondary" aria-pressed="true">Secondary on</button>
+          <button type="button" class="ui-toggle ui-success" aria-pressed="true">Success on</button>
+          <button type="button" class="ui-toggle ui-warning" aria-pressed="true">Warning on</button>
+          <button type="button" class="ui-toggle ui-danger" aria-pressed="true">Danger on</button>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem">Sizes and states</h3>
+        <div class="row">
+          <button type="button" class="ui-toggle ui-sm" aria-pressed="true">Small on</button>
+          <button type="button" class="ui-toggle ui-lg" aria-pressed="false">Large off</button>
+          <button type="button" class="ui-toggle ui-active" id="toggle-forced">Forced active class</button>
+          <button type="button" class="ui-toggle" disabled aria-pressed="true">Disabled on</button>
+          <button type="button" class="ui-toggle" disabled aria-pressed="false">Disabled off</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0 0 .5rem">Vertical</h3>
+          <div class="ui-toggle-group" role="group" aria-label="Alignment" data-orientation="vertical">
+            <button type="button" class="ui-toggle ui-sm" aria-pressed="false">Top</button>
+            <button type="button" class="ui-toggle ui-sm" aria-pressed="true">Middle</button>
+            <button type="button" class="ui-toggle ui-sm" aria-pressed="false">Bottom</button>
+          </div>
+        </div>
+        <div dir="rtl" lang="ar">
+          <h3 style="margin:0 0 .5rem">RTL</h3>
+          <div class="ui-toggle-group" role="group" aria-label="المحاذاة">
+            <button type="button" class="ui-toggle" aria-pressed="true">يمين</button>
+            <button type="button" class="ui-toggle" aria-pressed="false">وسط</button>
+            <button type="button" class="ui-toggle" aria-pressed="false">يسار</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      (() => {
+        document.querySelectorAll("#toggle-group-main .ui-toggle").forEach((button) => {
+          button.addEventListener("click", () => {
+            button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+          });
+        });
+      })();
+    </script>
+
     <h2 class="group">Links</h2>
     <section id="link-demo" aria-label="Link examples" style="display:grid;gap:.65rem;max-width:42rem">
       <p id="link-prose" style="margin:0;font-size:1.05rem;line-height:1.6">

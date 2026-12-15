@@ -3152,6 +3152,95 @@ export const defaultAdapter = defineAdapter({
         active: { visibility: "visible", opacity: "1" },
       },
     },
+    /* ui-toggle: a button that holds a pressed state. Unpressed it is a quiet
+       bordered control; pressed (aria-pressed="true" or ui-active) it takes the
+       intent's soft tint, a heavier label and an inset bottom edge, so the
+       state is never colour alone. Intents only set the --ui-c* variables. */
+    toggle: {
+      base: {
+        ...neutralVars,
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        gap: "0.5rem",
+        "font-family": "var(--ui-font-sans)",
+        "font-weight": "500",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.25",
+        padding: "0.5rem 1rem",
+        "border-radius": "var(--ui-radius)",
+        border: "1px solid var(--ui-toggle-border, var(--ui-border))",
+        "background-color": "transparent",
+        color: "var(--ui-surface-fg)",
+        cursor: "pointer",
+        "user-select": "none",
+        transition: transition(["background-color", "color", "border-color", "box-shadow"]),
+        /* a pressed toggle keeps its own fill when hovered */
+        "&:hover:not(.ui-active):not([aria-pressed=\"true\"])": {
+          "background-color": "var(--ui-toggle-hover, var(--ui-surface-muted))",
+        },
+        "&:focus-visible": focusRing,
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      sizes: {
+        sm: { "font-size": "var(--ui-text-sm)", padding: "0.375rem 0.75rem" },
+        lg: { "font-size": "var(--ui-text-lg)", padding: "0.75rem 1.5rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "background-color": "var(--ui-c-soft)",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "font-weight": "600",
+          "box-shadow": "inset 0 -2px 0 var(--ui-c-text)",
+        },
+      },
+    },
+    /* a joined row of toggles: the same geometry as ui-button-group, on .ui-toggle */
+    "toggle-group": {
+      base: {
+        display: "inline-flex",
+        "align-items": "stretch",
+        "vertical-align": "middle",
+        "border-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+        isolation: "isolate",
+        "& > .ui-toggle": {
+          position: "relative",
+          "z-index": "0",
+          flex: "0 1 auto",
+          "min-width": "0",
+          "border-radius": "0",
+        },
+        '&:not([data-orientation="vertical"]) > .ui-toggle:first-child': {
+          "border-start-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          "border-end-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+        },
+        '&:not([data-orientation="vertical"]) > .ui-toggle:last-child': {
+          "border-start-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          "border-end-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+        },
+        "& > .ui-toggle:only-child": { "border-radius": "var(--ui-toggle-group-radius, var(--ui-radius))" },
+        '&:not([data-orientation="vertical"]) > .ui-toggle + .ui-toggle': { "margin-inline-start": "-1px" },
+        "& > .ui-toggle:hover, & > .ui-toggle.ui-active, & > .ui-toggle[aria-pressed=\"true\"], & > .ui-toggle:disabled, & > .ui-toggle.ui-disabled, & > .ui-toggle[aria-disabled=\"true\"]": {
+          "z-index": "1",
+        },
+        "& > .ui-toggle:focus-visible": { "z-index": "2" },
+        '&[data-orientation="vertical"]': {
+          "flex-direction": "column",
+          "& > .ui-toggle:first-child": {
+            "border-start-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+            "border-start-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          },
+          "& > .ui-toggle:last-child": {
+            "border-end-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+            "border-end-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          },
+          "& > .ui-toggle + .ui-toggle": { "margin-top": "-1px" },
+        },
+      },
+    },
   },
 });
 

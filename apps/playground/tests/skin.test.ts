@@ -79,6 +79,9 @@ const COMPONENTS: Record<string, Slots> = {
   /* the wrapper is the anchor; the content takes sizes and a forced-open state */
   "hover-card": {},
   "hover-card-content": { sizes: true, states: ["active"] },
+  /* a pressed toggle: aria-pressed, or ui-active from script */
+  toggle: { intents: true, sizes: true, states: ["disabled", "active"] },
+  "toggle-group": {},
   /* native <progress>: no states (indeterminate is the :indeterminate pseudo-class) */
   progress: { intents: true, styles: ["outline", "ghost"], sizes: true },
   tooltip: { intents: true, styles: ["outline", "soft"], sizes: true, states: ["active"] },
@@ -1039,6 +1042,54 @@ describe("ui-hover-card (vocabulary v1.30)", () => {
       'prefix: "uk";',
     );
     expect(css).toContain(".uk-hover-card:hover > .uk-hover-card-content");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-toggle and ui-toggle-group (vocabulary v1.31)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: a pressed toggle keeps its look over hover`, () => {
+      const css = skin(adapter);
+      /* the hover fill only applies to unpressed toggles, so it cannot repaint a pressed one */
+      expect(css).toMatch(/\.ui-toggle:hover:not\(\.ui-active\):not\(\[aria-pressed="?true"?\]\)/);
+      expect(ruleBlock(css, ".ui-toggle")).toContain('&[aria-pressed="true"]');
+    });
+  }
+
+  it("the default pressed state adds weight and an inset edge as well as the soft fill", () => {
+    const css = skin("default");
+    const block = ruleBlock(css, ".ui-toggle");
+    expect(block).toContain("font-weight: 600");
+    expect(block).toContain("inset 0 -2px 0");
+    expect(block).toContain("var(--ui-c-soft)");
+  });
+
+  it("a toggle group joins its children like a button group and raises the pressed child", () => {
+    const css = skin("default");
+    const group = ruleBlock(css, ".ui-toggle-group");
+    expect(group).toContain("& > .ui-toggle");
+    expect(group).toContain("margin-inline-start: -1px");
+    expect(group).toContain("z-index: 1");
+    expect(group).toContain('&[data-orientation="vertical"]');
+    expect(group).toContain("var(--ui-toggle-group-radius,");
+  });
+
+  it("hooks are read with fallbacks in the default theme", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-toggle")).toContain("var(--ui-toggle-border,");
+    expect(ruleBlock(css, ".ui-toggle")).toContain("var(--ui-toggle-hover,");
+  });
+
+  it('prefix: "uk" renames the toggle group, the child reference and the pressed selectors', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-toggle-group" role="group"><button class="uk-toggle" aria-pressed="true">a</button><button class="uk-toggle uk-primary">b</button></div>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-toggle-group > .uk-toggle");
+    expect(css).toContain(".uk-toggle.uk-active");
     expect(css).not.toMatch(/\.ui-/);
   });
 });

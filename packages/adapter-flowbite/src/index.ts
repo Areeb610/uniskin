@@ -709,6 +709,30 @@ export default defineAdapter({
       },
       states: { active: { visibility: "visible", opacity: "1" } },
     },
+    /* Flowbite toggle buttons: white bordered rounded-lg, gray hover, blue-100 when pressed */
+    toggle: {
+      base: {
+        "--ui-toggle-border": "var(--ui-border)",
+        "--ui-toggle-hover": "var(--ui-surface-muted)",
+        "border-radius": "0.5rem",
+        "font-weight": "500",
+      },
+      sizes: {
+        sm: { padding: "0.375rem 0.75rem", "font-size": "0.75rem" },
+        lg: { padding: "0.75rem 1.25rem", "font-size": "1rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "font-weight": "600",
+          "background-color": "var(--ui-c-soft, var(--ui-surface-muted))",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "0.5rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",

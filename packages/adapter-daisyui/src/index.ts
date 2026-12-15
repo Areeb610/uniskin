@@ -431,6 +431,29 @@ export default defineAdapter({
       },
       states: { active: { visibility: "visible", opacity: "1" } },
     },
+    /* daisy btn toggles: base-300 border, rounded-field; a pressed toggle reads as an active btn */
+    toggle: {
+      base: {
+        "--ui-toggle-border": "var(--color-base-300, oklch(90% 0 0))",
+        "--ui-toggle-hover": "var(--color-base-200, oklch(98% 0 0))",
+        "border-radius": "var(--radius-field, 0.5rem)",
+      },
+      sizes: {
+        sm: { padding: "0.375rem 0.75rem" },
+        lg: { padding: "0.75rem 1.25rem" },
+      },
+      states: {
+        disabled: { opacity: "0.4", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "font-weight": "600",
+          "background-color": "var(--color-base-300, oklch(90% 0 0))",
+          color: "var(--color-base-content, oklch(20% 0 0))",
+          "border-color": "var(--color-base-300, oklch(90% 0 0))",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "var(--radius-field, 0.5rem)" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--color-base-200, oklch(98% 0 0))",

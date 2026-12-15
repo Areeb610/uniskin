@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.30, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.31, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -103,6 +103,45 @@ child buttons, links or submit inputs.
   Disabled children use `:disabled` or `aria-disabled` truthfully. Keep
   labels short or handle wrapping outside the component; a joined group does
   not wrap internally because wrapped rows make the joined radius ambiguous.
+
+### `ui-toggle`, `ui-toggle-group`
+
+A button that holds a pressed state, such as a toolbar's bold or a filter that
+stays on. `ui-toggle` is a `<button>` whose pressed state is `aria-pressed`;
+`ui-toggle-group` joins several of them the way `ui-button-group` joins
+buttons. A toggle group is not a single-choice set: for "one of these"
+choices, use radio inputs or a radio-group pattern instead of `aria-pressed`
+on each button.
+
+```html
+<div class="ui-toggle-group" role="group" aria-label="Text style">
+  <button type="button" class="ui-toggle" aria-pressed="true">Bold</button>
+  <button type="button" class="ui-toggle" aria-pressed="false">Italic</button>
+  <button type="button" class="ui-toggle ui-primary" aria-pressed="false">Underline</button>
+</div>
+```
+
+- **Classes:** `ui-toggle` on each `<button>`; `ui-toggle-group` on the wrapper.
+- **Intents:** all five. They set the pressed fill and edge colour. Unset is
+  neutral.
+- **Styles:** none. A toggle is one look; a pressed toggle is the soft intent
+  tint, not a separate style.
+- **Sizes:** `ui-sm`, `ui-lg`, on each toggle. The group has no size of its
+  own.
+- **State:** pressed is `aria-pressed="true"`, which Uniskin maps to
+  `ui-active`; a script may also set `ui-active`. A pressed toggle gets the
+  soft tint, a heavier label and an inset bottom edge, so the state is not
+  colour alone. Hover does not repaint a pressed toggle. `ui-disabled`, or the
+  `disabled` attribute, dims it and blocks pointer input.
+- **Group:** `data-orientation="vertical"` stacks the toggles. The joins follow
+  the inline direction, so the group flips in RTL. A pressed or hovered child
+  rises above its neighbours, as in `ui-button-group`.
+- **Hooks:** `--ui-toggle-border` and `--ui-toggle-hover` on `ui-toggle`;
+  `--ui-toggle-group-radius` on `ui-toggle-group` (the outer corners).
+- **Consumer provides:** the `aria-pressed` toggling (Uniskin does not change
+  the state), a visible text label, and an accessible name for the group
+  (`role="group"` plus `aria-label`). A toggle that submits a form needs
+  `type="button"` unless submitting is the intent.
 
 ### `ui-link`
 
@@ -1395,6 +1434,8 @@ fewer — anything omitted falls back to the default):
 |------------------|:-------:|:------:|:-----:|:------:|
 | `ui-button`      | ✓ | outline ghost soft | ✓ | disabled loading active |
 | `ui-button-group` | — | — | — | — |
+| `ui-toggle`      | ✓ | — | ✓ | disabled active |
+| `ui-toggle-group` | — | — | — | — |
 | `ui-link`        | ✓ | — | ✓ | disabled active |
 | `ui-file`        | ✓ | outline ghost soft | ✓ | disabled loading active |
 | `ui-input`       | ✓ | outline ghost soft | ✓ | disabled loading active |
