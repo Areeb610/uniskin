@@ -14,7 +14,7 @@ function uniskinOptionKeys(): Set<string> {
   if (!match) throw new Error("UniskinOptions interface not found");
   const keys = new Set<string>();
   for (const line of match[1]!.split("\n")) {
-    const m = line.match(/^\s+([a-zA-Z][a-zA-Z0-9]*)\??\s*:/);
+    const m = line.match(/^\s+"?([a-zA-Z][a-zA-Z0-9-]*)"?\??\s*:/);
     if (m) keys.add(m[1]!);
   }
   return keys;
@@ -23,7 +23,7 @@ function uniskinOptionKeys(): Set<string> {
 function pluginOptionNames(text: string): string[] {
   const names: string[] = [];
   for (const block of text.matchAll(/@plugin\s+"uniskin"\s*\{([^}]*)\}/g)) {
-    for (const opt of block[1]!.matchAll(/([a-zA-Z][a-zA-Z0-9]*)\s*:/g)) {
+    for (const opt of block[1]!.matchAll(/([a-zA-Z][a-zA-Z0-9-]*)\s*:/g)) {
       names.push(opt[1]!);
     }
   }
@@ -33,7 +33,7 @@ function pluginOptionNames(text: string): string[] {
 describe("documented @plugin options", () => {
   it("uses only real UniskinOptions keys", () => {
     const valid = uniskinOptionKeys();
-    expect([...valid].sort()).toEqual(["adapter", "dark", "debug", "prefix"]);
+    expect([...valid].sort()).toEqual(["adapter", "dark", "debug", "prefix", "primary", "primary-foreground"]);
 
     const docs = [
       "README.md",
