@@ -678,3 +678,58 @@ describe("@uniskin/bootstrap", () => {
     expect(skin("bootstrap")).toContain(".ui-button");
   });
 });
+
+describe("ui-editor and ui-prose (vocabulary v1.34)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: a frame that lights on focus-within, with a pressed toolbar button`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-editor:focus-within");
+      /* the markers sit on the region; the frame reads them with :has (tailwind prints the space after ">") */
+      expect(css).toContain('.ui-editor:has( > .ui-editor-content[aria-invalid="true"]');
+      expect(css).toContain('.ui-editor:has( > .ui-editor-content[aria-readonly="true"])');
+      const button = ruleBlock(css, ".ui-editor-button");
+      expect(button).toContain('&[aria-pressed="true"]');
+      expect(button).toContain("&:focus-visible");
+    });
+  }
+
+  it("the default pressed button adds an inset bottom edge as well as the soft fill", () => {
+    const block = ruleBlock(skin("default"), ".ui-editor-button");
+    expect(block).toContain("var(--ui-c-soft)");
+    expect(block).toContain("inset 0 -2px 0");
+  });
+
+  it("the placeholder shows on an empty region, with a fallback for editors that keep a break", () => {
+    const css = skin("default");
+    expect(css).toContain('.ui-editor-content[data-placeholder]:empty::before');
+    expect(css).toContain(".ui-editor-content.is-empty::before");
+    expect(css).toContain('content: attr(data-placeholder)');
+  });
+
+  it("the editor region takes its min and max height, padding and caret from hooks", () => {
+    const block = ruleBlock(skin("default"), ".ui-editor-content");
+    expect(block).toContain("var(--ui-editor-min-h,");
+    expect(block).toContain("var(--ui-editor-max-h,");
+    expect(block).toContain("var(--ui-editor-caret,");
+  });
+
+  it("prose sets a measure hook and styles every rich-content element", () => {
+    const block = ruleBlock(skin("default"), ".ui-prose");
+    expect(block).toContain("var(--ui-prose-w,");
+    for (const tag of ["h1", "blockquote", "pre", "table", "hr"]) expect(skin("default")).toContain(`.ui-prose ${tag}`);
+  });
+
+  it('prefix: "uk" renames the editor parts and the pressed selector', () => {
+    const out = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-editor"><div class="uk-editor-toolbar" role="toolbar"><button class="uk-editor-button" aria-pressed="true" aria-label="Bold">b</button></div><div class="uk-editor-content" data-placeholder="x"></div></div><article class="uk-prose"></article>',
+      },
+      'prefix: "uk";',
+    );
+    expect(out).toContain(".uk-editor-button[aria-pressed=\"true\"]");
+    expect(out).toContain(".uk-editor-content");
+    expect(out).toContain(".uk-prose");
+    expect(out).not.toMatch(/\.ui-/);
+  });
+});

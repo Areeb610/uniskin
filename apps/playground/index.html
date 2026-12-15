@@ -25,7 +25,7 @@
         color: #111;
       }
       h1 { font-size: 1.4rem; margin: 0 0 0.25rem; }
-      h2 { font-size: 1rem; margin: 2rem 0 0.75rem; text-transform: capitalize; }
+      main > h2 { font-size: 1rem; margin: 2rem 0 0.75rem; text-transform: capitalize; }
       .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
       .switcher { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0.5rem; align-items: center; }
       .switcher .switcher-label { font-size: 0.85rem; color: #666; margin-right: 0.25rem; }
@@ -2322,6 +2322,169 @@
       </div>
     </div>
 
-    </main>
+    <h2 class="group">Rich-text editor</h2>
+    <section id="editor-demo" aria-label="Rich-text editor examples" style="display:grid;gap:1.5rem;max-width:46rem">
+      <div>
+        <h3 style="margin:0 0 .5rem">Default, with a placeholder</h3>
+        <div class="ui-editor" id="editor-default">
+          <div class="ui-editor-toolbar" role="toolbar" aria-label="Formatting" id="editor-default-toolbar">
+            <button type="button" class="ui-editor-button" aria-pressed="true" aria-label="Bold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/></svg></button>
+            <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="Italic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></button>
+            <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="Underline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg></button>
+            <span class="ui-editor-separator" role="separator" aria-orientation="vertical"></span>
+            <button type="button" class="ui-editor-button ui-sm" aria-pressed="false" aria-label="Bulleted list"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+            <button type="button" class="ui-editor-button ui-sm" aria-pressed="false" aria-label="Link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+            <span class="ui-editor-separator" role="separator" aria-orientation="vertical"></span>
+            <button type="button" class="ui-editor-button ui-lg" aria-label="Undo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          </div>
+          <div class="ui-editor-content" id="editor-default-content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Article body" aria-describedby="editor-default-hint" data-placeholder="Start writing the article…"></div>
+        </div>
+        <p class="hint" id="editor-default-hint" style="margin:.5rem 0 0">Toggle the marks; the pressed buttons also get an inset edge.</p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem">Filled, with an intent on the focus ring</h3>
+        <div class="ui-editor ui-success" id="editor-filled">
+          <div class="ui-editor-toolbar" role="toolbar" aria-label="Formatting">
+            <button type="button" class="ui-editor-button" aria-pressed="true" aria-label="Bold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/></svg></button>
+            <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="Italic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></button>
+            <button type="button" class="ui-editor-button" aria-pressed="true" aria-label="Underline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg></button>
+            <span class="ui-editor-separator" role="separator" aria-orientation="vertical"></span>
+            <button type="button" class="ui-editor-button ui-sm" aria-pressed="false" aria-label="Bulleted list"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+            <button type="button" class="ui-editor-button ui-sm" aria-pressed="false" aria-label="Link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+            <span class="ui-editor-separator" role="separator" aria-orientation="vertical"></span>
+            <button type="button" class="ui-editor-button ui-lg" aria-label="Undo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          </div>
+          <div class="ui-editor-content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Release notes">
+            <p style="margin:0">The first release brings the editor frame, a toolbar and prose typography.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem">Invalid, read-only and disabled</h3>
+        <div class="ui-editor" id="editor-invalid">
+          <div class="ui-editor-toolbar" role="toolbar" aria-label="Formatting">
+            <button type="button" class="ui-editor-button" aria-pressed="true" aria-label="Bold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/></svg></button>
+            <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="Italic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></button>
+            <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="Underline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg></button>
+            <span class="ui-editor-separator" role="separator" aria-orientation="vertical"></span>
+            <button type="button" class="ui-editor-button ui-sm" aria-pressed="false" aria-label="Bulleted list"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+            <button type="button" class="ui-editor-button ui-sm" aria-pressed="false" aria-label="Link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+            <span class="ui-editor-separator" role="separator" aria-orientation="vertical"></span>
+            <button type="button" class="ui-editor-button ui-lg" aria-label="Undo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          </div>
+          <div class="ui-editor-content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Summary" aria-invalid="true" aria-describedby="editor-invalid-error" data-placeholder="Summary"></div>
+        </div>
+        <p class="ui-field-error" id="editor-invalid-error" style="margin:.5rem 0 0">Add a summary of at least one sentence.</p>
+        <div style="display:grid;gap:.75rem;margin-top:1rem">
+          <div class="ui-editor" id="editor-readonly">
+            <div class="ui-editor-toolbar" role="toolbar" aria-label="Formatting (read only)">
+              <button type="button" class="ui-editor-button" aria-pressed="true" aria-label="Bold" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/></svg></button>
+            </div>
+            <div class="ui-editor-content" contenteditable="false" tabindex="0" role="textbox" aria-readonly="true" aria-multiline="true" aria-label="Locked draft">
+              <p style="margin:0">This draft is locked for review.</p>
+            </div>
+          </div>
+          <div class="ui-editor ui-disabled" id="editor-disabled">
+            <div class="ui-editor-content" contenteditable="false" role="textbox" aria-multiline="true" aria-label="Disabled editor" aria-disabled="true">
+              <p style="margin:0">Editing is paused.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem">Long content in a capped region</h3>
+        <div class="ui-editor" id="editor-long">
+          <div class="ui-editor-toolbar" role="toolbar" aria-label="Formatting">
+            <button type="button" class="ui-editor-button" aria-pressed="true" aria-label="Bold"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/></svg></button>
+            <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="Italic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></button>
+            <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="Underline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg></button>
+            <span class="ui-editor-separator" role="separator" aria-orientation="vertical"></span>
+            <button type="button" class="ui-editor-button ui-sm" aria-pressed="false" aria-label="Bulleted list"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+            <button type="button" class="ui-editor-button ui-sm" aria-pressed="false" aria-label="Link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+            <span class="ui-editor-separator" role="separator" aria-orientation="vertical"></span>
+            <button type="button" class="ui-editor-button ui-lg" aria-label="Undo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          </div>
+          <div class="ui-editor-content" id="editor-long-content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Long article" style="--ui-editor-min-h:4rem; --ui-editor-max-h:8rem">
+            <p>Paragraph one. The region grows to its maximum height and then scrolls, so the toolbar stays in place.</p>
+            <p>Paragraph two. Keyboard users can scroll the region with the arrow keys while the caret is inside it.</p>
+            <p>Paragraph three. Long lines wrap rather than push the frame wider than its column.</p>
+            <p>Paragraph four. A fifth paragraph keeps the region scrollable in every skin, in light and dark mode.</p>
+            <p>Paragraph five. The sixth paragraph makes sure the capped height is reached in every skin.</p>
+            <p>Paragraph six. The last line is here so that scrolling reaches the end of the region.</p>
+          </div>
+        </div>
+      </div>
+      <div dir="rtl" lang="ar">
+        <h3 style="margin:0 0 .5rem">RTL</h3>
+        <div class="ui-editor" id="editor-rtl">
+          <div class="ui-editor-toolbar" role="toolbar" aria-label="أدوات التنسيق">
+            <button type="button" class="ui-editor-button" aria-pressed="true" aria-label="عريض"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/></svg></button>
+            <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="مائل"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></button>
+            <span class="ui-editor-separator" role="separator" aria-orientation="vertical"></span>
+            <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="تراجع"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          </div>
+          <div class="ui-editor-content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="النص" data-placeholder="اكتب هنا"></div>
+        </div>
+      </div>
+    </section>
+    <script>
+      (() => {
+        document.querySelectorAll("#editor-demo .ui-editor-button[aria-pressed]").forEach((button) => {
+          button.addEventListener("click", () => {
+            button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+          });
+        });
+      })();
+    </script>
+
+    <h2 class="group">Prose</h2>
+    <section id="prose-demo" aria-label="Prose examples" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:2rem;align-items:start">
+      <article class="ui-prose" id="prose-article" aria-labelledby="prose-title">
+        <h2 id="prose-title">Notes on a small release</h2>
+        <p>The release keeps the <a href="#prose-article">editor frame</a> light and moves the typography into one container. Headings, lists and code all read from the same tokens.</p>
+        <h3>What changed</h3>
+        <ul>
+          <li>Toolbars wrap on narrow screens</li>
+          <li>Pressed buttons keep an inset edge
+            <ul><li>so the state is not colour alone</li></ul>
+          </li>
+          <li>Placeholders show on an empty region</li>
+        </ul>
+        <ol>
+          <li>Measure the content first</li>
+          <li>Then set the measure hook</li>
+        </ol>
+        <ul>
+          <li><input type="checkbox" checked disabled aria-label="Reviewed"> Review the draft</li>
+          <li><input type="checkbox" disabled aria-label="Published"> Publish the notes</li>
+        </ul>
+        <blockquote><p>Measure first, then optimise.</p></blockquote>
+        <p>Run <code>pnpm install</code> and read the <code>README</code>. A block of code keeps its spacing:</p>
+        <pre><code>const measure = "75ch";</code></pre>
+        <hr>
+        <figure>
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='72'%3E%3Crect width='160' height='72' rx='8' fill='%23888'/%3E%3C/svg%3E" width="160" height="72" alt="A grey placeholder block">
+          <figcaption>A figure with a caption.</figcaption>
+        </figure>
+        <table>
+          <thead><tr><th scope="col">Part</th><th scope="col">Hook</th></tr></thead>
+          <tbody>
+            <tr><td>Measure</td><td><code>--ui-prose-w</code></td></tr>
+            <tr><td>Links</td><td><code>--ui-prose-link</code></td></tr>
+          </tbody>
+        </table>
+      </article>
+      <div style="display:grid;gap:1.25rem">
+        <article class="ui-prose ui-sm ui-info" id="prose-small" aria-label="Small info prose">
+          <h4>Small, secondary intent</h4>
+          <p>Links take the info colour. <a href="#prose-small">Read the notes</a>.</p>
+        </article>
+        <article class="ui-prose ui-lg ui-success" dir="rtl" lang="ar" id="prose-rtl" aria-label="Large RTL prose">
+          <h3>عنوان فرعي</h3>
+          <p>نص عربي مع <a href="#prose-rtl">رابط</a> يتبع اتجاه الصفحة.</p>
+        </article>
+      </div>
+    </section>
+  </main>
   </body>
 </html>

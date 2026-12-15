@@ -156,6 +156,13 @@ export const COMPONENTS: Record<string, Slots> = {
   "dropzone-hint": {},
   "dropzone-input": {},
   "dropzone-file": {},
+  /* a frame takes intents for its focus ring; the button takes a pressed state */
+  editor: { intents: true, states: ["disabled"] },
+  "editor-toolbar": {},
+  "editor-button": { intents: true, sizes: true, states: ["disabled", "active"] },
+  "editor-separator": {},
+  "editor-content": {},
+  prose: { intents: true, sizes: true },
 };
 
 export const cssCache = new Map<string, string>();

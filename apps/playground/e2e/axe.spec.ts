@@ -134,6 +134,14 @@ const ALLOWLIST: AllowEntry[] = [
     kind: "upstream",
     why: "shadcn destructive badge/alert and muted-foreground inactive tabs mirror upstream",
   },
+  {
+    adapters: ["default", "shadcn", "daisyui", "bootstrap", "flowbite", "radix"],
+    modes: ["light", "dark"],
+    rule: "color-contrast",
+    selector: "#editor-long-content > p",
+    kind: "upstream",
+    why: "paragraphs scrolled past the capped editor region are clipped, so axe cannot resolve their background; e2e/editor.spec.ts asserts their real contrast",
+  },
 ];
 
 /** `incomplete` (needs-review) results we verified manually — see the report. */
