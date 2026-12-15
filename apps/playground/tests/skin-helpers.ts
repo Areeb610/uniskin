@@ -156,6 +156,9 @@ export const COMPONENTS: Record<string, Slots> = {
   "dropzone-hint": {},
   "dropzone-input": {},
   "dropzone-file": {},
+  resizable: { styles: ["outline"], sizes: true },
+  "resizable-panel": {},
+  "resizable-handle": {},
 };
 
 export const cssCache = new Map<string, string>();

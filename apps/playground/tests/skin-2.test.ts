@@ -678,3 +678,54 @@ describe("@uniskin/bootstrap", () => {
     expect(skin("bootstrap")).toContain(".ui-button");
   });
 });
+
+describe("ui-resizable (vocabulary v1.34)", () => {
+  for (const adapter of ADAPTERS) {
+    describe(adapter, () => {
+      it("lays panels on either axis and bounds them with the min and max hooks", () => {
+        const group = ruleBlock(skin(adapter), ".ui-resizable");
+        expect(group).toContain('&[data-orientation="vertical"]');
+        expect(group).toContain("flex-direction: column");
+        const panel = ruleBlock(skin(adapter), ".ui-resizable-panel");
+        expect(panel).toContain("var(--ui-resizable-min,");
+        expect(panel).toContain("var(--ui-resizable-max,");
+        expect(panel).toContain("overflow: auto");
+      });
+
+      it("keeps a 1px line inside a >=24px hit area, with grip and drag states", () => {
+        const handle = ruleBlock(skin(adapter), ".ui-resizable-handle");
+        expect(handle).toContain("min-inline-size: 1.5rem");
+        expect(handle).toContain("var(--ui-resizable-line, 1px)");
+        expect(handle).toContain('&[aria-orientation="horizontal"]');
+        expect(handle).toContain("cursor: row-resize");
+        expect(handle).toContain("[data-grip]::after");
+        expect(handle).toContain("[data-dragging]");
+        expect(handle).toContain("&:focus-visible");
+      });
+
+      it("borders panels under ui-outline and sizes the handle hit area", () => {
+        const outline = ruleBlock(skin(adapter), ".ui-resizable.ui-outline");
+        expect(outline).toContain("var(--ui-resizable-border");
+        const group = ruleBlock(skin(adapter), ".ui-resizable");
+        expect(group).toContain("&.ui-sm");
+        expect(group).toContain("&.ui-lg");
+      });
+    });
+  }
+
+  it("compiles every part under a custom prefix", () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-resizable uk-outline uk-lg" data-orientation="vertical">' +
+          '<div class="uk-resizable-panel"></div>' +
+          '<div class="uk-resizable-handle" role="separator"></div>' +
+          "</div>",
+      },
+      'prefix: "uk";',
+    );
+    for (const name of ["resizable", "resizable-panel", "resizable-handle"])
+      expect(css).toContain(`.uk-${name}`);
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
