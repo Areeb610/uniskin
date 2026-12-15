@@ -82,6 +82,19 @@ const light = {
   "--ui-info-soft": c("cyan-100", "#cefafe"),
   "--ui-info-soft-fg": c("cyan-800", "#005f78"),
   "--ui-info-text": c("cyan-700", "#007595"),
+
+  /* chart palette: the *-600 steps — *-500 is the Flowbite brand brightness
+     but lands under 3:1 on white for several hues */
+  "--ui-chart-1": c("blue-600", "#155dfc"),
+  "--ui-chart-2": c("emerald-600", "#009966"),
+  "--ui-chart-3": c("orange-600", "#f54900"),
+  "--ui-chart-4": c("indigo-600", "#4f39f6"),
+  "--ui-chart-5": c("pink-600", "#e60076"),
+  "--ui-chart-6": c("cyan-600", "#0092b8"),
+  "--ui-chart-7": c("violet-600", "#7f22fe"),
+  "--ui-chart-8": c("red-600", "#e7000b"),
+  "--ui-chart-muted": c("gray-500", "#6a7282"),
+  "--ui-chart-grid": c("gray-200", "#e5e7eb"),
   "--ui-dark": c("gray-800", "#1e2939"),
   "--ui-dark-fg": "#fff",
   "--ui-dark-hover": c("gray-900", "#101828"),
@@ -133,6 +146,18 @@ const dark = {
   "--ui-info-text": c("cyan-400", "#00d3f2"),
   "--ui-info-soft": c("cyan-900", "#104e64"),
   "--ui-info-soft-fg": c("cyan-300", "#53eafd"),
+
+  /* same hues one step lighter for the dark surface */
+  "--ui-chart-1": c("blue-400", "#51a2ff"),
+  "--ui-chart-2": c("emerald-400", "#00d492"),
+  "--ui-chart-3": c("orange-400", "#ff8904"),
+  "--ui-chart-4": c("indigo-400", "#7c86ff"),
+  "--ui-chart-5": c("pink-400", "#fb64b6"),
+  "--ui-chart-6": c("cyan-400", "#00d3f2"),
+  "--ui-chart-7": c("violet-400", "#a684ff"),
+  "--ui-chart-8": c("red-400", "#ff6467"),
+  "--ui-chart-muted": c("gray-400", "#99a1af"),
+  "--ui-chart-grid": c("gray-600", "#4a5565"),
   "--ui-dark": c("gray-100", "#f3f4f6"),
   "--ui-dark-fg": c("gray-900", "#101828"),
   "--ui-dark-hover": c("gray-300", "#d1d5dc"),
@@ -429,6 +454,9 @@ export default defineAdapter({
       states: { loading: { cursor: "progress" } },
     },
     "table-wrap": { base: { "border-radius": "0.5rem", "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)" } },
+    "chart-legend": {},
+    "chart-swatch": { base: { "--ui-chart-swatch-radius": "0.125rem" } },
+    "chart-tooltip": { base: { "box-shadow": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)" } },
 
     /* ---- accordion: bordered, rounded ends, p-5 font-medium trigger - */
     accordion: {

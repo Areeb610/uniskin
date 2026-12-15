@@ -112,6 +112,29 @@ export default defineAdapter({
     "--ui-border": "var(--color-base-300, oklch(95% 0 0))",
     "--ui-ring": "var(--color-primary, oklch(45% 0.24 277.023))",
     "--ui-radius": "var(--radius-field, 0.25rem)",
+
+    /* chart palette: daisyUI's seven semantic colours in theme order, each
+       mixed toward base-content — its pastel marks are under 3:1 on
+       base-100, and the same mix keeps them legible when a dark theme
+       supplies bright values against base-content. A daisyUI theme has no
+       eighth categorical colour, so chart-8 is a plain olive. */
+    "--ui-chart-1":
+      "color-mix(in oklab, var(--color-primary, oklch(45% 0.24 277.023)) 55%, var(--ui-surface-fg))",
+    "--ui-chart-2":
+      "color-mix(in oklab, var(--color-success, oklch(76% 0.177 163.223)) 55%, var(--ui-surface-fg))",
+    "--ui-chart-3":
+      "color-mix(in oklab, var(--color-error, oklch(71% 0.194 13.428)) 55%, var(--ui-surface-fg))",
+    "--ui-chart-4":
+      "color-mix(in oklab, var(--color-info, oklch(74% 0.16 232.661)) 55%, var(--ui-surface-fg))",
+    "--ui-chart-5":
+      "color-mix(in oklab, var(--color-secondary, oklch(65% 0.241 354.308)) 55%, var(--ui-surface-fg))",
+    "--ui-chart-6":
+      "color-mix(in oklab, var(--color-accent, oklch(77% 0.152 181.912)) 55%, var(--ui-surface-fg))",
+    "--ui-chart-7":
+      "color-mix(in oklab, var(--color-warning, oklch(82% 0.189 84.429)) 55%, var(--ui-surface-fg))",
+    "--ui-chart-8": "oklch(0.52 0.13 115)",
+    "--ui-chart-muted": "color-mix(in oklab, var(--ui-surface-fg) 55%, var(--ui-surface))",
+    "--ui-chart-grid": "var(--color-base-300, var(--ui-border))",
   },
   components: {
     /* daisyUI link/link-hover geometry, with the underline kept visible at
@@ -241,6 +264,9 @@ export default defineAdapter({
       },
     },
     "table-wrap": { base: { "border-radius": "var(--radius-box, 1rem)" } },
+    "chart-legend": {},
+    "chart-swatch": { base: { "--ui-chart-swatch-radius": "var(--radius-field, 0.25rem)" } },
+    "chart-tooltip": { base: { "border-radius": "var(--radius-box, 1rem)" } },
     toast: {
       base: {
         /* daisy toast is only the container; the message is an alert, so the

@@ -84,6 +84,21 @@ const light = {
   "--ui-dark-hover": "#424649",
   "--ui-dark-soft": "var(--bs-dark-bg-subtle, #ced4da)",
   "--ui-dark-soft-fg": "var(--bs-dark-text-emphasis, #495057)",
+
+  /* chart palette: Bootstrap's own *-600 shades — the base swatches are
+     ~2:1 on white, so the palette sits one step deeper and still holds
+     >= 3:1 when Bootstrap is not loaded */
+  "--ui-chart-1": "var(--bs-blue-600, #0b5ed7)",
+  "--ui-chart-2": "var(--bs-green-600, #146c43)",
+  "--ui-chart-3": "var(--bs-orange-600, #ca6510)",
+  "--ui-chart-4": "var(--bs-indigo-600, #520dc2)",
+  "--ui-chart-5": "var(--bs-pink-600, #ab296a)",
+  "--ui-chart-6": "var(--bs-cyan-700, #087990)",
+  "--ui-chart-7": "var(--bs-purple-600, #59359a)",
+  "--ui-chart-8": "var(--bs-red-600, #b02a37)",
+  "--ui-chart-muted":
+    "var(--bs-secondary-color, color-mix(in oklab, var(--ui-surface-fg) 55%, var(--ui-surface)))",
+  "--ui-chart-grid": "var(--bs-border-color, var(--ui-border))",
 };
 
 /* Bootstrap's dark theme (data-bs-theme="dark"). Fills keep the same colours;
@@ -132,6 +147,16 @@ const dark = {
   "--ui-dark-text": "#f8f9fa",
   "--ui-dark-soft": "var(--bs-light-bg-subtle, #343a40)",
   "--ui-dark-soft-fg": "var(--bs-light-text-emphasis, #f8f9fa)",
+
+  /* dark keeps the same hues one step lighter (*-300) */
+  "--ui-chart-1": "var(--bs-blue-300, #6ea8fe)",
+  "--ui-chart-2": "var(--bs-green-300, #75b798)",
+  "--ui-chart-3": "var(--bs-orange-300, #feb272)",
+  "--ui-chart-4": "var(--bs-indigo-300, #a370f7)",
+  "--ui-chart-5": "var(--bs-pink-300, #e685b5)",
+  "--ui-chart-6": "var(--bs-cyan-300, #6edff6)",
+  "--ui-chart-7": "var(--bs-purple-300, #a98eda)",
+  "--ui-chart-8": "var(--bs-red-300, #ea868f)",
 };
 
 /* the text colour of each intent on a light page: the fill itself is already
@@ -488,6 +513,14 @@ export default defineAdapter({
       states: { loading: { cursor: "progress" } },
     },
     "table-wrap": { base: { "border-radius": "var(--bs-border-radius, 0.375rem)" } },
+    "chart-legend": {},
+    "chart-swatch": { base: { "--ui-chart-swatch-radius": "var(--bs-border-radius-sm, 0.25rem)" } },
+    "chart-tooltip": {
+      base: {
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+        "box-shadow": "var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15))",
+      },
+    },
 
     /* ---- .accordion ------------------------------------------------- */
     accordion: {
