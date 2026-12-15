@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.28, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.29, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -661,6 +661,51 @@ classes are parts.
   accessible name). `<details name="group">` makes an exclusive group
   where the browser supports it; browser support is partial, so treat
   it as an enhancement.
+
+### `ui-collapsible`, `ui-collapsible-trigger`, `ui-collapsible-panel`
+
+A single show/hide region, for example "Show details" under a row or a
+"More filters" panel. Use the native form when you can: a `<details>` gives
+open/close, Enter and Space, and the expanded state for free. The button form
+is for a region that must be controlled by script, such as one that toggles
+with a shared button. Unlike `ui-accordion` there is no list of items and no
+exclusive group: one collapsible is one region.
+
+```html
+<details class="ui-collapsible">
+  <summary class="ui-collapsible-trigger">Show shipping details</summary>
+  <div class="ui-collapsible-panel">Ships in 2 to 3 working days.</div>
+</details>
+
+<div class="ui-collapsible ui-sm">
+  <button class="ui-collapsible-trigger" aria-expanded="false" aria-controls="filters-panel">Filters</button>
+  <div class="ui-collapsible-panel" id="filters-panel" hidden>Region, price and stock.</div>
+</div>
+```
+
+- **Parts:** `ui-collapsible-trigger` on the `<summary>` or on a
+  `<button>`; `ui-collapsible-panel` on the content element. The root
+  `ui-collapsible` is the bordered box and carries the modifiers. It is the
+  `<details>` element itself in the native form (the `[open]` attribute must
+  be on the root), or a plain `<div>` around a button trigger.
+- **Intents:** all five; they tint the open trigger text (`--ui-c-text`).
+  Unset is neutral.
+- **Styles:** none. One bordered box is the only look.
+- **Sizes:** `ui-sm`, `ui-lg`; they set trigger and panel padding and the
+  root font size.
+- **State:** the open state is read from the element: `[open]` on a
+  `<details>` root, or `aria-expanded="true"` on a button trigger. The
+  chevron rotates and the panel fades in (off under reduced motion). The
+  panel is hidden with the `hidden` attribute, which Uniskin restates so the
+  panel's `display` never overrides it. There are no `ui-disabled` or
+  `ui-loading` states; disable a button trigger with the `disabled` attribute.
+- **Hooks:** `--ui-collapsible-border`, `--ui-collapsible-hover`,
+  `--ui-collapsible-pad-x`, `--ui-collapsible-pad-y` (sizes set the last two).
+- **Consumer provides:** the button form's `aria-expanded` and `hidden`
+  toggling, and `aria-controls` pointing at the panel's `id`. The
+  `<summary>` or button text is the accessible name, so make it describe the
+  content. Do not put `ui-collapsible` on a `<div>` that is clicked to open
+  it: that is not a control.
 
 ### `ui-progress`
 
@@ -1377,6 +1422,9 @@ fewer — anything omitted falls back to the default):
 | `ui-pagination`  | ✓ | — | ✓ | — |
 | `ui-pagination-item` | — | — | — | disabled active |
 | `ui-slider`      | ✓ | — | ✓ | disabled |
+| `ui-collapsible` | ✓ | — | ✓ | — |
+| `ui-collapsible-trigger` | — | — | — | — |
+| `ui-collapsible-panel` | — | — | — | — |
 
 ## Accessibility
 

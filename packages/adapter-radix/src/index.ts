@@ -467,6 +467,23 @@ export default defineAdapter({
     "accordion-item": { base: { "background-color": "var(--ui-surface)" } },
     "accordion-trigger": { base: { "font-weight": "500", "font-size": "var(--font-size-2, 14px)" } },
     "accordion-panel": { base: { "font-size": "var(--font-size-2, 14px)" } },
+    /* Radix Themes disclosure: scale-3 radius box, gray border, accent-free
+       trigger at size 2 */
+    collapsible: {
+      base: {
+        "--ui-collapsible-pad-x": "var(--space-3, 12px)",
+        "--ui-collapsible-pad-y": "var(--space-3, 12px)",
+        "--ui-collapsible-border": "var(--ui-border)",
+        "--ui-collapsible-hover": "var(--ui-surface-muted)",
+        "border-radius": "var(--radius-3, 6px)",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "var(--space-2, 8px)", "--ui-collapsible-pad-y": "var(--space-2, 8px)" },
+        lg: { "--ui-collapsible-pad-x": "var(--space-4, 16px)", "--ui-collapsible-pad-y": "var(--space-4, 16px)" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-weight": "500", "font-size": "var(--font-size-2, 14px)" } },
+    "collapsible-panel": { base: { "font-size": "var(--font-size-2, 14px)" } },
 
     /* ---- Progress size 2: 6px, gray track, accent bar --------------- */
     progress: {

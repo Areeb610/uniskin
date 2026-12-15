@@ -895,6 +895,69 @@
     </div>
     </div>
 
+    <h2 class="group">Collapsible</h2>
+    <section id="collapsible-demo" aria-label="Collapsible examples" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;align-items:start">
+      <div>
+        <h3>Native details (open)</h3>
+        <details class="ui-collapsible" id="collapsible-native" open style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">Shipping details</summary>
+          <div class="ui-collapsible-panel">Ships in 2 to 3 working days.</div>
+        </details>
+      </div>
+      <div>
+        <h3>Native details (closed)</h3>
+        <details class="ui-collapsible ui-sm" id="collapsible-native-closed" style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">Returns policy</summary>
+          <div class="ui-collapsible-panel">Thirty days, unused items only.</div>
+        </details>
+      </div>
+      <div>
+        <h3>Button with aria-expanded</h3>
+        <div class="ui-collapsible ui-sm" id="collapsible-button" style="max-width:26rem">
+          <button class="ui-collapsible-trigger" id="collapsible-button-trigger" type="button" aria-expanded="false" aria-controls="collapsible-button-panel">Filters</button>
+          <div class="ui-collapsible-panel" id="collapsible-button-panel" hidden>Region, price and stock.</div>
+        </div>
+      </div>
+      <div>
+        <h3>Primary large, open</h3>
+        <details class="ui-collapsible ui-primary ui-lg" id="collapsible-primary" open style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">Delivery window</summary>
+          <div class="ui-collapsible-panel">Morning or evening slots.</div>
+        </details>
+      </div>
+      <div>
+        <h3>Success and danger</h3>
+        <div style="display:grid;gap:.75rem;max-width:26rem">
+          <details class="ui-collapsible ui-success" id="collapsible-success" open>
+            <summary class="ui-collapsible-trigger">Payment received</summary>
+            <div class="ui-collapsible-panel">Receipt sent by email.</div>
+          </details>
+          <details class="ui-collapsible ui-danger ui-sm" id="collapsible-danger">
+            <summary class="ui-collapsible-trigger">Cancel subscription</summary>
+            <div class="ui-collapsible-panel">Access ends at the end of the period.</div>
+          </details>
+        </div>
+      </div>
+      <div dir="rtl" lang="ar">
+        <h3>RTL</h3>
+        <details class="ui-collapsible" id="collapsible-rtl" open style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">تفاصيل الشحن</summary>
+          <div class="ui-collapsible-panel">التوصيل خلال يومين إلى ثلاثة أيام عمل.</div>
+        </details>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const trigger = document.getElementById("collapsible-button-trigger");
+        const panel = document.getElementById("collapsible-button-panel");
+        trigger.addEventListener("click", () => {
+          const open = trigger.getAttribute("aria-expanded") !== "true";
+          trigger.setAttribute("aria-expanded", String(open));
+          panel.hidden = !open;
+        });
+      })();
+    </script>
+
     <h2 class="group">Progress</h2>
     <div style="display:grid;gap:.75rem;max-width:26rem">
       <progress class="ui-progress" id="prog-main" value="60" max="100" aria-label="Upload progress"></progress>

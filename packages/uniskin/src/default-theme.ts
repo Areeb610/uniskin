@@ -2981,6 +2981,99 @@ export const defaultAdapter = defineAdapter({
         },
       },
     },
+    /* ui-collapsible: one show/hide region. The root is a native <details>
+       or a plain wrapper around a trigger <button aria-expanded> and a panel
+       with `hidden`. The trigger is a full-width row with a CSS chevron; the
+       open state reads [open] on the root or aria-expanded on the trigger. */
+    collapsible: {
+      base: {
+        ...neutralVars,
+        display: "block",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.25",
+        color: "var(--ui-surface-fg)",
+        border: "1px solid var(--ui-collapsible-border, var(--ui-border))",
+        "border-radius": "var(--ui-radius)",
+        overflow: "hidden",
+        "&[open] > .ui-collapsible-trigger": {
+          color: "color-mix(in oklab, var(--ui-c-text) 75%, var(--ui-surface-fg))",
+        },
+        "&[open] > .ui-collapsible-trigger::after": {
+          transform: "translateY(0.15em) rotate(-135deg)",
+        },
+      },
+      intents,
+      sizes: {
+        sm: {
+          "font-size": "var(--ui-text-sm)",
+          "--ui-collapsible-pad-y": "0.5rem",
+          "--ui-collapsible-pad-x": "0.75rem",
+        },
+        lg: {
+          "font-size": "var(--ui-text-lg)",
+          "--ui-collapsible-pad-y": "1rem",
+          "--ui-collapsible-pad-x": "1.25rem",
+        },
+      },
+    },
+    "collapsible-trigger": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        gap: "1rem",
+        width: "100%",
+        margin: "0",
+        border: "0",
+        "border-radius": "0",
+        "background-color": "transparent",
+        color: "var(--ui-surface-fg)",
+        font: "inherit",
+        "font-weight": "500",
+        "text-align": "start",
+        padding: "var(--ui-collapsible-pad-y, 0.75rem) var(--ui-collapsible-pad-x, 1rem)",
+        cursor: "pointer",
+        "list-style": "none",
+        "user-select": "none",
+        transition: transition(["background-color", "color"]),
+        "&::-webkit-details-marker": { display: "none" },
+        "&::marker": { content: '""' },
+        /* chevron drawn from borders, not an icon font */
+        "&::after": {
+          content: '""',
+          flex: "none",
+          width: "0.5em",
+          height: "0.5em",
+          "border-right": "2px solid currentColor",
+          "border-bottom": "2px solid currentColor",
+          transform: "translateY(-0.15em) rotate(45deg)",
+          transition: "transform 0.15s ease",
+        },
+        "&:hover": { "background-color": "var(--ui-collapsible-hover, var(--ui-surface-muted))" },
+        "&[aria-expanded=\"true\"]": {
+          color: "color-mix(in oklab, var(--ui-c-text) 75%, var(--ui-surface-fg))",
+        },
+        "&[aria-expanded=\"true\"]::after": { transform: "translateY(0.15em) rotate(-135deg)" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        "@media (prefers-reduced-motion: reduce)": {
+          transition: "none",
+          "&::after": { transition: "none" },
+        },
+      },
+    },
+    /* the region itself. `hidden` removes it (the attribute is restated because
+       display: block would otherwise override the UA rule). */
+    "collapsible-panel": {
+      base: {
+        padding: "0 var(--ui-collapsible-pad-x, 1rem) var(--ui-collapsible-pad-y, 0.75rem)",
+        "font-size": "var(--ui-text-sm)",
+        "line-height": "1.55",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 78%, var(--ui-surface))",
+        animation: "ui-collapsible-reveal 0.18s ease-out",
+        "&[hidden]": { display: "none" },
+      },
+    },
   },
 });
 
@@ -3009,6 +3102,10 @@ export const defaultKeyframes: Record<string, CssRuleObject> = {
     to: { "background-position": "100% 0" },
   },
   "accordion-reveal": {
+    from: { opacity: "0", transform: "translateY(-0.25rem)" },
+    to: { opacity: "1", transform: "none" },
+  },
+  "collapsible-reveal": {
     from: { opacity: "0", transform: "translateY(-0.25rem)" },
     to: { opacity: "1", transform: "none" },
   },

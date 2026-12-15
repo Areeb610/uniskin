@@ -559,6 +559,23 @@ export default defineAdapter({
       },
     },
     "accordion-panel": { base: { "font-size": "0.875rem" } },
+    /* shadcn Collapsible: bordered radius box, accent hover, the trigger
+       keeps the body text size and the panel reads as muted text */
+    collapsible: {
+      base: {
+        "--ui-collapsible-border": "hsl(var(--border))",
+        "--ui-collapsible-hover": "hsl(var(--accent))",
+        "--ui-collapsible-pad-x": "1rem",
+        "--ui-collapsible-pad-y": "0.75rem",
+        "border-radius": "var(--ui-radius)",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "0.75rem", "--ui-collapsible-pad-y": "0.5rem" },
+        lg: { "--ui-collapsible-pad-x": "1.25rem", "--ui-collapsible-pad-y": "1rem" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-size": "0.875rem" } },
+    "collapsible-panel": { base: { "font-size": "0.875rem", color: "hsl(var(--muted-foreground))" } },
     alert: {
       base: {
         "--ui-c": "hsl(var(--card))",

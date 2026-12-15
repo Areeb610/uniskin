@@ -487,6 +487,21 @@ export default defineAdapter({
       },
     },
     "accordion-trigger": { base: { "font-weight": "600" } },
+    /* daisy collapse: base-300 border, rounded-box, semibold title, arrow */
+    collapsible: {
+      base: {
+        "--ui-collapsible-border": "var(--color-base-300, oklch(90% 0 0))",
+        "--ui-collapsible-hover": "var(--color-base-200, oklch(98% 0 0))",
+        "--ui-collapsible-pad-x": "1.25rem",
+        "--ui-collapsible-pad-y": "1rem",
+        "border-radius": "var(--radius-box, 1rem)",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "1rem", "--ui-collapsible-pad-y": "0.625rem" },
+        lg: { "--ui-collapsible-pad-x": "1.5rem", "--ui-collapsible-pad-y": "1.25rem" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-weight": "600" } },
     alert: {
       base: {
         "border-radius": "var(--radius-box, 1rem)",

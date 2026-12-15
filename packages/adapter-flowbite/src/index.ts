@@ -431,6 +431,22 @@ export default defineAdapter({
     "accordion-item": { base: { "background-color": "var(--ui-surface)" } },
     "accordion-trigger": { base: { "font-weight": "500", "font-size": "1rem" } },
     "accordion-panel": { base: { "font-size": "1rem" } },
+    /* Flowbite collapse: gray-200 bordered box, rounded-xl, gray hover */
+    collapsible: {
+      base: {
+        "--ui-collapsible-border": "var(--ui-border)",
+        "--ui-collapsible-hover": "var(--ui-surface-muted)",
+        "--ui-collapsible-pad-x": "1.25rem",
+        "--ui-collapsible-pad-y": "1.25rem",
+        "border-radius": "0.75rem",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "0.75rem", "--ui-collapsible-pad-y": "0.75rem" },
+        lg: { "--ui-collapsible-pad-x": "1.75rem", "--ui-collapsible-pad-y": "1.5rem" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-weight": "500", "font-size": "1rem" } },
+    "collapsible-panel": { base: { "font-size": "1rem" } },
 
     /* ---- progress: h-2.5 gray-200 track, blue-600 bar --------------- */
     progress: {

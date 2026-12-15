@@ -104,6 +104,10 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "pagination-item": { ...NONE, states: ["disabled", "active"] },
   slider: { ...NONE, intents: INTENTS, sizes: SIZES, states: ["disabled"] },
   progress: { ...NONE, intents: INTENTS, styles: ["outline", "ghost"], sizes: SIZES },
+  /* the trigger and panel are parts; the root carries the intent tint and sizes */
+  collapsible: { ...NONE, intents: INTENTS, sizes: SIZES },
+  "collapsible-trigger": NONE,
+  "collapsible-panel": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

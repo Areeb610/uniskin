@@ -72,6 +72,10 @@ const COMPONENTS: Record<string, Slots> = {
   "accordion-item": {},
   "accordion-trigger": {},
   "accordion-panel": {},
+  /* one show/hide region: the root carries intents (open trigger tint) and sizes */
+  collapsible: { intents: true, sizes: true },
+  "collapsible-trigger": {},
+  "collapsible-panel": {},
   /* native <progress>: no states (indeterminate is the :indeterminate pseudo-class) */
   progress: { intents: true, styles: ["outline", "ghost"], sizes: true },
   tooltip: { intents: true, styles: ["outline", "soft"], sizes: true, states: ["active"] },
@@ -917,6 +921,70 @@ describe("ui-accordion (roadmap 0.5.0)", () => {
     expect(css).toContain(".uk-accordion");
     expect(css).toContain(".uk-accordion-item[open] > .uk-accordion-trigger");
     expect(css).toContain("@keyframes uk-accordion-reveal");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-collapsible (vocabulary v1.29)", () => {
+  for (const adapter of ADAPTERS) {
+    describe(adapter, () => {
+      it("hides the native marker and draws a CSS chevron on the trigger", () => {
+        const block = ruleBlock(skin(adapter), ".ui-collapsible-trigger");
+        expect(block).toContain("::-webkit-details-marker");
+        expect(block).toContain("list-style: none");
+        expect(block).toContain("&::after");
+        expect(block).toContain(":focus-visible");
+      });
+
+      it("reads the open state from [open] on a details root and aria-expanded on a button trigger", () => {
+        const css = skin(adapter);
+        expect(ruleBlock(css, ".ui-collapsible")).toContain("&[open] > .ui-collapsible-trigger::after");
+        expect(ruleBlock(css, ".ui-collapsible-trigger")).toContain('&[aria-expanded="true"]::after');
+      });
+
+      it("restates the hidden attribute so the panel's display does not override it", () => {
+        expect(ruleBlock(skin(adapter), ".ui-collapsible-panel")).toContain("&[hidden]");
+      });
+    });
+  }
+
+  it("reveal animation and the trigger transitions switch off under reduced motion", () => {
+    const css = skin("default");
+    expect(css).toMatch(/@keyframes ui-collapsible-reveal/);
+    expect(ruleBlock(css, ".ui-collapsible-panel")).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{[^}]*animation: none/,
+    );
+    expect(ruleBlock(css, ".ui-collapsible-trigger")).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{[^}]*transition: none/,
+    );
+  });
+
+  it("hooks are read with fallbacks in the default theme", () => {
+    const css = skin("default");
+    for (const hook of ["--ui-collapsible-pad-x", "--ui-collapsible-pad-y"])
+      expect(ruleBlock(css, ".ui-collapsible-trigger")).toContain(`var(${hook},`);
+    expect(ruleBlock(css, ".ui-collapsible")).toContain("var(--ui-collapsible-border,");
+    expect(ruleBlock(css, ".ui-collapsible-trigger")).toContain("var(--ui-collapsible-hover,");
+  });
+
+  it("sizes set the padding variables and intents only set colour variables", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-collapsible.ui-sm")).toContain("--ui-collapsible-pad-y: 0.5rem");
+    expect(ruleBlock(css, ".ui-collapsible.ui-lg")).toContain("--ui-collapsible-pad-y: 1rem");
+    expect(ruleBlock(css, ".ui-collapsible.ui-primary")).toContain("--ui-c-text:");
+    expect(ruleBlock(css, ".ui-collapsible.ui-primary")).not.toContain("border-color");
+  });
+
+  it('prefix: "uk" renames the classes, nested references and the reveal keyframes', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-collapsible"><button class="uk-collapsible-trigger" aria-expanded="false">a</button><div class="uk-collapsible-panel" hidden>b</div></div>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-collapsible-trigger[aria-expanded=\"true\"]::after");
+    expect(css).toContain("@keyframes uk-collapsible-reveal");
     expect(css).not.toMatch(/\.ui-/);
   });
 });

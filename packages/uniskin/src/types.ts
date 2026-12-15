@@ -137,6 +137,9 @@ export const VOCABULARY = [
   "modal-box",
   "tabs",
   "tab",
+  "collapsible",
+  "collapsible-trigger",
+  "collapsible-panel",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

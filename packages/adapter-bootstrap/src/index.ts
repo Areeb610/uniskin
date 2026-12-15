@@ -489,6 +489,23 @@ export default defineAdapter({
     "accordion-item": { base: { "background-color": "var(--ui-surface)" } },
     "accordion-trigger": { base: { "font-size": "1rem", "font-weight": "400" } },
     "accordion-panel": { base: { "font-size": "1rem" } },
+    /* Bootstrap collapse: the accordion's translucent border and surface,
+       with a plain (not semibold) trigger */
+    collapsible: {
+      base: {
+        "--ui-collapsible-border": "var(--bs-border-color-translucent, rgb(0 0 0 / 0.175))",
+        "--ui-collapsible-hover": "var(--ui-surface-muted)",
+        "--ui-collapsible-pad-x": "1.25rem",
+        "--ui-collapsible-pad-y": "1rem",
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "0.75rem", "--ui-collapsible-pad-y": "0.5rem" },
+        lg: { "--ui-collapsible-pad-x": "1.5rem", "--ui-collapsible-pad-y": "1.25rem" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-size": "1rem", "font-weight": "400" } },
+    "collapsible-panel": { base: { "font-size": "1rem" } },
 
     /* ---- .progress / .progress-bar ---------------------------------- */
     progress: {
