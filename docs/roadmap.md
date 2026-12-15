@@ -7,8 +7,8 @@ changed along the way, as recorded below.
 **Current focus (resumed 2026-12-09):** [ADR-006](decisions/006-after-components.md)
 Option B (Maintenance) is approved and underway in two focused PRs:
 
-- CI browser matrix (`webkit` alongside Chromium for `apps/site` and
-  `apps/playground` e2e; Firefox is left out of CI);
+- CI browser matrix (Chromium, Firefox and WebKit for `apps/site` and
+  `apps/playground` e2e);
 - `docs/qa/` and `docs/site-qa/` screenshot policy (stop committing new
   screenshots, keep historical files in-tree, attach new QA shots to PRs/CI
   artifacts).
