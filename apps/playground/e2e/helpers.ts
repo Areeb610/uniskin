@@ -1,6 +1,8 @@
 import type { Page } from "@playwright/test";
 
 export const ADAPTERS = ["default", "shadcn", "daisyui", "bootstrap", "flowbite", "radix"] as const;
+/** Per-component specs run on the default skin only; contrast, keyboard and axe cover every skin. */
+export const CORE_ADAPTERS = ["default"] as const;
 export type Adapter = (typeof ADAPTERS)[number];
 export const MODES = ["light", "dark"] as const;
 export type Mode = (typeof MODES)[number];

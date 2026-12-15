@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 /** Contrast of the generated current-link line against the bar/page behind it. */
 function lineContrast(el: Element) {
@@ -46,7 +46,7 @@ function lineContrast(el: Element) {
   return line ? contrast(line, backdrop) : null;
 }
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

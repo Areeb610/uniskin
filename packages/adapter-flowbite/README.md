@@ -34,7 +34,7 @@ and add the `@plugin` line shown above to your Tailwind v4 entry CSS.
 
 - **The whole vocabulary.** Every component and every documented modifier is
   defined for Flowbite, not left to the default skin: `checkAdapter` from
-  `uniskin/conformance` reports 399 of 399 combinations.
+  `uniskin/conformance` reports 607 of 607 combinations.
 - **Flowbite's own look.** `px-5 py-2.5 rounded-lg` buttons, `bg-gray-50`
   inputs, `bg-*-50` alerts and `bg-*-100` badges, `h-2.5` progress, the dark
   `bg-gray-900` tooltip, `w-44` dropdown menus, `h-8` pagination and the blue
@@ -54,6 +54,8 @@ and add the `@plugin` line shown above to your Tailwind v4 entry CSS.
 - `ui-empty` follows Flowbite empty-state block typography: centred strong heading, muted body and spaced actions.
 - `ui-steps` follows Flowbite stepper geometry with numbered/checkmarked connected steps.
 - `ui-navbar` follows Flowbite navbar examples with a bordered bar, max-width wrapper, muted link hover and strong current-page treatment.
+- `ui-scroll-area`, `ui-aspect-ratio`, `ui-carousel` and `ui-menubar` use Flowbite surfaces and 0.5rem radii.
+- `ui-calendar` uses a small rounded surface with a soft shadow and muted outside days. `ui-rating` uses a mixed empty star, `ui-tree` follows sidebar rows with a muted active row, `ui-timeline` uses a ringed marker, and `ui-dropzone` uses a muted dashed region with a 3:1 boundary.
 - **Accessibility checked.** The same axe, contrast and keyboard tests as the
   other skins pass in light and dark.
 

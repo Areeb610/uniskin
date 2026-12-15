@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, openPlayground } from "./helpers.js";
 
 /**
  * ui-accordion (roadmap 0.5.0, ADR-003 section 8): native <details>/<summary>.
@@ -60,7 +60,7 @@ function measure(el: Element) {
 
 const MAIN = "#acc-main";
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

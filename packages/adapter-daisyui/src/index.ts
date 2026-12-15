@@ -393,6 +393,62 @@ export default defineAdapter({
     },
     "navbar-actions": { base: { gap: "0.5rem" } },
 
+    /* daisyUI scroll and carousel: scrollbar on base-content at low opacity; round btn-sized controls */
+    "scroll-area": {
+      base: {
+        "--ui-scroll-area-bg": "var(--color-base-100, oklch(100% 0 0))",
+        "--ui-scroll-area-thumb": "color-mix(in oklab, var(--color-base-content, currentcolor) 30%, transparent)",
+        "--ui-scroll-area-edge": "var(--color-base-300, oklch(95% 0 0))",
+        "border-radius": "var(--radius-field, 0.25rem)",
+      },
+    },
+    /* daisyUI figure/card media: base-200 placeholder in the box radius */
+    "aspect-ratio": {
+      base: { "--ui-aspect-bg": "var(--color-base-200, oklch(98% 0 0))", "--ui-aspect-radius": "var(--radius-box, 1rem)" },
+    },
+    carousel: {
+      base: {
+        "--ui-carousel-control-size": "calc(var(--size-field, 0.25rem) * 10)",
+        "--ui-carousel-dot-active": "var(--color-base-content, oklch(21% 0.006 285.885))",
+        "--ui-carousel-dot-color": "color-mix(in oklab, var(--color-base-content, currentcolor) 30%, transparent)",
+      },
+    },
+    "carousel-prev": {
+      base: { "--ui-carousel-control-bg": "var(--color-base-100, oklch(100% 0 0))", "border-color": "var(--color-base-300, oklch(95% 0 0))", "box-shadow": "none" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-next": {
+      base: { "--ui-carousel-control-bg": "var(--color-base-100, oklch(100% 0 0))", "border-color": "var(--color-base-300, oklch(95% 0 0))", "box-shadow": "none" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    /* daisyUI carousels hide their scrollbar; the track still scrolls and snaps */
+    "carousel-track": { base: { "scrollbar-width": "none" } },
+    "carousel-slide": {},
+    "carousel-dots": { base: { gap: "0.5rem" } },
+    "carousel-dot": { base: { "--ui-carousel-dot-size": "0.5rem" }, states: { active: { color: "var(--color-base-content, oklch(21% 0.006 285.885))" } } },
+    /* daisyUI horizontal menu: base-200 bar, base-300 hover and open fill, field radius */
+    menubar: {
+      base: {
+        "--ui-menubar-bg": "var(--color-base-200, oklch(97% 0 0))",
+        "--ui-menubar-border": "transparent",
+        "--ui-menubar-hover-bg": "var(--color-base-300, oklch(95% 0 0))",
+        "--ui-menubar-open-bg": "var(--color-base-300, oklch(95% 0 0))",
+        "border-radius": "var(--radius-field, 0.25rem)",
+      },
+      styles: {
+        ghost: { "--ui-menubar-bg": "transparent", "--ui-menubar-border": "transparent" },
+        soft: { "--ui-menubar-bg": "var(--color-base-300, oklch(95% 0 0))" },
+      },
+      sizes: {
+        sm: { "--ui-menubar-fs": "0.8125rem", "--ui-menubar-trigger-py": "0.25rem", "--ui-menubar-trigger-px": "0.5rem" },
+        lg: { "--ui-menubar-fs": "1rem", "--ui-menubar-trigger-py": "0.5rem", "--ui-menubar-trigger-px": "0.875rem" },
+      },
+    },
+    "menubar-trigger": {
+      base: { "border-radius": "var(--radius-field, 0.25rem)" },
+      states: { disabled: { opacity: "0.5" }, active: { "font-weight": "600" } },
+    },
+
     /* daisyUI avatar placeholder: neutral fill, rounded-full; skeleton on base-300 */
     avatar: {
       base: {
@@ -421,6 +477,72 @@ export default defineAdapter({
       },
     },
     /* daisyUI kbd: base-200 fill, rounded-field */
+    /* daisy card: base-100 surface, base-300 border, rounded-box */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "18rem",
+        "--ui-hover-card-pad": "1rem",
+        "--ui-hover-card-shadow": "0 8px 20px -8px rgb(0 0 0 / 0.3)",
+        "border-radius": "var(--radius-box, 1rem)",
+        "border-color": "var(--color-base-300, oklch(90% 0 0))",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "14rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "26rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
+    /* daisy btn toggles: base-300 border, rounded-field; a pressed toggle reads as an active btn */
+    toggle: {
+      base: {
+        "--ui-toggle-border": "var(--color-base-300, oklch(90% 0 0))",
+        "--ui-toggle-hover": "var(--color-base-200, oklch(98% 0 0))",
+        "border-radius": "var(--radius-field, 0.5rem)",
+      },
+      sizes: {
+        sm: { padding: "0.375rem 0.75rem" },
+        lg: { padding: "0.75rem 1.25rem" },
+      },
+      states: {
+        disabled: { opacity: "0.4", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "font-weight": "600",
+          "background-color": "var(--color-base-300, oklch(90% 0 0))",
+          color: "var(--color-base-content, oklch(20% 0 0))",
+          "border-color": "var(--color-base-300, oklch(90% 0 0))",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "var(--radius-field, 0.5rem)" } },
+    /* daisy menu inside a card: base-100 surface, base-300 border, rounded-box */
+    command: {
+      base: {
+        "--ui-command-border": "var(--color-base-300, oklch(90% 0 0))",
+        "--ui-command-hover": "var(--color-base-200, oklch(98% 0 0))",
+        "--ui-command-shadow": "0 8px 20px -8px rgb(0 0 0 / 0.3)",
+        "border-radius": "var(--radius-box, 1rem)",
+        "background-color": "var(--color-base-100, oklch(100% 0 0))",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { "min-height": "3rem" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-weight": "600" } },
+    "command-item": {
+      base: { "border-radius": "var(--radius-field, 0.5rem)" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--color-base-200, oklch(98% 0 0))" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "0.75rem", color: "var(--color-base-content, oklch(20% 0 0))" } },
+    "command-empty": { base: { "font-size": "0.875rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--color-base-200, oklch(98% 0 0))",
@@ -495,6 +617,21 @@ export default defineAdapter({
       },
     },
     "accordion-trigger": { base: { "font-weight": "600" } },
+    /* daisy collapse: base-300 border, rounded-box, semibold title, arrow */
+    collapsible: {
+      base: {
+        "--ui-collapsible-border": "var(--color-base-300, oklch(90% 0 0))",
+        "--ui-collapsible-hover": "var(--color-base-200, oklch(98% 0 0))",
+        "--ui-collapsible-pad-x": "1.25rem",
+        "--ui-collapsible-pad-y": "1rem",
+        "border-radius": "var(--radius-box, 1rem)",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "1rem", "--ui-collapsible-pad-y": "0.625rem" },
+        lg: { "--ui-collapsible-pad-x": "1.5rem", "--ui-collapsible-pad-y": "1.25rem" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-weight": "600" } },
     alert: {
       base: {
         "border-radius": "var(--radius-box, 1rem)",
@@ -657,6 +794,166 @@ export default defineAdapter({
         "--ui-input-addon-border":
           "color-mix(in oklab, var(--ui-border) 55%, var(--ui-surface-fg))",
         "border-width": "var(--border, 1px)",
+      },
+    },
+    /* daisyUI: rounded box, field-radius controls and the menu's active row */
+    /* daisyUI's solid intent contents are near-white on mid-light fills (the
+       secondary fill is about 2.6:1 in both modes); a near-black text clears 4.5:1 on them */
+    calendar: {
+      intents: {
+        primary: { "--ui-on-c": "#111827" },
+        secondary: { "--ui-on-c": "#111827" },
+        success: { "--ui-on-c": "#111827" },
+        danger: { "--ui-on-c": "#111827" },
+      },
+      base: {
+        "--ui-calendar-radius": "var(--radius-field, 0.5rem)",
+        "border-radius": "var(--radius-box, 1rem)",
+        "--ui-calendar-outside-fg": "color-mix(in oklab, var(--color-base-content, #1f2937) 62%, var(--color-base-100, #ffffff))",
+      },
+      sizes: {
+        sm: { "--ui-calendar-cell": "1.75rem" },
+        lg: { "--ui-calendar-cell": "2.5rem" },
+      },
+    },
+    rating: {
+      base: { "--ui-rating-empty": "color-mix(in oklab, var(--color-base-content, #1f2937) 25%, transparent)" },
+      sizes: {
+        sm: { "--ui-rating-size": "1rem" },
+        lg: { "--ui-rating-size": "1.75rem" },
+      },
+      states: { disabled: { opacity: "0.4" } },
+    },
+    tree: {
+      base: { "--ui-tree-line": "var(--color-base-300, #d1d5db)" },
+      sizes: {
+        sm: { "--ui-tree-item-py": "0.25rem" },
+        lg: { "--ui-tree-item-py": "0.5rem" },
+      },
+    },
+    "tree-item": {
+      base: { "border-radius": "var(--radius-field, 0.25rem)" },
+      states: {
+        active: { "background-color": "var(--color-base-200, #e5e7eb)", color: "var(--color-base-content, #1f2937)" },
+      },
+    },
+    timeline: {
+      base: {
+        "--ui-timeline-line": "var(--color-base-300, #d1d5db)",
+        "--ui-timeline-muted": "color-mix(in oklab, var(--color-base-content, #1f2937) 60%, var(--color-base-100, #ffffff))",
+      },
+      sizes: {
+        sm: { "--ui-timeline-marker-size": "0.5rem" },
+        lg: { "--ui-timeline-marker-size": "1rem" },
+      },
+    },
+    dropzone: {
+      base: {
+        "--ui-dropzone-radius": "var(--radius-box, 1rem)",
+        "--ui-dropzone-border": "color-mix(in oklab, var(--color-base-content, #1f2937) 45%, transparent)",
+        "--ui-dropzone-drag-bg": "var(--color-base-200, #e5e7eb)",
+      },
+      styles: {
+        soft: { "--ui-dropzone-bg": "var(--color-base-200, #e5e7eb)" },
+        ghost: { "border-width": "1px" },
+      },
+      sizes: {
+        sm: { "--ui-dropzone-pad": "1rem", "--ui-dropzone-min-h": "6rem" },
+        lg: { "--ui-dropzone-pad": "2.5rem", "--ui-dropzone-min-h": "13rem" },
+      },
+      states: {
+        disabled: { opacity: "0.4" },
+        active: { "background-color": "var(--color-base-200, #e5e7eb)" },
+      },
+    },
+    "calendar-header": {
+      base: {
+        gap: "0.5rem",
+      },
+    },
+    "calendar-title": {
+      base: {
+        "font-size": "0.875rem",
+        "font-weight": "700",
+      },
+    },
+    "calendar-nav": {
+      base: {
+        "border-radius": "var(--radius-field, 0.5rem)",
+        "border-color": "transparent",
+      },
+    },
+    "calendar-grid": {
+      base: {
+        "& th": {
+          "font-weight": "700",
+        },
+      },
+    },
+    "calendar-day": {
+      base: {
+        "border-radius": "var(--radius-field, 0.5rem)",
+      },
+    },
+    "rating-star": {
+      base: {
+        padding: "0 0.0625em",
+      },
+    },
+    "tree-group": {
+      base: {
+        "margin-block": "0.125rem",
+      },
+    },
+    "timeline-item": {
+      base: {
+        "column-gap": "var(--ui-timeline-gap)",
+      },
+    },
+    "timeline-content": {
+      base: {
+        gap: "0.25rem",
+      },
+    },
+    "timeline-time": {
+      base: {
+        "font-weight": "600",
+      },
+    },
+    "timeline-title": {
+      base: {
+        "font-weight": "700",
+      },
+    },
+    "timeline-body": {
+      base: {
+        "font-size": "0.875em",
+      },
+    },
+    "dropzone-icon": {
+      base: {
+        color: "var(--color-primary, currentColor)",
+      },
+    },
+    "dropzone-title": {
+      base: {
+        "font-weight": "700",
+      },
+    },
+    "dropzone-hint": {
+      base: {
+        "font-size": "0.75rem",
+      },
+    },
+    "dropzone-input": {
+      base: {
+        "border-radius": "var(--radius-box, 1rem)",
+      },
+    },
+    "dropzone-file": {
+      base: {
+        "border-radius": "var(--radius-field, 0.5rem)",
+        "background-color": "var(--color-base-100, #ffffff)",
       },
     },
   },

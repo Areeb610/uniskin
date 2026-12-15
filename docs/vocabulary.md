@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.28, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.38, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -106,6 +106,45 @@ child buttons, links or submit inputs.
   Disabled children use `:disabled` or `aria-disabled` truthfully. Keep
   labels short or handle wrapping outside the component; a joined group does
   not wrap internally because wrapped rows make the joined radius ambiguous.
+
+### `ui-toggle`, `ui-toggle-group`
+
+A button that holds a pressed state, such as a toolbar's bold or a filter that
+stays on. `ui-toggle` is a `<button>` whose pressed state is `aria-pressed`;
+`ui-toggle-group` joins several of them the way `ui-button-group` joins
+buttons. A toggle group is not a single-choice set: for "one of these"
+choices, use radio inputs or a radio-group pattern instead of `aria-pressed`
+on each button.
+
+```html
+<div class="ui-toggle-group" role="group" aria-label="Text style">
+  <button type="button" class="ui-toggle" aria-pressed="true">Bold</button>
+  <button type="button" class="ui-toggle" aria-pressed="false">Italic</button>
+  <button type="button" class="ui-toggle ui-primary" aria-pressed="false">Underline</button>
+</div>
+```
+
+- **Classes:** `ui-toggle` on each `<button>`; `ui-toggle-group` on the wrapper.
+- **Intents:** all five. They set the pressed fill and edge colour. Unset is
+  neutral.
+- **Styles:** none. A toggle is one look; a pressed toggle is the soft intent
+  tint, not a separate style.
+- **Sizes:** `ui-sm`, `ui-lg`, on each toggle. The group has no size of its
+  own.
+- **State:** pressed is `aria-pressed="true"`, which Uniskin maps to
+  `ui-active`; a script may also set `ui-active`. A pressed toggle gets the
+  soft tint, a heavier label and an inset bottom edge, so the state is not
+  colour alone. Hover does not repaint a pressed toggle. `ui-disabled`, or the
+  `disabled` attribute, dims it and blocks pointer input.
+- **Group:** `data-orientation="vertical"` stacks the toggles. The joins follow
+  the inline direction, so the group flips in RTL. A pressed or hovered child
+  rises above its neighbours, as in `ui-button-group`.
+- **Hooks:** `--ui-toggle-border` and `--ui-toggle-hover` on `ui-toggle`;
+  `--ui-toggle-group-radius` on `ui-toggle-group` (the outer corners).
+- **Consumer provides:** the `aria-pressed` toggling (Uniskin does not change
+  the state), a visible text label, and an accessible name for the group
+  (`role="group"` plus `aria-label`). A toggle that submits a form needs
+  `type="button"` unless submitting is the intent.
 
 ### `ui-link`
 
@@ -665,6 +704,51 @@ classes are parts.
   where the browser supports it; browser support is partial, so treat
   it as an enhancement.
 
+### `ui-collapsible`, `ui-collapsible-trigger`, `ui-collapsible-panel`
+
+A single show/hide region, for example "Show details" under a row or a
+"More filters" panel. Use the native form when you can: a `<details>` gives
+open/close, Enter and Space, and the expanded state for free. The button form
+is for a region that must be controlled by script, such as one that toggles
+with a shared button. Unlike `ui-accordion` there is no list of items and no
+exclusive group: one collapsible is one region.
+
+```html
+<details class="ui-collapsible">
+  <summary class="ui-collapsible-trigger">Show shipping details</summary>
+  <div class="ui-collapsible-panel">Ships in 2 to 3 working days.</div>
+</details>
+
+<div class="ui-collapsible ui-sm">
+  <button class="ui-collapsible-trigger" aria-expanded="false" aria-controls="filters-panel">Filters</button>
+  <div class="ui-collapsible-panel" id="filters-panel" hidden>Region, price and stock.</div>
+</div>
+```
+
+- **Parts:** `ui-collapsible-trigger` on the `<summary>` or on a
+  `<button>`; `ui-collapsible-panel` on the content element. The root
+  `ui-collapsible` is the bordered box and carries the modifiers. It is the
+  `<details>` element itself in the native form (the `[open]` attribute must
+  be on the root), or a plain `<div>` around a button trigger.
+- **Intents:** all five; they tint the open trigger text (`--ui-c-text`).
+  Unset is neutral.
+- **Styles:** none. One bordered box is the only look.
+- **Sizes:** `ui-sm`, `ui-lg`; they set trigger and panel padding and the
+  root font size.
+- **State:** the open state is read from the element: `[open]` on a
+  `<details>` root, or `aria-expanded="true"` on a button trigger. The
+  chevron rotates and the panel fades in (off under reduced motion). The
+  panel is hidden with the `hidden` attribute, which Uniskin restates so the
+  panel's `display` never overrides it. There are no `ui-disabled` or
+  `ui-loading` states; disable a button trigger with the `disabled` attribute.
+- **Hooks:** `--ui-collapsible-border`, `--ui-collapsible-hover`,
+  `--ui-collapsible-pad-x`, `--ui-collapsible-pad-y` (sizes set the last two).
+- **Consumer provides:** the button form's `aria-expanded` and `hidden`
+  toggling, and `aria-controls` pointing at the panel's `id`. The
+  `<summary>` or button text is the accessible name, so make it describe the
+  content. Do not put `ui-collapsible` on a `<div>` that is clicked to open
+  it: that is not a control.
+
 ### `ui-progress`
 
 A progress bar on the native `<progress>` element. The browser exposes
@@ -1067,6 +1151,35 @@ add menu roles:
 </details>
 ```
 
+A navigation flyout is a set of top-level links, one or more of which opens a
+panel of links. Compose it from the navbar and dropdown parts: the trigger is
+a `button` with `ui-navbar-link` and `aria-expanded`, and the panel is a
+`<nav class="ui-menu">` of `ui-menu-item` links. Because these are navigation
+links, not menu commands, do not add `role="menu"` or `aria-haspopup`. The
+panel opens from `aria-expanded="true"` on the trigger; you own the toggling,
+Escape and click-outside handling, as with the disclosure above.
+
+```html
+<nav class="ui-navbar ui-primary" aria-label="Main">
+  <div class="ui-navbar-inner">
+    <a class="ui-navbar-brand" href="/">Uniskin</a>
+    <ul class="ui-navbar-nav">
+      <li class="ui-dropdown" data-placement="bottom-start">
+        <button class="ui-navbar-link" type="button" aria-expanded="true" aria-controls="flyout-products">Products</button>
+        <nav class="ui-menu" id="flyout-products" aria-label="Products">
+          <a class="ui-menu-item" href="/products/scheduling">Scheduling</a>
+          <a class="ui-menu-item" href="/products/reporting">Reporting</a>
+        </nav>
+      </li>
+      <li><a class="ui-navbar-link" href="/pricing" aria-current="page">Pricing</a></li>
+    </ul>
+  </div>
+</nav>
+```
+
+Existing parts are enough for a flyout, so no panel part was added. The
+button trigger sheds its browser chrome through `ui-navbar-link`.
+
 A drawer can compose the existing modal-as-drawer pattern. The consumer owns
 `showModal()`/`close()` or the framework binding; focus containment and
 Escape remain the native `<dialog>` behaviour:
@@ -1081,6 +1194,222 @@ Escape remain the native `<dialog>` behaviour:
   </div>
 </dialog>
 ```
+
+### `ui-scroll-area`
+
+A bounded scroll container with slim, themed scrollbars. It is a scroll
+region: give it a label and make it focusable, because a keyboard user can
+only scroll what they can focus.
+
+```html
+<div class="ui-scroll-area" role="region" aria-label="Release notes" tabindex="0" data-hints style="max-height: 9rem">
+  <p>Version 2.4 adds scheduled exports and a faster search index.</p>
+  <p>Version 2.3 fixes the invoice totals for multi-currency accounts.</p>
+  <p>Version 2.2 introduces keyboard shortcuts for the editor.</p>
+  <p>Version 2.1 improves table sorting on touch devices.</p>
+</div>
+```
+
+- **Parts:** none. `ui-scroll-area` is the only class; it has no intents,
+  styles, sizes or states.
+- **Orientation:** vertical by default. `data-orientation="horizontal"` makes
+  the children a non-wrapping row that scrolls inline; each child keeps its
+  width and the gap is `--ui-scroll-area-gap`.
+- **Edge hints:** `data-hints` draws a shadow at each scrolling edge. The
+  shadow is fixed to the viewport edge and an opaque cover scrolls with the
+  content, so a shadow appears only when there is more content in that
+  direction. It needs no script. Horizontal hints are drawn at both ends, so
+  they read the same in LTR and RTL.
+- **Scrollbars:** `scrollbar-width: thin` and `scrollbar-color` come from
+  `--ui-scroll-area-thumb` and `--ui-scroll-area-track`. Engines that ignore
+  `scrollbar-color` use the `::-webkit-scrollbar` rules, sized by
+  `--ui-scroll-area-size`.
+- **Focus:** `:focus-visible` draws a 2px ring. A focused region scrolls with
+  the arrow, Page and Home/End keys.
+- **Hooks:** `--ui-scroll-area-bg` (the surface the hints fade into; it must
+  match the background behind the region), `--ui-scroll-area-thumb`,
+  `--ui-scroll-area-track`, `--ui-scroll-area-size`,
+  `--ui-scroll-area-edge` (the shadow colour), `--ui-scroll-area-gap`.
+- **Motion:** nothing animates, so there is no reduced-motion override to
+  disable.
+- **Consumer provides:** a bounded height or width (`max-height`, a grid row
+  or a parent that constrains it), `role="region"` with an accessible name,
+  `tabindex="0"`, and the content. Uniskin never sets the size.
+
+### `ui-aspect-ratio`
+
+A box that holds one ratio and crops, or contains, the media inside it.
+
+```html
+<div class="ui-aspect-ratio" style="--ui-aspect-ratio: 4 / 3; max-width: 20rem">
+  <svg viewBox="0 0 4 3" role="img" aria-label="Placeholder landscape" preserveAspectRatio="xMidYMid slice">
+    <rect width="4" height="3" fill="#6b7280" />
+    <circle cx="3" cy="0.9" r="0.45" fill="#fbbf24" />
+    <path d="M0 3 L1.4 1.7 L2.5 2.6 L3.2 2.0 L4 3 Z" fill="#374151" />
+  </svg>
+</div>
+```
+
+- **Parts:** none. There are no intents, styles, sizes or states.
+- **Ratio:** `--ui-aspect-ratio` takes any `aspect-ratio` value, such as
+  `4 / 3`. When it is unset, the pair `--ui-aspect-w` and `--ui-aspect-h`
+  is used, so `--ui-aspect-w: 4; --ui-aspect-h: 3` also gives 4:3. The
+  default is `16 / 9`. Common helper values: `1 / 1` (square), `4 / 3`,
+  `3 / 2`, `16 / 9` (video), `21 / 9` (cinema), `9 / 16` (portrait).
+- **Media:** a direct child `img`, `video`, `iframe`, `svg`, `canvas` or
+  `picture` fills the box. Images and video crop with `object-fit: cover`.
+  `data-fit="contain"` shows the whole image instead, letterboxed on
+  `--ui-aspect-bg`.
+- **Hooks:** `--ui-aspect-ratio`, `--ui-aspect-w`, `--ui-aspect-h`,
+  `--ui-aspect-bg` (the letterbox and placeholder colour),
+  `--ui-aspect-radius`.
+- **Consumer provides:** the media and its text alternative (`alt` on an
+  image, `title` on an iframe, `aria-label` on an SVG), and a ratio that
+  matches the media, so cropping is intended.
+
+### `ui-carousel`, `ui-carousel-track`, `ui-carousel-slide`, `ui-carousel-prev`, `ui-carousel-next`, `ui-carousel-dots`, `ui-carousel-dot`
+
+A horizontal scroll-snap carousel. The track is a native scroller, so
+trackpads, touch, the scrollbar and the keyboard all work with no script.
+Controls and dots are optional and wired by you.
+
+```html
+<section class="ui-carousel" role="region" aria-roledescription="carousel" aria-label="Featured">
+  <div class="ui-carousel-track" tabindex="0" aria-label="Featured slides">
+    <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+      <div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" role="img" aria-label="Harbour"><rect width="4" height="3" fill="#0e7490" /></svg></div>
+    </div>
+    <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+      <div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" role="img" aria-label="Market"><rect width="4" height="3" fill="#b45309" /></svg></div>
+    </div>
+    <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+      <div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" role="img" aria-label="Forest"><rect width="4" height="3" fill="#166534" /></svg></div>
+    </div>
+  </div>
+  <button class="ui-carousel-prev" type="button" aria-label="Previous slide">&lsaquo;</button>
+  <button class="ui-carousel-next" type="button" aria-label="Next slide">&rsaquo;</button>
+  <div class="ui-carousel-dots">
+    <button class="ui-carousel-dot" type="button" aria-label="Show slide 1" aria-current="true"></button>
+    <button class="ui-carousel-dot" type="button" aria-label="Show slide 2"></button>
+    <button class="ui-carousel-dot" type="button" aria-label="Show slide 3"></button>
+  </div>
+</section>
+```
+
+- **Parts:** `ui-carousel` is the root (`position: relative`).
+  `ui-carousel-track` is the scroll container and snap port.
+  `ui-carousel-slide` is one snap point per slide, taking the full width
+  less any peek. `ui-carousel-prev` and `ui-carousel-next` are round
+  controls pinned to the track's inline start and end, so in RTL prev sits on
+  the right. The arrow glyph is yours: mirror it for RTL, for example
+  `:dir(rtl) .ui-carousel-prev svg { transform: scaleX(-1) }`.
+  `ui-carousel-dots` is the indicator row and `ui-carousel-dot` one indicator.
+  Put a media box (`ui-aspect-ratio`) or any other content directly inside
+  each slide.
+- **Horizontal only.** The track scrolls on the inline axis; it has no
+  vertical mode.
+- **Peek:** `--ui-carousel-peek` shows that much of the next slide. Set
+  `--ui-carousel-gap` with it, because the visible sliver is the peek. For
+  example `style="--ui-carousel-peek: 3rem; --ui-carousel-gap: 0.75rem"` on
+  the root or the track.
+- **States:** `ui-disabled` (also `:disabled`, `aria-disabled="true"`) on a
+  control at the start or end of the run. `ui-active` or
+  `aria-current="true"` on the current dot.
+- **Motion:** the track has `scroll-behavior: smooth` for programmatic
+  scrolling, which is switched to `auto` under `prefers-reduced-motion`.
+- **Focus:** the track and the controls have a `:focus-visible` ring.
+- **Hooks:** `--ui-carousel-gap`, `--ui-carousel-peek`,
+  `--ui-carousel-control-size`, `--ui-carousel-control-bg`,
+  `--ui-carousel-dot-color`, `--ui-carousel-dot-active`,
+  `--ui-carousel-dot-size`.
+- **Consumer provides, in JavaScript:**
+  - the track's `tabindex="0"` and label, so the keyboard can reach it;
+  - the prev and next wiring, for example
+    `track.scrollBy({ left: direction * track.clientWidth })`, where
+    `direction` is `-1` for prev and `1` for next, negated when
+    `getComputedStyle(track).direction` is `rtl`, or
+    `slide.scrollIntoView({ inline: "start", block: "nearest" })`;
+  - the dots, the `disabled` state of the controls and `aria-current`,
+    updated from the track's scroll position (a scroll listener or an
+    `IntersectionObserver`);
+  - any autoplay. It must pause on hover and focus, offer a pause control,
+    and not run under `prefers-reduced-motion` (WCAG 2.2.2).
+
+Without script the carousel is a plain horizontal scroller. Its controls and
+dots do nothing until wired, so render them from script, or hide them until
+it runs.
+
+### `ui-menubar`, `ui-menubar-trigger`
+
+A horizontal application menu bar. Each trigger opens a panel made of the
+dropdown parts, so panels use `ui-dropdown`, `ui-menu` and `ui-menu-item`
+exactly as described above. **Uniskin ships no JavaScript:** the menubar's
+keyboard behaviour is yours, or a headless library's.
+
+```html
+<div class="ui-menubar" role="menubar" aria-label="Application">
+  <div class="ui-dropdown" role="none">
+    <button class="ui-menubar-trigger" role="menuitem" aria-haspopup="menu" aria-expanded="false">File</button>
+    <div class="ui-menu" role="menu" aria-label="File">
+      <button class="ui-menu-item" role="menuitem">New</button>
+      <button class="ui-menu-item" role="menuitem">Open</button>
+      <hr class="ui-menu-separator" role="separator">
+      <button class="ui-menu-item" role="menuitem">Save</button>
+    </div>
+  </div>
+  <div class="ui-dropdown" role="none">
+    <button class="ui-menubar-trigger" role="menuitem" aria-haspopup="menu" aria-expanded="false">Edit</button>
+    <div class="ui-menu" role="menu" aria-label="Edit">
+      <button class="ui-menu-item" role="menuitem">Undo</button>
+      <button class="ui-menu-item ui-disabled" role="menuitem" aria-disabled="true">Redo</button>
+    </div>
+  </div>
+  <hr class="ui-menu-separator" role="separator" aria-orientation="vertical">
+  <button class="ui-menubar-trigger" role="menuitem">Help</button>
+</div>
+```
+
+- **Parts:** `ui-menubar` is the bar. `ui-menubar-trigger` is a top-level
+  button. The separator between triggers is `ui-menu-separator` with
+  `aria-orientation="vertical"`, which draws a vertical rule; the horizontal
+  rule inside a panel is unchanged.
+- **Intents:** all five on `ui-menubar` accent the trigger hover tint, and
+  the open and active trigger takes the intent's soft pair (`--ui-c-soft`
+  and `--ui-c-soft-fg`), so its text stays legible. Unset is neutral.
+- **Styles:** `ui-ghost` drops the bar's border and fill; `ui-soft` uses a
+  muted fill. There is no `ui-outline`.
+- **Sizes:** `ui-sm` and `ui-lg` on `ui-menubar` set the trigger padding and
+  font size.
+- **Trigger states:** open is `aria-expanded="true"` on the trigger (or
+  `ui-active`). The panel shows through the dropdown's own rule. A caret (on
+  triggers with `aria-haspopup`) turns over when open, so open never relies on
+  colour alone. `ui-disabled` (also
+  `:disabled` and `aria-disabled="true"`) dims a trigger.
+- **Focus:** `:focus-visible` draws a 2px ring on triggers and items.
+- **Hooks:** `--ui-menubar-bg`, `--ui-menubar-border`, `--ui-menubar-fs`
+  (sizes set it), `--ui-menubar-trigger-py`, `--ui-menubar-trigger-px`
+  (sizes set them), `--ui-menubar-hover-bg` and `--ui-menubar-open-bg`.
+- **Motion:** the caret turn and colour fades stop under
+  `prefers-reduced-motion`. The panel's own fade is the dropdown's, which is
+  disabled the same way.
+- **Consumer provides:** the roles shown above (`menubar`, `menuitem` on each
+  trigger with `aria-haspopup` and `aria-expanded`, `role="none"` on the
+  dropdown wrapper, `menu`/`menuitem`/`separator` in panels) and this
+  keyboard contract, from the WAI-ARIA menubar pattern:
+  - one trigger is tabbable (roving tabindex); Left and Right move between
+    triggers and wrap;
+  - Enter, Space and ArrowDown open the panel and focus its first item;
+  - inside a panel, ArrowUp and ArrowDown move and wrap, Home and End jump,
+    and Escape closes the panel and returns focus to its trigger;
+  - Left and Right from inside a panel move to the adjacent trigger and open
+    its panel;
+  - a click outside closes the panel; only one panel is open at a time.
+
+  The playground's menubar demo has a short working handler. Radix
+  `Menubar` does all of this and sets `data-highlighted`.
+- **Not for site navigation.** A menubar is a set of application commands.
+  For site navigation with flyout panels, use `ui-navbar` with `ui-dropdown`
+  and `ui-menu`, as shown in the navbar section above.
 
 ### `ui-avatar`
 
@@ -1182,6 +1511,49 @@ for interactive content that a tooltip must not hold.
   button (or `showPopover()`), and an accessible name for the panel
   (`aria-label` or `aria-labelledby`) when it is more than short text.
   Use `popover="manual"` if it must not light-dismiss.
+
+### `ui-hover-card`, `ui-hover-card-content`
+
+A preview card that opens while its anchor is hovered or holds focus: a
+profile summary, a product preview. Unlike `ui-tooltip` it may hold links and
+buttons, so it is not a tooltip and does not use `role="tooltip"`.
+
+```html
+<span class="ui-hover-card">
+  <a href="/people/ada">Ada Lovelace</a>
+  <span class="ui-hover-card-content" data-placement="bottom">
+    <strong>Ada Lovelace</strong>
+    <span>Analytical engine notes. Mathematician.</span>
+    <a href="/people/ada/projects">View projects</a>
+  </span>
+</span>
+```
+
+- **Parts:** `ui-hover-card` on the wrapper that contains the anchor and the
+  content; it is the positioning context and the hover and focus source.
+  `ui-hover-card-content` on the card panel.
+- **Intents and styles:** none. The card is a neutral surface that takes the
+  page's text and background colours.
+- **Sizes:** `ui-sm`, `ui-lg` on the content; they set the width and padding.
+- **State:** `ui-active` on the content forces it open for script-driven use.
+  Hover opens the card after a short delay and closing lingers briefly so the
+  pointer can cross the gap; focus opens it at once. The fade is off under
+  reduced motion.
+- **Placement:** `data-placement="top | bottom | start | end"` on the content.
+  The default is below the anchor, start-aligned. `start` and `end` follow the
+  writing direction, so they flip in RTL. Positioning is relative to the
+  anchor and has no collision handling; point to a positioning library if the
+  card can leave the viewport.
+- **Hooks:** `--ui-hover-card-w`, `--ui-hover-card-pad` (sizes set both),
+  `--ui-hover-card-gap` (distance from the anchor), `--ui-hover-card-shadow`.
+- **Consumer provides:** a focusable anchor (a link or a button) so keyboard
+  users can reach the card at all. Keep the content inside the wrapper, right
+  after the anchor, so focus stays inside the card while the user moves into
+  its links. Hover does not exist on touch screens, so the anchor must also
+  work as a plain link. Escape to dismiss is not CSS: a hover card that must
+  close on Escape needs a script that removes `ui-active` and blurs the
+  anchor (WCAG 1.4.13). Do not give the card `role="tooltip"`; use
+  `aria-describedby` only when the card is a plain description of the anchor.
 
 ### `ui-kbd`
 
@@ -1301,6 +1673,345 @@ A native `<input type="range">`, so the keyboard, the value, `min`, `max`,
   does not style `<input type="range" orient="vertical">` or a two-thumb
   range.
 
+### `ui-command`, `ui-command-input`, `ui-command-list`, `ui-command-group`, `ui-command-heading`, `ui-command-item`, `ui-command-shortcut`, `ui-command-empty`
+
+A command-palette surface: a search row above a scrolling list of grouped
+commands, with a highlighted item, shortcut hints and an empty state. Uniskin
+styles the surface only. Filtering, moving the highlight, Enter and Escape
+belong to your script or a headless library; without them the palette is a
+static list.
+
+```html
+<div class="ui-command">
+  <div class="ui-command-input">
+    <input type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list"
+           aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command">
+  </div>
+  <div class="ui-command-list" role="listbox" id="cmd-list" aria-label="Commands">
+    <div class="ui-command-group" role="group" aria-labelledby="cmd-suggest">
+      <div class="ui-command-heading" id="cmd-suggest">Suggestions</div>
+      <button type="button" class="ui-command-item" role="option" aria-selected="true">
+        Open project
+        <span class="ui-command-shortcut"><kbd class="ui-kbd ui-sm">Ctrl</kbd> <kbd class="ui-kbd ui-sm">O</kbd></span>
+      </button>
+      <button type="button" class="ui-command-item" role="option" aria-selected="false">Search files</button>
+    </div>
+    <div class="ui-command-group" role="group" aria-labelledby="cmd-manage">
+      <div class="ui-command-heading" id="cmd-manage">Manage</div>
+      <button type="button" class="ui-command-item ui-danger" role="option" aria-selected="false">Delete project</button>
+    </div>
+  </div>
+  <p class="ui-command-empty" hidden>No commands match.</p>
+</div>
+```
+
+- **Parts:** `ui-command-input` on the search row (it wraps the `<input>`);
+  `ui-command-list` on the scrolling region; `ui-command-group` on each
+  section; `ui-command-heading` on its label; `ui-command-item` on each
+  command (a `<button>`, a link, or a `<div>`); `ui-command-shortcut` on a
+  key hint inside an item; `ui-command-empty` on the empty-state message.
+- **Intents:** on `ui-command-item` only, all five. They tint the item label
+  (`--ui-c-text`), for example `ui-danger` on a destructive command.
+- **Styles:** none.
+- **Sizes:** `ui-sm`, `ui-lg` on `ui-command`; they set the width and the type
+  size.
+- **States:** on `ui-command-item`, `ui-disabled` (or the `disabled` attribute
+  on a button) dims it and blocks pointer input. The highlighted item is
+  `aria-selected="true"`, `data-highlighted` or `ui-active`; any of them draws
+  the fill and the inline-start bar. The bar keeps the highlight visible
+  without colour.
+- **Empty state:** `ui-command-empty` is hidden with the `hidden` attribute.
+  Show it from script when a filter leaves no items.
+- **Hooks:** `--ui-command-w` and `--ui-command-max-h` (the list's maximum
+  height, default `20rem`), `--ui-command-border`, `--ui-command-shadow`,
+  `--ui-command-hover` (the highlight fill).
+- **Consumer provides:** the ARIA wiring shown above (`role="combobox"` on the
+  input, `aria-controls` to the listbox, `aria-selected` on the highlighted
+  option, and `aria-activedescendant` if focus stays in the input), the
+  filtering, the arrow, Enter and Escape handling, and the `hidden` toggle for
+  the empty state (announce its appearance with a live region). For a modal
+  palette, put `ui-command` inside a `<dialog class="ui-modal">`, so focus
+  containment and Escape come from the dialog.
+### `ui-calendar`, `ui-calendar-header`, `ui-calendar-title`, `ui-calendar-nav`, `ui-calendar-grid`, `ui-calendar-day`
+
+A month grid for picking dates. Uniskin draws the grid and every day state;
+the consumer supplies the month, the dates, the navigation behaviour and the
+selection. It works on its own as a surface and inside a `ui-popover`.
+
+```html
+<div class="ui-calendar ui-primary" role="group" aria-labelledby="cal-title">
+  <div class="ui-calendar-header">
+    <button type="button" class="ui-calendar-nav" aria-label="Previous month"></button>
+    <div class="ui-calendar-title" id="cal-title" aria-live="polite">December 2026</div>
+    <button type="button" class="ui-calendar-nav" data-direction="next" aria-label="Next month"></button>
+  </div>
+  <table class="ui-calendar-grid">
+    <thead>
+      <tr><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><button type="button" class="ui-calendar-day" data-outside>30</button></td>
+        <td><button type="button" class="ui-calendar-day" aria-current="date">1</button></td>
+      </tr>
+      <tr>
+        <td><button type="button" class="ui-calendar-day" data-range="start">2</button></td>
+        <td><button type="button" class="ui-calendar-day" data-range="end" aria-pressed="true" data-marker>3</button></td>
+        <td><button type="button" class="ui-calendar-day" disabled>4</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+- **Parts:** `ui-calendar` is the root (`role="group"` with a labelled title).
+  `ui-calendar-header` lays out the title and the two `ui-calendar-nav`
+  buttons; `ui-calendar-title` is the month label; `ui-calendar-grid` is the
+  `<table>` with weekday `<th>` headers; `ui-calendar-day` is a `<button>` in
+  each `<td>`.
+- **Intents:** all five on `ui-calendar` set the accent for the selected day,
+  the range ends and the event dot. Unset is neutral.
+- **Sizes:** `ui-sm` and `ui-lg` on `ui-calendar` change the day-cell size
+  and type. Parts have no size classes.
+- **Day states:** each is an attribute, so it is announced as well as drawn.
+  `aria-pressed="true"` is the selected day; `aria-current="date"` marks
+  today; `data-range="start"`, `"middle"` or `"end"` draws a range band;
+  `data-outside` mutes days from the adjacent months; `data-marker` draws an
+  event dot; `disabled` (or `aria-disabled` on a button) dims a day that cannot
+  be picked. Days use `:focus-visible` rings.
+- **Navigation:** `ui-calendar-nav` draws a chevron that points the way the
+  button moves. The previous button is the default; add `data-direction="next"`
+  to the other. Both flip in RTL with no extra markup.
+- **Rendering:** the root is a surface with a border and padding. Inside a
+  `ui-popover` the root drops its own surface, border and padding so the
+  popover draws the frame once. Day cells use logical positioning, and the
+  range band uses logical radii, so it reads correctly in RTL.
+- **Hooks:** `--ui-calendar-cell` and `--ui-calendar-fs` (sizes set them),
+  `--ui-calendar-radius`, `--ui-calendar-range-bg`, `--ui-calendar-range-fg`,
+  `--ui-calendar-today-ring`, `--ui-calendar-marker`,
+  `--ui-calendar-outside-fg`, and `--ui-calendar-nav-rot` (the chevron
+  rotation; the default theme sets it for RTL).
+- **Consumer provides:** the month and its dates, `aria-labelledby` for the
+  group, the previous and next handlers (buttons alone do nothing), roving
+  focus and arrow-key movement between days if the grid should behave as a
+  single tab stop, and the selection logic that sets `aria-pressed`. A date
+  picker is not a CSS-only component: this is the grid it draws. Announce a
+  month change through the `aria-live` title. Give each day an accessible
+  name (`aria-label` with the full date) and add visually hidden text such as
+  "has events" for `data-marker` if it matters.
+
+### `ui-rating`, `ui-rating-star`
+
+A star control, read-only or interactive. CSS draws the stars; the consumer
+supplies the value and, for the interactive form, the radios.
+
+```html
+<span class="ui-rating ui-primary" role="img" aria-label="3.5 out of 5" style="--ui-rating-value: 3.5"></span>
+
+<fieldset class="ui-rating ui-warning">
+  <legend>Rate this course</legend>
+  <label class="ui-rating-star"><input type="radio" name="rate" value="1"><span class="sr-only">1 star</span></label>
+  <label class="ui-rating-star"><input type="radio" name="rate" value="2"><span class="sr-only">2 stars</span></label>
+  <label class="ui-rating-star"><input type="radio" name="rate" value="3" checked><span class="sr-only">3 stars</span></label>
+  <label class="ui-rating-star"><input type="radio" name="rate" value="4"><span class="sr-only">4 stars</span></label>
+  <label class="ui-rating-star"><input type="radio" name="rate" value="5"><span class="sr-only">5 stars</span></label>
+</fieldset>
+```
+
+- **Read-only:** a `<span class="ui-rating" role="img">` with an accessible
+  `aria-label` (for example "3.5 out of 5") and `--ui-rating-value` set from 0
+  to 5. Half steps are allowed: 3.5 fills three and a half stars. The stars are
+  generated, so they are not read out; the label is.
+- **Interactive:** a `<fieldset class="ui-rating">` holding `ui-rating-star`
+  labels, each wrapping one native radio in the same `name` group, with a
+  visually hidden star name. The stars fill on hover and up to the checked
+  value. Arrow keys, Space and the single tab stop are the radio group's own
+  behaviour, so no JavaScript is needed. Do not set `--ui-rating-value` on the
+  interactive form.
+- **Intents:** all five set the fill colour. Unset is neutral.
+- **Sizes:** `ui-sm` and `ui-lg` set the star size.
+- **States:** `ui-disabled` (or `:disabled` on the fieldset) dims and blocks
+  pointer input. Each radio is disabled through its own `disabled` attribute
+  or through the fieldset.
+- **Rendering:** the read-only fill is a gradient clipped to the star glyphs,
+  so partial stars need no extra element. Forced-colours mode shows the glyph
+  in the system text colour with no fill, and the `aria-label` still carries
+  the value.
+- **Hooks:** `--ui-rating-size` (sizes set it), `--ui-rating-fill` (default
+  the accent text colour), `--ui-rating-empty` (unfilled star colour),
+  `--ui-rating-value` (set per element by the consumer; 0 to 5).
+- **Consumer provides:** a visible or `aria-label` name, the value (or the
+  checked radio), and for a read-only rating, the text of the value. A star
+  glyph conveys no meaning on its own, so keep the number in text when it
+  matters.
+
+### `ui-tree`, `ui-tree-group`, `ui-tree-item`
+
+A nested hierarchy with ARIA tree markup (`role="tree"`, `role="group"` and
+`role="treeitem"`). CSS draws the indentation, the expand chevron, the optional
+connector lines and the selected item. It uses no JavaScript.
+
+```html
+<ul class="ui-tree" role="tree" aria-label="Project files" data-connectors>
+  <li role="treeitem" aria-expanded="true">
+    <details open>
+      <summary class="ui-tree-item">src</summary>
+      <ul class="ui-tree-group" role="group">
+        <li role="none"><a class="ui-tree-item ui-active" role="treeitem" aria-selected="true" href="#index">index.ts</a></li>
+        <li role="none"><a class="ui-tree-item ui-disabled" role="treeitem" aria-disabled="true" href="#legacy">legacy.ts</a></li>
+      </ul>
+    </details>
+  </li>
+  <li role="none">
+    <button type="button" class="ui-tree-item" role="treeitem" aria-expanded="false">docs</button>
+    <ul class="ui-tree-group" role="group">
+      <li role="none"><a class="ui-tree-item" role="treeitem" href="#readme">readme.md</a></li>
+    </ul>
+  </li>
+</ul>
+```
+
+- **Parts:** `ui-tree` is the root `<ul role="tree">`. `ui-tree-item` is the
+  focusable row: a `<summary>` inside `<details>`, a `<button>` with
+  `aria-expanded`, or a link or leaf with `role="treeitem"`. A `<summary>` cannot
+  itself carry a tree role, so a `<details>` branch puts `role="treeitem"` and
+  `aria-expanded` on its `<li>` wrapper, which owns the group. `ui-tree-group`
+  is the child `<ul role="group">`, always the item's next sibling (inside the
+  same `<li>` or `<details>`).
+- **Expanding:** two mechanisms, both native-first. A `<details>` branch opens
+  with its `open` attribute, and the chevron follows `details[open]`. A
+  `<button>` branch uses `aria-expanded`: `"false"` hides the following
+  `ui-tree-group`, `"true"` points the chevron down. Leaves reserve the
+  chevron's width so labels line up.
+- **Connectors:** `data-connectors` on `ui-tree` draws a vertical line down
+  each group's inline-start edge. It is an option, not a style.
+- **Intents:** all five on `ui-tree-item` set the accent for the active row.
+  Unset is neutral.
+- **Sizes:** `ui-sm` and `ui-lg` on `ui-tree` change row padding and type.
+- **States:** `ui-active` (or `aria-selected="true"`) marks the selected item
+  with a tinted fill, a bolder label and an inline-start bar, so selection is
+  not colour alone. `ui-disabled` (or `:disabled` / `aria-disabled="true"`)
+  dims the row and blocks pointer input.
+- **Rendering:** indentation comes from nesting, so depth needs no class. The
+  chevron rotates for RTL. Focus uses a `:focus-visible` ring inside the row.
+- **Hooks:** `--ui-tree-indent`, `--ui-tree-item-py` and `--ui-tree-item-px`
+  (padding; sizes set the first and the font), `--ui-tree-item-fs` (sizes set
+  it), `--ui-tree-line` (connector colour), `--ui-tree-hover-bg`, and
+  `--ui-tree-chevron` (rotation of the closed chevron; the default theme sets
+  it for RTL).
+- **Consumer provides:** `role="tree"` on the root, `role="treeitem"` on each
+  row, `aria-level`, `aria-expanded` for button branches, one `aria-selected`
+  among the selectable rows, and `role="group"` on each child list. The
+  arrow-key model (Up, Down, Right and Left to open and close, Home and End,
+  typeahead) and roving `tabindex` are JavaScript the consumer owns. Without
+  it, rows are reachable with Tab and activate with Enter. Keep `aria-disabled`
+  rows out of the selection logic.
+
+### `ui-timeline`, `ui-timeline-item`, `ui-timeline-marker`, `ui-timeline-content`, `ui-timeline-time`, `ui-timeline-title`, `ui-timeline-body`
+
+An ordered sequence of events, with a marker, a connector, a time, a title
+and a body. It is a record of events, not progress: use `ui-steps` for a
+process you are moving through.
+
+```html
+<ol class="ui-timeline ui-sm" aria-label="Order history">
+  <li class="ui-timeline-item">
+    <span class="ui-timeline-marker ui-success" aria-hidden="true"></span>
+    <div class="ui-timeline-content">
+      <time class="ui-timeline-time" datetime="2026-12-01">1 Dec 2026, 09:12</time>
+      <p class="ui-timeline-title">Order placed</p>
+      <p class="ui-timeline-body">Two items, paid by card.</p>
+    </div>
+  </li>
+  <li class="ui-timeline-item">
+    <span class="ui-timeline-marker ui-warning" aria-hidden="true"></span>
+    <div class="ui-timeline-content">
+      <time class="ui-timeline-time" datetime="2026-12-04">4 Dec 2026</time>
+      <p class="ui-timeline-title">Address check needed</p>
+    </div>
+  </li>
+</ol>
+```
+
+- **Parts:** `ui-timeline` is the `<ol>`; each `ui-timeline-item` is an `<li>`
+  holding one `ui-timeline-marker` (a decorative `<span>`, `aria-hidden`) and
+  one `ui-timeline-content` with the time, title and body parts.
+- **Layout:** vertical by default. `data-orientation="horizontal"` on the
+  `<ol>` lays the items out in a row with a horizontal connector.
+  `data-layout="alternate"` puts odd items on the inline-start side and even
+  items on the inline-end side, around a centred marker column (vertical only).
+  Placement is logical, so RTL mirrors every layout with no second rule.
+- **Intents:** all five on `ui-timeline-marker` set the marker colour. Unset
+  is neutral. Put the intent on the marker, not the item.
+- **Sizes:** `ui-sm` and `ui-lg` on `ui-timeline` set the marker size, the gap
+  between items and the base type.
+- **Connectors:** each item's `::before` draws the line from under its marker
+  to the next item; the last item draws none. The marker is the only extra
+  element needed.
+- **Rendering:** the time is tabular and muted; the title is semibold; the body
+  is muted. Colours are never the only cue for an event: write the meaning in
+  the title or body.
+- **Hooks:** `--ui-timeline-marker-size`, `--ui-timeline-gap` and
+  `--ui-timeline-fs` (sizes set them), `--ui-timeline-line` (connector colour),
+  `--ui-timeline-muted` (time and body colour), and `--ui-timeline-marker-bg`
+  (overrides the intent colour on the marker).
+- **Consumer provides:** the `<ol>` and its order, real `<time datetime>`
+  values, and a title per item. A decorative marker is `aria-hidden`; if the
+  marker carries meaning, say it in the text. Loading more items, filtering and
+  live updates are the consumer's.
+
+### `ui-dropzone`, `ui-dropzone-icon`, `ui-dropzone-title`, `ui-dropzone-hint`, `ui-dropzone-input`, `ui-dropzone-file`
+
+A file-drop area: a dashed region with an icon, a title and a hint. A native
+file input fills the region, so it is focusable and opens the picker on click
+or Enter with no JavaScript. It is not the same as `ui-file`, which is a
+plain file input with a styled button and no drop region.
+
+```html
+<div class="ui-dropzone ui-primary">
+  <span class="ui-dropzone-icon" aria-hidden="true"><!-- icon svg --></span>
+  <p class="ui-dropzone-title" id="drop-title">Drop files here or choose files</p>
+  <p class="ui-dropzone-hint" id="drop-hint">PNG or JPEG, up to 2 MB each</p>
+  <input class="ui-dropzone-input" type="file" multiple aria-labelledby="drop-title" aria-describedby="drop-hint">
+</div>
+<ul>
+  <li class="ui-dropzone-file"><span>logo.png</span><button type="button" class="ui-button ui-ghost ui-sm">Remove</button></li>
+</ul>
+```
+
+- **Parts:** `ui-dropzone` is the region; `ui-dropzone-icon` is an optional
+  icon slot (decorative, `aria-hidden`); `ui-dropzone-title` and
+  `ui-dropzone-hint` are the text; `ui-dropzone-input` is the
+  `<input type="file">` that covers the region; `ui-dropzone-file` is one row
+  in the list of chosen files, placed after the region.
+- **Intents:** all five set the dashed border and the drag-over tint.
+  Unset is neutral.
+- **Styles:** `ui-soft` fills the region with a tint of the intent; `ui-ghost`
+  draws a thinner boundary and no fill. There is no `ui-outline`: the dashed
+  border already is the outline.
+- **Sizes:** `ui-sm` and `ui-lg` change the padding, the minimum height and the
+  type.
+- **States:** `ui-active`, or `data-dragging` on the region, shows the
+  drag-over state. The consumer sets it from `dragenter` and `dragleave` (and
+  clears it on `drop`). `ui-disabled` (or the input's `disabled`) dims the
+  region and blocks input.
+- **Invalid:** `aria-invalid="true"` on `ui-dropzone-input` switches the
+  boundary to the danger colour. Put the error text in a `ui-field-error`
+  connected with `aria-describedby`.
+- **Rendering:** the input covers the whole region, so clicks and drops land
+  on it and its focus ring is drawn around the region. Its native button and
+  filename text are hidden. Title and hint sit underneath.
+- **Hooks:** `--ui-dropzone-border`, `--ui-dropzone-bg`, `--ui-dropzone-pad`
+  and `--ui-dropzone-min-h` (sizes set the last two), `--ui-dropzone-gap`,
+  `--ui-dropzone-radius`, `--ui-dropzone-drag-bg`, `--ui-dropzone-drag-border`
+  and `--ui-dropzone-invalid`.
+- **Consumer provides:** the drag-and-drop handling that sets `data-dragging`
+  (the browser accepts a drop on the input without script, but the highlight
+  needs it), the file list and its removal, size and type checks (the `accept`
+  attribute is a hint, not validation), upload progress and an accessible name
+  through `aria-labelledby` or a label. Announce added files with a live region
+  if the list changes.
+
 ## Coverage matrix
 
 Supported modifiers in the built-in default skin (adapters may cover
@@ -1310,6 +2021,8 @@ fewer — anything omitted falls back to the default):
 |------------------|:-------:|:------:|:-----:|:------:|
 | `ui-button`      | ✓ | outline ghost soft | ✓ | disabled loading active |
 | `ui-button-group` | — | — | — | — |
+| `ui-toggle`      | ✓ | — | ✓ | disabled active |
+| `ui-toggle-group` | — | — | — | — |
 | `ui-link`        | ✓ | — | ✓ | disabled active |
 | `ui-file`        | ✓ | outline ghost soft | ✓ | disabled loading active |
 | `ui-input`       | ✓ | outline ghost soft | ✓ | disabled loading active |
@@ -1368,6 +2081,17 @@ fewer — anything omitted falls back to the default):
 | `ui-navbar-nav`  | — | — | — | — |
 | `ui-navbar-link` | — | — | — | disabled active |
 | `ui-navbar-actions` | — | — | — | — |
+| `ui-scroll-area` | — | — | — | — |
+| `ui-aspect-ratio` | — | — | — | — |
+| `ui-carousel`    | — | — | — | — |
+| `ui-carousel-track` | — | — | — | — |
+| `ui-carousel-slide` | — | — | — | — |
+| `ui-carousel-prev` | — | — | — | disabled |
+| `ui-carousel-next` | — | — | — | disabled |
+| `ui-carousel-dots` | — | — | — | — |
+| `ui-carousel-dot` | — | — | — | active |
+| `ui-menubar`     | ✓ | ghost soft | ✓ | — |
+| `ui-menubar-trigger` | — | — | — | disabled active |
 | `ui-avatar`      | ✓ | outline soft | ✓ | — |
 | `ui-skeleton`    | — | — | ✓ | — |
 | `ui-skeleton-text` | — | — | ✓ | — |
@@ -1380,6 +2104,43 @@ fewer — anything omitted falls back to the default):
 | `ui-pagination`  | ✓ | — | ✓ | — |
 | `ui-pagination-item` | — | — | — | disabled active |
 | `ui-slider`      | ✓ | — | ✓ | disabled |
+| `ui-command`     | — | — | ✓ | — |
+| `ui-command-input` | — | — | — | — |
+| `ui-command-list` | — | — | — | — |
+| `ui-command-group` | — | — | — | — |
+| `ui-command-heading` | — | — | — | — |
+| `ui-command-item` | ✓ | — | — | disabled active |
+| `ui-command-shortcut` | — | — | — | — |
+| `ui-command-empty` | — | — | — | — |
+| `ui-collapsible` | ✓ | — | ✓ | — |
+| `ui-collapsible-trigger` | — | — | — | — |
+| `ui-collapsible-panel` | — | — | — | — |
+| `ui-hover-card` | — | — | — | — |
+| `ui-hover-card-content` | — | — | ✓ | active |
+| `ui-calendar`       | ✓ | — | ✓ | — |
+| `ui-calendar-header` | — | — | — | — |
+| `ui-calendar-title` | — | — | — | — |
+| `ui-calendar-nav`   | — | — | — | — |
+| `ui-calendar-grid`  | — | — | — | — |
+| `ui-calendar-day`   | — | — | — | — |
+| `ui-rating`         | ✓ | — | ✓ | disabled |
+| `ui-rating-star`    | — | — | — | — |
+| `ui-tree`           | — | — | ✓ | — |
+| `ui-tree-group`     | — | — | — | — |
+| `ui-tree-item`      | ✓ | — | — | disabled active |
+| `ui-timeline`       | — | — | ✓ | — |
+| `ui-timeline-item`  | — | — | — | — |
+| `ui-timeline-marker` | ✓ | — | — | — |
+| `ui-timeline-content` | — | — | — | — |
+| `ui-timeline-time`  | — | — | — | — |
+| `ui-timeline-title` | — | — | — | — |
+| `ui-timeline-body`  | — | — | — | — |
+| `ui-dropzone`       | ✓ | ghost soft | ✓ | disabled active |
+| `ui-dropzone-icon`  | — | — | — | — |
+| `ui-dropzone-title` | — | — | — | — |
+| `ui-dropzone-hint`  | — | — | — | — |
+| `ui-dropzone-input` | — | — | — | — |
+| `ui-dropzone-file`  | — | — | — | — |
 
 ## Accessibility
 

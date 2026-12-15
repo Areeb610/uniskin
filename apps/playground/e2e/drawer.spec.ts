@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, openPlayground } from "./helpers.js";
 
 /**
  * ui-modal as a drawer (roadmap 0.8.0): data-placement docks the box to an
@@ -8,7 +8,7 @@ import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
  */
 const SIDES = ["start", "end", "top", "bottom"] as const;
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

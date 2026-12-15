@@ -53,14 +53,14 @@ file type it scans (HTML, JSX, Vue, PHP, …). If you keep templates in a
 file type Tailwind doesn't scan, add an explicit
 [`@source`](https://tailwindcss.com/docs/functions-and-directives#source-directive).
 
-## Vocabulary (v1.28)
+## Vocabulary (v1.38)
 
 Prefix is `ui-` by default; change it with `prefix: "uk"` → `uk-button`.
 
 | Kind       | Classes |
 |------------|---------|
-| Components | `ui-button`, `ui-button-group`, `ui-link`, `ui-file`, `ui-input`, `ui-textarea`, `ui-select`, `ui-input-group`, `ui-checkbox`, `ui-radio`, `ui-switch`, `ui-field`, `ui-card`, `ui-badge`, `ui-alert`, `ui-modal`, `ui-tabs`, `ui-table`, `ui-accordion`, `ui-progress`, `ui-tooltip`, `ui-toast`, `ui-dropdown`, `ui-menu`, `ui-list`, `ui-stat`, `ui-empty`, `ui-steps`, `ui-navbar`, `ui-avatar`, `ui-skeleton`, `ui-skeleton-text`, `ui-skeleton-circle`, `ui-spinner`, `ui-popover`, `ui-kbd`, `ui-separator`, `ui-breadcrumb`, `ui-pagination`, `ui-slider` |
-| Parts      | `ui-input-addon`, `ui-field-label`, `ui-field-hint`, `ui-field-error`, `ui-card-header`, `ui-card-body`, `ui-card-footer`, `ui-modal-box`, `ui-tab`, `ui-table-wrap`, `ui-accordion-item`, `ui-accordion-trigger`, `ui-accordion-panel`, `ui-tooltip-anchor`, `ui-toast-region`, `ui-menu-item`, `ui-menu-label`, `ui-menu-separator`, `ui-list-item`, `ui-stat-label`, `ui-stat-value`, `ui-stat-hint`, `ui-empty-title`, `ui-empty-description`, `ui-empty-actions`, `ui-step`, `ui-navbar-inner`, `ui-navbar-brand`, `ui-navbar-nav`, `ui-navbar-link`, `ui-navbar-actions`, `ui-pagination-item` |
+| Components | `ui-button`, `ui-button-group`, `ui-toggle`, `ui-toggle-group`, `ui-command`, `ui-link`, `ui-file`, `ui-input`, `ui-textarea`, `ui-select`, `ui-input-group`, `ui-checkbox`, `ui-radio`, `ui-switch`, `ui-field`, `ui-card`, `ui-badge`, `ui-alert`, `ui-modal`, `ui-tabs`, `ui-table`, `ui-accordion`, `ui-collapsible`, `ui-progress`, `ui-tooltip`, `ui-toast`, `ui-dropdown`, `ui-menu`, `ui-list`, `ui-stat`, `ui-empty`, `ui-steps`, `ui-navbar`, `ui-avatar`, `ui-skeleton`, `ui-skeleton-text`, `ui-skeleton-circle`, `ui-spinner`, `ui-popover`, `ui-hover-card`, `ui-kbd`, `ui-separator`, `ui-breadcrumb`, `ui-pagination`, `ui-slider`, `ui-scroll-area`, `ui-aspect-ratio`, `ui-carousel`, `ui-menubar`, `ui-calendar`, `ui-rating`, `ui-tree`, `ui-timeline`, `ui-dropzone` |
+| Parts      | `ui-input-addon`, `ui-field-label`, `ui-field-hint`, `ui-field-error`, `ui-card-header`, `ui-card-body`, `ui-card-footer`, `ui-modal-box`, `ui-tab`, `ui-table-wrap`, `ui-accordion-item`, `ui-accordion-trigger`, `ui-accordion-panel`, `ui-collapsible-trigger`, `ui-collapsible-panel`, `ui-hover-card-content`, `ui-command-input`, `ui-command-list`, `ui-command-group`, `ui-command-heading`, `ui-command-item`, `ui-command-shortcut`, `ui-command-empty`, `ui-tooltip-anchor`, `ui-toast-region`, `ui-menu-item`, `ui-menu-label`, `ui-menu-separator`, `ui-list-item`, `ui-stat-label`, `ui-stat-value`, `ui-stat-hint`, `ui-empty-title`, `ui-empty-description`, `ui-empty-actions`, `ui-step`, `ui-navbar-inner`, `ui-navbar-brand`, `ui-navbar-nav`, `ui-navbar-link`, `ui-navbar-actions`, `ui-pagination-item`, `ui-carousel-track`, `ui-carousel-slide`, `ui-carousel-prev`, `ui-carousel-next`, `ui-carousel-dots`, `ui-carousel-dot`, `ui-menubar-trigger`, `ui-calendar-header`, `ui-calendar-title`, `ui-calendar-nav`, `ui-calendar-grid`, `ui-calendar-day`, `ui-rating-star`, `ui-tree-group`, `ui-tree-item`, `ui-timeline-item`, `ui-timeline-marker`, `ui-timeline-content`, `ui-timeline-time`, `ui-timeline-title`, `ui-timeline-body`, `ui-dropzone-icon`, `ui-dropzone-title`, `ui-dropzone-hint`, `ui-dropzone-input`, `ui-dropzone-file` |
 | Intent     | `ui-primary`, `ui-secondary`, `ui-success`, `ui-warning`, `ui-danger`, `ui-info`, `ui-dark` |
 | Style      | `ui-outline`, `ui-ghost`, `ui-soft` (`solid` is the default) |
 | Size       | `ui-sm`, `ui-lg` (`md` is the default) |
@@ -78,7 +78,7 @@ Prefix is `ui-` by default; change it with `prefix: "uk"` → `uk-button`.
 Status: stable (1.0). The full vocabulary ships in the default skin. All five
 built-in adapters restyle it; shadcn and daisyUI intentionally leave some
 combinations to the default skin, while Bootstrap, Flowbite and Radix Themes
-define every component and every modifier (`checkAdapter` reports 399 of 399).
+define every component and every modifier (`checkAdapter` reports 607 of 607).
 Per-component markup, modifiers, native-attribute equivalents and accessibility notes: [docs/vocabulary.md](docs/vocabulary.md).
 Coding assistants can read a compact version at [/llms.txt](https://uniskin-css.vercel.app/llms.txt) once the site is next deployed.
 The same screen in HTML, React, Vue and Svelte: [docs/frameworks](docs/frameworks/README.md).

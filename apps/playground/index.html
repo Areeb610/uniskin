@@ -223,6 +223,66 @@
       </div>
     </section>
 
+    <h2 class="group">Toggle</h2>
+    <section id="toggle-demo" aria-label="Toggle examples" style="display:grid;gap:1rem;max-width:46rem">
+      <div>
+        <h3 style="margin:0 0 .5rem">Toggle group (text style)</h3>
+        <div class="ui-toggle-group" role="group" aria-label="Text style" id="toggle-group-main">
+          <button type="button" class="ui-toggle" id="toggle-bold" aria-pressed="true">Bold</button>
+          <button type="button" class="ui-toggle" id="toggle-italic" aria-pressed="false">Italic</button>
+          <button type="button" class="ui-toggle" id="toggle-underline" aria-pressed="false">Underline</button>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem">Intents, pressed and not pressed</h3>
+        <div class="row">
+          <button type="button" class="ui-toggle ui-primary" aria-pressed="true">Primary on</button>
+          <button type="button" class="ui-toggle ui-primary" aria-pressed="false">Primary off</button>
+          <button type="button" class="ui-toggle ui-secondary" aria-pressed="true">Secondary on</button>
+          <button type="button" class="ui-toggle ui-success" aria-pressed="true">Success on</button>
+          <button type="button" class="ui-toggle ui-warning" aria-pressed="true">Warning on</button>
+          <button type="button" class="ui-toggle ui-danger" aria-pressed="true">Danger on</button>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem">Sizes and states</h3>
+        <div class="row">
+          <button type="button" class="ui-toggle ui-sm" aria-pressed="true">Small on</button>
+          <button type="button" class="ui-toggle ui-lg" aria-pressed="false">Large off</button>
+          <button type="button" class="ui-toggle ui-active" id="toggle-forced">Forced active class</button>
+          <button type="button" class="ui-toggle" disabled aria-pressed="true">Disabled on</button>
+          <button type="button" class="ui-toggle" disabled aria-pressed="false">Disabled off</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0 0 .5rem">Vertical</h3>
+          <div class="ui-toggle-group" role="group" aria-label="Alignment" data-orientation="vertical">
+            <button type="button" class="ui-toggle ui-sm" aria-pressed="false">Top</button>
+            <button type="button" class="ui-toggle ui-sm" aria-pressed="true">Middle</button>
+            <button type="button" class="ui-toggle ui-sm" aria-pressed="false">Bottom</button>
+          </div>
+        </div>
+        <div dir="rtl" lang="ar">
+          <h3 style="margin:0 0 .5rem">RTL</h3>
+          <div class="ui-toggle-group" role="group" aria-label="المحاذاة">
+            <button type="button" class="ui-toggle" aria-pressed="true">يمين</button>
+            <button type="button" class="ui-toggle" aria-pressed="false">وسط</button>
+            <button type="button" class="ui-toggle" aria-pressed="false">يسار</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      (() => {
+        document.querySelectorAll("#toggle-group-main .ui-toggle").forEach((button) => {
+          button.addEventListener("click", () => {
+            button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+          });
+        });
+      })();
+    </script>
+
     <h2 class="group">Links</h2>
     <section id="link-demo" aria-label="Link examples" style="display:grid;gap:.65rem;max-width:42rem">
       <p id="link-prose" style="margin:0;font-size:1.05rem;line-height:1.6">
@@ -903,6 +963,69 @@
     </div>
     </div>
 
+    <h2 class="group">Collapsible</h2>
+    <section id="collapsible-demo" aria-label="Collapsible examples" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;align-items:start">
+      <div>
+        <h3>Native details (open)</h3>
+        <details class="ui-collapsible" id="collapsible-native" open style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">Shipping details</summary>
+          <div class="ui-collapsible-panel">Ships in 2 to 3 working days.</div>
+        </details>
+      </div>
+      <div>
+        <h3>Native details (closed)</h3>
+        <details class="ui-collapsible ui-sm" id="collapsible-native-closed" style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">Returns policy</summary>
+          <div class="ui-collapsible-panel">Thirty days, unused items only.</div>
+        </details>
+      </div>
+      <div>
+        <h3>Button with aria-expanded</h3>
+        <div class="ui-collapsible ui-sm" id="collapsible-button" style="max-width:26rem">
+          <button class="ui-collapsible-trigger" id="collapsible-button-trigger" type="button" aria-expanded="false" aria-controls="collapsible-button-panel">Filters</button>
+          <div class="ui-collapsible-panel" id="collapsible-button-panel" hidden>Region, price and stock.</div>
+        </div>
+      </div>
+      <div>
+        <h3>Primary large, open</h3>
+        <details class="ui-collapsible ui-primary ui-lg" id="collapsible-primary" open style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">Delivery window</summary>
+          <div class="ui-collapsible-panel">Morning or evening slots.</div>
+        </details>
+      </div>
+      <div>
+        <h3>Success and danger</h3>
+        <div style="display:grid;gap:.75rem;max-width:26rem">
+          <details class="ui-collapsible ui-success" id="collapsible-success" open>
+            <summary class="ui-collapsible-trigger">Payment received</summary>
+            <div class="ui-collapsible-panel">Receipt sent by email.</div>
+          </details>
+          <details class="ui-collapsible ui-danger ui-sm" id="collapsible-danger">
+            <summary class="ui-collapsible-trigger">Cancel subscription</summary>
+            <div class="ui-collapsible-panel">Access ends at the end of the period.</div>
+          </details>
+        </div>
+      </div>
+      <div dir="rtl" lang="ar">
+        <h3>RTL</h3>
+        <details class="ui-collapsible" id="collapsible-rtl" open style="max-width:26rem">
+          <summary class="ui-collapsible-trigger">تفاصيل الشحن</summary>
+          <div class="ui-collapsible-panel">التوصيل خلال يومين إلى ثلاثة أيام عمل.</div>
+        </details>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const trigger = document.getElementById("collapsible-button-trigger");
+        const panel = document.getElementById("collapsible-button-panel");
+        trigger.addEventListener("click", () => {
+          const open = trigger.getAttribute("aria-expanded") !== "true";
+          trigger.setAttribute("aria-expanded", String(open));
+          panel.hidden = !open;
+        });
+      })();
+    </script>
+
     <h2 class="group">Progress</h2>
     <div style="display:grid;gap:.75rem;max-width:26rem">
       <progress class="ui-progress" id="prog-main" value="60" max="100" aria-label="Upload progress"></progress>
@@ -944,6 +1067,53 @@
       <span class="ui-tooltip-anchor"><button class="ui-button ui-sm" aria-describedby="tip-15">sm</button><span class="ui-tooltip ui-sm ui-active" id="tip-15" role="tooltip">Ctrl+S</span></span>
       <span class="ui-tooltip-anchor"><button class="ui-button ui-sm" aria-describedby="tip-16">lg</button><span class="ui-tooltip ui-lg ui-active" id="tip-16" role="tooltip">Ctrl+S</span></span>
     </div>
+
+    <h2 class="group">Hover card</h2>
+    <section id="hover-card-demo" aria-label="Hover card examples" style="display:grid;gap:1.5rem">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;align-items:center">
+        <div style="min-height:9rem;display:flex;align-items:center;justify-content:center">
+          <span class="ui-hover-card" id="hc-basic">
+            <a class="ui-link" href="#hover-card-demo" id="hc-basic-anchor">Ada Lovelace</a>
+            <span class="ui-hover-card-content" id="hc-basic-content">
+              <strong>Ada Lovelace</strong>
+              <span>Analytical engine notes and mathematics.</span>
+              <a class="ui-link" href="#hover-card-demo">View projects</a>
+            </span>
+          </span>
+        </div>
+        <div style="min-height:9rem;display:flex;align-items:center;justify-content:center;gap:1.5rem">
+          <span class="ui-hover-card">
+            <a class="ui-link" href="#hover-card-demo">Small card</a>
+            <span class="ui-hover-card-content ui-sm ui-active" data-placement="bottom">Compact preview with a short summary.</span>
+          </span>
+        </div>
+        <div style="min-height:11rem;display:flex;align-items:center;justify-content:center;gap:1.5rem">
+          <span class="ui-hover-card">
+            <a class="ui-link" href="#hover-card-demo">Large card</a>
+            <span class="ui-hover-card-content ui-lg ui-active" data-placement="bottom">A roomier preview, with space for a longer summary and a few supporting details.</span>
+          </span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem">
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:center">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-top-anchor">top</a><span class="ui-hover-card-content ui-active" data-placement="top" id="hc-top">Placed above the anchor.</span></span>
+        </div>
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:center">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-bottom-anchor">bottom</a><span class="ui-hover-card-content ui-active" data-placement="bottom" id="hc-bottom">Placed below the anchor.</span></span>
+        </div>
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:flex-end;padding-inline:1rem">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-start-anchor">start</a><span class="ui-hover-card-content ui-active" data-placement="start" id="hc-start">Placed at the start side.</span></span>
+        </div>
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:flex-start;padding-inline:1rem">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-end-anchor">end</a><span class="ui-hover-card-content ui-active" data-placement="end" id="hc-end">Placed at the end side.</span></span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem">
+        <div style="min-height:12rem;display:flex;align-items:center;justify-content:flex-start;padding-inline:1rem" dir="rtl" lang="ar">
+          <span class="ui-hover-card"><a class="ui-link" href="#hover-card-demo" id="hc-rtl-anchor">بطاقة</a><span class="ui-hover-card-content ui-active" data-placement="start" id="hc-rtl-start">معاينة على جانب البداية.</span></span>
+        </div>
+      </div>
+    </section>
 
     <h2 class="group">Toast</h2>
     <p style="margin:0 0 .5rem">Live: inserts into a persistent live region (bottom-end).</p>
@@ -1307,6 +1477,23 @@
         </nav>
       </div>
 
+      <nav class="ui-navbar ui-soft" id="navbar-flyout" aria-label="Flyout example">
+        <div class="ui-navbar-inner">
+          <a class="ui-navbar-brand" href="#navbar-demo">Uniskin</a>
+          <ul class="ui-navbar-nav" id="navbar-flyout-nav">
+            <li class="ui-dropdown" id="flyout-products" data-placement="bottom-start">
+              <button class="ui-navbar-link" type="button" id="flyout-products-btn" aria-expanded="false" aria-controls="flyout-products-panel">Products</button>
+              <nav class="ui-menu" id="flyout-products-panel" aria-label="Products">
+                <a class="ui-menu-item" href="#navbar-flyout">Scheduling</a>
+                <a class="ui-menu-item" href="#navbar-flyout">Reporting</a>
+                <a class="ui-menu-item" href="#navbar-flyout">Integrations</a>
+              </nav>
+            </li>
+            <li><a class="ui-navbar-link" href="#navbar-flyout" aria-current="page">Pricing</a></li>
+            <li><a class="ui-navbar-link" href="#navbar-flyout">Docs</a></li>
+          </ul>
+        </div>
+      </nav>
       <dialog class="ui-modal" id="navbar-drawer" data-placement="start" aria-label="Main menu">
         <div class="ui-modal-box">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem">
@@ -1326,6 +1513,231 @@
         const dlg = document.getElementById("navbar-drawer");
         document.getElementById("navbar-drawer-open").addEventListener("click", () => dlg.showModal());
         dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+        const fly = document.getElementById("flyout-products");
+        const flyBtn = document.getElementById("flyout-products-btn");
+        flyBtn.addEventListener("click", () => flyBtn.setAttribute("aria-expanded", String(flyBtn.getAttribute("aria-expanded") !== "true")));
+        fly.addEventListener("keydown", (e) => { if (e.key === "Escape") { flyBtn.setAttribute("aria-expanded", "false"); flyBtn.focus(); } });
+        document.addEventListener("click", (e) => { if (!fly.contains(e.target)) flyBtn.setAttribute("aria-expanded", "false"); });
+      })();
+    </script>
+
+    <h2 class="group">Scroll area</h2>
+    <div id="scroll-demo" style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));align-items:start">
+      <div>
+        <p class="ui-field-hint" style="margin:0 0 .4rem">Vertical, no hints</p>
+        <div class="ui-scroll-area" id="scroll-plain" role="region" aria-label="Plain list" tabindex="0" style="max-height:9rem;max-width:20rem">
+          <p>First paragraph of a long note that needs a scroll bar to read in full.</p>
+          <p>Second paragraph, which goes on for a while so the region overflows.</p>
+          <p>Third paragraph, the last line of the note.</p>
+          <p>Fourth paragraph, only reachable by scrolling.</p>
+        </div>
+      </div>
+      <div>
+        <p class="ui-field-hint" style="margin:0 0 .4rem">Vertical with edge hints</p>
+        <div class="ui-scroll-area" id="scroll-hints" role="region" aria-label="Notes with hints" tabindex="0" data-hints style="max-height:9rem;max-width:20rem">
+          <p>First paragraph of a long note that needs a scroll bar to read in full.</p>
+          <p>Second paragraph, which goes on for a while so the region overflows.</p>
+          <p>Third paragraph, the last line of the note.</p>
+          <p>Fourth paragraph, only reachable by scrolling.</p>
+        </div>
+      </div>
+      <div>
+        <p class="ui-field-hint" style="margin:0 0 .4rem">Horizontal row with hints</p>
+        <div class="ui-scroll-area" id="scroll-row" role="region" aria-label="Recent projects" tabindex="0" data-orientation="horizontal" data-hints style="max-width:20rem;--ui-scroll-area-gap:.5rem;padding:.25rem 0">
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">Atlas</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">Beacon</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">Cobalt</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">Delta</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">Ember</div>
+        </div>
+      </div>
+      <div dir="rtl" lang="ar">
+        <p class="ui-field-hint" style="margin:0 0 .4rem">Horizontal row, RTL</p>
+        <div class="ui-scroll-area" id="scroll-rtl" role="region" aria-label="المشاريع" tabindex="0" data-orientation="horizontal" data-hints style="max-width:20rem;--ui-scroll-area-gap:.5rem;padding:.25rem 0">
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">أطلس</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">بيكون</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">كوبالت</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">دلتا</div>
+          <div style="flex:0 0 7rem;height:4.5rem;border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:.5rem;box-sizing:border-box">إمبر</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="group">Aspect ratio</h2>
+    <div id="aspect-demo" style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:start">
+      <figure style="margin:0"><div class="ui-aspect-ratio" id="ar-default"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Default 16 by 9 box"><rect width="4" height="3" fill="#6b7280" /></svg></div><figcaption class="ui-field-hint">Default 16 / 9</figcaption></figure>
+      <figure style="margin:0"><div class="ui-aspect-ratio" id="ar-square" style="--ui-aspect-ratio: 1 / 1"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Square box"><rect width="4" height="3" fill="#0e7490" /></svg></div><figcaption class="ui-field-hint">--ui-aspect-ratio: 1 / 1</figcaption></figure>
+      <figure style="margin:0"><div class="ui-aspect-ratio" id="ar-wh" style="--ui-aspect-w: 4; --ui-aspect-h: 3"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Four by three box"><rect width="4" height="3" fill="#b45309" /></svg></div><figcaption class="ui-field-hint">--ui-aspect-w: 4; --ui-aspect-h: 3</figcaption></figure>
+      <figure style="margin:0"><div class="ui-aspect-ratio" id="ar-cover" style="--ui-aspect-ratio: 1 / 1; --ui-aspect-radius: var(--ui-radius)"><img id="ar-cover-img" alt="Wide teal banner cropped to a square" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 3'%3E%3Crect width='8' height='3' fill='%230e7490'/%3E%3Ccircle cx='6' cy='1.5' r='1' fill='%23fbbf24'/%3E%3C/svg%3E" /></div><figcaption class="ui-field-hint">Image cropped (cover)</figcaption></figure>
+      <figure style="margin:0"><div class="ui-aspect-ratio" id="ar-contain" style="--ui-aspect-ratio: 1 / 1" data-fit="contain"><img id="ar-contain-img" alt="Wide teal banner shown whole" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 3'%3E%3Crect width='8' height='3' fill='%230e7490'/%3E%3Ccircle cx='6' cy='1.5' r='1' fill='%23fbbf24'/%3E%3C/svg%3E" /></div><figcaption class="ui-field-hint">Image contained (data-fit)</figcaption></figure>
+      <figure style="margin:0" dir="rtl" lang="ar"><div class="ui-aspect-ratio" id="ar-rtl" style="--ui-aspect-ratio: 4 / 3"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="مربع"><rect width="4" height="3" fill="#166534" /></svg></div><figcaption class="ui-field-hint">RTL 4 / 3</figcaption></figure>
+    </div>
+
+    <h2 class="group">Carousel</h2>
+    <div id="carousel-demo" style="display:grid;gap:2rem;max-width:34rem">
+      <section class="ui-carousel" id="carousel-basic" role="region" aria-roledescription="carousel" aria-label="Featured examples">
+        <div class="ui-carousel-track" id="carousel-basic-track" tabindex="0" role="region" aria-label="Featured slides">
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3" id="car-s1"><div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Harbour"><rect width="4" height="3" fill="#0e7490" /></svg></div></div>
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" id="car-s2"><div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Market"><rect width="4" height="3" fill="#b45309" /></svg></div></div>
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" id="car-s3"><div class="ui-aspect-ratio"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Forest"><rect width="4" height="3" fill="#166534" /></svg></div></div>
+        </div>
+        <button class="ui-carousel-prev" type="button" aria-label="Previous slide" id="carousel-prev"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="ui-carousel-next" type="button" aria-label="Next slide" id="carousel-next"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="ui-carousel-dots" id="carousel-dots">
+          <button class="ui-carousel-dot" type="button" aria-label="Show slide 1" aria-current="true"></button>
+          <button class="ui-carousel-dot" type="button" aria-label="Show slide 2"></button>
+          <button class="ui-carousel-dot" type="button" aria-label="Show slide 3"></button>
+        </div>
+      </section>
+      <section class="ui-carousel" id="carousel-peek" role="region" aria-roledescription="carousel" aria-label="Peek example" style="--ui-carousel-peek: 3rem; --ui-carousel-gap: 0.75rem">
+        <div class="ui-carousel-track" tabindex="0" role="region" aria-label="Peek slides">
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="ui-aspect-ratio" style="--ui-aspect-ratio: 4 / 3"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="One"><rect width="4" height="3" fill="#7c3aed" /></svg></div></div>
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="ui-aspect-ratio" style="--ui-aspect-ratio: 4 / 3"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Two"><rect width="4" height="3" fill="#be185d" /></svg></div></div>
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="ui-aspect-ratio" style="--ui-aspect-ratio: 4 / 3"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Three"><rect width="4" height="3" fill="#0369a1" /></svg></div></div>
+        </div>
+      </section>
+      <section class="ui-carousel" id="carousel-rtl" dir="rtl" lang="ar" role="region" aria-roledescription="carousel" aria-label="مثال">
+        <div class="ui-carousel-track" tabindex="0" role="region" aria-label="الشرائح">
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 من 2"><div class="ui-aspect-ratio" style="--ui-aspect-ratio: 16 / 9"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="أول"><rect width="4" height="3" fill="#0e7490" /></svg></div></div>
+          <div class="ui-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 من 2"><div class="ui-aspect-ratio" style="--ui-aspect-ratio: 16 / 9"><svg viewBox="0 0 4 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ثان"><rect width="4" height="3" fill="#b45309" /></svg></div></div>
+        </div>
+        <button class="ui-carousel-prev" type="button" aria-label="الشريحة السابقة"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="ui-carousel-next" type="button" aria-label="الشريحة التالية"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      </section>
+    </div>
+
+    <script>
+      (() => {
+        const root = document.getElementById("carousel-basic");
+        const track = root.querySelector(".ui-carousel-track");
+        const slides = [...root.querySelectorAll(".ui-carousel-slide")];
+        const dots = [...root.querySelectorAll(".ui-carousel-dot")];
+        const prev = root.querySelector(".ui-carousel-prev");
+        const next = root.querySelector(".ui-carousel-next");
+        const current = () => {
+          const base = track.getBoundingClientRect().left;
+          let best = 0;
+          slides.forEach((s, i) => { if (Math.abs(s.getBoundingClientRect().left - base) < Math.abs(slides[best].getBoundingClientRect().left - base)) best = i; });
+          return best;
+        };
+        const go = (i) => {
+          const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView({ inline: "start", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+        };
+        const sync = () => {
+          const i = current();
+          dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+          prev.disabled = i === 0;
+          next.disabled = i === slides.length - 1;
+        };
+        prev.addEventListener("click", () => go(current() - 1));
+        next.addEventListener("click", () => go(current() + 1));
+        dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+        track.addEventListener("scroll", sync, { passive: true });
+        sync();
+      })();
+    </script>
+
+    <h2 class="group">Menubar</h2>
+    <div id="menubar-demo" style="display:grid;gap:1.5rem;min-height:14rem">
+      <div class="ui-menubar" id="menubar-basic" role="menubar" aria-label="Application">
+        <div class="ui-dropdown" role="none">
+          <button class="ui-menubar-trigger" id="mb-file" role="menuitem" aria-haspopup="menu" aria-expanded="false" tabindex="0">File</button>
+          <div class="ui-menu" id="mb-file-menu" role="menu" aria-label="File">
+            <button class="ui-menu-item" role="menuitem">New</button>
+            <button class="ui-menu-item" role="menuitem">Open</button>
+            <hr class="ui-menu-separator" role="separator">
+            <button class="ui-menu-item" role="menuitem">Save</button>
+          </div>
+        </div>
+        <div class="ui-dropdown" role="none">
+          <button class="ui-menubar-trigger" id="mb-edit" role="menuitem" aria-haspopup="menu" aria-expanded="false" tabindex="-1">Edit</button>
+          <div class="ui-menu" id="mb-edit-menu" role="menu" aria-label="Edit">
+            <button class="ui-menu-item" role="menuitem">Undo</button>
+            <button class="ui-menu-item" role="menuitem">Redo</button>
+            <button class="ui-menu-item ui-disabled" role="menuitem" aria-disabled="true">Paste</button>
+          </div>
+        </div>
+        <hr class="ui-menu-separator" role="separator" aria-orientation="vertical">
+        <button class="ui-menubar-trigger" id="mb-view" role="menuitem" tabindex="-1">View</button>
+        <button class="ui-menubar-trigger" id="mb-off" role="menuitem" disabled tabindex="-1">Tools</button>
+      </div>
+      <div class="ui-menubar ui-primary ui-soft ui-sm" id="menubar-intent" role="menubar" aria-label="Primary soft small">
+        <div class="ui-dropdown ui-active" role="none">
+          <button class="ui-menubar-trigger" id="mbi-file" role="menuitem" aria-haspopup="menu" aria-expanded="true" tabindex="0">Insert</button>
+          <div class="ui-menu ui-sm" role="menu" aria-label="Insert">
+            <button class="ui-menu-item" role="menuitem">Table</button>
+            <button class="ui-menu-item" role="menuitem">Image</button>
+          </div>
+        </div>
+        <button class="ui-menubar-trigger" role="menuitem" tabindex="-1">Format</button>
+      </div>
+      <div class="ui-menubar ui-ghost" id="menubar-ghost" role="menubar" aria-label="Ghost">
+        <button class="ui-menubar-trigger" role="menuitem" tabindex="0">Home</button>
+        <button class="ui-menubar-trigger" role="menuitem" tabindex="-1">Insert</button>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const bars = document.querySelectorAll('[role="menubar"]');
+        const triggersOf = (bar) => [...bar.querySelectorAll(".ui-menubar-trigger")];
+        const panelOf = (t) => t.parentElement.querySelector(":scope > .ui-menu");
+        const items = (panel) => [...panel.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"]):not([disabled])')];
+        const closeAll = (bar) => triggersOf(bar).forEach((t) => t.setAttribute("aria-expanded", "false"));
+        const openTrigger = (t, focus) => {
+          const bar = t.closest('[role="menubar"]');
+          closeAll(bar);
+          triggersOf(bar).forEach((x) => (x.tabIndex = x === t ? 0 : -1));
+          const panel = panelOf(t);
+          if (!panel) return;
+          t.setAttribute("aria-expanded", "true");
+          if (focus) (focus === "last" ? items(panel).at(-1) : items(panel)[0])?.focus();
+        };
+        bars.forEach((bar) => {
+          bar.addEventListener("click", (e) => {
+            const t = e.target.closest(".ui-menubar-trigger");
+            if (!t || t.disabled) return;
+            const open = t.getAttribute("aria-expanded") === "true";
+            open ? closeAll(bar) : openTrigger(t, false);
+          });
+          bar.addEventListener("keydown", (e) => {
+            const t = e.target.closest(".ui-menubar-trigger");
+            const panel = t ? panelOf(t) : e.target.closest(".ui-menu");
+            const list = triggersOf(bar).filter((x) => !x.disabled);
+            if (t) {
+              const i = list.indexOf(t);
+              // APG: with a panel open, arrows open the next panel; when closed they only move focus
+              const move = (d) => { const wasOpen = t.getAttribute("aria-expanded") === "true"; const n = list[(i + d + list.length) % list.length]; n.focus(); if (!wasOpen) return; if (panelOf(n)) openTrigger(n, "first"); else closeAll(bar); };
+              if (e.key === "ArrowRight") { e.preventDefault(); return move(1); }
+              if (e.key === "ArrowLeft") { e.preventDefault(); return move(-1); }
+              if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
+                if (panelOf(t)) { e.preventDefault(); openTrigger(t, "first"); }
+              }
+              if (e.key === "ArrowUp" && panelOf(t)) { e.preventDefault(); openTrigger(t, "last"); }
+              if (e.key === "Escape") closeAll(bar);
+              return;
+            }
+            if (!panel) return;
+            const own = items(panel);
+            const j = own.indexOf(document.activeElement);
+            const trigger = panel.parentElement.querySelector(".ui-menubar-trigger");
+            const go = { ArrowDown: own[(j + 1) % own.length], ArrowUp: own[(j - 1 + own.length) % own.length], Home: own[0], End: own.at(-1) }[e.key];
+            if (go) { e.preventDefault(); return go.focus(); }
+            if (e.key === "Escape") { e.preventDefault(); closeAll(bar); trigger.focus(); }
+            if (e.key === "Tab") closeAll(bar);
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              const list = triggersOf(bar).filter((x) => !x.disabled);
+              const i = list.indexOf(trigger);
+              const n = list[(i + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length];
+              n.focus();
+              if (panelOf(n)) openTrigger(n, "first");
+            }
+          });
+        });
+        document.addEventListener("click", (e) => {
+          bars.forEach((bar) => { if (!bar.contains(e.target)) closeAll(bar); });
+        });
       })();
     </script>
 
@@ -1422,6 +1834,89 @@
       <nav aria-label="Pagination danger"><ul class="ui-pagination ui-danger ui-lg"><li><a class="ui-pagination-item" href="#nav-demo" aria-current="page">1</a></li><li><a class="ui-pagination-item" href="#nav-demo">2</a></li></ul></nav>
     </div>
 
+    <h2 class="group">Command palette</h2>
+    <section id="command-demo" aria-label="Command palette examples" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.5rem;align-items:start">
+      <div>
+        <h3 style="margin:0 0 .5rem">Filter with the arrow keys</h3>
+        <div class="ui-command" id="cmd-main">
+          <div class="ui-command-input">
+            <input type="text" id="cmd-input" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command" autocomplete="off">
+          </div>
+          <div class="ui-command-list" role="listbox" id="cmd-list" aria-label="Commands">
+            <div class="ui-command-group" role="group" aria-labelledby="cmd-suggest">
+              <div class="ui-command-heading" id="cmd-suggest">Suggestions</div>
+              <button type="button" class="ui-command-item" role="option" id="cmd-item-1" aria-selected="false">Open project<span class="ui-command-shortcut"><kbd class="ui-kbd ui-sm">Ctrl</kbd> <kbd class="ui-kbd ui-sm">O</kbd></span></button>
+              <button type="button" class="ui-command-item" role="option" id="cmd-item-2" aria-selected="false">Search files<span class="ui-command-shortcut"><kbd class="ui-kbd ui-sm">Ctrl</kbd> <kbd class="ui-kbd ui-sm">P</kbd></span></button>
+              <button type="button" class="ui-command-item" role="option" id="cmd-item-3" aria-selected="false">Toggle theme</button>
+            </div>
+            <div class="ui-command-group" role="group" aria-labelledby="cmd-manage">
+              <div class="ui-command-heading" id="cmd-manage">Manage</div>
+              <button type="button" class="ui-command-item" role="option" id="cmd-item-4" aria-selected="false">Invite members</button>
+              <button type="button" class="ui-command-item ui-danger" role="option" id="cmd-item-5" aria-selected="false">Delete project</button>
+              <button type="button" class="ui-command-item" role="option" id="cmd-item-6" aria-selected="false" aria-disabled="true" disabled>Transfer ownership</button>
+            </div>
+          </div>
+          <p class="ui-command-empty" id="cmd-empty" hidden>No commands match.</p>
+        </div>
+      </div>
+      <div style="display:grid;gap:1rem">
+        <div>
+          <h3 style="margin:0 0 .5rem">Small, highlighted row</h3>
+          <div class="ui-command ui-sm" role="group" aria-label="Small palette">
+            <div class="ui-command-input"><input type="text" aria-label="Small search" placeholder="Search" value="pro"></div>
+            <div class="ui-command-list" role="listbox" aria-label="Small results">
+              <div class="ui-command-group" role="group" aria-labelledby="cmd-small-h">
+                <div class="ui-command-heading" id="cmd-small-h">Projects</div>
+                <div class="ui-command-item" role="option" aria-selected="true" data-highlighted>Project Atlas<span class="ui-command-shortcut"><kbd class="ui-kbd ui-sm">Enter</kbd></span></div>
+                <div class="ui-command-item" role="option" aria-selected="false">Project Beacon</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 .5rem">Large and RTL</h3>
+          <div class="ui-command ui-lg" dir="rtl" lang="ar" role="group" aria-label="RTL palette">
+            <div class="ui-command-input"><input type="text" aria-label="بحث" placeholder="ابحث"></div>
+            <div class="ui-command-list" role="listbox" aria-label="النتائج">
+              <div class="ui-command-item" role="option" aria-selected="true">فتح المشروع</div>
+              <div class="ui-command-item" role="option" aria-selected="false">البحث في الملفات</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const input = document.getElementById("cmd-input");
+        const list = document.getElementById("cmd-list");
+        const empty = document.getElementById("cmd-empty");
+        const options = () => [...list.querySelectorAll(".ui-command-item")];
+        const visibleOptions = () => options().filter((item) => !item.hidden && !item.disabled);
+        const highlight = (item) => {
+          options().forEach((el) => el.setAttribute("aria-selected", String(el === item)));
+          if (item) input.setAttribute("aria-activedescendant", item.id);
+          else input.removeAttribute("aria-activedescendant");
+        };
+        input.addEventListener("input", () => {
+          const query = input.value.trim().toLowerCase();
+          options().forEach((item) => { item.hidden = !item.textContent.toLowerCase().includes(query); });
+          list.querySelectorAll(".ui-command-group").forEach((group) => {
+            group.hidden = ![...group.querySelectorAll(".ui-command-item")].some((item) => !item.hidden);
+          });
+          empty.hidden = visibleOptions().length > 0;
+          highlight(visibleOptions()[0]);
+        });
+        input.addEventListener("keydown", (event) => {
+          const shown = visibleOptions();
+          if (!shown.length) return;
+          const at = shown.findIndex((el) => el.getAttribute("aria-selected") === "true");
+          if (event.key === "ArrowDown") { event.preventDefault(); highlight(shown[(at + 1) % shown.length]); }
+          if (event.key === "ArrowUp") { event.preventDefault(); highlight(shown[(at - 1 + shown.length) % shown.length]); }
+        });
+        highlight(visibleOptions()[0]);
+      })();
+    </script>
+
     <h2 class="group">Slider</h2>
     <div id="slider-demo" style="display:grid;gap:1.25rem;max-width:24rem">
       <input class="ui-slider" type="range" min="0" max="100" value="40" aria-label="Volume" style="--ui-slider-fill:40%">
@@ -1433,6 +1928,398 @@
       <input class="ui-slider ui-lg" type="range" min="0" max="100" value="50" aria-label="Large" style="--ui-slider-fill:50%">
       <input class="ui-slider" type="range" min="0" max="100" value="20" aria-label="Disabled" disabled style="--ui-slider-fill:20%">
       <input class="ui-slider" id="slider-live" type="range" min="0" max="100" value="25" aria-label="Live" oninput="this.style.setProperty('--ui-slider-fill', this.value + '%')" style="--ui-slider-fill:25%">
+    </div>
+
+    <h2 class="group">Calendar</h2>
+    <div id="calendar-demo" style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-start">
+      <div class="ui-calendar" id="calendar-basic" role="group" aria-labelledby="calendar-basic-title">
+  <div class="ui-calendar-header">
+    <button type="button" class="ui-calendar-nav" aria-label="Previous month">
+    </button>
+    <div class="ui-calendar-title" id="calendar-basic-title" aria-live="polite">December 2026</div>
+    <button type="button" class="ui-calendar-nav" data-direction="next" aria-label="Next month">
+    </button>
+  </div>
+  <table class="ui-calendar-grid">
+    <caption class="sr-only">December 2026</caption>
+    <thead><tr><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th><th scope="col"><abbr title="Sunday">Sun</abbr></th></tr></thead>
+    <tbody>
+        <tr><td><button type="button" class="ui-calendar-day" data-outside aria-label="Monday, November 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 3, 2026">3</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Friday, December 4, 2026">4</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 5, 2026">5</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 6, 2026">6</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" data-range="start" aria-label="Monday, December 7, 2026">7</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Tuesday, December 8, 2026">8</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Wednesday, December 9, 2026">9</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Thursday, December 10, 2026">10</button></td><td><button type="button" class="ui-calendar-day" data-range="end" aria-label="Friday, December 11, 2026">11</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 12, 2026">12</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 13, 2026">13</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 14, 2026">14</button></td><td><button type="button" class="ui-calendar-day" aria-current="date" aria-label="Tuesday, December 15, 2026">15</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 16, 2026">16</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 17, 2026">17</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Friday, December 18, 2026">18</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 19, 2026">19</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 20, 2026">20</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" aria-pressed="true" data-marker aria-label="Monday, December 21, 2026">21</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Tuesday, December 22, 2026">22</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 23, 2026">23</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Thursday, December 24, 2026">24</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Friday, December 25, 2026">25</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 26, 2026">26</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 27, 2026">27</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 28, 2026">28</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 29, 2026">29</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 31, 2026">31</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Friday, January 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Saturday, January 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Sunday, January 3, 2026">3</button></td></tr>
+    </tbody>
+  </table>
+</div>
+      <div class="ui-calendar ui-secondary" id="calendar-primary" role="group" aria-labelledby="calendar-primary-title">
+  <div class="ui-calendar-header">
+    <button type="button" class="ui-calendar-nav" aria-label="Previous month">
+    </button>
+    <div class="ui-calendar-title" id="calendar-primary-title" aria-live="polite">December 2026</div>
+    <button type="button" class="ui-calendar-nav" data-direction="next" aria-label="Next month">
+    </button>
+  </div>
+  <table class="ui-calendar-grid">
+    <caption class="sr-only">December 2026</caption>
+    <thead><tr><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th><th scope="col"><abbr title="Sunday">Sun</abbr></th></tr></thead>
+    <tbody>
+        <tr><td><button type="button" class="ui-calendar-day" data-outside aria-label="Monday, November 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 3, 2026">3</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Friday, December 4, 2026">4</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 5, 2026">5</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 6, 2026">6</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" data-range="start" aria-label="Monday, December 7, 2026">7</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Tuesday, December 8, 2026">8</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Wednesday, December 9, 2026">9</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Thursday, December 10, 2026">10</button></td><td><button type="button" class="ui-calendar-day" data-range="end" aria-label="Friday, December 11, 2026">11</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 12, 2026">12</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 13, 2026">13</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 14, 2026">14</button></td><td><button type="button" class="ui-calendar-day" aria-current="date" aria-label="Tuesday, December 15, 2026">15</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 16, 2026">16</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 17, 2026">17</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Friday, December 18, 2026">18</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 19, 2026">19</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 20, 2026">20</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" aria-pressed="true" data-marker aria-label="Monday, December 21, 2026">21</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Tuesday, December 22, 2026">22</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 23, 2026">23</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Thursday, December 24, 2026">24</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Friday, December 25, 2026">25</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 26, 2026">26</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 27, 2026">27</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 28, 2026">28</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 29, 2026">29</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 31, 2026">31</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Friday, January 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Saturday, January 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Sunday, January 3, 2026">3</button></td></tr>
+    </tbody>
+  </table>
+</div>
+      <div class="ui-calendar ui-sm ui-success" id="calendar-small" role="group" aria-labelledby="calendar-small-title">
+  <div class="ui-calendar-header">
+    <button type="button" class="ui-calendar-nav" aria-label="Previous month">
+    </button>
+    <div class="ui-calendar-title" id="calendar-small-title" aria-live="polite">December 2026</div>
+    <button type="button" class="ui-calendar-nav" data-direction="next" aria-label="Next month">
+    </button>
+  </div>
+  <table class="ui-calendar-grid">
+    <caption class="sr-only">December 2026</caption>
+    <thead><tr><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th><th scope="col"><abbr title="Sunday">Sun</abbr></th></tr></thead>
+    <tbody>
+        <tr><td><button type="button" class="ui-calendar-day" data-outside aria-label="Monday, November 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 3, 2026">3</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Friday, December 4, 2026">4</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 5, 2026">5</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 6, 2026">6</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" data-range="start" aria-label="Monday, December 7, 2026">7</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Tuesday, December 8, 2026">8</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Wednesday, December 9, 2026">9</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Thursday, December 10, 2026">10</button></td><td><button type="button" class="ui-calendar-day" data-range="end" aria-label="Friday, December 11, 2026">11</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 12, 2026">12</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 13, 2026">13</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 14, 2026">14</button></td><td><button type="button" class="ui-calendar-day" aria-current="date" aria-label="Tuesday, December 15, 2026">15</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 16, 2026">16</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 17, 2026">17</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Friday, December 18, 2026">18</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 19, 2026">19</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 20, 2026">20</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" aria-pressed="true" data-marker aria-label="Monday, December 21, 2026">21</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Tuesday, December 22, 2026">22</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 23, 2026">23</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Thursday, December 24, 2026">24</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Friday, December 25, 2026">25</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 26, 2026">26</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 27, 2026">27</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 28, 2026">28</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 29, 2026">29</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 31, 2026">31</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Friday, January 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Saturday, January 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Sunday, January 3, 2026">3</button></td></tr>
+    </tbody>
+  </table>
+</div>
+      <div class="ui-calendar ui-lg ui-success" id="calendar-large" role="group" aria-labelledby="calendar-large-title">
+  <div class="ui-calendar-header">
+    <button type="button" class="ui-calendar-nav" aria-label="Previous month">
+    </button>
+    <div class="ui-calendar-title" id="calendar-large-title" aria-live="polite">December 2026</div>
+    <button type="button" class="ui-calendar-nav" data-direction="next" aria-label="Next month">
+    </button>
+  </div>
+  <table class="ui-calendar-grid">
+    <caption class="sr-only">December 2026</caption>
+    <thead><tr><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th><th scope="col"><abbr title="Sunday">Sun</abbr></th></tr></thead>
+    <tbody>
+        <tr><td><button type="button" class="ui-calendar-day" data-outside aria-label="Monday, November 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 3, 2026">3</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Friday, December 4, 2026">4</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 5, 2026">5</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 6, 2026">6</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" data-range="start" aria-label="Monday, December 7, 2026">7</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Tuesday, December 8, 2026">8</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Wednesday, December 9, 2026">9</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Thursday, December 10, 2026">10</button></td><td><button type="button" class="ui-calendar-day" data-range="end" aria-label="Friday, December 11, 2026">11</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 12, 2026">12</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 13, 2026">13</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 14, 2026">14</button></td><td><button type="button" class="ui-calendar-day" aria-current="date" aria-label="Tuesday, December 15, 2026">15</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 16, 2026">16</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 17, 2026">17</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Friday, December 18, 2026">18</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 19, 2026">19</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 20, 2026">20</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" aria-pressed="true" data-marker aria-label="Monday, December 21, 2026">21</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Tuesday, December 22, 2026">22</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 23, 2026">23</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Thursday, December 24, 2026">24</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Friday, December 25, 2026">25</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 26, 2026">26</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 27, 2026">27</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 28, 2026">28</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 29, 2026">29</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 31, 2026">31</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Friday, January 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Saturday, January 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Sunday, January 3, 2026">3</button></td></tr>
+    </tbody>
+  </table>
+</div>
+      <div id="calendar-popover-wrap" style="display:grid;gap:.5rem;justify-items:start">
+        <button type="button" class="ui-button" id="calendar-popover-trigger" popovertarget="calendar-popover">Pick a date</button>
+        <div class="ui-popover" id="calendar-popover" popover="auto" aria-label="Date picker">
+          <div class="ui-calendar" id="calendar-popover-grid" role="group" aria-labelledby="calendar-popover-title">
+  <div class="ui-calendar-header">
+    <button type="button" class="ui-calendar-nav" aria-label="Previous month">
+    </button>
+    <div class="ui-calendar-title" id="calendar-popover-title" aria-live="polite">December 2026</div>
+    <button type="button" class="ui-calendar-nav" data-direction="next" aria-label="Next month">
+    </button>
+  </div>
+  <table class="ui-calendar-grid">
+    <caption class="sr-only">December 2026</caption>
+    <thead><tr><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th><th scope="col"><abbr title="Sunday">Sun</abbr></th></tr></thead>
+    <tbody>
+        <tr><td><button type="button" class="ui-calendar-day" data-outside aria-label="Monday, November 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 3, 2026">3</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Friday, December 4, 2026">4</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 5, 2026">5</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 6, 2026">6</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" data-range="start" aria-label="Monday, December 7, 2026">7</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Tuesday, December 8, 2026">8</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Wednesday, December 9, 2026">9</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Thursday, December 10, 2026">10</button></td><td><button type="button" class="ui-calendar-day" data-range="end" aria-label="Friday, December 11, 2026">11</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 12, 2026">12</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 13, 2026">13</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 14, 2026">14</button></td><td><button type="button" class="ui-calendar-day" aria-current="date" aria-label="Tuesday, December 15, 2026">15</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 16, 2026">16</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 17, 2026">17</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Friday, December 18, 2026">18</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 19, 2026">19</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 20, 2026">20</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" aria-pressed="true" data-marker aria-label="Monday, December 21, 2026">21</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Tuesday, December 22, 2026">22</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 23, 2026">23</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Thursday, December 24, 2026">24</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Friday, December 25, 2026">25</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 26, 2026">26</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 27, 2026">27</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 28, 2026">28</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 29, 2026">29</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 31, 2026">31</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Friday, January 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Saturday, January 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Sunday, January 3, 2026">3</button></td></tr>
+    </tbody>
+  </table>
+</div>
+        </div>
+      </div>
+      <div class="ui-calendar ui-warning" id="calendar-rtl" role="group" aria-labelledby="calendar-rtl-title" dir="rtl" lang="ar">
+  <div class="ui-calendar-header">
+    <button type="button" class="ui-calendar-nav" aria-label="Previous month">
+    </button>
+    <div class="ui-calendar-title" id="calendar-rtl-title" aria-live="polite">December 2026</div>
+    <button type="button" class="ui-calendar-nav" data-direction="next" aria-label="Next month">
+    </button>
+  </div>
+  <table class="ui-calendar-grid">
+    <caption class="sr-only">December 2026</caption>
+    <thead><tr><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th><th scope="col"><abbr title="Sunday">Sun</abbr></th></tr></thead>
+    <tbody>
+        <tr><td><button type="button" class="ui-calendar-day" data-outside aria-label="Monday, November 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 3, 2026">3</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Friday, December 4, 2026">4</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 5, 2026">5</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 6, 2026">6</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" data-range="start" aria-label="Monday, December 7, 2026">7</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Tuesday, December 8, 2026">8</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Wednesday, December 9, 2026">9</button></td><td><button type="button" class="ui-calendar-day" data-range="middle" aria-label="Thursday, December 10, 2026">10</button></td><td><button type="button" class="ui-calendar-day" data-range="end" aria-label="Friday, December 11, 2026">11</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 12, 2026">12</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 13, 2026">13</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 14, 2026">14</button></td><td><button type="button" class="ui-calendar-day" aria-current="date" aria-label="Tuesday, December 15, 2026">15</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 16, 2026">16</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 17, 2026">17</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Friday, December 18, 2026">18</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 19, 2026">19</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 20, 2026">20</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day" aria-pressed="true" data-marker aria-label="Monday, December 21, 2026">21</button></td><td><button type="button" class="ui-calendar-day" data-marker aria-label="Tuesday, December 22, 2026">22</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 23, 2026">23</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Thursday, December 24, 2026">24</button></td><td><button type="button" class="ui-calendar-day" disabled aria-label="Friday, December 25, 2026">25</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Saturday, December 26, 2026">26</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Sunday, December 27, 2026">27</button></td></tr>
+        <tr><td><button type="button" class="ui-calendar-day"  aria-label="Monday, December 28, 2026">28</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Tuesday, December 29, 2026">29</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Wednesday, December 30, 2026">30</button></td><td><button type="button" class="ui-calendar-day"  aria-label="Thursday, December 31, 2026">31</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Friday, January 1, 2026">1</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Saturday, January 2, 2026">2</button></td><td><button type="button" class="ui-calendar-day" data-outside aria-label="Sunday, January 3, 2026">3</button></td></tr>
+    </tbody>
+  </table>
+</div>
+    </div>
+
+    <h2 class="group">Rating</h2>
+    <div id="rating-demo" style="display:grid;gap:1rem;justify-items:start">
+      <span class="ui-rating" role="img" aria-label="4 out of 5" id="rating-read-4" style="--ui-rating-value:4"></span>
+      <span class="ui-rating" role="img" aria-label="3.5 out of 5" id="rating-read-half" style="--ui-rating-value:3.5"></span>
+      <span class="ui-rating ui-primary ui-sm" role="img" aria-label="2.5 out of 5, small primary" id="rating-read-small" style="--ui-rating-value:2.5"></span>
+      <span class="ui-rating ui-success ui-lg" role="img" aria-label="5 out of 5, large success" id="rating-read-large" style="--ui-rating-value:5"></span>
+      <span class="ui-rating ui-warning" role="img" aria-label="0 out of 5" id="rating-read-zero" style="--ui-rating-value:0"></span>
+      <span class="ui-rating ui-danger" role="img" aria-label="1.5 out of 5, danger" id="rating-read-danger" style="--ui-rating-value:1.5"></span>
+      <fieldset class="ui-rating" id="rating-interactive" aria-describedby="rating-hint">
+        <legend class="sr-only">Rate this course</legend>
+        <label class="ui-rating-star"><input type="radio" name="rating-course" value="1"><span class="sr-only">1 star</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-course" value="2"><span class="sr-only">2 stars</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-course" value="3" checked><span class="sr-only">3 stars</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-course" value="4"><span class="sr-only">4 stars</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-course" value="5"><span class="sr-only">5 stars</span></label>
+      </fieldset>
+      <p class="ui-field-hint" id="rating-hint" style="margin:0">Choose a rating from one to five stars.</p>
+      <fieldset class="ui-rating ui-primary ui-lg" id="rating-interactive-primary">
+        <legend class="sr-only">Rate the venue</legend>
+        <label class="ui-rating-star"><input type="radio" name="rating-venue" value="1"><span class="sr-only">1 star</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-venue" value="2"><span class="sr-only">2 stars</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-venue" value="3"><span class="sr-only">3 stars</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-venue" value="4" checked><span class="sr-only">4 stars</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-venue" value="5"><span class="sr-only">5 stars</span></label>
+      </fieldset>
+      <fieldset class="ui-rating" id="rating-disabled" disabled>
+        <legend class="sr-only">Rating locked</legend>
+        <label class="ui-rating-star"><input type="radio" name="rating-locked" value="1"><span class="sr-only">1 star</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-locked" value="2" checked><span class="sr-only">2 stars</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-locked" value="3"><span class="sr-only">3 stars</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-locked" value="4"><span class="sr-only">4 stars</span></label>
+        <label class="ui-rating-star"><input type="radio" name="rating-locked" value="5"><span class="sr-only">5 stars</span></label>
+      </fieldset>
+      <span class="ui-rating ui-disabled" role="img" aria-label="3 out of 5, unavailable" id="rating-read-disabled" style="--ui-rating-value:3"></span>
+      <div dir="rtl" lang="ar" id="rating-rtl" style="display:grid;gap:.5rem">
+        <span class="ui-rating ui-secondary" role="img" aria-label="2 out of 5" style="--ui-rating-value:2"></span>
+      </div>
+    </div>
+
+    <h2 class="group">Tree</h2>
+    <div id="tree-demo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;align-items:start">
+      <ul class="ui-tree" role="tree" aria-label="Project files" data-connectors id="tree-basic">
+        <li role="treeitem" aria-expanded="true" aria-level="1">
+          <details open>
+            <summary class="ui-tree-item" id="tree-src">src</summary>
+            <ul class="ui-tree-group" role="group">
+              <li role="none"><a class="ui-tree-item" role="treeitem" aria-level="2" aria-selected="true" id="tree-selected" href="#tree-demo">index.ts</a></li>
+              <li role="none"><a class="ui-tree-item" role="treeitem" aria-level="2" href="#tree-demo">styles.css</a></li>
+              <li role="treeitem" aria-expanded="true" aria-level="2">
+                <details open>
+                  <summary class="ui-tree-item">components</summary>
+                  <ul class="ui-tree-group" role="group">
+                    <li role="none"><a class="ui-tree-item" role="treeitem" aria-level="3" href="#tree-demo">button.ts</a></li>
+                    <li role="none"><a class="ui-tree-item ui-disabled" role="treeitem" aria-level="3" aria-disabled="true" id="tree-disabled">legacy.ts</a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+        </li>
+        <li role="treeitem" aria-expanded="false" aria-level="1">
+          <details>
+            <summary class="ui-tree-item">docs</summary>
+            <ul class="ui-tree-group" role="group">
+              <li role="none"><a class="ui-tree-item" role="treeitem" aria-level="2" href="#tree-demo">readme.md</a></li>
+            </ul>
+          </details>
+        </li>
+        <li role="none"><a class="ui-tree-item" role="treeitem" aria-level="1" href="#tree-demo">package.json</a></li>
+      </ul>
+      <div style="display:grid;gap:1rem">
+        <ul class="ui-tree ui-sm ui-primary" role="tree" aria-label="Small tree" id="tree-small">
+          <li role="none">
+            <button type="button" class="ui-tree-item" role="treeitem" aria-expanded="true" aria-level="1" id="tree-button-open">Regions</button>
+            <ul class="ui-tree-group" role="group">
+              <li role="none"><a class="ui-tree-item ui-active" role="treeitem" aria-level="2" href="#tree-demo">Europe</a></li>
+              <li role="none"><a class="ui-tree-item ui-success" role="treeitem" aria-level="2" href="#tree-demo">Asia</a></li>
+            </ul>
+          </li>
+          <li role="none">
+            <button type="button" class="ui-tree-item" role="treeitem" aria-expanded="false" aria-level="1" id="tree-button-closed">Archive</button>
+            <ul class="ui-tree-group" role="group">
+              <li role="none"><a class="ui-tree-item" role="treeitem" aria-level="2" href="#tree-demo">2025</a></li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="ui-tree ui-lg" role="tree" aria-label="Large tree" id="tree-large">
+          <li role="none"><a class="ui-tree-item ui-warning ui-active" role="treeitem" aria-level="1" aria-selected="true" href="#tree-demo" id="tree-large-active">Warnings</a></li>
+          <li role="none"><a class="ui-tree-item ui-danger" role="treeitem" aria-level="1" href="#tree-demo">Errors</a></li>
+        </ul>
+        <div dir="rtl" lang="ar" style="display:grid">
+          <ul class="ui-tree" role="tree" aria-label="شجرة" id="tree-rtl">
+            <li role="treeitem" aria-expanded="true" aria-level="1">
+              <details open>
+                <summary class="ui-tree-item">المجلد</summary>
+                <ul class="ui-tree-group" role="group">
+                  <li role="none"><a class="ui-tree-item" role="treeitem" aria-level="2" href="#tree-demo">ملف</a></li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="group">Timeline</h2>
+    <div id="timeline-demo" style="display:grid;gap:2rem">
+      <ol class="ui-timeline" id="timeline-basic" aria-label="Order history">
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker ui-success" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-12-01">1 Dec 2026, 09:12</time>
+            <p class="ui-timeline-title">Order placed</p>
+            <p class="ui-timeline-body">Two items, paid by card.</p>
+          </div>
+        </li>
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker ui-primary" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-12-02">2 Dec 2026, 14:40</time>
+            <p class="ui-timeline-title">Packed and labelled</p>
+          </div>
+        </li>
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker ui-warning" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-12-04">4 Dec 2026</time>
+            <p class="ui-timeline-title">Address check needed</p>
+            <p class="ui-timeline-body">The carrier could not verify the postcode.</p>
+          </div>
+        </li>
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker ui-danger" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-12-05">5 Dec 2026</time>
+            <p class="ui-timeline-title">Delivery failed</p>
+          </div>
+        </li>
+      </ol>
+      <ol class="ui-timeline" data-layout="alternate" id="timeline-alternate" aria-label="Project milestones">
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker ui-primary" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-01">January</time>
+            <p class="ui-timeline-title">Kickoff</p>
+          </div>
+        </li>
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker ui-secondary" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-04">April</time>
+            <p class="ui-timeline-title">Design review</p>
+            <p class="ui-timeline-body">Signed off by the team.</p>
+          </div>
+        </li>
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker ui-success" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-09">September</time>
+            <p class="ui-timeline-title">Launch</p>
+          </div>
+        </li>
+      </ol>
+      <ol class="ui-timeline" data-orientation="horizontal" id="timeline-horizontal" aria-label="Release steps">
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker ui-success" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-11">Nov</time>
+            <p class="ui-timeline-title">Beta</p>
+          </div>
+        </li>
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker ui-primary" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-12">Dec</time>
+            <p class="ui-timeline-title">Release candidate</p>
+          </div>
+        </li>
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2027-01">Jan</time>
+            <p class="ui-timeline-title">General availability</p>
+          </div>
+        </li>
+      </ol>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:2rem">
+        <ol class="ui-timeline ui-sm" id="timeline-small" aria-label="Small timeline">
+          <li class="ui-timeline-item"><span class="ui-timeline-marker ui-warning" aria-hidden="true"></span><div class="ui-timeline-content"><p class="ui-timeline-title">Queued</p></div></li>
+          <li class="ui-timeline-item"><span class="ui-timeline-marker" aria-hidden="true"></span><div class="ui-timeline-content"><p class="ui-timeline-title">Running</p></div></li>
+        </ol>
+        <ol class="ui-timeline ui-lg" id="timeline-large" aria-label="Large timeline">
+          <li class="ui-timeline-item"><span class="ui-timeline-marker ui-secondary" aria-hidden="true"></span><div class="ui-timeline-content"><p class="ui-timeline-title">Drafted</p></div></li>
+          <li class="ui-timeline-item"><span class="ui-timeline-marker ui-danger" aria-hidden="true"></span><div class="ui-timeline-content"><p class="ui-timeline-title">Rejected</p></div></li>
+        </ol>
+      </div>
+      <ol class="ui-timeline" dir="rtl" lang="ar" id="timeline-rtl" aria-label="الخط الزمني">
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker ui-success" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-12-01">١ ديسمبر</time>
+            <p class="ui-timeline-title">تم الطلب</p>
+          </div>
+        </li>
+        <li class="ui-timeline-item">
+          <span class="ui-timeline-marker" aria-hidden="true"></span>
+          <div class="ui-timeline-content">
+            <time class="ui-timeline-time" datetime="2026-12-03">٣ ديسمبر</time>
+            <p class="ui-timeline-title">قيد الشحن</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <h2 class="group">Dropzone</h2>
+    <div id="dropzone-demo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.25rem;align-items:start">
+      <div style="display:grid;gap:.5rem">
+        <div class="ui-dropzone" id="dropzone-basic">
+          <span class="ui-dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          <p class="ui-dropzone-title" id="dropzone-basic-title">Drop files here or choose files</p>
+          <p class="ui-dropzone-hint" id="dropzone-basic-hint">PNG or JPEG, up to 2 MB each</p>
+          <input class="ui-dropzone-input" type="file" multiple accept="image/png,image/jpeg" aria-labelledby="dropzone-basic-title" aria-describedby="dropzone-basic-hint" id="dropzone-basic-input">
+        </div>
+        <ul style="list-style:none;margin:0;padding:0" aria-label="Selected files">
+          <li class="ui-dropzone-file" id="dropzone-file-ok"><span>logo.png</span><button type="button" class="ui-button ui-ghost ui-sm">Remove</button></li>
+          <li class="ui-dropzone-file" id="dropzone-file-long"><span>quarterly-report-final-version-2026-revised.jpg</span><button type="button" class="ui-button ui-ghost ui-sm">Remove</button></li>
+        </ul>
+      </div>
+      <div style="display:grid;gap:1rem">
+        <div class="ui-dropzone ui-primary ui-soft ui-sm" id="dropzone-primary-soft" data-dragging>
+          <span class="ui-dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          <p class="ui-dropzone-title">Release drop</p>
+          <p class="ui-dropzone-hint">Dragging a file over the zone</p>
+          <input class="ui-dropzone-input" type="file" aria-label="Release files">
+        </div>
+        <div class="ui-dropzone ui-danger ui-ghost ui-lg" id="dropzone-invalid">
+          <p class="ui-dropzone-title" id="dropzone-invalid-title">Upload the signed contract</p>
+          <p class="ui-dropzone-hint" id="dropzone-invalid-hint">PDF only. The file is missing.</p>
+          <input class="ui-dropzone-input" type="file" accept="application/pdf" aria-invalid="true" aria-labelledby="dropzone-invalid-title" aria-describedby="dropzone-invalid-hint dropzone-invalid-error">
+        </div>
+        <p class="ui-field-error" id="dropzone-invalid-error" style="margin:0">Choose a PDF to continue.</p>
+        <div class="ui-dropzone ui-warning ui-soft ui-active" id="dropzone-active">
+          <p class="ui-dropzone-title">Hold to drop</p>
+          <input class="ui-dropzone-input" type="file" aria-label="Active drop">
+        </div>
+        <div class="ui-dropzone ui-disabled" id="dropzone-disabled" aria-disabled="true">
+          <p class="ui-dropzone-title">Uploads paused</p>
+          <input class="ui-dropzone-input" type="file" disabled aria-label="Paused upload">
+        </div>
+      </div>
+      <div dir="rtl" lang="ar" style="display:grid;gap:.5rem">
+        <div class="ui-dropzone ui-secondary" id="dropzone-rtl">
+          <span class="ui-dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          <p class="ui-dropzone-title" id="dropzone-rtl-title">أفلِت الملفات هنا</p>
+          <p class="ui-dropzone-hint">صيغة PNG أو JPEG</p>
+          <input class="ui-dropzone-input" type="file" aria-labelledby="dropzone-rtl-title">
+        </div>
+        <ul style="list-style:none;margin:0;padding:0">
+          <li class="ui-dropzone-file" id="dropzone-file-rtl"><span>صورة.png</span><button type="button" class="ui-button ui-ghost ui-sm">إزالة</button></li>
+        </ul>
+      </div>
     </div>
 
     </main>

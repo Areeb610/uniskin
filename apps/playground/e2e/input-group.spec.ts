@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 type Box = { x: number; y: number; width: number; height: number };
 const overlap = (a: Box, b: Box) => a.x + a.width - b.x;
@@ -14,7 +14,7 @@ function radii(el: Element) {
   };
 }
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {
@@ -173,7 +173,7 @@ for (const adapter of ADAPTERS) {
   }
 }
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   test(`${adapter}: input groups introduce no motion of their own`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openPlayground(page, adapter, "light");

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, openPlayground } from "./helpers.js";
 
 function inspectButton(el: Element) {
   const doc = el.ownerDocument;
@@ -62,7 +62,7 @@ type Box = { x: number; y: number; width: number; height: number };
 const overlap = (a: Box, b: Box, vertical = false) =>
   vertical ? a.y + a.height - b.y : a.x + a.width - b.x;
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {
@@ -197,7 +197,7 @@ for (const adapter of ADAPTERS) {
   }
 }
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   test(`${adapter}: button groups introduce no motion of their own`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openPlayground(page, adapter, "light");

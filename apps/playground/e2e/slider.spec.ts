@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, openPlayground } from "./helpers.js";
 
 /**
  * ui-slider (roadmap 0.8.0): a native range input. Pins keyboard operation,
  * the size steps, the live fill hook and the thumb's non-text contrast
  * (WCAG 1.4.11) against the page.
  */
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

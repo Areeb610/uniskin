@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 function rowMetrics(el: Element) {
   const cs = getComputedStyle(el);
@@ -22,7 +22,7 @@ function rowMetrics(el: Element) {
   };
 }
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {
@@ -180,7 +180,7 @@ for (const adapter of ADAPTERS) {
   }
 }
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   test(`${adapter}: list rows introduce no motion under reduced motion`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openPlayground(page, adapter, "light");

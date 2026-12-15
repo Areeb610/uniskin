@@ -67,6 +67,36 @@ const focusRing: CssRuleObject = {
   "outline-offset": "2px",
 };
 
+/* ---- carousel controls: round buttons pinned to the track's inline edges ---- */
+
+const carouselControl = (side: "inset-inline-start" | "inset-inline-end") => ({
+  base: {
+    position: "absolute",
+    "inset-block-start": "50%",
+    [side]: "0.5rem",
+    "box-sizing": "border-box",
+    display: "inline-flex",
+    "align-items": "center",
+    "justify-content": "center",
+    width: "var(--ui-carousel-control-size, 2.5rem)",
+    height: "var(--ui-carousel-control-size, 2.5rem)",
+    margin: "0",
+    padding: "0",
+    transform: "translateY(-50%)",
+    border: "1px solid var(--ui-border)",
+    "border-radius": "9999px",
+    color: "var(--ui-surface-fg)",
+    "background-color": "var(--ui-carousel-control-bg, var(--ui-surface))",
+    "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.15)",
+    cursor: "pointer",
+    "&:hover": { "background-color": "var(--ui-surface-muted)" },
+    "&:focus-visible": focusRing,
+  } satisfies CssRuleObject,
+  states: {
+    disabled: { opacity: "0.45", cursor: "not-allowed", "pointer-events": "none" },
+  } satisfies Partial<Record<"disabled", CssRuleObject>>,
+});
+
 /* ---- slider: pseudo-element parts shared by WebKit/Blink and Firefox ---- */
 
 const sliderFillGradient =
@@ -1944,6 +1974,8 @@ export const defaultAdapter = defineAdapter({
         border: "0",
         "background-color": "var(--ui-border)",
         "align-self": "stretch",
+        /* a vertical rule between menubar triggers */
+        '&[aria-orientation="vertical"]': { width: "1px", height: "auto", margin: "0.25rem 0.25rem" },
       },
     },
     /* ui-list / ui-list-item: static rows or native link/button rows. It is
@@ -2386,6 +2418,12 @@ export const defaultAdapter = defineAdapter({
     "navbar-link": {
       base: {
         position: "relative",
+        /* a <button> flyout trigger must shed UA chrome; links are unaffected */
+        appearance: "none",
+        margin: "0",
+        border: "0",
+        "background-color": "transparent",
+        cursor: "pointer",
         display: "inline-flex",
         "align-items": "center",
         "justify-content": "center",
@@ -2423,6 +2461,290 @@ export const defaultAdapter = defineAdapter({
         gap: "0.5rem",
         "min-width": "0",
         "margin-inline-start": "auto",
+      },
+    },
+
+    /* ui-scroll-area: a bounded scroll container with slim, themed scrollbars.
+       Vertical by default; data-orientation="horizontal" lays children out in
+       a non-wrapping row that scrolls inline. data-hints adds shadows at the
+       scrolling edges (background-attachment, so no script). It is a scroll
+       region: give it tabindex="0" and a label so the keyboard can reach it. */
+    "scroll-area": {
+      base: {
+        "--ui-scroll-area-bg": "var(--ui-surface)",
+        "--ui-scroll-area-thumb": "color-mix(in oklab, var(--ui-surface-fg) 30%, transparent)",
+        "--ui-scroll-area-track": "transparent",
+        "--ui-scroll-area-size": "0.5rem",
+        "--ui-scroll-area-edge": "color-mix(in oklab, var(--ui-surface-fg) 16%, transparent)",
+        "--ui-scroll-area-gap": "0.75rem",
+        display: "block",
+        "box-sizing": "border-box",
+        "max-width": "100%",
+        overflow: "auto",
+        "overscroll-behavior": "contain",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-scroll-area-bg)",
+        "scrollbar-width": "thin",
+        "scrollbar-color": "var(--ui-scroll-area-thumb) var(--ui-scroll-area-track)",
+        "&::-webkit-scrollbar": {
+          width: "var(--ui-scroll-area-size)",
+          height: "var(--ui-scroll-area-size)",
+        },
+        "&::-webkit-scrollbar-track": { background: "var(--ui-scroll-area-track)" },
+        "&::-webkit-scrollbar-thumb": {
+          "background-color": "var(--ui-scroll-area-thumb)",
+          "border-radius": "9999px",
+          border: "2px solid transparent",
+          "background-clip": "padding-box",
+        },
+        "&::-webkit-scrollbar-corner": { background: "transparent" },
+        "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
+        /* vertical edge hints: an opaque cover that scrolls with the content,
+           over a shadow fixed to the viewport edge */
+        "&[data-hints]": {
+          "background-image": [
+            "linear-gradient(var(--ui-scroll-area-bg) 30%, transparent)",
+            "linear-gradient(transparent, var(--ui-scroll-area-bg) 70%)",
+            "linear-gradient(var(--ui-scroll-area-edge), transparent)",
+            "linear-gradient(transparent, var(--ui-scroll-area-edge))",
+          ].join(", "),
+          "background-position": "center top, center bottom, center top, center bottom",
+          "background-size": "100% 2.5rem, 100% 2.5rem, 100% 0.75rem, 100% 0.75rem",
+          "background-repeat": "no-repeat",
+          "background-attachment": "local, local, scroll, scroll",
+        },
+        /* horizontal: a row that scrolls inline; both edges get hints, so the
+           result is the same in LTR and RTL */
+        '&[data-orientation="horizontal"]': {
+          display: "flex",
+          "flex-wrap": "nowrap",
+          gap: "var(--ui-scroll-area-gap)",
+          "overflow-x": "auto",
+          "overflow-y": "hidden",
+          "& > *": { "flex-shrink": "0" },
+        },
+        '&[data-orientation="horizontal"][data-hints]': {
+          "background-image": [
+            "linear-gradient(to right, var(--ui-scroll-area-bg) 30%, transparent)",
+            "linear-gradient(to left, var(--ui-scroll-area-bg) 30%, transparent)",
+            "linear-gradient(to right, var(--ui-scroll-area-edge), transparent)",
+            "linear-gradient(to left, var(--ui-scroll-area-edge), transparent)",
+          ].join(", "),
+          "background-position": "left center, right center, left center, right center",
+          "background-size": "2.5rem 100%, 2.5rem 100%, 0.75rem 100%, 0.75rem 100%",
+          "background-repeat": "no-repeat",
+          "background-attachment": "local, local, scroll, scroll",
+        },
+      },
+    },
+
+    /* ui-aspect-ratio: a box that holds one ratio and crops (or contains) its
+       media child. The ratio is --ui-aspect-ratio (e.g. 4 / 3) or, when that
+       is unset, the pair --ui-aspect-w / --ui-aspect-h. Default 16 / 9. */
+    "aspect-ratio": {
+      base: {
+        "--ui-aspect-bg": "var(--ui-surface-muted)",
+        position: "relative",
+        display: "block",
+        "box-sizing": "border-box",
+        width: "100%",
+        "aspect-ratio": "var(--ui-aspect-ratio, var(--ui-aspect-w, 16) / var(--ui-aspect-h, 9))",
+        overflow: "hidden",
+        "border-radius": "var(--ui-aspect-radius, 0)",
+        "background-color": "var(--ui-aspect-bg)",
+        "& > img, & > video, & > iframe, & > svg, & > canvas, & > picture": {
+          position: "absolute",
+          inset: "0",
+          width: "100%",
+          height: "100%",
+          "max-width": "none",
+          "object-fit": "cover",
+        },
+        "& > picture > img": { width: "100%", height: "100%", "object-fit": "cover" },
+        '&[data-fit="contain"] > img, &[data-fit="contain"] > video, &[data-fit="contain"] > picture > img': {
+          "object-fit": "contain",
+        },
+      },
+    },
+
+    /* ui-carousel: a horizontal scroll-snap carousel. The track is the scroll
+       container and works with plain scrolling and the keyboard (it must be
+       focusable: tabindex="0"). Prev/next buttons and dots are optional and
+       wired by the consumer. --ui-carousel-peek shows a sliver of the next
+       slide; --ui-carousel-gap spaces slides. Both are set by the consumer,
+       so they have no default here. */
+    carousel: {
+      base: {
+        position: "relative",
+        display: "block",
+        "box-sizing": "border-box",
+        width: "100%",
+        color: "var(--ui-surface-fg)",
+        "font-family": "var(--ui-font-sans)",
+      },
+    },
+    "carousel-track": {
+      base: {
+        display: "flex",
+        "flex-wrap": "nowrap",
+        gap: "var(--ui-carousel-gap, 0px)",
+        "box-sizing": "border-box",
+        "overflow-x": "auto",
+        "overflow-y": "hidden",
+        "overscroll-behavior-x": "contain",
+        "scroll-snap-type": "x mandatory",
+        "scroll-behavior": "smooth",
+        "scrollbar-width": "thin",
+        "scrollbar-color": "color-mix(in oklab, var(--ui-surface-fg) 30%, transparent) transparent",
+        "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
+        "@media (prefers-reduced-motion: reduce)": { "scroll-behavior": "auto" },
+      },
+    },
+    "carousel-slide": {
+      base: {
+        flex: "0 0 calc(100% - var(--ui-carousel-peek, 0px) - var(--ui-carousel-gap, 0px))",
+        "min-width": "0",
+        "box-sizing": "border-box",
+        "scroll-snap-align": "start",
+        "scroll-snap-stop": "always",
+      },
+    },
+    "carousel-prev": carouselControl("inset-inline-start"),
+    "carousel-next": carouselControl("inset-inline-end"),
+    "carousel-dots": {
+      base: {
+        display: "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        "justify-content": "center",
+        gap: "0.25rem",
+        "margin-block-start": "0.5rem",
+      },
+    },
+    "carousel-dot": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "box-sizing": "border-box",
+        width: "1.5rem",
+        height: "1.5rem",
+        margin: "0",
+        padding: "0",
+        border: "0",
+        "border-radius": "9999px",
+        "background-color": "transparent",
+        color: "var(--ui-carousel-dot-color, color-mix(in oklab, var(--ui-surface-fg) 35%, transparent))",
+        cursor: "pointer",
+        "&::before": {
+          content: '""',
+          width: "var(--ui-carousel-dot-size, 0.5rem)",
+          height: "var(--ui-carousel-dot-size, 0.5rem)",
+          "border-radius": "9999px",
+          "background-color": "currentcolor",
+        },
+        '&[aria-current="true"]': { color: "var(--ui-carousel-dot-active, var(--ui-surface-fg))" },
+        "&:focus-visible": focusRing,
+      },
+      states: {
+        active: { color: "var(--ui-carousel-dot-active, var(--ui-surface-fg))" },
+      },
+    },
+
+    /* ui-menubar / ui-menubar-trigger: a horizontal application menu bar. Each
+       trigger opens a ui-dropdown + ui-menu panel (see the vocabulary docs).
+       Open state: aria-expanded="true" on the trigger, or ui-active. A caret
+       turns over when open, so the state never depends on colour alone. */
+    menubar: {
+      base: {
+        ...neutralVars,
+        "--ui-menubar-bg": "var(--ui-surface)",
+        "--ui-menubar-border": "var(--ui-border)",
+        display: "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        gap: "0.125rem",
+        "box-sizing": "border-box",
+        padding: "0.25rem",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-menubar-bg)",
+        border: "1px solid var(--ui-menubar-border)",
+        "border-radius": "var(--ui-radius)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-menubar-fs, 0.9375rem)",
+        "line-height": "1.25",
+      },
+      intents,
+      styles: {
+        ghost: { "--ui-menubar-bg": "transparent", "--ui-menubar-border": "transparent" },
+        soft: { "--ui-menubar-bg": "var(--ui-surface-muted)" },
+      },
+      sizes: {
+        sm: {
+          "--ui-menubar-fs": "0.8125rem",
+          "--ui-menubar-trigger-py": "0.25rem",
+          "--ui-menubar-trigger-px": "0.5rem",
+        },
+        lg: {
+          "--ui-menubar-fs": "1.0625rem",
+          "--ui-menubar-trigger-py": "0.5rem",
+          "--ui-menubar-trigger-px": "0.75rem",
+        },
+      },
+    },
+    "menubar-trigger": {
+      base: {
+        appearance: "none",
+        display: "inline-flex",
+        "align-items": "center",
+        gap: "0.25rem",
+        "box-sizing": "border-box",
+        margin: "0",
+        padding: "var(--ui-menubar-trigger-py, 0.375rem) var(--ui-menubar-trigger-px, 0.625rem)",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "font-weight": "500",
+        "line-height": "1.25",
+        "text-decoration": "none",
+        color: "inherit",
+        "background-color": "transparent",
+        border: "0",
+        "border-radius": "calc(var(--ui-radius) * 0.75)",
+        cursor: "pointer",
+        transition: transition(["background-color", "color"]),
+        /* a caret marks a trigger that opens a panel (aria-haspopup) */
+        '&[aria-haspopup]::after': {
+          content: '""',
+          width: "0",
+          height: "0",
+          "border-inline": "0.3em solid transparent",
+          "border-block-start": "0.35em solid currentcolor",
+          "margin-inline-start": "0.125rem",
+          transition: "transform 0.15s ease",
+        },
+        "&:hover": {
+          "background-color": "var(--ui-menubar-hover-bg, color-mix(in oklab, var(--ui-c-text) 8%, transparent))",
+        },
+        /* the open trigger takes the intent's soft pair, which is built for legible text */
+        '&[aria-expanded="true"], &.ui-active': {
+          color: "var(--ui-c-soft-fg)",
+          "background-color": "var(--ui-menubar-open-bg, var(--ui-c-soft))",
+          "font-weight": "600",
+        },
+        '&[aria-haspopup][aria-expanded="true"]::after': { transform: "rotate(180deg)" },
+        "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "-2px" },
+        "@media (prefers-reduced-motion: reduce)": {
+          transition: "none",
+          '&[aria-haspopup]::after': { transition: "none" },
+        },
+      },
+      states: {
+        disabled: { opacity: "0.45", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          color: "var(--ui-c-soft-fg)",
+          "background-color": "var(--ui-menubar-open-bg, var(--ui-c-soft))",
+          "font-weight": "600",
+        },
       },
     },
 
@@ -2995,6 +3317,1009 @@ export const defaultAdapter = defineAdapter({
         },
       },
     },
+    /* ui-calendar: a month grid for picking dates. The consumer supplies the
+       month, the dates and all behaviour; CSS draws the day states from
+       aria-pressed (selected), aria-current="date" (today), data-range
+       (start/middle/end), data-outside and data-marker. */
+    calendar: {
+      base: {
+        ...neutralVars,
+        "--ui-calendar-cell": "2.25rem",
+        "--ui-calendar-fs": "var(--ui-text-sm)",
+        "--ui-calendar-radius": "var(--ui-radius)",
+        "--ui-calendar-range-bg": "var(--ui-c-soft)",
+        "--ui-calendar-range-fg": "var(--ui-surface-fg)",
+        "--ui-calendar-today-ring": "var(--ui-c-text)",
+        "--ui-calendar-marker": "var(--ui-c-text)",
+        "--ui-calendar-outside-fg": "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+        display: "inline-block",
+        "box-sizing": "border-box",
+        "max-width": "100%",
+        padding: "0.75rem",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-calendar-fs)",
+        "line-height": "1.25",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "calc(var(--ui-calendar-radius) + 0.25rem)",
+        /* inside a popover the popover already draws the surface and edge */
+        ".ui-popover &": { padding: "0", border: "0", "border-radius": "0", "background-color": "transparent" },
+      },
+      intents,
+      sizes: {
+        sm: { "--ui-calendar-cell": "1.875rem", "--ui-calendar-fs": "var(--ui-text-sm)" },
+        lg: { "--ui-calendar-cell": "2.75rem", "--ui-calendar-fs": "var(--ui-text-md)" },
+      },
+    },
+    "calendar-header": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        gap: "0.5rem",
+        "margin-block-end": "0.5rem",
+      },
+    },
+    "calendar-title": {
+      base: {
+        flex: "1 1 auto",
+        margin: "0",
+        "text-align": "center",
+        "font-size": "var(--ui-text-md)",
+        "font-weight": "600",
+        color: "var(--ui-surface-fg)",
+      },
+    },
+    "calendar-nav": {
+      base: {
+        position: "relative",
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "box-sizing": "border-box",
+        "inline-size": "2rem",
+        "block-size": "2rem",
+        margin: "0",
+        padding: "0",
+        "border-radius": "var(--ui-calendar-radius)",
+        border: "1px solid var(--ui-border)",
+        "background-color": "transparent",
+        color: "var(--ui-surface-fg)",
+        cursor: "pointer",
+        transition: transition(["background-color", "border-color"]),
+        /* a chevron drawn from two borders; the rotation flips it for RTL and for
+           the next button, so it always points the way the button moves */
+        "&::before": {
+          content: '""',
+          "box-sizing": "border-box",
+          "inline-size": "0.5rem",
+          "block-size": "0.5rem",
+          "border-left": "2px solid currentColor",
+          "border-bottom": "2px solid currentColor",
+          transform: "rotate(var(--ui-calendar-nav-rot, 45deg))",
+        },
+        '&[data-direction="next"]::before': {
+          transform: "rotate(calc(var(--ui-calendar-nav-rot, 45deg) + 180deg))",
+        },
+        "&:dir(rtl)": { "--ui-calendar-nav-rot": "225deg" },
+        "&:hover": { "background-color": "color-mix(in oklab, var(--ui-c-text) 10%, transparent)" },
+        "&:focus-visible": focusRing,
+        "&:disabled": { opacity: "0.4", cursor: "not-allowed" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+    },
+    "calendar-grid": {
+      base: {
+        /* seven fixed day columns, so the calendar is as wide as its grid and
+           sits naturally beside other calendars or inside a popover */
+        width: "calc(var(--ui-calendar-cell) * 7)",
+        margin: "0",
+        "table-layout": "fixed",
+        "border-collapse": "separate",
+        "border-spacing": "0",
+        "& abbr": { "text-decoration": "none", cursor: "default" },
+        "& th": {
+          padding: "0 0 0.25rem",
+          "font-size": "0.75em",
+          "font-weight": "500",
+          "text-align": "center",
+          color: "color-mix(in oklab, var(--ui-surface-fg) 68%, var(--ui-surface))",
+        },
+        "& td": { padding: "0", "text-align": "center", "vertical-align": "middle" },
+      },
+    },
+    "calendar-day": {
+      base: {
+        position: "relative",
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "box-sizing": "border-box",
+        "inline-size": "100%",
+        "min-inline-size": "var(--ui-calendar-cell)",
+        "block-size": "var(--ui-calendar-cell)",
+        margin: "0",
+        padding: "0",
+        border: "0",
+        "border-radius": "var(--ui-calendar-radius)",
+        font: "inherit",
+        "font-variant-numeric": "tabular-nums",
+        color: "var(--ui-surface-fg)",
+        "background-color": "transparent",
+        cursor: "pointer",
+        transition: transition(["background-color", "color"]),
+        "&:hover": { "background-color": "color-mix(in oklab, var(--ui-c-text) 12%, transparent)" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        '&[aria-current="date"]': {
+          "box-shadow": "inset 0 0 0 1.5px var(--ui-calendar-today-ring)",
+          "font-weight": "700",
+        },
+        '&[data-outside]': { color: "var(--ui-calendar-outside-fg)" },
+        '&[data-marker]::after': {
+          content: '""',
+          position: "absolute",
+          "inset-block-end": "0.25rem",
+          "inset-inline-start": "calc(50% - 0.125rem)",
+          "inline-size": "0.25rem",
+          "block-size": "0.25rem",
+          "border-radius": "9999px",
+          "background-color": "var(--ui-calendar-marker)",
+        },
+        '&[data-range="middle"]': {
+          "background-color": "var(--ui-calendar-range-bg)",
+          color: "var(--ui-calendar-range-fg)",
+          "border-radius": "0",
+        },
+        '&[data-range="start"]': {
+          "background-color": "var(--ui-c)",
+          color: "var(--ui-on-c)",
+          "border-start-end-radius": "0",
+          "border-end-end-radius": "0",
+        },
+        '&[data-range="end"]': {
+          "background-color": "var(--ui-c)",
+          color: "var(--ui-on-c)",
+          "border-start-start-radius": "0",
+          "border-end-start-radius": "0",
+        },
+        '&[aria-pressed="true"]': {
+          "background-color": "var(--ui-c)",
+          color: "var(--ui-on-c)",
+          "font-weight": "600",
+          "box-shadow": "none",
+        },
+        '&[data-marker][aria-pressed="true"]::after': { "background-color": "var(--ui-on-c)" },
+        "&:disabled": { opacity: "0.4", cursor: "not-allowed", "text-decoration": "line-through" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+    },
+
+    /* ui-rating: a star control. Read-only: a role="img" element whose
+       --ui-rating-value (0 to 5, half steps allowed) sets the fill. Interactive:
+       a fieldset of native radios; CSS fills the stars under the pointer and up
+       to the checked value, and keyboard arrows are the radio group's own. */
+    rating: {
+      base: {
+        ...neutralVars,
+        "--ui-rating-size": "1.25rem",
+        "--ui-rating-fill": "var(--ui-c-text)",
+        "--ui-rating-empty": "color-mix(in oklab, var(--ui-surface-fg) 28%, var(--ui-surface))",
+        /* the read-only fill starts from the inline start: left in LTR, right in RTL */
+        "--ui-rating-dir": "to right",
+        "&:dir(rtl)": { "--ui-rating-dir": "to left" },
+        display: "inline-flex",
+        "align-items": "center",
+        "box-sizing": "border-box",
+        "min-inline-size": "0",
+        margin: "0",
+        padding: "0",
+        border: "0",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-rating-size)",
+        "line-height": "1",
+        color: "var(--ui-rating-empty)",
+        '&[role="img"]::before': {
+          content: '"★★★★★"',
+          display: "block",
+          "letter-spacing": "0.125em",
+          "background-image":
+            "linear-gradient(var(--ui-rating-dir), var(--ui-rating-fill) calc(var(--ui-rating-value, 0) / 5 * 100%), var(--ui-rating-empty) 0)",
+          "-webkit-background-clip": "text",
+          "background-clip": "text",
+          color: "transparent",
+        },
+        "@media (forced-colors: active)": {
+          '&[role="img"]::before': { "background-image": "none", color: "CanvasText" },
+        },
+        "&:not(:has(.ui-rating-star:hover)) .ui-rating-star:has(input:checked)": { color: "var(--ui-rating-fill)" },
+        "&:not(:has(.ui-rating-star:hover)) .ui-rating-star:has(~ .ui-rating-star input:checked)": {
+          color: "var(--ui-rating-fill)",
+        },
+      },
+      intents,
+      sizes: {
+        sm: { "--ui-rating-size": "0.875rem" },
+        lg: { "--ui-rating-size": "1.75rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+      },
+    },
+    "rating-star": {
+      base: {
+        position: "relative",
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "box-sizing": "border-box",
+        padding: "0 0.0625em",
+        color: "var(--ui-rating-empty)",
+        cursor: "pointer",
+        "&::before": { content: '"★" / ""', display: "block" },
+        "&:hover, &:has(~ .ui-rating-star:hover)": { color: "var(--ui-rating-fill)" },
+        "& > input": {
+          position: "absolute",
+          inset: "0",
+          "inline-size": "100%",
+          "block-size": "100%",
+          margin: "0",
+          padding: "0",
+          border: "0",
+          "border-radius": "var(--ui-radius)",
+          appearance: "none",
+          background: "transparent",
+          color: "transparent",
+          cursor: "inherit",
+        },
+        "& > input:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
+        "& > input:disabled": { cursor: "not-allowed" },
+      },
+    },
+
+    /* ui-tree: a nested hierarchy with ARIA tree markup. CSS draws indentation,
+       the expand chevron (from a native <details> summary, or from
+       aria-expanded on a button), optional connector lines and the selected
+       item. Arrow-key navigation and roving focus are the consumer's JavaScript. */
+    tree: {
+      base: {
+        "--ui-tree-indent": "1.25rem",
+        "--ui-tree-item-py": "0.375rem",
+        "--ui-tree-item-px": "0.5rem",
+        "--ui-tree-item-fs": "var(--ui-text-md)",
+        "--ui-tree-line": "color-mix(in oklab, var(--ui-surface-fg) 24%, var(--ui-surface))",
+        margin: "0",
+        padding: "0",
+        "box-sizing": "border-box",
+        "list-style": "none",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-tree-item-fs)",
+        "line-height": "1.35",
+        color: "var(--ui-surface-fg)",
+        '&[data-connectors] .ui-tree-group': {
+          "border-inline-start": "1px solid var(--ui-tree-line)",
+          "margin-inline": "calc(var(--ui-tree-indent) / 2) 0",
+          "padding-inline-start": "calc(var(--ui-tree-indent) / 2)",
+        },
+      },
+      sizes: {
+        sm: { "--ui-tree-item-py": "0.25rem", "--ui-tree-item-fs": "var(--ui-text-sm)" },
+        lg: { "--ui-tree-item-py": "0.5rem", "--ui-tree-item-fs": "var(--ui-text-lg)" },
+      },
+    },
+    "tree-group": {
+      base: {
+        margin: "0",
+        "margin-inline": "var(--ui-tree-indent) 0",
+        padding: "0",
+        "list-style": "none",
+      },
+    },
+    "tree-item": {
+      base: {
+        ...neutralVars,
+        display: "flex",
+        "align-items": "center",
+        gap: "0.5rem",
+        "box-sizing": "border-box",
+        "inline-size": "100%",
+        margin: "0",
+        padding: "var(--ui-tree-item-py) var(--ui-tree-item-px)",
+        border: "0",
+        "border-inline-start": "2px solid transparent",
+        "border-radius": "var(--ui-radius)",
+        "background-color": "transparent",
+        color: "inherit",
+        font: "inherit",
+        "text-align": "start",
+        "text-decoration": "none",
+        cursor: "pointer",
+        transition: transition(["background-color", "color", "border-color"]),
+        /* leaves reserve the chevron's width so labels line up with branches */
+        "&::before": {
+          content: '""',
+          flex: "none",
+          "box-sizing": "border-box",
+          "inline-size": "0.4375rem",
+          "block-size": "0.4375rem",
+        },
+        '&:is(summary, [aria-expanded])::before': {
+          "border-right": "2px solid currentColor",
+          "border-bottom": "2px solid currentColor",
+          transform: "rotate(var(--ui-tree-chevron, -45deg))",
+        },
+        'details[open] > &::before, &[aria-expanded="true"]::before': { transform: "rotate(45deg)" },
+        /* a button branch hides the group that follows it while collapsed */
+        '&[aria-expanded="false"] + .ui-tree-group': { display: "none" },
+        "&:dir(rtl)": { "--ui-tree-chevron": "135deg" },
+        "&:hover": { "background-color": "var(--ui-tree-hover-bg, color-mix(in oklab, var(--ui-surface-fg) 7%, transparent))" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        /* the native marker is replaced by the drawn chevron */
+        "&::-webkit-details-marker": { display: "none" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      states: {
+        disabled: { opacity: "0.45", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "background-color": "var(--ui-c-soft)",
+          color: "var(--ui-c-soft-fg)",
+          "font-weight": "600",
+          "border-inline-start-color": "var(--ui-c-text)",
+        },
+      },
+    },
+
+    /* ui-timeline: an ordered sequence of dated events. The marker is a part
+       and the connector is the item's own ::before, so no extra element is
+       needed. Vertical by default; data-orientation="horizontal" lays items out
+       in a row; data-layout="alternate" puts each item on alternate sides. All
+       placement uses logical properties, so RTL flips with the text. */
+    timeline: {
+      base: {
+        "--ui-timeline-marker-size": "0.75rem",
+        "--ui-timeline-gap": "1.25rem",
+        "--ui-timeline-fs": "var(--ui-text-md)",
+        "--ui-timeline-line": "color-mix(in oklab, var(--ui-surface-fg) 24%, var(--ui-surface))",
+        "--ui-timeline-muted": "color-mix(in oklab, var(--ui-surface-fg) 70%, var(--ui-surface))",
+        display: "flex",
+        "flex-direction": "column",
+        "box-sizing": "border-box",
+        width: "100%",
+        margin: "0",
+        padding: "0",
+        "list-style": "none",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-timeline-fs)",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+        '&[data-orientation="horizontal"]': { "flex-direction": "row", "align-items": "stretch" },
+        '&[data-orientation="horizontal"] > .ui-timeline-item': {
+          display: "flex",
+          "flex-direction": "column",
+          "align-items": "flex-start",
+          flex: "1 1 0",
+          "min-inline-size": "0",
+          "padding-block-end": "0",
+          "padding-inline-end": "var(--ui-timeline-gap)",
+        },
+        '&[data-orientation="horizontal"] > .ui-timeline-item::before': {
+          "inset-block-start": "calc(var(--ui-timeline-marker-size) / 2 - 1px)",
+          "inset-block-end": "auto",
+          "inset-inline-start": "var(--ui-timeline-marker-size)",
+          "inline-size": "calc(100% - var(--ui-timeline-marker-size))",
+          "block-size": "2px",
+        },
+        '&[data-layout="alternate"] > .ui-timeline-item': {
+          "grid-template-columns": "minmax(0, 1fr) var(--ui-timeline-marker-size) minmax(0, 1fr)",
+          "column-gap": "0",
+        },
+        '&[data-layout="alternate"] > .ui-timeline-item::before': {
+          "inset-inline-start": "calc(50% - 1px)",
+        },
+        '&[data-layout="alternate"] > .ui-timeline-item > .ui-timeline-marker': {
+          "grid-column": "2",
+          "grid-row": "1",
+        },
+        '&[data-layout="alternate"] > .ui-timeline-item > .ui-timeline-content': {
+          "grid-column": "3",
+          "grid-row": "1",
+          "padding-inline-start": "var(--ui-timeline-gap)",
+        },
+        '&[data-layout="alternate"] > .ui-timeline-item:nth-child(odd) > .ui-timeline-content': {
+          "grid-column": "1",
+          "text-align": "end",
+          "padding-inline-start": "0",
+          "padding-inline-end": "var(--ui-timeline-gap)",
+        },
+      },
+      sizes: {
+        sm: { "--ui-timeline-marker-size": "0.5rem", "--ui-timeline-gap": "0.875rem", "--ui-timeline-fs": "var(--ui-text-sm)" },
+        lg: { "--ui-timeline-marker-size": "1rem", "--ui-timeline-gap": "1.5rem", "--ui-timeline-fs": "var(--ui-text-lg)" },
+      },
+    },
+    "timeline-item": {
+      base: {
+        position: "relative",
+        display: "grid",
+        "grid-template-columns": "var(--ui-timeline-marker-size) minmax(0, 1fr)",
+        "column-gap": "var(--ui-timeline-gap)",
+        "box-sizing": "border-box",
+        margin: "0",
+        "padding-block-end": "var(--ui-timeline-gap)",
+        "&:last-child": { "padding-block-end": "0" },
+        /* the connector runs from under this marker to the next one */
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          "inset-block-start": "var(--ui-timeline-marker-size)",
+          "inset-block-end": "0",
+          "inset-inline-start": "calc(var(--ui-timeline-marker-size) / 2 - 1px)",
+          "inline-size": "2px",
+          "background-color": "var(--ui-timeline-line)",
+        },
+        "&:last-child::before": { display: "none" },
+      },
+    },
+    "timeline-marker": {
+      base: {
+        ...neutralVars,
+        display: "block",
+        "box-sizing": "border-box",
+        "inline-size": "var(--ui-timeline-marker-size)",
+        "block-size": "var(--ui-timeline-marker-size)",
+        margin: "0.3em 0 0",
+        "border-radius": "9999px",
+        "background-color": "var(--ui-timeline-marker-bg, var(--ui-c))",
+        "box-shadow": "0 0 0 2px var(--ui-surface)",
+      },
+      intents,
+    },
+    "timeline-content": {
+      base: {
+        "min-inline-size": "0",
+        display: "flex",
+        "flex-direction": "column",
+        gap: "0.25rem",
+      },
+    },
+    "timeline-time": {
+      base: {
+        display: "block",
+        margin: "0",
+        "font-size": "0.8125em",
+        "font-variant-numeric": "tabular-nums",
+        "letter-spacing": "0.02em",
+        color: "var(--ui-timeline-muted)",
+      },
+    },
+    "timeline-title": {
+      base: {
+        display: "block",
+        margin: "0",
+        "font-weight": "600",
+        "line-height": "1.3",
+        "overflow-wrap": "anywhere",
+      },
+    },
+    "timeline-body": {
+      base: {
+        display: "block",
+        margin: "0",
+        "font-size": "0.9375em",
+        color: "var(--ui-timeline-muted)",
+        "overflow-wrap": "anywhere",
+      },
+    },
+
+    /* ui-dropzone: a file-drop area. The native file input fills the zone, so
+       it is focusable and opens the picker with no JavaScript. Drag-over is
+       data-dragging or ui-active, which the consumer sets from its drag
+       handlers; invalid is aria-invalid on the input. */
+    dropzone: {
+      base: {
+        ...neutralVars,
+        "--ui-dropzone-border": "color-mix(in oklab, var(--ui-c-text) 60%, var(--ui-surface))",
+        "--ui-dropzone-bg": "transparent",
+        "--ui-dropzone-pad": "1.5rem",
+        "--ui-dropzone-min-h": "9rem",
+        "--ui-dropzone-gap": "0.5rem",
+        "--ui-dropzone-radius": "var(--ui-radius)",
+        "--ui-dropzone-drag-bg": "var(--ui-c-soft)",
+        "--ui-dropzone-drag-border": "var(--ui-c-text)",
+        "--ui-dropzone-invalid": "var(--ui-danger-text, var(--ui-danger))",
+        position: "relative",
+        display: "flex",
+        "flex-direction": "column",
+        "align-items": "center",
+        "justify-content": "center",
+        "box-sizing": "border-box",
+        "inline-size": "100%",
+        "min-block-size": "var(--ui-dropzone-min-h)",
+        margin: "0",
+        padding: "var(--ui-dropzone-pad)",
+        gap: "var(--ui-dropzone-gap)",
+        "text-align": "center",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-dropzone-bg)",
+        border: "2px dashed var(--ui-dropzone-border)",
+        "border-radius": "var(--ui-dropzone-radius)",
+        transition: transition(["background-color", "border-color"]),
+        '&:has(> .ui-dropzone-input[aria-invalid="true"])': { "border-color": "var(--ui-dropzone-invalid)" },
+        "&:has(> .ui-dropzone-input:disabled)": { opacity: "0.5", cursor: "not-allowed" },
+        '&[data-dragging]': { "background-color": "var(--ui-dropzone-drag-bg)", "border-color": "var(--ui-dropzone-drag-border)" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      styles: {
+        soft: { "--ui-dropzone-bg": "color-mix(in oklab, var(--ui-c-soft) 45%, transparent)" },
+        ghost: { "border-width": "1px", "--ui-dropzone-bg": "transparent" },
+      },
+      sizes: {
+        sm: { "--ui-dropzone-pad": "1rem", "--ui-dropzone-min-h": "6rem", "font-size": "var(--ui-text-sm)" },
+        lg: { "--ui-dropzone-pad": "2.5rem", "--ui-dropzone-min-h": "13rem", "font-size": "var(--ui-text-lg)" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-dropzone-drag-bg)", "border-color": "var(--ui-dropzone-drag-border)" },
+      },
+    },
+    "dropzone-icon": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "inline-size": "2.75rem",
+        "block-size": "2.75rem",
+        color: "var(--ui-c-text)",
+        "& svg": { "inline-size": "100%", "block-size": "100%" },
+      },
+    },
+    "dropzone-title": {
+      base: { display: "block", margin: "0", "font-weight": "600" },
+    },
+    "dropzone-hint": {
+      base: {
+        display: "block",
+        margin: "0",
+        "font-size": "var(--ui-text-sm)",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 70%, var(--ui-surface))",
+      },
+    },
+    "dropzone-input": {
+      base: {
+        position: "absolute",
+        inset: "0",
+        "inline-size": "100%",
+        "block-size": "100%",
+        margin: "0",
+        padding: "0",
+        border: "0",
+        "border-radius": "inherit",
+        appearance: "none",
+        background: "transparent",
+        color: "transparent",
+        "font-size": "0",
+        cursor: "pointer",
+        "&::file-selector-button": { display: "none" },
+        "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
+        "&:disabled": { cursor: "not-allowed" },
+      },
+    },
+    "dropzone-file": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        gap: "0.75rem",
+        "box-sizing": "border-box",
+        "min-inline-size": "0",
+        margin: "0.5rem 0 0",
+        padding: "0.5rem 0.75rem",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "var(--ui-radius)",
+        "background-color": "var(--ui-surface)",
+        color: "var(--ui-surface-fg)",
+        "font-size": "var(--ui-text-sm)",
+        "line-height": "1.3",
+        "& > span:first-child": { flex: "1 1 auto", "min-inline-size": "0", "overflow-wrap": "anywhere" },
+      },
+    },
+    /* ui-collapsible: one show/hide region. The root is a native <details>
+       or a plain wrapper around a trigger <button aria-expanded> and a panel
+       with `hidden`. The trigger is a full-width row with a CSS chevron; the
+       open state reads [open] on the root or aria-expanded on the trigger. */
+    collapsible: {
+      base: {
+        ...neutralVars,
+        display: "block",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.25",
+        color: "var(--ui-surface-fg)",
+        border: "1px solid var(--ui-collapsible-border, var(--ui-border))",
+        "border-radius": "var(--ui-radius)",
+        overflow: "hidden",
+        "&[open] > .ui-collapsible-trigger": {
+          color: "color-mix(in oklab, var(--ui-c-text) 75%, var(--ui-surface-fg))",
+        },
+        "&[open] > .ui-collapsible-trigger::after": {
+          transform: "translateY(0.15em) rotate(-135deg)",
+        },
+      },
+      intents,
+      sizes: {
+        sm: {
+          "font-size": "var(--ui-text-sm)",
+          "--ui-collapsible-pad-y": "0.5rem",
+          "--ui-collapsible-pad-x": "0.75rem",
+        },
+        lg: {
+          "font-size": "var(--ui-text-lg)",
+          "--ui-collapsible-pad-y": "1rem",
+          "--ui-collapsible-pad-x": "1.25rem",
+        },
+      },
+    },
+    "collapsible-trigger": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        gap: "1rem",
+        width: "100%",
+        margin: "0",
+        border: "0",
+        "border-radius": "0",
+        "background-color": "transparent",
+        color: "var(--ui-surface-fg)",
+        font: "inherit",
+        "font-weight": "500",
+        "text-align": "start",
+        padding: "var(--ui-collapsible-pad-y, 0.75rem) var(--ui-collapsible-pad-x, 1rem)",
+        cursor: "pointer",
+        "list-style": "none",
+        "user-select": "none",
+        transition: transition(["background-color", "color"]),
+        "&::-webkit-details-marker": { display: "none" },
+        "&::marker": { content: '""' },
+        /* chevron drawn from borders, not an icon font */
+        "&::after": {
+          content: '""',
+          flex: "none",
+          width: "0.5em",
+          height: "0.5em",
+          "border-right": "2px solid currentColor",
+          "border-bottom": "2px solid currentColor",
+          transform: "translateY(-0.15em) rotate(45deg)",
+          transition: "transform 0.15s ease",
+        },
+        "&:hover": { "background-color": "var(--ui-collapsible-hover, var(--ui-surface-muted))" },
+        "&[aria-expanded=\"true\"]": {
+          color: "color-mix(in oklab, var(--ui-c-text) 75%, var(--ui-surface-fg))",
+        },
+        "&[aria-expanded=\"true\"]::after": { transform: "translateY(0.15em) rotate(-135deg)" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        "@media (prefers-reduced-motion: reduce)": {
+          transition: "none",
+          "&::after": { transition: "none" },
+        },
+      },
+    },
+    /* the region itself. `hidden` removes it (the attribute is restated because
+       display: block would otherwise override the UA rule). */
+    "collapsible-panel": {
+      base: {
+        padding: "0 var(--ui-collapsible-pad-x, 1rem) var(--ui-collapsible-pad-y, 0.75rem)",
+        "font-size": "var(--ui-text-sm)",
+        "line-height": "1.55",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 78%, var(--ui-surface))",
+        animation: "ui-collapsible-reveal 0.18s ease-out",
+        "&[hidden]": { display: "none" },
+      },
+    },
+    /* ui-hover-card: a rich preview shown while the anchor is hovered or
+       holds focus. The wrapper is the positioning context; the content is a
+       surface panel placed with data-placement, as ui-tooltip is. Hover opens
+       after a short delay and closing waits so the pointer can cross the gap;
+       focus opens at once so keyboard users can reach the links inside. */
+    "hover-card": {
+      base: {
+        position: "relative",
+        display: "inline-block",
+        "&:hover > .ui-hover-card-content": {
+          visibility: "visible",
+          opacity: "1",
+          "transition-delay": "0.3s",
+        },
+        "&:focus-within > .ui-hover-card-content": {
+          visibility: "visible",
+          opacity: "1",
+          "transition-delay": "0s",
+        },
+      },
+    },
+    "hover-card-content": {
+      base: {
+        position: "absolute",
+        "z-index": "30",
+        top: "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        "inset-inline-start": "0",
+        "box-sizing": "border-box",
+        width: "var(--ui-hover-card-w, 20rem)",
+        "max-width": "calc(100vw - 2rem)",
+        padding: "var(--ui-hover-card-pad, 1rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-sm)",
+        "line-height": "1.5",
+        "text-align": "start",
+        "white-space": "normal",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "var(--ui-radius)",
+        "box-shadow": "var(--ui-hover-card-shadow, 0 10px 24px -10px rgb(0 0 0 / 0.35))",
+        /* hidden until the wrapper is hovered or focused; closing lingers briefly */
+        visibility: "hidden",
+        opacity: "0",
+        transition: "opacity 0.15s ease, visibility 0s linear 0.15s",
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+        "&[hidden]": { display: "none" },
+        /* a transparent bridge over the gap keeps the hover unbroken */
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          inset: "calc(var(--ui-hover-card-gap, 0.5rem) * -1)",
+          "z-index": "-1",
+        },
+        /* placements: bottom (default, start-aligned), top, start and end */
+        '&[data-placement="top"]': {
+          top: "auto",
+          bottom: "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        },
+        '&[data-placement="start"]': {
+          top: "0",
+          "inset-inline-start": "auto",
+          "inset-inline-end": "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        },
+        '&[data-placement="end"]': {
+          top: "0",
+          "inset-inline-start": "calc(100% + var(--ui-hover-card-gap, 0.5rem))",
+        },
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "16rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "28rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: {
+        /* forced open for script-driven use; the hover and focus rules do the rest */
+        active: { visibility: "visible", opacity: "1" },
+      },
+    },
+    /* ui-toggle: a button that holds a pressed state. Unpressed it is a quiet
+       bordered control; pressed (aria-pressed="true" or ui-active) it takes the
+       intent's soft tint, a heavier label and an inset bottom edge, so the
+       state is never colour alone. Intents only set the --ui-c* variables. */
+    toggle: {
+      base: {
+        ...neutralVars,
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        gap: "0.5rem",
+        "font-family": "var(--ui-font-sans)",
+        "font-weight": "500",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.25",
+        padding: "0.5rem 1rem",
+        "border-radius": "var(--ui-radius)",
+        border: "1px solid var(--ui-toggle-border, var(--ui-border))",
+        "background-color": "transparent",
+        color: "var(--ui-surface-fg)",
+        cursor: "pointer",
+        "user-select": "none",
+        transition: transition(["background-color", "color", "border-color", "box-shadow"]),
+        /* a pressed toggle keeps its own fill when hovered */
+        "&:hover:not(.ui-active):not([aria-pressed=\"true\"])": {
+          "background-color": "var(--ui-toggle-hover, var(--ui-surface-muted))",
+        },
+        "&:focus-visible": focusRing,
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      sizes: {
+        sm: { "font-size": "var(--ui-text-sm)", padding: "0.375rem 0.75rem" },
+        lg: { "font-size": "var(--ui-text-lg)", padding: "0.75rem 1.5rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "background-color": "var(--ui-c-soft)",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "font-weight": "600",
+          "box-shadow": "inset 0 -2px 0 var(--ui-c-text)",
+        },
+      },
+    },
+    /* a joined row of toggles: the same geometry as ui-button-group, on .ui-toggle */
+    "toggle-group": {
+      base: {
+        display: "inline-flex",
+        "align-items": "stretch",
+        "vertical-align": "middle",
+        "border-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+        isolation: "isolate",
+        "& > .ui-toggle": {
+          position: "relative",
+          "z-index": "0",
+          flex: "0 1 auto",
+          "min-width": "0",
+          "border-radius": "0",
+        },
+        '&:not([data-orientation="vertical"]) > .ui-toggle:first-child': {
+          "border-start-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          "border-end-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+        },
+        '&:not([data-orientation="vertical"]) > .ui-toggle:last-child': {
+          "border-start-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          "border-end-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+        },
+        "& > .ui-toggle:only-child": { "border-radius": "var(--ui-toggle-group-radius, var(--ui-radius))" },
+        '&:not([data-orientation="vertical"]) > .ui-toggle + .ui-toggle': { "margin-inline-start": "-1px" },
+        "& > .ui-toggle:hover, & > .ui-toggle.ui-active, & > .ui-toggle[aria-pressed=\"true\"], & > .ui-toggle:disabled, & > .ui-toggle.ui-disabled, & > .ui-toggle[aria-disabled=\"true\"]": {
+          "z-index": "1",
+        },
+        "& > .ui-toggle:focus-visible": { "z-index": "2" },
+        '&[data-orientation="vertical"]': {
+          "flex-direction": "column",
+          "& > .ui-toggle:first-child": {
+            "border-start-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+            "border-start-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          },
+          "& > .ui-toggle:last-child": {
+            "border-end-start-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+            "border-end-end-radius": "var(--ui-toggle-group-radius, var(--ui-radius))",
+          },
+          "& > .ui-toggle + .ui-toggle": { "margin-top": "-1px" },
+        },
+      },
+    },
+    /* ui-command: a command-palette surface. Layout and look only: a search
+       row, a scrolling list of groups, headings, items with a highlighted
+       item, shortcut hints and an empty state. The consumer supplies the
+       filtering, the highlight and the keyboard handling. */
+    command: {
+      base: {
+        ...neutralVars,
+        display: "flex",
+        "flex-direction": "column",
+        "box-sizing": "border-box",
+        width: "var(--ui-command-w, 32rem)",
+        "max-width": "calc(100vw - 2rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-command-border, var(--ui-border))",
+        "border-radius": "var(--ui-radius)",
+        "box-shadow": "var(--ui-command-shadow, 0 16px 40px -12px rgb(0 0 0 / 0.35))",
+        overflow: "hidden",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "24rem", "font-size": "var(--ui-text-sm)" },
+        lg: { "--ui-command-w": "40rem", "font-size": "var(--ui-text-lg)" },
+      },
+    },
+    "command-input": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        gap: "0.5rem",
+        padding: "0.75rem 1rem",
+        "border-bottom": "1px solid var(--ui-command-border, var(--ui-border))",
+        "& input": {
+          flex: "1 1 auto",
+          "min-width": "0",
+          margin: "0",
+          padding: "0.125rem 0",
+          border: "0",
+          "background-color": "transparent",
+          color: "inherit",
+          font: "inherit",
+        },
+        "& input::placeholder": {
+          color: "color-mix(in oklab, var(--ui-surface-fg) 62%, var(--ui-surface))",
+        },
+        /* the input keeps a visible ring; the row only supplies the space for it */
+        "& input:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
+      },
+    },
+    "command-list": {
+      base: {
+        "max-height": "var(--ui-command-max-h, 20rem)",
+        "overflow-y": "auto",
+        "overscroll-behavior": "contain",
+        padding: "0.25rem",
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+      },
+    },
+    "command-group": { base: { display: "block", "&[hidden]": { display: "none" } } },
+    "command-heading": {
+      base: {
+        padding: "0.5rem 0.75rem 0.25rem",
+        "font-size": "0.75rem",
+        "font-weight": "600",
+        "letter-spacing": "0.02em",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+      },
+    },
+    /* an item is a native button or link. The highlighted item (data-highlighted,
+       aria-selected or ui-active) gets a fill and an inline-start bar, so the
+       highlight is not colour alone. Intents set --ui-c-text for the label. */
+    "command-item": {
+      base: {
+        "--ui-c-text": "var(--ui-surface-fg)",
+        display: "flex",
+        "align-items": "center",
+        gap: "0.625rem",
+        width: "100%",
+        "box-sizing": "border-box",
+        margin: "0",
+        padding: "0.5rem 0.75rem",
+        border: "0",
+        "border-inline-start": "2px solid transparent",
+        "border-radius": "calc(var(--ui-radius) * 0.75)",
+        "background-color": "transparent",
+        color: "var(--ui-c-text)",
+        font: "inherit",
+        "text-align": "start",
+        "text-decoration": "none",
+        cursor: "pointer",
+        "user-select": "none",
+        transition: transition(["background-color", "border-color"]),
+        "&:hover, &[data-highlighted]": {
+          "background-color": "var(--ui-command-hover, var(--ui-surface-muted))",
+          "border-inline-start-color": "var(--ui-c-text)",
+        },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        "&[hidden]": { display: "none" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "background-color": "var(--ui-command-hover, var(--ui-surface-muted))",
+          "border-inline-start-color": "var(--ui-c-text)",
+        },
+      },
+    },
+    /* shortcut hints sit at the inline end of an item, in tabular figures */
+    "command-shortcut": {
+      base: {
+        "margin-inline-start": "auto",
+        display: "inline-flex",
+        gap: "0.25rem",
+        "font-size": "0.75rem",
+        "letter-spacing": "0.08em",
+        "font-variant-numeric": "tabular-nums",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+      },
+    },
+    /* shown by the consumer when nothing matches; hidden with the hidden attribute */
+    "command-empty": {
+      base: {
+        padding: "2rem 1rem",
+        "text-align": "center",
+        "font-size": "var(--ui-text-sm)",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+        "&[hidden]": { display: "none" },
+      },
+    },
   },
 });
 
@@ -3023,6 +4348,10 @@ export const defaultKeyframes: Record<string, CssRuleObject> = {
     to: { "background-position": "100% 0" },
   },
   "accordion-reveal": {
+    from: { opacity: "0", transform: "translateY(-0.25rem)" },
+    to: { opacity: "1", transform: "none" },
+  },
+  "collapsible-reveal": {
     from: { opacity: "0", transform: "translateY(-0.25rem)" },
     to: { opacity: "1", transform: "none" },
   },

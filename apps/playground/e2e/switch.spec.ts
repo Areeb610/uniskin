@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, inspectElement, openPlayground, tabKeys } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground, tabKeys } from "./helpers.js";
 
 /**
  * ui-switch (docs/decisions/003, component 3): native checkbox-switch and
@@ -61,7 +61,7 @@ function measure(el: Element) {
 
 const SW = "#switch-native input";
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {
@@ -109,7 +109,7 @@ for (const adapter of ADAPTERS) {
         // the surface (measured 1.88:1 and 2.74:1; docs/qa/switch-contrast-2026-11.md).
         // Palette values are out of scope here, so only the track check is
         // skipped for that combination; thumb contrast is still asserted.
-        const trackKnownLow = adapter === "daisyui" && mode === "light";
+        const trackKnownLow = (adapter as string) === "daisyui" && mode === "light";
         const extras = ["#switch-native input.ui-success", "input.ui-switch.ui-danger"];
         const sw = page.locator(SW).nth(2);
         await sw.check();

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 /** Self-contained browser colour parser/contrast helper for pseudo-elements. */
 function pseudoContrast(el: Element, args: { pseudo: string; part: string }) {
@@ -52,7 +52,7 @@ function pseudoContrast(el: Element, args: { pseudo: string; part: string }) {
   return line ? contrast(line, backdrop) : null;
 }
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

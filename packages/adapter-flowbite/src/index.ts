@@ -452,6 +452,22 @@ export default defineAdapter({
     "accordion-item": { base: { "background-color": "var(--ui-surface)" } },
     "accordion-trigger": { base: { "font-weight": "500", "font-size": "1rem" } },
     "accordion-panel": { base: { "font-size": "1rem" } },
+    /* Flowbite collapse: gray-200 bordered box, rounded-xl, gray hover */
+    collapsible: {
+      base: {
+        "--ui-collapsible-border": "var(--ui-border)",
+        "--ui-collapsible-hover": "var(--ui-surface-muted)",
+        "--ui-collapsible-pad-x": "1.25rem",
+        "--ui-collapsible-pad-y": "1.25rem",
+        "border-radius": "0.75rem",
+      },
+      sizes: {
+        sm: { "--ui-collapsible-pad-x": "0.75rem", "--ui-collapsible-pad-y": "0.75rem" },
+        lg: { "--ui-collapsible-pad-x": "1.75rem", "--ui-collapsible-pad-y": "1.5rem" },
+      },
+    },
+    "collapsible-trigger": { base: { "font-weight": "500", "font-size": "1rem" } },
+    "collapsible-panel": { base: { "font-size": "1rem" } },
 
     /* ---- progress: h-2.5 gray-200 track, blue-600 bar --------------- */
     progress: {
@@ -666,6 +682,61 @@ export default defineAdapter({
     },
     "navbar-actions": { base: { gap: "0.5rem" } },
 
+    /* ---- scroll area, aspect ratio, carousel and menubar: Flowbite surfaces and 0.5rem radii */
+    "scroll-area": {
+      base: {
+        "--ui-scroll-area-bg": "var(--ui-surface)",
+        "--ui-scroll-area-thumb": "color-mix(in oklab, var(--ui-surface-fg) 30%, transparent)",
+        "--ui-scroll-area-edge": "var(--ui-border)",
+        "border-radius": "0.5rem",
+      },
+    },
+    "aspect-ratio": {
+      base: { "--ui-aspect-bg": "var(--ui-surface-muted)", "--ui-aspect-radius": "0.5rem" },
+    },
+    carousel: {
+      base: { "--ui-carousel-dot-active": "var(--ui-surface-fg)", "--ui-carousel-control-size": "2.25rem" },
+    },
+    "carousel-track": {},
+    "carousel-slide": {},
+    "carousel-prev": {
+      base: { "--ui-carousel-control-bg": "var(--ui-surface)", "border-color": "var(--ui-border)" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-next": {
+      base: { "--ui-carousel-control-bg": "var(--ui-surface)", "border-color": "var(--ui-border)" },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    "carousel-dots": {},
+    "carousel-dot": {
+      base: { "--ui-carousel-dot-size": "0.5rem" },
+      states: { active: { color: "var(--ui-surface-fg)" } },
+    },
+    menubar: {
+      base: {
+        "--ui-menubar-bg": "var(--ui-surface)",
+        "--ui-menubar-border": "var(--ui-border)",
+        "--ui-menubar-hover-bg": "var(--ui-surface-muted)",
+        "--ui-menubar-open-bg": "color-mix(in oklab, var(--ui-surface-fg) 6%, transparent)",
+        "border-radius": "0.5rem",
+      },
+      styles: {
+        ghost: { "--ui-menubar-bg": "transparent", "--ui-menubar-border": "transparent" },
+        soft: { "--ui-menubar-bg": "var(--ui-surface-muted)" },
+      },
+      sizes: {
+        sm: { "--ui-menubar-fs": "0.75rem", "--ui-menubar-trigger-py": "0.25rem", "--ui-menubar-trigger-px": "0.5rem" },
+        lg: { "--ui-menubar-fs": "1rem", "--ui-menubar-trigger-py": "0.5rem", "--ui-menubar-trigger-px": "1rem" },
+      },
+    },
+    "menubar-trigger": {
+      base: { "font-weight": "500", "border-radius": "0.375rem" },
+      states: {
+        disabled: { opacity: "0.5", "pointer-events": "none" },
+        active: { "font-weight": "600" },
+      },
+    },
+
     /* ---- avatar: rounded-full, gray placeholder --------------------- */
     avatar: {
       base: { "--ui-avatar-size": "2.5rem", "font-weight": "500" },
@@ -699,6 +770,71 @@ export default defineAdapter({
       },
     },
     /* Flowbite kbd: gray fill, semibold label, rounded-md key */
+    /* Flowbite popover: rounded-lg, gray-200 border, shadow-md */
+    "hover-card": { base: { "vertical-align": "middle" } },
+    "hover-card-content": {
+      base: {
+        "--ui-hover-card-w": "16rem",
+        "--ui-hover-card-pad": "1rem",
+        "--ui-hover-card-shadow": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "border-radius": "0.5rem",
+      },
+      sizes: {
+        sm: { "--ui-hover-card-w": "12rem", "--ui-hover-card-pad": "0.75rem" },
+        lg: { "--ui-hover-card-w": "24rem", "--ui-hover-card-pad": "1.25rem" },
+      },
+      states: { active: { visibility: "visible", opacity: "1" } },
+    },
+    /* Flowbite toggle buttons: white bordered rounded-lg, gray hover, blue-100 when pressed */
+    toggle: {
+      base: {
+        "--ui-toggle-border": "var(--ui-border)",
+        "--ui-toggle-hover": "var(--ui-surface-muted)",
+        "border-radius": "0.5rem",
+        "font-weight": "500",
+      },
+      sizes: {
+        sm: { padding: "0.375rem 0.75rem", "font-size": "0.75rem" },
+        lg: { padding: "0.75rem 1.25rem", "font-size": "1rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "font-weight": "600",
+          "background-color": "var(--ui-c-soft, var(--ui-surface-muted))",
+          color: "var(--ui-c-soft-fg)",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "toggle-group": { base: { "--ui-toggle-group-radius": "0.5rem" } },
+    /* Flowbite modal-style command: rounded-lg, gray-200 border, shadow-md, gray-100 highlight */
+    command: {
+      base: {
+        "--ui-command-border": "var(--ui-border)",
+        "--ui-command-hover": "color-mix(in oklab, var(--ui-surface-fg) 10%, var(--ui-surface))",
+        "--ui-command-shadow": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "border-radius": "0.5rem",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { "font-size": "1rem" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-size": "0.75rem", "font-weight": "500" } },
+    "command-item": {
+      base: { "font-size": "0.875rem" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "color-mix(in oklab, var(--ui-surface-fg) 10%, var(--ui-surface))" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "0.75rem", color: "color-mix(in oklab, var(--ui-surface-fg) 80%, var(--ui-surface))" } },
+    "command-empty": { base: { "font-size": "0.875rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",
@@ -829,6 +965,164 @@ export default defineAdapter({
           "background-color": "transparent",
           "border-bottom-color": "var(--ui-primary-text)",
         },
+      },
+    },
+    /* Flowbite: rounded-lg calendar on the surface tokens, sidebar-style tree rows
+       with a muted active row, and a dashed dropzone on the muted surface */
+    calendar: {
+      base: {
+        "--ui-calendar-radius": "0.5rem",
+        "--ui-calendar-outside-fg": "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+        "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      },
+      sizes: {
+        sm: { "--ui-calendar-cell": "1.75rem", "font-size": "0.75rem" },
+        lg: { "--ui-calendar-cell": "2.5rem", "font-size": "1rem" },
+      },
+    },
+    rating: {
+      base: { "--ui-rating-empty": "color-mix(in oklab, var(--ui-surface-fg) 28%, var(--ui-surface))" },
+      sizes: {
+        sm: { "--ui-rating-size": "1rem" },
+        lg: { "--ui-rating-size": "1.75rem" },
+      },
+      states: { disabled: { opacity: "0.5" } },
+    },
+    tree: {
+      base: { "--ui-tree-line": "var(--ui-border)" },
+      sizes: {
+        sm: { "--ui-tree-item-py": "0.25rem", "--ui-tree-item-fs": "0.875rem" },
+        lg: { "--ui-tree-item-py": "0.5rem", "--ui-tree-item-fs": "1rem" },
+      },
+    },
+    "tree-item": {
+      base: { "border-radius": "0.5rem" },
+      states: {
+        disabled: { opacity: "0.5" },
+        active: { "background-color": "var(--ui-surface-muted)", color: "var(--ui-surface-fg)" },
+      },
+    },
+    timeline: {
+      base: {
+        "--ui-timeline-line": "var(--ui-border)",
+        "--ui-timeline-muted": "color-mix(in oklab, var(--ui-surface-fg) 70%, var(--ui-surface))",
+      },
+      sizes: {
+        sm: { "--ui-timeline-marker-size": "0.5rem", "--ui-timeline-fs": "0.875rem" },
+        lg: { "--ui-timeline-marker-size": "1rem", "--ui-timeline-fs": "1rem" },
+      },
+    },
+    "timeline-marker": {
+      base: { "box-shadow": "0 0 0 4px var(--ui-surface)" },
+    },
+    dropzone: {
+      base: {
+        "--ui-dropzone-radius": "0.5rem",
+        "--ui-dropzone-border": "color-mix(in oklab, var(--ui-surface-fg) 60%, var(--ui-surface))",
+        "--ui-dropzone-bg": "var(--ui-surface-muted)",
+      },
+      styles: {
+        soft: { "--ui-dropzone-bg": "color-mix(in oklab, var(--ui-surface-muted) 60%, var(--ui-surface))" },
+        ghost: { "border-width": "1px", "--ui-dropzone-bg": "transparent" },
+      },
+      sizes: {
+        sm: { "--ui-dropzone-pad": "1rem", "--ui-dropzone-min-h": "6rem", "font-size": "0.75rem" },
+        lg: { "--ui-dropzone-pad": "2.5rem", "--ui-dropzone-min-h": "13rem", "font-size": "1rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5" },
+        active: { "background-color": "var(--ui-c-soft)", "border-color": "var(--ui-c-text)" },
+      },
+    },
+    "calendar-header": {
+      base: {
+        gap: "0.5rem",
+      },
+    },
+    "calendar-title": {
+      base: {
+        "font-size": "0.875rem",
+        "font-weight": "600",
+      },
+    },
+    "calendar-nav": {
+      base: {
+        "border-radius": "0.5rem",
+        "border-color": "var(--ui-border)",
+      },
+    },
+    "calendar-grid": {
+      base: {
+        "& th": {
+          "font-weight": "500",
+        },
+      },
+    },
+    "calendar-day": {
+      base: {
+        "border-radius": "0.5rem",
+      },
+    },
+    "rating-star": {
+      base: {
+        padding: "0 0.125em",
+      },
+    },
+    "tree-group": {
+      base: {
+        "margin-block": "0.125rem",
+      },
+    },
+    "timeline-item": {
+      base: {
+        "column-gap": "var(--ui-timeline-gap)",
+      },
+    },
+    "timeline-content": {
+      base: {
+        gap: "0.25rem",
+      },
+    },
+    "timeline-time": {
+      base: {
+        "font-size": "0.75em",
+        "font-weight": "500",
+      },
+    },
+    "timeline-title": {
+      base: {
+        "font-weight": "600",
+      },
+    },
+    "timeline-body": {
+      base: {
+        "font-size": "0.875em",
+      },
+    },
+    "dropzone-icon": {
+      base: {
+        color: "color-mix(in oklab, var(--ui-surface-fg) 60%, var(--ui-surface))",
+      },
+    },
+    "dropzone-title": {
+      base: {
+        "font-weight": "600",
+      },
+    },
+    "dropzone-hint": {
+      base: {
+        "font-size": "0.875rem",
+      },
+    },
+    "dropzone-input": {
+      base: {
+        "border-radius": "inherit",
+      },
+    },
+    "dropzone-file": {
+      base: {
+        "border-radius": "0.5rem",
+        "background-color": "var(--ui-surface)",
       },
     },
   },
