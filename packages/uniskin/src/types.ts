@@ -198,6 +198,8 @@ export const VOCABULARY = [
   "time-picker",
   "time-picker-column",
   "time-picker-option",
+  "calendar-select",
+  "calendar-footer",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

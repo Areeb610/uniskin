@@ -163,6 +163,8 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "time-picker": { ...NONE, sizes: SIZES },
   "time-picker-column": NONE,
   "time-picker-option": { ...NONE, states: ["disabled", "active"] },
+  "calendar-select": NONE,
+  "calendar-footer": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

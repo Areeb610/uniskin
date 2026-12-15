@@ -3427,6 +3427,60 @@ export const defaultAdapter = defineAdapter({
           color: "color-mix(in oklab, var(--ui-surface-fg) 68%, var(--ui-surface))",
         },
         "& td": { padding: "0", "text-align": "center", "vertical-align": "middle" },
+        /* data-week-numbers adds a leading column: the grid grows by one column
+           and the corner and week cells share the same quiet type */
+        "&[data-week-numbers]": {
+          width: "calc(var(--ui-calendar-cell) * 7 + var(--ui-calendar-week-w, 2rem))",
+        },
+        '&[data-week-numbers] > thead > tr > th:first-child, &[data-week-numbers] th[scope="row"]': {
+          width: "var(--ui-calendar-week-w, 2rem)",
+          padding: "0",
+          "font-size": "0.75em",
+          "font-variant-numeric": "tabular-nums",
+          "vertical-align": "middle",
+          color: "color-mix(in oklab, var(--ui-surface-fg) 68%, var(--ui-surface))",
+        },
+      },
+    },
+    "calendar-select": {
+      base: {
+        display: "inline-block",
+        "box-sizing": "border-box",
+        "min-width": "0",
+        "block-size": "2rem",
+        margin: "0",
+        padding: "0 1.75rem 0 0.5rem",
+        "font-family": "inherit",
+        "font-size": "var(--ui-calendar-fs)",
+        "font-weight": "600",
+        "line-height": "1.25",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "var(--ui-calendar-radius)",
+        appearance: "none",
+        cursor: "pointer",
+        "background-image": chevron,
+        "background-position": "calc(100% - 0.8rem) 55%, calc(100% - 0.6rem) 55%",
+        "background-size": "0.3rem 0.3rem, 0.3rem 0.3rem",
+        "background-repeat": "no-repeat",
+        transition: transition(["background-color", "border-color"]),
+        "&:hover": { "border-color": "var(--ui-c-text)" },
+        "&:focus-visible": focusRing,
+        "&:disabled": { opacity: "0.4", cursor: "not-allowed" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+    },
+    "calendar-footer": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        gap: "0.5rem",
+        "margin-block-start": "0.5rem",
+        "padding-block-start": "0.5rem",
+        "border-top": "1px solid var(--ui-border)",
+        "font-size": "var(--ui-calendar-fs)",
       },
     },
     "calendar-day": {
@@ -3470,6 +3524,14 @@ export const defaultAdapter = defineAdapter({
           "background-color": "var(--ui-calendar-range-bg)",
           color: "var(--ui-calendar-range-fg)",
           "border-radius": "0",
+        },
+        /* hover preview: the days between the anchor and the pointer, drawn
+           lighter than a committed range so the two never read the same */
+        '&[data-range="preview"]': {
+          "background-color": "var(--ui-calendar-preview-bg, color-mix(in oklab, var(--ui-calendar-range-bg) 75%, transparent))",
+          color: "var(--ui-calendar-range-fg)",
+          "border-radius": "0",
+          "box-shadow": "inset 0 0 0 1px var(--ui-calendar-range-bg)",
         },
         '&[data-range="start"]': {
           "background-color": "var(--ui-c)",
