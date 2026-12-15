@@ -429,6 +429,9 @@ export default defineAdapter({
       states: { loading: { cursor: "progress" } },
     },
     "table-wrap": { base: { "border-radius": "0.5rem", "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)" } },
+    "table-sort": { base: { "font-weight": "600" } },
+    "drag-handle": { base: { "border-radius": "0.375rem" } },
+    "drop-indicator": { base: {} },
 
     /* ---- accordion: bordered, rounded ends, p-5 font-medium trigger - */
     accordion: {
