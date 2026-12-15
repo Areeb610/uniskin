@@ -848,7 +848,7 @@ export default defineAdapter({
         soft: { "background-color": "var(--ui-c-soft)", color: "var(--ui-c-soft-fg)", "border-color": "transparent" },
       },
       sizes: { sm: { "font-size": "0.75rem", padding: "0.125rem 0.375rem" }, lg: { "font-size": "0.875rem", padding: "0.375rem 0.625rem" } },
-      states: opacityStates,
+      states: { disabled: opacityStates.disabled, active: opacityStates.active },
     },
     "tag-remove": { base: { opacity: "0.6" } },
     combobox: {

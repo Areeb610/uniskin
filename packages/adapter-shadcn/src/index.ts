@@ -617,6 +617,8 @@ export default defineAdapter({
       styles: {
         outline: { color: "hsl(var(--foreground))", "border-color": "hsl(var(--border))" },
       },
+      /* shadcn's destructive red is too dark for near-white text at chip size; dark text clears 4.5:1 */
+      intents: { danger: { "--ui-on-c": "#0a0a0a", ".dark &": { "--ui-on-c": "#fafafa" } } },
     },
     "tag-remove": { base: { "border-radius": "2px", opacity: "0.7" } },
     combobox: {
