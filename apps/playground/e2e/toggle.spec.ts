@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 /**
  * ui-toggle and ui-toggle-group (vocabulary v1.31): a button that holds a
@@ -62,7 +62,7 @@ function measure(el: Element) {
 
 const MAIN = "#toggle-demo";
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

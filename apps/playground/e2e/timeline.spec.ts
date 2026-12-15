@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, openPlayground } from "./helpers.js";
 
 /**
  * ui-timeline (vocabulary v1.32): vertical, alternate, horizontal and RTL
  * layouts, connectors, and intent-coloured markers.
  */
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

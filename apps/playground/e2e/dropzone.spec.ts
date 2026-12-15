@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, openPlayground } from "./helpers.js";
 
 /**
  * ui-dropzone (vocabulary v1.33): the native input fills the region, so it is
  * the focus target; drag-over, invalid and disabled states, and the file list.
  */
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

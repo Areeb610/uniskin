@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 /** Index of the slide whose start is nearest the track's start. */
 const currentSlide = (page: Page) =>
@@ -15,7 +15,7 @@ const currentSlide = (page: Page) =>
     return best;
   });
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

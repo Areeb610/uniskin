@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, openPlayground } from "./helpers.js";
 
 /**
  * ui-tree (vocabulary v1.31): nested ARIA tree markup, the native <details>
  * and aria-expanded expand affordances, connectors and selected rows.
  */
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

@@ -758,7 +758,7 @@ export default defineAdapter({
         "--ui-menubar-bg": "var(--ui-surface)",
         "--ui-menubar-border": "var(--ui-border)",
         "--ui-menubar-hover-bg": "color-mix(in oklab, var(--ui-surface-fg) 8%, transparent)",
-        "--ui-menubar-open-bg": "color-mix(in oklab, var(--ui-surface-fg) 14%, transparent)",
+        "--ui-menubar-open-bg": "color-mix(in oklab, var(--ui-surface-fg) 6%, transparent)",
         "border-radius": "var(--radius-3, 6px)",
       },
       styles: {
@@ -1055,10 +1055,10 @@ export default defineAdapter({
       base: {
         "--ui-dropzone-radius": "var(--radius-3, 6px)",
         "--ui-dropzone-border": s("gray", 8, "#8d8d96"),
-        "--ui-dropzone-bg": s("gray", 2, "#fbfcfd"),
+        "--ui-dropzone-bg": "var(--ui-surface)",
       },
       styles: {
-        soft: { "--ui-dropzone-bg": s("gray", 3, "#f1f0f3") },
+        soft: { "--ui-dropzone-bg": "var(--ui-surface-muted)" },
         ghost: { "border-width": "1px", "--ui-dropzone-bg": "transparent" },
       },
       sizes: {

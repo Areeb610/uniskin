@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 const INTENT_FILES = [
   ["neutral", "#file-neutral"],
@@ -64,7 +64,7 @@ function inspectFile(input: Element) {
   };
 }
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

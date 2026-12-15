@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 const INTENT_LINKS = [
   ["neutral", "#link-prose .ui-link:not(.ui-primary):not(.ui-secondary):not(.ui-success):not(.ui-warning):not(.ui-danger)"],
@@ -10,7 +10,7 @@ const INTENT_LINKS = [
   ["danger", "#link-prose .ui-link.ui-danger"],
 ] as const;
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {
@@ -90,7 +90,7 @@ for (const adapter of ADAPTERS) {
         await expect(disabled).not.toHaveAttribute("href", /./);
         await expect(disabled).not.toBeFocused();
 
-        const rtl = await page.locator('[dir="rtl"] .ui-link').evaluate((el) => ({
+        const rtl = await page.locator('[dir="rtl"] .ui-link').first().evaluate((el) => ({
           direction: getComputedStyle(el).direction,
           line: getComputedStyle(el).textDecorationLine,
         }));

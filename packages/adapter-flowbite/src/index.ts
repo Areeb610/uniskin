@@ -717,7 +717,7 @@ export default defineAdapter({
         "--ui-menubar-bg": "var(--ui-surface)",
         "--ui-menubar-border": "var(--ui-border)",
         "--ui-menubar-hover-bg": "var(--ui-surface-muted)",
-        "--ui-menubar-open-bg": "color-mix(in oklab, var(--ui-surface-fg) 12%, transparent)",
+        "--ui-menubar-open-bg": "color-mix(in oklab, var(--ui-surface-fg) 6%, transparent)",
         "border-radius": "0.5rem",
       },
       styles: {

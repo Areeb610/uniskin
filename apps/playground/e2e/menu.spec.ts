@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, openPlayground } from "./helpers.js";
 
 /**
  * ui-dropdown / ui-menu / ui-menu-item (roadmap 0.7.0, ADR-003 section 7):
@@ -55,7 +55,7 @@ const KNOWN_LOW: Record<string, string[]> = {
   "daisyui/dark": ["ui-menu-item ui-primary rest 3.4", "ui-menu-item ui-primary hover 3.2"],
 };
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

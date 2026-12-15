@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import { ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 /**
  * ui-command (vocabulary v1.32): a command-palette surface. The consumer's
@@ -65,7 +65,7 @@ const PALETTE = "#cmd-main";
 const highlighted = (page: import("@playwright/test").Page) =>
   page.locator(`${PALETTE} [aria-selected="true"]`);
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

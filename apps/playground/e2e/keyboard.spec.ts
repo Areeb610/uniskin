@@ -8,8 +8,8 @@ const FOCUSABLE = [
   "a[href]",
   // native radios: Tab only enters a group once, at the checked radio —
   // the others are reached with arrow keys (asserted separately below)
-  "input:not([disabled]):not([type='radio'])",
-  "input[type='radio']:checked:not([disabled])",
+  "input:not(:disabled):not([type='radio'])",
+  "input[type='radio']:checked:not(:disabled)",
   "select:not([disabled])",
   "textarea:not([disabled])",
   "[role='tab']:not([disabled])",

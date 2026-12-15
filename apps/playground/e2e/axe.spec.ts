@@ -142,6 +142,15 @@ const INCOMPLETE_ALLOW: AllowEntry[] = [
     adapters: ["default", "shadcn", "daisyui", "bootstrap", "flowbite", "radix"],
     modes: ["light", "dark"],
     rule: "color-contrast",
+    selector:
+      "#scroll-hints p, #scroll-row > div, #scroll-rtl > div, #aspect-demo figcaption, h2.group, .ui-timeline-time, .ui-timeline-title, .ui-dropzone-title, .ui-dropzone-hint, .ui-dropzone-input, .ui-menubar-trigger",
+    kind: "upstream",
+    why: "axe cannot resolve the background behind scroll-hint gradients, the timeline connector pseudo-elements or the file input that covers a dropzone; text contrast is asserted in scroll-area, timeline and dropzone specs",
+  },
+  {
+    adapters: ["default", "shadcn", "daisyui", "bootstrap", "flowbite", "radix"],
+    modes: ["light", "dark"],
+    rule: "color-contrast",
     selector: "select.ui-select",
     kind: "upstream",
     why: "select chevron is an inline-SVG background image — axe cannot resolve the background; contrast verified manually",

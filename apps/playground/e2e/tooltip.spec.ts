@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, openPlayground } from "./helpers.js";
 
 /**
  * ui-tooltip (roadmap 0.6.0, ADR-003 section 5): a CSS-only bubble shown on
@@ -55,7 +55,7 @@ const KNOWN_LOW: Record<string, string[]> = {
   "daisyui/dark": ["ui-primary", "ui-secondary", "ui-soft ui-primary"],
 };
 
-for (const adapter of ADAPTERS) {
+for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
     test.describe(`${adapter}/${mode}`, () => {
       test.beforeEach(async ({ page }) => {

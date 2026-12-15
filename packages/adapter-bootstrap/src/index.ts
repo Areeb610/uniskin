@@ -1101,11 +1101,10 @@ export default defineAdapter({
       base: {
         "--ui-dropzone-radius": "var(--bs-border-radius-lg, 0.5rem)",
         "--ui-dropzone-border": "color-mix(in oklab, var(--ui-surface-fg) 60%, var(--ui-surface))",
-        "--ui-dropzone-drag-bg": "var(--bs-primary-bg-subtle, #cfe2ff)",
         "--ui-dropzone-drag-border": "var(--ui-primary-text, #0a58ca)",
       },
       styles: {
-        soft: { "--ui-dropzone-bg": "var(--bs-tertiary-bg, #f8f9fa)" },
+        soft: { "--ui-dropzone-bg": "var(--ui-surface-muted)" },
         ghost: { "border-width": "1px" },
       },
       sizes: {
@@ -1114,7 +1113,7 @@ export default defineAdapter({
       },
       states: {
         disabled: { opacity: "0.65" },
-        active: { "background-color": "var(--bs-primary-bg-subtle, #cfe2ff)" },
+        active: { "background-color": "var(--ui-dropzone-drag-bg)" },
       },
     },
     "calendar-header": {
