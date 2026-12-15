@@ -88,7 +88,7 @@ run `npm publish` or `pnpm publish` from a contribution branch.
   `prefers-reduced-motion`, and attach screenshots at 360/768/1280 px.
   Attach them to the PR; don't commit them. New images under `docs/qa/` and
   `docs/site-qa/` are ignored by git, and written QA notes still belong there.
-- CI runs lint → build → test on Node 20 and 22 (Chromium), a WebKit
+- CI runs lint → build → test on Node 20 (unit) and 22 (unit and Chromium), a WebKit
   browser job on Node 22, an install-check, and a Tailwind
   compatibility matrix. Keep it green; routine PRs shouldn't add CI jobs.
 - Don't merge your own PR — a maintainer reviews and merges.

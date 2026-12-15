@@ -9,6 +9,7 @@
     "build": "node scripts/build-css.mjs && vite build",
     "pretest": "pnpm --filter uniskin --filter @uniskin/shadcn --filter @uniskin/daisyui --filter @uniskin/bootstrap --filter @uniskin/flowbite --filter @uniskin/radix build",
     "test": "vitest run && pnpm run test:a11y",
+    "test:unit": "vitest run",
     "test:a11y": "playwright install chromium --only-shell || playwright install chromium; playwright test --project=chromium",
     "test:browsers": "playwright install chromium webkit && playwright test --project=chromium --project=webkit",
     "typecheck": "tsc --noEmit -p tsconfig.json"
@@ -30,6 +31,6 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vite": "^7.2.4",
-    "vitest": "^3.2.4"
+    "vitest": "^4.1.12"
   }
 }

@@ -20,11 +20,10 @@ Check names are `<job> (<matrix value>)` where the job uses a matrix.
 Require:
 
 - `test (20)`
-- `test (22)`
+- `test (22)` — includes the pinned Tailwind version (4.3.5)
 - `browser-matrix (webkit)`
 - `install-check`
 - `tailwind-compat (4.3.3)` — measured Tailwind floor
-- `tailwind-compat (4.3.5)` — the pinned Tailwind version
 
 Do **not** require `tailwind-compat (latest)` — that leg is
 `continue-on-error` by design so a breaking Tailwind release surfaces as
