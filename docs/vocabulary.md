@@ -2141,6 +2141,9 @@ fewer — anything omitted falls back to the default):
 | `ui-dropzone-hint`  | — | — | — | — |
 | `ui-dropzone-input` | — | — | — | — |
 | `ui-dropzone-file`  | — | — | — | — |
+| `ui-resizable`      | — | outline | ✓ | — |
+| `ui-resizable-panel` | — | — | — | — |
+| `ui-resizable-handle` | — | — | — | — |
 
 ## Accessibility
 
@@ -2266,3 +2269,52 @@ rest — no class toggling needed for the active tab:
 The `<div>` modal above still needs the focus/`aria-modal` work listed
 under `ui-modal` — Alpine toggles visibility, not semantics. For
 production dialogs prefer `<dialog>` or a headless library.
+
+## Components (continued)
+
+### `ui-resizable`, `ui-resizable-panel`, `ui-resizable-handle`
+
+A split view: `ui-resizable` lays panels on the inline axis by default, or
+on the block axis with `data-orientation="vertical"`. Each panel takes the
+space you give it (`--ui-resizable-size` on the panel, usually a flex basis),
+and the handle sits between them. Uniskin paints a 1px line inside a hit area
+of at least 24px; it does not resize anything for you.
+
+```html
+<div class="ui-resizable ui-outline ui-sm" data-orientation="horizontal"
+     style="--ui-resizable-min: 6rem; --ui-resizable-max: 24rem">
+  <div class="ui-resizable-panel" id="details" style="--ui-resizable-size: 38%">
+    Details
+  </div>
+  <div class="ui-resizable-handle" role="separator" aria-orientation="vertical"
+       aria-label="Resize details" aria-controls="details" aria-valuemin="20"
+       aria-valuemax="80" aria-valuenow="38" tabindex="0" data-grip></div>
+  <div class="ui-resizable-panel" style="--ui-resizable-size: 62%">
+    Preview
+  </div>
+</div>
+```
+
+- **Styles:** none for plain panels; `ui-outline` adds a border and subtle
+  shadow to each panel.
+- **Sizes:** `ui-sm` and `ui-lg` change the handle's hit thickness; the line
+  stays 1px. Both sizes keep the hit area at least 24px.
+- **States:** no modifier classes. Hover, `:focus-visible` and `data-dragging`
+  are styled on the handle through CSS.
+- **Hooks:** `--ui-resizable-min` and `--ui-resizable-max` bound each panel on
+  the active axis; `--ui-resizable-size` sets a panel's initial share;
+  `--ui-resizable-hit` sets the handle thickness; `--ui-resizable-line` sets
+  the line thickness; `--ui-resizable-line-color`,
+  `--ui-resizable-active-color`, `--ui-resizable-grip` and
+  `--ui-resizable-drag-bg` set the colours; `--ui-resizable-gap`,
+  `--ui-resizable-border`, `--ui-resizable-radius`, `--ui-resizable-pad` and
+  `--ui-resizable-panel-bg` set the surrounding surface.
+- **Consumer provides:** a `role="separator"` handle with `aria-orientation`,
+  `aria-label`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and
+  `tabindex="0"`; arrow-key, Home/End, pointer and touch resizing that keeps
+  those values truthful; `data-grip` when the grip dots are wanted and
+  `data-dragging` while a drag is active. On a horizontal split the separator
+  is vertical (`col-resize`); on a vertical split it is horizontal
+  (`row-resize`). Layout uses logical properties, so `dir="rtl"` mirrors the
+  panels without changing the markup order. Nest another `ui-resizable` in a
+  panel for a second split axis.

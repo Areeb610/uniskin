@@ -80,5 +80,9 @@ describe("components section examples", () => {
     expect(examples.find((e) => e.id === "tree")?.layout).toBe("block");
     expect(examples.find((e) => e.id === "timeline")?.layout).toBe("block");
     expect(examples.find((e) => e.id === "dropzone")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "resizable")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "resizable")?.classes).toEqual([
+      "ui-resizable", "ui-resizable-panel", "ui-resizable-handle",
+    ]);
   });
 });
