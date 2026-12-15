@@ -54,12 +54,48 @@ styles: {
 | Slot | Selector(s) emitted |
 |------|---------------------|
 | `base` | `.ui-<component>` |
-| `intents.<intent>` | `.ui-<component>.ui-<intent>` for `primary secondary success warning danger` |
+| `intents.<intent>` | `.ui-<component>.ui-<intent>` for `primary secondary success warning danger info dark` |
 | `styles.<style>` | `.ui-<component>.ui-<style>` for `outline ghost soft` |
 | `sizes.<size>` | `.ui-<component>.ui-<size>` for `sm lg` |
 | `states.disabled` | `.ui-<c>.ui-disabled`, `.ui-<c>:disabled`, `.ui-<c>[aria-disabled="true"]` |
 | `states.loading` | `.ui-<c>.ui-loading`, `.ui-<c>[aria-busy="true"]` |
 | `states.active` | `.ui-<c>.ui-active`, `.ui-<c>[aria-selected="true"]`, `.ui-<c>[aria-pressed="true"]` |
+| `variants.<name>` | `.ui-<component>.ui-<name>`, for a name of your own |
+
+### Variants of your own
+
+The modifier sets above are closed. `variants` is where an adapter adds
+colours or looks that belong to one product:
+
+```js
+export default defineAdapter({
+  name: "my-app",
+  components: {
+    button: {
+      variants: {
+        save: {
+          "--ui-c": "#fff",
+          "--ui-c-text": "#1d5fd6",
+          "--ui-on-c": "#1d5fd6",
+          "--ui-c-border": "#1d5fd6",
+          "--ui-c-hover": "#dbe9ff",
+        },
+      },
+    },
+  },
+});
+```
+
+```html
+<button class="ui-button ui-save">Save</button>
+```
+
+A variant behaves like an intent: set `--ui-*` variables and the styles
+(`ui-outline`, `ui-soft`) keep working. Add `--ui-c-soft` and
+`--ui-c-soft-fg` if you use `ui-soft`. A name is lowercase letters, digits and
+dashes, and cannot be a built-in modifier; other names are not emitted and are
+reported as unknown slots. Variants are yours, so check their contrast in both
+modes.
 
 ## The `--ui-c` composition model
 
@@ -108,7 +144,7 @@ leaving them unset changes nothing:
 | `--ui-<intent>-border` | `--ui-c-border` | `ui-button` border (solid, outline, soft hover); `ui-badge` and `ui-alert` base border; `ui-card.ui-outline` border | the accent |
 | `--ui-<intent>-soft-hover` | `--ui-c-soft-hover` | `ui-button.ui-soft` hover fill | the accent |
 
-`<intent>` is one of `primary secondary success warning danger`.
+`<intent>` is one of `primary secondary success warning danger info dark`.
 `@uniskin/shadcn` and `@uniskin/daisyui` use the first three pins.
 
 You can still override a component's `&:`-level states or repaint a

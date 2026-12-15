@@ -12,13 +12,16 @@ so the same modifier can mean different things on different components.
 
 | Kind   | Classes | Omitted means |
 |--------|---------|---------------|
-| Intent | `ui-primary`, `ui-secondary`, `ui-success`, `ui-warning`, `ui-danger` | neutral |
+| Intent | `ui-primary`, `ui-secondary`, `ui-success`, `ui-warning`, `ui-danger`, `ui-info`, `ui-dark` | neutral |
 | Style  | `ui-outline`, `ui-ghost`, `ui-soft` | solid |
 | Size   | `ui-sm`, `ui-lg` | md |
 | State  | `ui-disabled`, `ui-loading`, `ui-active` | — |
 
 Intents and styles combine freely — `ui-danger ui-outline` needs no
-special rule. Intents set the `--ui-c*` accent variables on the element;
+special rule. `ui-dark` is the strongest contrast with the page: a dark fill
+on light pages, a light one on dark pages. An adapter can also name colours of
+its own, such as `ui-save`, through [`variants`](writing-adapters.md#variants-of-your-own).
+Intents set the `--ui-c*` accent variables on the element;
 styles map those variables to real properties. Not every component
 supports every modifier; each section below lists exactly what applies.
 

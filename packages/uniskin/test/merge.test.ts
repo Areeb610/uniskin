@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { defaultAdapter } from "../src/default-theme.js";
 import { buildRules } from "../src/emit.js";
 import uniskin from "../src/index.js";
+import { checkAdapter } from "../src/conformance.js";
 import { deepMerge, mergeAdapter, resolveAdapter } from "../src/merge.js";
 import { defineAdapter } from "../src/types.js";
 
@@ -401,5 +402,23 @@ describe("mergeAdapter keyframes and dark selector", () => {
       b: { to: { opacity: "0.5" } },
       c: { to: { opacity: "0.2" } },
     });
+  });
+});
+
+describe("mergeAdapter variants", () => {
+  it("keeps an adapter's variants alongside the default button", () => {
+    const merged = mergeAdapter(
+      defaultAdapter,
+      defineAdapter({ name: "app", components: { button: { variants: { save: { color: "blue" } } } } }),
+    );
+    expect(merged.components?.button?.variants).toEqual({ save: { color: "blue" } });
+    expect(merged.components?.button?.intents?.info).toBeDefined();
+  });
+
+  it("reports only the variant names that are never emitted", () => {
+    const report = checkAdapter(
+      defineAdapter({ name: "app", components: { button: { variants: { save: {}, ghost: {} } } } }),
+    );
+    expect(report.unknownSlots).toEqual(["button.variants.ghost"]);
   });
 });

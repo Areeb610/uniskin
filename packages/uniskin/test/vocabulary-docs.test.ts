@@ -39,7 +39,7 @@ describe("docs/vocabulary.md", () => {
 
 describe("documented hooks", () => {
   /** Composition variables and the per-intent pins have their own table in writing-adapters.md. */
-  const INTERNAL = /^--ui-(c(-[a-z-]+)?|on-c|(primary|secondary|success|warning|danger|neutral)-(text|soft|soft-fg|hover|border|soft-hover))$/;
+  const INTERNAL = /^--ui-(c(-[a-z-]+)?|on-c|(primary|secondary|success|warning|danger|info|dark|neutral)-(text|soft|soft-fg|hover|border|soft-hover))$/;
 
   it("lists every custom property the default theme reads with a fallback", () => {
     const src = readFileSync(resolve(process.cwd(), "src/default-theme.ts"), "utf8");

@@ -13,11 +13,11 @@ release.
 
 | Surface | What is frozen |
 |---------|----------------|
-| **Class names** | Every component and part class in the [vocabulary](vocabulary.md), and the modifier words `ui-primary`, `ui-secondary`, `ui-success`, `ui-warning`, `ui-danger`, `ui-outline`, `ui-ghost`, `ui-soft`, `ui-sm`, `ui-lg`, `ui-disabled`, `ui-loading`, `ui-active`. The prefix is configurable; the names after it are not. |
+| **Class names** | Every component and part class in the [vocabulary](vocabulary.md), and the modifier words `ui-primary`, `ui-secondary`, `ui-success`, `ui-warning`, `ui-danger`, `ui-info`, `ui-dark`, `ui-outline`, `ui-ghost`, `ui-soft`, `ui-sm`, `ui-lg`, `ui-disabled`, `ui-loading`, `ui-active`. The prefix is configurable; the names after it are not. |
 | **Modifier sets** | The [coverage matrix](vocabulary.md#coverage-matrix): which modifier kinds each component accepts. Support for more modifiers can be added in a minor; none is removed. |
 | **Native state hooks** | The attributes that mean a state: `aria-disabled`, `:disabled`, `aria-busy`, `aria-selected`, `aria-pressed`, `[open]`, `aria-current="page"`, `aria-expanded`, `data-placement` and the documented `data-highlighted` / `data-orientation`. |
 | **Plugin options** | `adapter`, `prefix`, `dark` (`"media"`, `"class"`, `false`), `debug`, and the `@plugin "uniskin"` form. |
-| **Adapter interface** | `defineAdapter`, the `Adapter` fields (`name`, `tokens`, `rootSelector`, `darkTokens`, `darkRootSelector`, `keyframes`, `components`), the five slots (`base`, `intents`, `styles`, `sizes`, `states`) and the closed modifier sets. The `uniskin/adapter` and `uniskin/conformance` exports. |
+| **Adapter interface** | `defineAdapter`, the `Adapter` fields (`name`, `tokens`, `rootSelector`, `darkTokens`, `darkRootSelector`, `keyframes`, `components`), the six slots (`base`, `intents`, `styles`, `sizes`, `states`, `variants`) and the closed modifier sets of the first five. The `uniskin/adapter` and `uniskin/conformance` exports. |
 | **Design tokens** | The `--ui-*` colour, radius, font and text tokens listed in [writing adapters](writing-adapters.md#the---ui-c-composition-model) (`--ui-primary`, `--ui-surface`, `--ui-border`, `--ui-ring`, `--ui-radius`, `--ui-font-sans`, `--ui-text-sm|md|lg`, ...) and the intent pins (`--ui-<intent>-text|soft|soft-fg|hover|border|soft-hover`). |
 | **Documented hooks** | The per-component custom properties listed in [writing adapters](writing-adapters.md#per-component-hooks) (`--ui-menu-w`, `--ui-toast-gap`, ...). Their names and meaning are stable; their defaults may be tuned in a minor. |
 | **CLI** | `uniskin init` (`--adapter`, `--css`, `--yes`, `--dry-run`) and `uniskin new-adapter <name>` (`--file`). |

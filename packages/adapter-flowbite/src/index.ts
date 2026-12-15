@@ -76,6 +76,18 @@ const light = {
   "--ui-text-lg": "1rem",
   "--ui-overlay": "rgb(17 24 39 / 0.5)",
   "--ui-overlay-soft": "rgb(255 255 255 / 0.6)",
+  "--ui-info": c("cyan-700", "#007595"),
+  "--ui-info-fg": "#fff",
+  "--ui-info-hover": c("cyan-800", "#005f78"),
+  "--ui-info-soft": c("cyan-100", "#cefafe"),
+  "--ui-info-soft-fg": c("cyan-800", "#005f78"),
+  "--ui-info-text": c("cyan-700", "#007595"),
+  "--ui-dark": c("gray-800", "#1e2939"),
+  "--ui-dark-fg": "#fff",
+  "--ui-dark-hover": c("gray-900", "#101828"),
+  "--ui-dark-soft": c("gray-100", "#f3f4f6"),
+  "--ui-dark-soft-fg": c("gray-800", "#1e2939"),
+  "--ui-dark-text": c("gray-800", "#1e2939"),
 };
 
 /* Flowbite dark: gray-800 cards on a gray-900 page, text gray-400 / white,
@@ -118,6 +130,15 @@ const dark = {
   "--ui-ring": c("blue-400", "#51a2ff"),
   "--ui-overlay": "rgb(17 24 39 / 0.7)",
   "--ui-overlay-soft": "rgb(31 41 55 / 0.6)",
+  "--ui-info-text": c("cyan-400", "#00d3f2"),
+  "--ui-info-soft": c("cyan-900", "#104e64"),
+  "--ui-info-soft-fg": c("cyan-300", "#53eafd"),
+  "--ui-dark": c("gray-100", "#f3f4f6"),
+  "--ui-dark-fg": c("gray-900", "#101828"),
+  "--ui-dark-hover": c("gray-300", "#d1d5dc"),
+  "--ui-dark-soft": c("gray-700", "#364153"),
+  "--ui-dark-soft-fg": c("gray-100", "#f3f4f6"),
+  "--ui-dark-text": c("gray-100", "#f3f4f6"),
 };
 
 /* ---- shared fragments ------------------------------------------------- */
@@ -375,7 +396,7 @@ export default defineAdapter({
     /* ---- alert: p-4 text-sm rounded-lg bg-*-50 text-*-800 ----------- */
     alert: {
       base: { padding: "1rem", "font-size": "0.875rem", "border-radius": "0.5rem", "border-width": "1px", "border-color": "transparent" },
-      intents: { primary: alertIntent, secondary: alertIntent, success: alertIntent, warning: alertIntent, danger: alertIntent },
+      intents: { primary: alertIntent, secondary: alertIntent, success: alertIntent, warning: alertIntent, danger: alertIntent, info: alertIntent, dark: alertIntent },
       styles: {
         outline: { "background-color": "transparent", color: "var(--ui-c-text)", "border-color": "var(--ui-c-border, var(--ui-c))" },
         ghost: { "background-color": "transparent", "border-color": "transparent" },
@@ -698,6 +719,8 @@ export default defineAdapter({
         success: spinnerIntent,
         warning: spinnerIntent,
         danger: spinnerIntent,
+        info: spinnerIntent,
+        dark: spinnerIntent,
       },
       sizes: {
         sm: { "--ui-spinner-size": "1.25rem", "--ui-spinner-width": "2px" },

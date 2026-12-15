@@ -7,6 +7,7 @@ import {
   type CssRuleObject,
   type StateModifier,
 } from "./types.js";
+import { isVariantName } from "./variants.js";
 
 /** Native equivalents emitted alongside each `.ui-<state>` class. */
 const STATE_NATIVES: Record<StateModifier, string[]> = {
@@ -108,6 +109,9 @@ export function buildRules(
     for (const intent of INTENTS) {
       const rules = def.intents?.[intent];
       if (rules) utilities[`${cls}.${p}${intent}`] = rules;
+    }
+    for (const [variant, rules] of Object.entries(def.variants ?? {})) {
+      if (rules && isVariantName(variant)) utilities[`${cls}.${p}${variant}`] = rules;
     }
     for (const style of STYLES) {
       const rules = def.styles?.[style];

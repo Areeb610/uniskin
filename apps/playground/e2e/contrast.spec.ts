@@ -11,7 +11,7 @@ import { ADAPTERS, MODES, openPlayground } from "./helpers.js";
  * neutral field border of the default and shadcn skins.
  */
 
-const INTENTS = ["primary", "success", "warning", "danger"];
+const INTENTS = ["primary", "success", "warning", "danger", "info", "dark"];
 const STYLES = ["", "ui-outline", "ui-soft"];
 
 /** Runs in the browser: resolved colours via canvas, so oklch()/color-mix() work. */

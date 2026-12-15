@@ -746,3 +746,28 @@ describe("darkRootSelector", () => {
     expect(base['.dark, [data-theme="dark"]']).toBeUndefined();
   });
 });
+
+describe("adapter variants", () => {
+  const adapter = defineAdapter({
+    name: "app",
+    components: { button: { variants: { save: { "--ui-c": "#fff" }, primary: { color: "red" }, "Bad Name": { color: "red" } } } },
+  });
+
+  it("emits a variant as a compound modifier, under the prefix", () => {
+    expect(buildRules(adapter, "ui").utilities[".ui-button.ui-save"]).toEqual({ "--ui-c": "#fff" });
+    expect(buildRules(adapter, "uk").utilities[".uk-button.uk-save"]).toEqual({ "--ui-c": "#fff" });
+  });
+
+  it("skips names that are built-in modifiers or not class-safe", () => {
+    expect(Object.keys(buildRules(adapter, "ui").utilities)).toEqual([".ui-button.ui-save"]);
+  });
+});
+
+describe("info and dark intents", () => {
+  const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+
+  it("hovers dark toward the surface, since darkening it would not show", () => {
+    expect(utilities[".ui-button.ui-dark"]["--ui-c-hover"]).toContain("var(--ui-surface)");
+    expect(utilities[".ui-button.ui-info"]["--ui-c-hover"]).toContain("black");
+  });
+});

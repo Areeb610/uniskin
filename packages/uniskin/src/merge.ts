@@ -10,6 +10,7 @@ import {
   type ComponentDef,
   type CssRuleObject,
 } from "./types.js";
+import { isVariantName } from "./variants.js";
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -36,6 +37,7 @@ function mergeComponent(base: ComponentDef | undefined, override: ComponentDef |
     styles: mergeNamedSlot(base.styles, override.styles),
     sizes: mergeNamedSlot(base.sizes, override.sizes),
     states: mergeNamedSlot(base.states, override.states),
+    variants: mergeNamedSlot(base.variants, override.variants),
   };
 }
 
@@ -228,6 +230,11 @@ export function unknownSlots(adapter: Adapter): string[] {
     if (!def) continue;
     for (const [group, value] of Object.entries(def)) {
       if (group === "base") continue;
+      if (group === "variants") {
+        for (const key of Object.keys(value ?? {}))
+          if (!isVariantName(key)) out.push(`${name}.variants.${key}`);
+        continue;
+      }
       const allowed = SLOT_KEYS[group];
       if (!allowed) {
         out.push(`${name}.${group}`);
@@ -248,6 +255,7 @@ function warnUnknownSlots(adapter: Adapter): void {
   console.warn(
     `[uniskin] adapter "${adapter.name}" defines slots that are never emitted: ${unknown.join(", ")}\n` +
       `          → valid modifiers: intents ${INTENTS.join("/")}; styles ${STYLES.join("/")}; ` +
-      `sizes ${SIZES.join("/")}; states ${STATES.join("/")}.`,
+      `sizes ${SIZES.join("/")}; states ${STATES.join("/")}; ` +
+      `variants take any other lowercase name.`,
   );
 }
