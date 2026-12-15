@@ -374,6 +374,11 @@ const navbarLinkCurrent: CssRuleObject = {
   },
 };
 
+/* ---- tag and combobox ---- */
+
+/** Muted text for headings, hints and placeholders inside the popup. */
+const comboMuted = "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))";
+
 /**
  * Built-in default skin. Every Uniskin class has a complete style here;
  * adapters deep-merge over this object, so anything they omit falls back
@@ -4318,6 +4323,80 @@ export const defaultAdapter = defineAdapter({
         "font-size": "var(--ui-text-sm)",
         color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
         "&[hidden]": { display: "none" },
+      },
+    },
+    /* a tag is a removable chip: a filled intent by default, outline or soft
+       by style. The remove control is a real button with an SVG cross. */
+    tag: {
+      base: {
+        ...neutralVars,
+        display: "inline-flex",
+        "align-items": "center",
+        gap: "0.25rem",
+        "box-sizing": "border-box",
+        "max-width": "100%",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "0.8125rem",
+        "font-weight": "500",
+        "line-height": "1.25",
+        padding: "0.25rem 0.375rem 0.25rem 0.625rem",
+        "border-radius": "var(--ui-tag-radius, calc(var(--ui-radius) * 0.75))",
+        border: "1px solid var(--ui-c-border, var(--ui-c))",
+        "background-color": "var(--ui-c)",
+        color: "var(--ui-on-c)",
+        "white-space": "nowrap",
+        transition: transition(["background-color", "border-color", "box-shadow"]),
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      styles: {
+        outline: { "background-color": "transparent", color: "var(--ui-c-text)" },
+        soft: {
+          "background-color": "var(--ui-c-soft)",
+          "border-color": "transparent",
+          color: "var(--ui-c-soft-fg)",
+        },
+      },
+      sizes: {
+        sm: { "font-size": "0.75rem", padding: "0.125rem 0.25rem 0.125rem 0.5rem" },
+        lg: { "font-size": "0.9375rem", padding: "0.375rem 0.5rem 0.375rem 0.875rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "box-shadow": "0 0 0 2px var(--ui-surface), 0 0 0 4px var(--ui-c)" },
+      },
+    },
+    "tag-remove": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        flex: "none",
+        "box-sizing": "border-box",
+        width: "1.25em",
+        height: "1.25em",
+        margin: "0",
+        padding: "0",
+        border: "0",
+        "border-radius": "9999px",
+        "background-color": "transparent",
+        color: "inherit",
+        font: "inherit",
+        cursor: "pointer",
+        transition: transition(["background-color"]),
+        "&:hover": { "background-color": "color-mix(in oklab, currentColor 18%, transparent)" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "1px" },
+        "&:disabled": { cursor: "not-allowed" },
+        "& svg": {
+          width: "0.75em",
+          height: "0.75em",
+          flex: "none",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "2.5",
+          "stroke-linecap": "round",
+        },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
       },
     },
   },

@@ -2141,6 +2141,8 @@ fewer — anything omitted falls back to the default):
 | `ui-dropzone-hint`  | — | — | — | — |
 | `ui-dropzone-input` | — | — | — | — |
 | `ui-dropzone-file`  | — | — | — | — |
+| `ui-tag`         | ✓ | outline soft | ✓ | disabled active |
+| `ui-tag-remove`  | — | — | — | — |
 
 ## Accessibility
 
@@ -2266,3 +2268,39 @@ rest — no class toggling needed for the active tab:
 The `<div>` modal above still needs the focus/`aria-modal` work listed
 under `ui-modal` — Alpine toggles visibility, not semantics. For
 production dialogs prefer `<dialog>` or a headless library.
+
+### `ui-tag`, `ui-tag-remove`
+
+A removable chip for a selected value, an active filter or a label. The
+chip is a `<span>`; the remove control is a real `<button>` inside it, so it
+is reachable by keyboard and announced as a button. Tags are not focusable
+themselves.
+
+```html
+<span class="ui-tag ui-primary">
+  Design
+  <button type="button" class="ui-tag-remove" aria-label="Remove Design">
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+  </button>
+</span>
+```
+
+- **Parts:** `ui-tag-remove` on a `<button type="button">` inside the chip.
+  The cross is an inline SVG you supply (`aria-hidden="true"`); the library
+  ships no images.
+- **Intents:** all seven. The chip is filled with the intent colour by
+  default; the text colour follows the intent.
+- **Styles:** `outline` (transparent, intent border and text) and `soft`
+  (tinted fill). Unset is the filled chip.
+- **Sizes:** `ui-sm`, `ui-lg`.
+- **States:** `ui-disabled` or `aria-disabled="true"` fades the chip and
+  stops pointer input (the remove button included). `ui-active` or
+  `aria-selected="true"` draws a ring, for a tag that is highlighted or
+  selected. Colour is not the only cue: the ring is a shape.
+- **Hooks:** `--ui-tag-radius` (corner radius).
+- **Consumer provides:** the accessible name of the remove button, which
+  must name the value (`aria-label="Remove Design"`), the removal itself
+  (take the chip out of the DOM and move focus to a neighbour or the input),
+  and the disabled attribute on the remove button when the chip cannot be
+  removed.
+
