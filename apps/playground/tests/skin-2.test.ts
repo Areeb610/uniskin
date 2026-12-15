@@ -678,3 +678,45 @@ describe("@uniskin/bootstrap", () => {
     expect(skin("bootstrap")).toContain(".ui-button");
   });
 });
+
+describe("chart tokens", () => {
+  const CHART = ["1", "2", "3", "4", "5", "6", "7", "8", "muted", "grid"].map((n) => `--ui-chart-${n}`);
+
+  for (const adapter of ADAPTERS) {
+    describe(adapter, () => {
+      it("emits all ten chart tokens", () => {
+        const css = skin(adapter);
+        for (const name of CHART) expect(css, name).toContain(`${name}:`);
+      });
+
+      it("redefines the eight series colours for dark mode", () => {
+        const css = skin(adapter);
+        if (adapter === "daisyui") {
+          /* daisyUI emits no dark block — its tokens are var(--color-*)
+             aliases that re-resolve under each [data-theme] */
+          for (const n of ["1", "2", "3", "4", "5", "6", "7"])
+            expect(css).toContain(`--ui-chart-${n}: color-mix(in oklab, var(--color-`);
+          /* no eighth theme colour exists — chart-8 is a plain value */
+          expect(css).toContain("--ui-chart-8:");
+          return;
+        }
+        const dark = css.slice(css.indexOf('[data-theme="dark"]'));
+        for (const n of ["1", "8"]) expect(dark).toContain(`--ui-chart-${n}:`);
+      });
+
+      it("emits the legend, swatch and tooltip parts", () => {
+        const css = skin(adapter);
+        expect(css).toContain(".ui-chart-legend");
+        expect(css).toContain(".ui-chart-swatch");
+        expect(css).toContain(".ui-chart-tooltip");
+      });
+    });
+  }
+
+  it("auto-cycles the series colours across legend children in the default skin", () => {
+    const legend = ruleBlock(skin("default"), ".ui-chart-legend");
+    expect(legend).toContain(":nth-child(8n + 1)");
+    expect(legend).toContain(":nth-child(8n)");
+    expect(legend).toContain("--ui-chart-c");
+  });
+});

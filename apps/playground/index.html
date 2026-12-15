@@ -2322,6 +2322,56 @@
       </div>
     </div>
 
+    <h2 class="group">Chart tokens</h2>
+    <div id="chart-demo" style="display:grid;gap:1.5rem;max-width:36rem">
+      <div class="ui-card" style="position:relative">
+        <div class="ui-card-body" style="display:grid;gap:.75rem">
+          <svg viewBox="0 0 320 170" role="img" aria-labelledby="chart-svg-title" style="display:block;width:100%;height:auto">
+            <title id="chart-svg-title">Bar and line chart of signups over five days</title>
+            <line x1="0" y1="30" x2="320" y2="30" style="stroke:var(--ui-chart-grid)"/>
+            <line x1="0" y1="70" x2="320" y2="70" style="stroke:var(--ui-chart-grid)"/>
+            <line x1="0" y1="110" x2="320" y2="110" style="stroke:var(--ui-chart-grid)"/>
+            <line x1="0" y1="150" x2="320" y2="150" style="stroke:var(--ui-chart-grid);stroke-width:2"/>
+            <rect x="16" y="95" width="24" height="55" style="fill:var(--ui-chart-muted)"/>
+            <rect x="76" y="85" width="24" height="65" style="fill:var(--ui-chart-muted)"/>
+            <rect x="136" y="80" width="24" height="70" style="fill:var(--ui-chart-muted)"/>
+            <rect x="196" y="92" width="24" height="58" style="fill:var(--ui-chart-muted)"/>
+            <rect x="256" y="88" width="24" height="62" style="fill:var(--ui-chart-muted)"/>
+            <rect x="40" y="70" width="24" height="80" style="fill:var(--ui-chart-1)"/>
+            <rect x="100" y="55" width="24" height="95" style="fill:var(--ui-chart-1)"/>
+            <rect x="160" y="45" width="24" height="105" style="fill:var(--ui-chart-1)"/>
+            <rect x="220" y="65" width="24" height="85" style="fill:var(--ui-chart-1)"/>
+            <rect x="280" y="30" width="24" height="120" style="fill:var(--ui-chart-1)"/>
+            <polyline points="50,110 110,95 170,100 230,85 290,75" fill="none" style="stroke:var(--ui-chart-3);stroke-width:2"/>
+            <circle cx="50" cy="110" r="3.5" style="fill:var(--ui-chart-3)"/>
+            <circle cx="110" cy="95" r="3.5" style="fill:var(--ui-chart-3)"/>
+            <circle cx="170" cy="100" r="3.5" style="fill:var(--ui-chart-3)"/>
+            <circle cx="230" cy="85" r="3.5" style="fill:var(--ui-chart-3)"/>
+            <circle cx="290" cy="75" r="3.5" style="fill:var(--ui-chart-3)"/>
+          </svg>
+          <div class="ui-chart-tooltip" id="chart-tooltip" style="top:3.5rem;inset-inline-start:14rem">38 signups — Wed</div>
+          <div class="ui-chart-legend" id="chart-legend">
+            <span><i class="ui-chart-swatch"></i> This week</span>
+            <span style="--ui-chart-c:var(--ui-chart-muted)"><i class="ui-chart-swatch"></i> Last week</span>
+            <span style="--ui-chart-c:var(--ui-chart-3)"><i class="ui-chart-swatch" data-shape="circle"></i> Target</span>
+          </div>
+        </div>
+      </div>
+      <div id="chart-palette" style="display:grid;gap:.5rem">
+        <p style="margin:0;font-size:.8125rem">The eight series colours</p>
+        <div class="ui-chart-legend">
+          <span><i class="ui-chart-swatch" data-shape="circle"></i> 1</span>
+          <span><i class="ui-chart-swatch" data-shape="circle"></i> 2</span>
+          <span><i class="ui-chart-swatch" data-shape="circle"></i> 3</span>
+          <span><i class="ui-chart-swatch" data-shape="circle"></i> 4</span>
+          <span><i class="ui-chart-swatch" data-shape="circle"></i> 5</span>
+          <span><i class="ui-chart-swatch" data-shape="circle"></i> 6</span>
+          <span><i class="ui-chart-swatch" data-shape="circle"></i> 7</span>
+          <span><i class="ui-chart-swatch" data-shape="circle"></i> 8</span>
+        </div>
+      </div>
+    </div>
+
     </main>
   </body>
 </html>
