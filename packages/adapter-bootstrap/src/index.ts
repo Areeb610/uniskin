@@ -803,6 +803,32 @@ export default defineAdapter({
       },
     },
     "toggle-group": { base: { "--ui-toggle-group-radius": "var(--bs-border-radius, 0.375rem)" } },
+    /* Bootstrap dropdown-menu surface: translucent border, lg radius, bootstrap shadow */
+    command: {
+      base: {
+        "--ui-command-border": "var(--bs-border-color-translucent, rgb(0 0 0 / 0.175))",
+        "--ui-command-hover": "var(--ui-surface-muted)",
+        "--ui-command-shadow": "var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15))",
+        "border-radius": "var(--bs-border-radius-lg, 0.5rem)",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { "font-size": "1rem" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-size": "0.875rem", "font-weight": "400" } },
+    "command-item": {
+      base: { "font-size": "1rem" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-surface-muted)" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "0.875rem", color: "color-mix(in oklab, var(--ui-surface-fg) 80%, var(--ui-surface))" } },
+    "command-empty": { base: { "font-size": "1rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--bs-tertiary-bg, var(--ui-neutral-soft))",

@@ -516,6 +516,34 @@ export default defineAdapter({
       },
     },
     "toggle-group": { base: { "--ui-toggle-group-radius": "var(--ui-radius)" } },
+    /* shadcn Command: popover surface, rounded-lg, bordered search row, accent highlight */
+    command: {
+      base: {
+        "--ui-command-border": "hsl(var(--border))",
+        "--ui-command-hover": "hsl(var(--accent))",
+        "--ui-command-shadow": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "border-radius": "var(--ui-radius)",
+        "background-color": "hsl(var(--popover))",
+        color: "hsl(var(--popover-foreground))",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { height: "2.75rem" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-size": "0.75rem", "font-weight": "500", color: "hsl(var(--foreground) / 0.8)" } },
+    "command-item": {
+      base: { "font-size": "0.875rem" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "hsl(var(--accent))" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "0.75rem", "letter-spacing": "0.1em", color: "hsl(var(--foreground) / 0.8)" } },
+    "command-empty": { base: { "font-size": "0.875rem", color: "hsl(var(--foreground) / 0.8)" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "hsl(var(--muted))",

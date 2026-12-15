@@ -114,6 +114,15 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   /* pressed is the active state: aria-pressed, or ui-active from script */
   toggle: { ...NONE, intents: INTENTS, sizes: SIZES, states: ["disabled", "active"] },
   "toggle-group": NONE,
+  /* a command palette is a surface: the consumer supplies filtering and keys */
+  command: { ...NONE, sizes: SIZES },
+  "command-input": NONE,
+  "command-list": NONE,
+  "command-group": NONE,
+  "command-heading": NONE,
+  "command-item": { ...NONE, intents: INTENTS, states: ["disabled", "active"] },
+  "command-shortcut": NONE,
+  "command-empty": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

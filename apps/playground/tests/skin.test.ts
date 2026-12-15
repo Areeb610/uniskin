@@ -82,6 +82,15 @@ const COMPONENTS: Record<string, Slots> = {
   /* a pressed toggle: aria-pressed, or ui-active from script */
   toggle: { intents: true, sizes: true, states: ["disabled", "active"] },
   "toggle-group": {},
+  /* a palette surface: the consumer supplies filtering and keys; items take intents and states */
+  command: { sizes: true },
+  "command-input": {},
+  "command-list": {},
+  "command-group": {},
+  "command-heading": {},
+  "command-item": { intents: true, states: ["disabled", "active"] },
+  "command-shortcut": {},
+  "command-empty": {},
   /* native <progress>: no states (indeterminate is the :indeterminate pseudo-class) */
   progress: { intents: true, styles: ["outline", "ghost"], sizes: true },
   tooltip: { intents: true, styles: ["outline", "soft"], sizes: true, states: ["active"] },
@@ -1090,6 +1099,53 @@ describe("ui-toggle and ui-toggle-group (vocabulary v1.31)", () => {
     );
     expect(css).toContain(".uk-toggle-group > .uk-toggle");
     expect(css).toContain(".uk-toggle.uk-active");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-command (vocabulary v1.32)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the highlight has a fill and an inline-start bar, not colour alone`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-command-item[data-highlighted]");
+      expect(ruleBlock(css, ".ui-command-item")).toContain("border-inline-start: 2px solid transparent");
+      expect(ruleBlock(css, ".ui-command-item")).toContain("border-inline-start-color");
+    });
+  }
+
+  it("the list scrolls inside a maximum height, and hidden items and empty states really hide", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-command-list")).toContain("overflow-y: auto");
+    expect(ruleBlock(css, ".ui-command-list")).toContain("var(--ui-command-max-h,");
+    expect(ruleBlock(css, ".ui-command-item")).toContain("&[hidden]");
+    expect(ruleBlock(css, ".ui-command-group")).toContain("&[hidden]");
+    expect(ruleBlock(css, ".ui-command-empty")).toContain("&[hidden]");
+  });
+
+  it("the item disabled state blocks pointer input; intents only set the label colour variable", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-command-item")).toContain("pointer-events: none");
+    expect(ruleBlock(css, ".ui-command-item.ui-danger")).toContain("--ui-c-text:");
+    expect(ruleBlock(css, ".ui-command-item.ui-danger")).not.toContain("border-color");
+  });
+
+  it("hooks are read with fallbacks in the default theme", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-command")).toContain("var(--ui-command-w,");
+    expect(ruleBlock(css, ".ui-command")).toContain("var(--ui-command-border,");
+    expect(ruleBlock(css, ".ui-command-item")).toContain("var(--ui-command-hover,");
+  });
+
+  it('prefix: "uk" renames the palette parts and the highlight selectors', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-command"><div class="uk-command-input"><input></div><div class="uk-command-list"><button class="uk-command-item" data-highlighted>a</button></div><p class="uk-command-empty" hidden>b</p></div>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-command-item[data-highlighted]");
+    expect(css).toContain(".uk-command-empty[hidden]");
     expect(css).not.toMatch(/\.ui-/);
   });
 });

@@ -733,6 +733,32 @@ export default defineAdapter({
       },
     },
     "toggle-group": { base: { "--ui-toggle-group-radius": "0.5rem" } },
+    /* Flowbite modal-style command: rounded-lg, gray-200 border, shadow-md, gray-100 highlight */
+    command: {
+      base: {
+        "--ui-command-border": "var(--ui-border)",
+        "--ui-command-hover": "color-mix(in oklab, var(--ui-surface-fg) 10%, var(--ui-surface))",
+        "--ui-command-shadow": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "border-radius": "0.5rem",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { "font-size": "1rem" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-size": "0.75rem", "font-weight": "500" } },
+    "command-item": {
+      base: { "font-size": "0.875rem" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "color-mix(in oklab, var(--ui-surface-fg) 10%, var(--ui-surface))" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "0.75rem", color: "color-mix(in oklab, var(--ui-surface-fg) 80%, var(--ui-surface))" } },
+    "command-empty": { base: { "font-size": "0.875rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",

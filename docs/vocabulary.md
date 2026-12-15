@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.31, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.32, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -1425,6 +1425,66 @@ A native `<input type="range">`, so the keyboard, the value, `min`, `max`,
   does not style `<input type="range" orient="vertical">` or a two-thumb
   range.
 
+### `ui-command`, `ui-command-input`, `ui-command-list`, `ui-command-group`, `ui-command-heading`, `ui-command-item`, `ui-command-shortcut`, `ui-command-empty`
+
+A command-palette surface: a search row above a scrolling list of grouped
+commands, with a highlighted item, shortcut hints and an empty state. Uniskin
+styles the surface only. Filtering, moving the highlight, Enter and Escape
+belong to your script or a headless library; without them the palette is a
+static list.
+
+```html
+<div class="ui-command">
+  <div class="ui-command-input">
+    <input type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list"
+           aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command">
+  </div>
+  <div class="ui-command-list" role="listbox" id="cmd-list" aria-label="Commands">
+    <div class="ui-command-group" role="group" aria-labelledby="cmd-suggest">
+      <div class="ui-command-heading" id="cmd-suggest">Suggestions</div>
+      <button type="button" class="ui-command-item" role="option" aria-selected="true">
+        Open project
+        <span class="ui-command-shortcut"><kbd class="ui-kbd ui-sm">Ctrl</kbd> <kbd class="ui-kbd ui-sm">O</kbd></span>
+      </button>
+      <button type="button" class="ui-command-item" role="option" aria-selected="false">Search files</button>
+    </div>
+    <div class="ui-command-group" role="group" aria-labelledby="cmd-manage">
+      <div class="ui-command-heading" id="cmd-manage">Manage</div>
+      <button type="button" class="ui-command-item ui-danger" role="option" aria-selected="false">Delete project</button>
+    </div>
+  </div>
+  <p class="ui-command-empty" hidden>No commands match.</p>
+</div>
+```
+
+- **Parts:** `ui-command-input` on the search row (it wraps the `<input>`);
+  `ui-command-list` on the scrolling region; `ui-command-group` on each
+  section; `ui-command-heading` on its label; `ui-command-item` on each
+  command (a `<button>`, a link, or a `<div>`); `ui-command-shortcut` on a
+  key hint inside an item; `ui-command-empty` on the empty-state message.
+- **Intents:** on `ui-command-item` only, all five. They tint the item label
+  (`--ui-c-text`), for example `ui-danger` on a destructive command.
+- **Styles:** none.
+- **Sizes:** `ui-sm`, `ui-lg` on `ui-command`; they set the width and the type
+  size.
+- **States:** on `ui-command-item`, `ui-disabled` (or the `disabled` attribute
+  on a button) dims it and blocks pointer input. The highlighted item is
+  `aria-selected="true"`, `data-highlighted` or `ui-active`; any of them draws
+  the fill and the inline-start bar. The bar keeps the highlight visible
+  without colour.
+- **Empty state:** `ui-command-empty` is hidden with the `hidden` attribute.
+  Show it from script when a filter leaves no items.
+- **Hooks:** `--ui-command-w` and `--ui-command-max-h` (the list's maximum
+  height, default `20rem`), `--ui-command-border`, `--ui-command-shadow`,
+  `--ui-command-hover` (the highlight fill).
+- **Consumer provides:** the ARIA wiring shown above (`role="combobox"` on the
+  input, `aria-controls` to the listbox, `aria-selected` on the highlighted
+  option, and `aria-activedescendant` if focus stays in the input), the
+  filtering, the arrow, Enter and Escape handling, and the `hidden` toggle for
+  the empty state (announce its appearance with a live region). For a modal
+  palette, put `ui-command` inside a `<dialog class="ui-modal">`, so focus
+  containment and Escape come from the dialog.
+
 ## Coverage matrix
 
 Supported modifiers in the built-in default skin (adapters may cover
@@ -1506,6 +1566,14 @@ fewer — anything omitted falls back to the default):
 | `ui-pagination`  | ✓ | — | ✓ | — |
 | `ui-pagination-item` | — | — | — | disabled active |
 | `ui-slider`      | ✓ | — | ✓ | disabled |
+| `ui-command`     | — | — | ✓ | — |
+| `ui-command-input` | — | — | — | — |
+| `ui-command-list` | — | — | — | — |
+| `ui-command-group` | — | — | — | — |
+| `ui-command-heading` | — | — | — | — |
+| `ui-command-item` | ✓ | — | — | disabled active |
+| `ui-command-shortcut` | — | — | — | — |
+| `ui-command-empty` | — | — | — | — |
 | `ui-collapsible` | ✓ | — | ✓ | — |
 | `ui-collapsible-trigger` | — | — | — | — |
 | `ui-collapsible-panel` | — | — | — | — |

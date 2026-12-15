@@ -144,6 +144,14 @@ export const VOCABULARY = [
   "hover-card-content",
   "toggle",
   "toggle-group",
+  "command",
+  "command-input",
+  "command-list",
+  "command-group",
+  "command-heading",
+  "command-item",
+  "command-shortcut",
+  "command-empty",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

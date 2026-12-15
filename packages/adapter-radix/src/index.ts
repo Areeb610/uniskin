@@ -763,6 +763,32 @@ export default defineAdapter({
       },
     },
     "toggle-group": { base: { "--ui-toggle-group-radius": "var(--radius-2, 4px)" } },
+    /* Radix Themes dropdown: radius-4, gray border, space-2 rows, accent-free highlight */
+    command: {
+      base: {
+        "--ui-command-border": "var(--ui-border)",
+        "--ui-command-hover": "var(--ui-surface-muted)",
+        "--ui-command-shadow": "0 10px 30px -12px rgb(0 0 0 / 0.3)",
+        "border-radius": "var(--radius-4, 8px)",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "22rem" },
+        lg: { "--ui-command-w": "36rem" },
+      },
+    },
+    "command-input": { base: { "font-size": "var(--font-size-2, 14px)" } },
+    "command-list": { base: { "--ui-command-max-h": "18rem" } },
+    "command-group": { base: {  } },
+    "command-heading": { base: { "font-size": "var(--font-size-1, 12px)", "font-weight": "500" } },
+    "command-item": {
+      base: { "font-size": "var(--font-size-2, 14px)" },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-surface-muted)" },
+      },
+    },
+    "command-shortcut": { base: { "font-size": "var(--font-size-1, 12px)" } },
+    "command-empty": { base: { "font-size": "var(--font-size-2, 14px)" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",

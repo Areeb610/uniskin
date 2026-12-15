@@ -3241,6 +3241,139 @@ export const defaultAdapter = defineAdapter({
         },
       },
     },
+    /* ui-command: a command-palette surface. Layout and look only: a search
+       row, a scrolling list of groups, headings, items with a highlighted
+       item, shortcut hints and an empty state. The consumer supplies the
+       filtering, the highlight and the keyboard handling. */
+    command: {
+      base: {
+        ...neutralVars,
+        display: "flex",
+        "flex-direction": "column",
+        "box-sizing": "border-box",
+        width: "var(--ui-command-w, 32rem)",
+        "max-width": "calc(100vw - 2rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-command-border, var(--ui-border))",
+        "border-radius": "var(--ui-radius)",
+        "box-shadow": "var(--ui-command-shadow, 0 16px 40px -12px rgb(0 0 0 / 0.35))",
+        overflow: "hidden",
+      },
+      sizes: {
+        sm: { "--ui-command-w": "24rem", "font-size": "var(--ui-text-sm)" },
+        lg: { "--ui-command-w": "40rem", "font-size": "var(--ui-text-lg)" },
+      },
+    },
+    "command-input": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        gap: "0.5rem",
+        padding: "0.75rem 1rem",
+        "border-bottom": "1px solid var(--ui-command-border, var(--ui-border))",
+        "& input": {
+          flex: "1 1 auto",
+          "min-width": "0",
+          margin: "0",
+          padding: "0.125rem 0",
+          border: "0",
+          "background-color": "transparent",
+          color: "inherit",
+          font: "inherit",
+        },
+        "& input::placeholder": {
+          color: "color-mix(in oklab, var(--ui-surface-fg) 62%, var(--ui-surface))",
+        },
+        /* the input keeps a visible ring; the row only supplies the space for it */
+        "& input:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
+      },
+    },
+    "command-list": {
+      base: {
+        "max-height": "var(--ui-command-max-h, 20rem)",
+        "overflow-y": "auto",
+        "overscroll-behavior": "contain",
+        padding: "0.25rem",
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+      },
+    },
+    "command-group": { base: { display: "block", "&[hidden]": { display: "none" } } },
+    "command-heading": {
+      base: {
+        padding: "0.5rem 0.75rem 0.25rem",
+        "font-size": "0.75rem",
+        "font-weight": "600",
+        "letter-spacing": "0.02em",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+      },
+    },
+    /* an item is a native button or link. The highlighted item (data-highlighted,
+       aria-selected or ui-active) gets a fill and an inline-start bar, so the
+       highlight is not colour alone. Intents set --ui-c-text for the label. */
+    "command-item": {
+      base: {
+        "--ui-c-text": "var(--ui-surface-fg)",
+        display: "flex",
+        "align-items": "center",
+        gap: "0.625rem",
+        width: "100%",
+        "box-sizing": "border-box",
+        margin: "0",
+        padding: "0.5rem 0.75rem",
+        border: "0",
+        "border-inline-start": "2px solid transparent",
+        "border-radius": "calc(var(--ui-radius) * 0.75)",
+        "background-color": "transparent",
+        color: "var(--ui-c-text)",
+        font: "inherit",
+        "text-align": "start",
+        "text-decoration": "none",
+        cursor: "pointer",
+        "user-select": "none",
+        transition: transition(["background-color", "border-color"]),
+        "&:hover, &[data-highlighted]": {
+          "background-color": "var(--ui-command-hover, var(--ui-surface-muted))",
+          "border-inline-start-color": "var(--ui-c-text)",
+        },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        "&[hidden]": { display: "none" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          "background-color": "var(--ui-command-hover, var(--ui-surface-muted))",
+          "border-inline-start-color": "var(--ui-c-text)",
+        },
+      },
+    },
+    /* shortcut hints sit at the inline end of an item, in tabular figures */
+    "command-shortcut": {
+      base: {
+        "margin-inline-start": "auto",
+        display: "inline-flex",
+        gap: "0.25rem",
+        "font-size": "0.75rem",
+        "letter-spacing": "0.08em",
+        "font-variant-numeric": "tabular-nums",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+      },
+    },
+    /* shown by the consumer when nothing matches; hidden with the hidden attribute */
+    "command-empty": {
+      base: {
+        padding: "2rem 1rem",
+        "text-align": "center",
+        "font-size": "var(--ui-text-sm)",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+        "&[hidden]": { display: "none" },
+      },
+    },
   },
 });
 
