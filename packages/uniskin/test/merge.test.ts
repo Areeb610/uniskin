@@ -422,3 +422,32 @@ describe("mergeAdapter variants", () => {
     expect(report.unknownSlots).toEqual(["button.variants.ghost"]);
   });
 });
+
+
+describe("unknown option notice", () => {
+  const run = (opts) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      uniskin(opts);
+      return warn.mock.calls.map((c) => String(c[0]));
+    } finally {
+      warn.mockRestore();
+    }
+  };
+
+  it("warns once per unknown option with a suggestion", () => {
+    const lines = run({ darkMode: "class", prefx: "uk" });
+    expect(lines.some(l=>l.includes('Unknown option "darkMode"') && l.includes('did you mean "dark"'))).toBe(true);
+    expect(lines.some(l=>l.includes('Unknown option "prefx"') && l.includes('did you mean "prefix"'))).toBe(true);
+  });
+
+  it("warns for unknown options without a suggestion", () => {
+    const lines = run({ banana: true });
+    expect(lines).toContain('[uniskin] Unknown option "banana". Ignored.');
+  });
+
+  it("does not warn for known options", () => {
+    const lines = run({ adapter: "default", prefix: "ui", dark: "media", debug: false, primary: "#09f" });
+    expect(lines).toEqual([]);
+  });
+});

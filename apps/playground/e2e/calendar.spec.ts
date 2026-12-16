@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import { CORE_ADAPTERS, MODES, openPlayground } from "./helpers.js";
+import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 /**
  * ui-calendar (vocabulary v1.29): the month grid, its day states, the popover
@@ -98,5 +98,55 @@ test.describe("composition and direction", () => {
     expect(rtl).not.toBe(ltr);
     const dir = await page.locator("#calendar-rtl").evaluate((el) => getComputedStyle(el).direction);
     expect(dir).toBe("rtl");
+  });
+});
+
+test.describe("week numbers, hover preview and the header select", () => {
+  test.beforeEach(async ({ page }) => {
+    await openPlayground(page, "default", "light");
+  });
+
+  test("the week column is a row header and the grid widens by one column", async ({ page }) => {
+    const info = await page.locator("#calendar-full .ui-calendar-grid").evaluate((grid) => {
+      const rows = [...grid.querySelectorAll("tbody th[scope='row']")].map((th) => th.textContent);
+      const first = grid.querySelector("thead th:first-child")!.getBoundingClientRect().width;
+      return { rows, first, gridWidth: grid.getBoundingClientRect().width, cell: grid.querySelector("td")!.getBoundingClientRect().width };
+    });
+    expect(info.rows).toEqual(["49", "50", "51", "52", "53"]);
+    expect(info.first).toBeGreaterThan(0);
+    expect(info.first).toBeLessThan(info.cell);
+    expect(info.gridWidth).toBeGreaterThan(info.cell * 7);
+  });
+
+  test("the hover preview is drawn lighter than the committed range and differs from a plain day", async ({ page }) => {
+    const colours = await page.locator("#calendar-full").evaluate((root) => {
+      const bg = (sel: string) => getComputedStyle(root.querySelector(sel)!).backgroundColor;
+      return { start: bg('[data-range="start"]'), preview: bg('[data-range="preview"]'), plain: bg(".ui-calendar-day:not([data-range]):not([aria-pressed])") };
+    });
+    expect(colours.preview).not.toBe(colours.plain);
+    expect(colours.preview).not.toBe(colours.start);
+  });
+
+  test("the select is a labelled, focusable control with a visible ring and the footer sits under the grid", async ({ page }) => {
+    const select = page.locator("#calendar-full .ui-calendar-select").first();
+    await expect(select).toHaveAttribute("aria-label", "Month");
+    await select.focus();
+    const ring = await select.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0;
+    });
+    expect(ring).toBe(true);
+    /* axe cannot resolve the chevron's gradient, so the text contrast is measured here */
+    for (const el of await page.locator("#calendar-full .ui-calendar-select").all()) {
+      const info = await el.evaluate(inspectElement);
+      expect(info.textRatio ?? 0).toBeGreaterThanOrEqual(4.5);
+    }
+    const footer = await page.locator("#calendar-full .ui-calendar-footer").evaluate((el) => ({
+      top: el.getBoundingClientRect().top,
+      gridBottom: el.parentElement!.querySelector("table")!.getBoundingClientRect().bottom,
+      rule: parseFloat(getComputedStyle(el).borderTopWidth),
+    }));
+    expect(footer.top).toBeGreaterThanOrEqual(footer.gridBottom);
+    expect(footer.rule).toBe(1);
   });
 });
