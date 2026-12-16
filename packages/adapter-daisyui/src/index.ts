@@ -543,6 +543,42 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "0.75rem", color: "var(--color-base-content, oklch(20% 0 0))" } },
     "command-empty": { base: { "font-size": "0.875rem" } },
+    /* daisyUI badge for the tag; the combobox follows the input's radius and height */
+    tag: {
+      base: {
+        "--ui-tag-radius": "var(--radius-selector, 0.5rem)",
+        "font-size": "0.75rem",
+        padding: "0 0.5rem",
+      },
+      styles: {
+        outline: { "background-color": "transparent" },
+      },
+    },
+    combobox: {
+      base: {
+        "border-radius": "var(--radius-field, 0.5rem)",
+        height: "auto",
+        "min-height": "2.5rem",
+        padding: "0.25rem 0.5rem",
+      },
+      sizes: {
+        sm: { "font-size": "0.8125rem" },
+        lg: { "font-size": "1rem" },
+      },
+    },
+    "combobox-list": {
+      base: {
+        "--ui-combobox-border": "var(--color-base-300, oklch(90% 0 0))",
+        "border-radius": "var(--radius-field, 0.5rem)",
+        "background-color": "var(--color-base-100, oklch(100% 0 0))",
+        "font-size": "0.875rem",
+      },
+    },
+    "combobox-option": {
+      base: { "border-radius": "var(--radius-field, 0.5rem)", "font-size": "0.875rem" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "combobox-empty": { base: { "font-size": "0.875rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--color-base-200, oklch(98% 0 0))",

@@ -160,8 +160,17 @@ export const COMPONENTS: Record<string, Slots> = {
   "time-picker-column": {},
   "time-picker-option": { states: ["disabled", "active"] },
   "calendar-select": {},
-  "calendar-footer": {},
-};
+  "calendar-footer": {},  tag: { intents: true, styles: ["outline", "soft"], sizes: true, states: ["disabled", "active"] },
+  "tag-remove": {},
+  combobox: FULL,
+  "combobox-input": {},
+  "combobox-trigger": {},
+  "combobox-clear": {},
+  "combobox-list": {},
+  "combobox-option": { intents: true, states: ["disabled"] },
+  "combobox-group": {},
+  "combobox-heading": {},
+  "combobox-empty": {},};
 
 export const cssCache = new Map<string, string>();
 export function skin(adapter: string): string {

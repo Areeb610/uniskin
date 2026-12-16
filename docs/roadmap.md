@@ -13,6 +13,11 @@ Option B (Maintenance) is approved and underway in two focused PRs:
   screenshots, keep historical files in-tree, attach new QA shots to PRs/CI
   artifacts).
 
+`@uniskin/react` is experimental/internal, not a publish candidate: it stays
+private, keeps its `workspace:^` peer for local development only, and is not
+in the release sequence, stability promise or install-check matrix. Decide
+separately whether it ever becomes a published package.
+
 Still queued / rejected:
 
 - Options A (adoption content) and C (release automation) in

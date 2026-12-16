@@ -374,6 +374,11 @@ const navbarLinkCurrent: CssRuleObject = {
   },
 };
 
+/* ---- tag and combobox ---- */
+
+/** Muted text for headings, hints and placeholders inside the popup. */
+const comboMuted = "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))";
+
 /**
  * Built-in default skin. Every Uniskin class has a complete style here;
  * adapters deep-merge over this object, so anything they omit falls back
@@ -4480,6 +4485,336 @@ export const defaultAdapter = defineAdapter({
         "text-align": "center",
         "font-size": "var(--ui-text-sm)",
         color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+        "&[hidden]": { display: "none" },
+      },
+    },
+    /* a tag is a removable chip: a filled intent by default, outline or soft
+       by style. The remove control is a real button with an SVG cross. */
+    tag: {
+      base: {
+        ...neutralVars,
+        display: "inline-flex",
+        "align-items": "center",
+        gap: "0.25rem",
+        "box-sizing": "border-box",
+        "max-width": "100%",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "0.8125rem",
+        "font-weight": "500",
+        "line-height": "1.25",
+        padding: "0.25rem 0.375rem 0.25rem 0.625rem",
+        "border-radius": "var(--ui-tag-radius, calc(var(--ui-radius) * 0.75))",
+        border: "1px solid var(--ui-c-border, var(--ui-c))",
+        "background-color": "var(--ui-c)",
+        color: "var(--ui-on-c)",
+        "white-space": "nowrap",
+        transition: transition(["background-color", "border-color", "box-shadow"]),
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      styles: {
+        outline: { "background-color": "transparent", color: "var(--ui-c-text)" },
+        soft: {
+          "background-color": "var(--ui-c-soft)",
+          "border-color": "transparent",
+          color: "var(--ui-c-soft-fg)",
+        },
+      },
+      sizes: {
+        sm: { "font-size": "0.75rem", padding: "0.125rem 0.25rem 0.125rem 0.5rem" },
+        lg: { "font-size": "0.9375rem", padding: "0.375rem 0.5rem 0.375rem 0.875rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "box-shadow": "0 0 0 2px var(--ui-surface), 0 0 0 4px var(--ui-c)" },
+      },
+    },
+    "tag-remove": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        flex: "none",
+        "box-sizing": "border-box",
+        width: "1.25em",
+        height: "1.25em",
+        margin: "0",
+        padding: "0",
+        border: "0",
+        "border-radius": "9999px",
+        "background-color": "transparent",
+        color: "inherit",
+        font: "inherit",
+        cursor: "pointer",
+        transition: transition(["background-color"]),
+        "&:hover": { "background-color": "color-mix(in oklab, currentColor 18%, transparent)" },
+        /* the ring is the chip's own text colour, so it holds 3:1 on every fill */
+        "&:focus-visible": { outline: "2px solid currentColor", "outline-offset": "1px" },
+        "&:disabled": { cursor: "not-allowed" },
+        "& svg": {
+          width: "0.75em",
+          height: "0.75em",
+          flex: "none",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "2.5",
+          "stroke-linecap": "round",
+        },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+    },
+    /* a combobox is the field: the tags, the input, the buttons and the popup
+       all sit inside it. It takes the select's look and states, so it reads as
+       one family with ui-select. Open = data-open or ui-active on the root. */
+    combobox: {
+      base: {
+        ...fieldBase,
+        display: "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        gap: "0.25rem",
+        position: "relative",
+        "box-sizing": "border-box",
+        "min-height": "2.625rem",
+        padding: "0.25rem 0.375rem 0.25rem 0.5rem",
+        cursor: "text",
+        "&:focus-within": { "border-color": "var(--ui-c)", "box-shadow": "none" },
+        '&:has(> .ui-combobox-input[aria-invalid="true"])': {
+          "--ui-field-c": "var(--ui-danger-text, var(--ui-danger))",
+          "border-color": "var(--ui-danger-text, var(--ui-danger))",
+        },
+        '&[data-open], &.ui-active': {
+          "border-color": "var(--ui-c)",
+          "box-shadow": "0 0 0 3px color-mix(in oklab, var(--ui-c) 25%, transparent)",
+        },
+        /* the chevron turns when the popup is open */
+        '&[data-open] > .ui-combobox-trigger > svg, &.ui-active > .ui-combobox-trigger > svg, &:has(> .ui-combobox-input[aria-expanded="true"]) > .ui-combobox-trigger > svg': {
+          transform: "rotate(180deg)",
+        },
+        /* popup: below the field by default, flipped above with data-placement="top" */
+        '&[data-open] > .ui-combobox-list, &.ui-active > .ui-combobox-list, &:has(> .ui-combobox-input[aria-expanded="true"]) > .ui-combobox-list': {
+          visibility: "visible",
+          opacity: "1",
+          transition: "opacity 0.12s ease, visibility 0s",
+        },
+        '&[data-placement^="top"] > .ui-combobox-list': {
+          "inset-block-start": "auto",
+          "inset-block-end": "calc(100% + var(--ui-combobox-gap, 0.375rem))",
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "& > .ui-combobox-list": { transition: "none" },
+          "& > .ui-combobox-trigger > svg": { transition: "none" },
+        },
+      },
+      intents: fieldIntents,
+      styles: fieldStyles,
+      sizes: {
+        sm: { ...fieldSizes.sm, "min-height": "2.125rem", padding: "0.1875rem 0.3125rem 0.1875rem 0.5rem" },
+        lg: { ...fieldSizes.lg, "min-height": "3rem", padding: "0.375rem 0.5rem 0.375rem 1rem" },
+      },
+      states: {
+        ...fieldStates,
+        /* the spinner takes the chevron's place at the inline end */
+        loading: {
+          cursor: "progress",
+          "& > .ui-combobox-trigger": { visibility: "hidden" },
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            "inset-inline-end": "0.8125rem",
+            "inset-block-start": "50%",
+            width: "0.875rem",
+            height: "0.875rem",
+            "margin-block-start": "-0.4375rem",
+            "box-sizing": "border-box",
+            "border-radius": "9999px",
+            border: "2px solid color-mix(in oklab, var(--ui-surface-fg) 22%, transparent)",
+            "border-block-start-color": "var(--ui-surface-fg)",
+            animation: "ui-spin 0.8s linear infinite",
+            "pointer-events": "none",
+          },
+        },
+      },
+    },
+    "combobox-input": {
+      base: {
+        flex: "1 1 6rem",
+        "min-width": "5rem",
+        "box-sizing": "border-box",
+        margin: "0",
+        padding: "0.25rem 0.125rem",
+        border: "0",
+        "background-color": "transparent",
+        color: "inherit",
+        font: "inherit",
+        /* the input carries its own ring, so the focus stays visible per control */
+        "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "2px" },
+        "&::placeholder": { color: comboMuted },
+        "&:disabled": { cursor: "not-allowed" },
+      },
+    },
+    "combobox-trigger": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        flex: "none",
+        "box-sizing": "border-box",
+        width: "1.75rem",
+        height: "1.75rem",
+        margin: "0",
+        padding: "0",
+        border: "0",
+        "border-radius": "calc(var(--ui-radius) * 0.5)",
+        "background-color": "transparent",
+        color: comboMuted,
+        cursor: "pointer",
+        "&:hover": { "background-color": "var(--ui-surface-muted)", color: "var(--ui-surface-fg)" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "1px" },
+        "&:disabled": { cursor: "not-allowed", opacity: "0.5" },
+        "&[hidden]": { display: "none" },
+        "& svg": {
+          width: "1rem",
+          height: "1rem",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "2",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          transition: "transform 0.15s ease",
+        },
+        "@media (prefers-reduced-motion: reduce)": { "& svg": { transition: "none" } },
+      },
+    },
+    "combobox-clear": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        flex: "none",
+        "box-sizing": "border-box",
+        width: "1.5rem",
+        height: "1.5rem",
+        margin: "0",
+        padding: "0",
+        border: "0",
+        "border-radius": "9999px",
+        "background-color": "transparent",
+        color: comboMuted,
+        cursor: "pointer",
+        "&:hover": { "background-color": "var(--ui-surface-muted)", color: "var(--ui-surface-fg)" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "1px" },
+        "&:disabled": { cursor: "not-allowed", opacity: "0.5" },
+        "&[hidden]": { display: "none" },
+        "& svg": {
+          width: "0.875rem",
+          height: "0.875rem",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "2",
+          "stroke-linecap": "round",
+        },
+      },
+    },
+    /* the popup. Hidden with visibility so it stays out of the tab order and
+       the accessibility tree until the root is open. */
+    "combobox-list": {
+      base: {
+        position: "absolute",
+        "z-index": "var(--ui-combobox-z, 50)",
+        "inset-inline": "0",
+        "inset-block-start": "calc(100% + var(--ui-combobox-gap, 0.375rem))",
+        "box-sizing": "border-box",
+        "max-height": "var(--ui-combobox-max-h, 16rem)",
+        "overflow-y": "auto",
+        "overscroll-behavior": "contain",
+        padding: "0.25rem",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-combobox-border, var(--ui-border))",
+        "border-radius": "var(--ui-radius)",
+        "box-shadow": "var(--ui-combobox-shadow, 0 16px 40px -12px rgb(0 0 0 / 0.35))",
+        visibility: "hidden",
+        opacity: "0",
+        transition: "opacity 0.12s ease, visibility 0s linear 0.12s",
+        "&[hidden]": { display: "none" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+    },
+    "combobox-group": { base: { display: "block", "&[hidden]": { display: "none" } } },
+    "combobox-heading": {
+      base: {
+        padding: "0.5rem 0.625rem 0.25rem",
+        "font-size": "0.75rem",
+        "font-weight": "600",
+        "letter-spacing": "0.02em",
+        color: comboMuted,
+      },
+    },
+    /* an option is a native button or a div with role="option". The
+       highlighted option (data-highlighted, moved by the script and named by
+       aria-activedescendant) gets a fill and an inline-start bar.
+       A selected option (aria-selected="true") gets a check mark and a heavier
+       label, so selection is never colour alone. Intents set the label colour. */
+    "combobox-option": {
+      base: {
+        "--ui-c-text": "var(--ui-surface-fg)",
+        display: "flex",
+        "align-items": "center",
+        gap: "0.625rem",
+        width: "100%",
+        "box-sizing": "border-box",
+        margin: "0",
+        padding: "0.5rem 0.625rem",
+        border: "0",
+        "border-inline-start": "2px solid transparent",
+        "border-radius": "calc(var(--ui-radius) * 0.75)",
+        "background-color": "transparent",
+        color: "var(--ui-c-text)",
+        font: "inherit",
+        "text-align": "start",
+        "text-decoration": "none",
+        cursor: "pointer",
+        "user-select": "none",
+        transition: transition(["background-color", "border-color"]),
+        "&[data-highlighted]": {
+          "background-color": "var(--ui-combobox-hover, var(--ui-surface-muted))",
+          "border-inline-start-color": "var(--ui-c-text)",
+        },
+        '&[aria-selected="true"]': { "font-weight": "600" },
+        "& > svg": {
+          flex: "none",
+          "margin-inline-start": "auto",
+          width: "1rem",
+          height: "1rem",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "2.25",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          visibility: "hidden",
+        },
+        '&[aria-selected="true"] > svg': { visibility: "visible" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        "&[hidden]": { display: "none" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      intents,
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+      },
+    },
+    /* shown by the consumer when no option matches; hidden with the hidden attribute */
+    "combobox-empty": {
+      base: {
+        padding: "0.75rem 0.625rem",
+        "text-align": "center",
+        "font-size": "var(--ui-text-sm)",
+        color: comboMuted,
         "&[hidden]": { display: "none" },
       },
     },

@@ -214,6 +214,99 @@ describe("ui-command (vocabulary v1.32)", () => {
   });
 });
 
+describe("ui-tag and ui-tag-remove (vocabulary v1.34)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the remove ring takes the chip's text colour, so it holds on every fill`, () => {
+      expect(ruleBlock(skin(adapter), ".ui-tag-remove")).toContain("outline: 2px solid currentColor");
+    });
+  }
+
+  it("the remove control is a button that fills its chip without a border of its own", () => {
+    const block = ruleBlock(skin("default"), ".ui-tag-remove");
+    expect(block).toContain("border: 0");
+    expect(block).toContain("border-radius: 9999px");
+    expect(block).toContain("background-color: transparent");
+  });
+
+  it("disabled chips stop pointer input and the sizes set the type", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-tag")).toContain("pointer-events: none");
+    expect(ruleBlock(css, ".ui-tag.ui-sm")).toContain("font-size: 0.75rem");
+    expect(ruleBlock(css, ".ui-tag.ui-lg")).toContain("font-size: 0.9375rem");
+  });
+
+  it("intents only set colour variables and the radius is a hook", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-tag.ui-primary")).toContain("--ui-c:");
+    expect(ruleBlock(css, ".ui-tag.ui-primary")).not.toContain("padding");
+    expect(ruleBlock(css, ".ui-tag")).toContain("var(--ui-tag-radius,");
+  });
+
+  it('prefix: "uk" renames the chip and its remove control', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<span class="uk-tag uk-primary uk-soft">a<button class="uk-tag-remove" aria-label="Remove a">x</button></span>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-tag-remove");
+    expect(css).toContain(".uk-tag.uk-soft");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-combobox and its parts (vocabulary v1.34)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the popup opens from aria-expanded, data-open or ui-active`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-combobox[data-open] > .ui-combobox-list");
+      expect(css).toContain(".ui-combobox.ui-active > .ui-combobox-list");
+      expect(css).toContain('.ui-combobox:has( > .ui-combobox-input[aria-expanded="true"]) > .ui-combobox-list');
+    });
+  }
+
+  it("the highlight comes from data-highlighted and the selection from aria-selected", () => {
+    const css = skin("default");
+    expect(css).toContain(".ui-combobox-option[data-highlighted]");
+    expect(css).toContain('.ui-combobox-option[aria-selected="true"] > svg');
+    expect(ruleBlock(css, ".ui-combobox-option")).toContain("visibility: hidden");
+  });
+
+  it("loading replaces the chevron with a spinner that uses the shared spin keyframes", () => {
+    const css = skin("default");
+    expect(css).toContain(".ui-combobox.ui-loading > .ui-combobox-trigger");
+    expect(css).toContain(".ui-combobox.ui-loading::after");
+    expect(css).toContain("animation: ui-spin 0.8s linear infinite");
+    expect(css).toMatch(/@keyframes ui-spin/);
+  });
+
+  it("the popup is hidden with visibility, so it leaves the tab order and the accessibility tree", () => {
+    const block = ruleBlock(skin("default"), ".ui-combobox-list");
+    expect(block).toContain("visibility: hidden");
+    expect(block).toContain("overflow-y: auto");
+    expect(block).toContain("var(--ui-combobox-max-h,");
+  });
+
+  it("the input keeps its own focus ring because the field ring alone is not per control", () => {
+    expect(ruleBlock(skin("default"), ".ui-combobox-input")).toContain("&:focus-visible");
+  });
+
+  it('prefix: "uk" renames the field, popup and option parts', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-combobox" data-open><input class="uk-combobox-input"><div class="uk-combobox-list"><div class="uk-combobox-option" data-highlighted>a</div></div><p class="uk-combobox-empty" hidden>b</p></div>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-combobox[data-open] > .uk-combobox-list");
+    expect(css).toContain(".uk-combobox-option[data-highlighted]");
+    expect(css).toContain("@keyframes uk-spin");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
 describe("intent border pin (--ui-c-border)", () => {
   it("badge, alert and the outline card read it, with the accent as the fallback", () => {
     const css = skin("default");

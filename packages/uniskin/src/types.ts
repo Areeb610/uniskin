@@ -199,8 +199,17 @@ export const VOCABULARY = [
   "time-picker-column",
   "time-picker-option",
   "calendar-select",
-  "calendar-footer",
-] as const;
+  "calendar-footer",  "tag",
+  "tag-remove",
+  "combobox",
+  "combobox-input",
+  "combobox-trigger",
+  "combobox-clear",
+  "combobox-list",
+  "combobox-option",
+  "combobox-group",
+  "combobox-heading",
+  "combobox-empty",] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 
 export interface Adapter {
