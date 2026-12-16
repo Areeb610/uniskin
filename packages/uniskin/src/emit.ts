@@ -127,9 +127,9 @@ export function buildRules(
 
   const kfNames = Object.keys(keyframes ?? {});
   if (kfNames.length > 0 && prefix !== DEFAULT_PREFIX) {
-    // The lookbehind keeps custom properties (`--ui-*`) and longer
-    // identifiers (`foo-ui-spin`) untouched.
-    const ref = new RegExp(`(?<![-\\w])${DEFAULT_PREFIX}-(${kfNames.join("|")})\\b`, "g");
+    // The lookbehind/lookahead keep custom properties (`--ui-*`) and longer
+    // identifiers (`foo-ui-spin`, `ui-spin-custom`) untouched.
+    const ref = new RegExp(`(?<![-\\w])${DEFAULT_PREFIX}-(${kfNames.join("|")})(?![-\\w])`, "g");
     for (const sel of Object.keys(utilities)) {
       utilities[sel] = rePrefixKeyframes(utilities[sel], ref, `${p}$1`);
     }

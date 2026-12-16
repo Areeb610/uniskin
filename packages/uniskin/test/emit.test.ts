@@ -81,7 +81,7 @@ describe("keyframes prefix", () => {
         button: {
           base: {
             // looks like a keyframe name but is a longer identifier / a var
-            animation: "foo-ui-spin 1s, ui-spinner 1s",
+            animation: "foo-ui-spin 1s, ui-spinner 1s, ui-spin-custom 1s",
             "--ui-spin": "4s",
           },
         },
@@ -89,7 +89,7 @@ describe("keyframes prefix", () => {
     });
     const { utilities } = buildRules(adapter, "uk", defaultKeyframes);
     const button = utilities[".uk-button"];
-    expect(button.animation).toBe("foo-ui-spin 1s, ui-spinner 1s");
+    expect(button.animation).toBe("foo-ui-spin 1s, ui-spinner 1s, ui-spin-custom 1s");
     expect(button["--ui-spin"]).toBe("4s");
   });
 });
