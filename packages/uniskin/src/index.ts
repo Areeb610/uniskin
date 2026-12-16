@@ -40,6 +40,18 @@ export interface UniskinOptions {
 }
 
 const BUILTIN_ADAPTERS = new Set(["default", "shadcn", "daisyui", "bootstrap", "flowbite", "radix"]);
+const KNOWN_OPTIONS = new Set(["adapter", "prefix", "primary", "primary-foreground", "dark", "debug"]);
+const OPTION_SUGGESTIONS: Record<string, string> = {
+  darkmode: "dark",
+  dark_mode: "dark",
+  "dark-mode": "dark",
+  prefx: "prefix",
+  prefex: "prefix",
+  adaptor: "adapter",
+  primaryforeground: "primary-foreground",
+  primary_foreground: "primary-foreground",
+  primaryForeground: "primary-foreground",
+};
 
 function isDebug(option: unknown): boolean {
   if (option === true || option === "true") return true;
@@ -93,7 +105,18 @@ function stylesheetDir(details: unknown): string | undefined {
   return file.length > 0 ? path.dirname(path.resolve(file)) : undefined;
 }
 
+function warnUnknownOptions(options: Record<string, unknown>): void {
+  if (process.env.NODE_ENV === "production") return;
+  for (const key of Object.keys(options)) {
+    if (KNOWN_OPTIONS.has(key)) continue;
+    const suggestion = OPTION_SUGGESTIONS[key] ?? OPTION_SUGGESTIONS[key.toLowerCase()];
+    const hint = suggestion ? ` — did you mean "${suggestion}"?` : "";
+    console.warn(`[uniskin] Unknown option "${key}"${hint}. Ignored.`);
+  }
+}
+
 function uniskin(this: unknown, options: UniskinOptions = {}) {
+  warnUnknownOptions(options as Record<string, unknown>);
   const prefix = (options.prefix ?? DEFAULT_PREFIX).replace(/-+$/, "") || DEFAULT_PREFIX;
   const adapter = resolveAdapter(options.adapter ?? "default", {
     base: stylesheetDir(this),
