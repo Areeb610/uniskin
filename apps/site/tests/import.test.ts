@@ -151,6 +151,13 @@ describe("adapter import — rejection", () => {
     /--ui-radius/,
   );
   bad(
+    "unsafe font value",
+    validFile((a) => {
+      a.tokens["--ui-font-sans"] = "sans-serif; } body { color: red }";
+    }),
+    /--ui-font-sans/,
+  );
+  bad(
     "foreign component overrides are rejected, not dropped",
     validFile((a) => {
       a.components = { button: { base: { padding: "9rem 9rem", color: "red" } } };

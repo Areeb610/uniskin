@@ -118,6 +118,14 @@ export type ShareDecode =
   | { kind: "invalid" }
   | { kind: "stale"; version: unknown };
 
+/** Reject CSS/HTML delimiters or `url()` that could break out of `--ui-font-sans`. */
+export function isSafeFontValue(font: string): boolean {
+  if (font.length < 1 || font.length > 240) return false;
+  if (/[;{}<>\\\r\n]/.test(font)) return false;
+  if (/\burl\s*\(/i.test(font)) return false;
+  return true;
+}
+
 /** Parses a raw payload (after the `s=` / header prefix is stripped). */
 export function decodePayload(payload: string): ShareDecode {
   let wire: unknown;
@@ -133,7 +141,7 @@ export function decodePayload(payload: string): ShareDecode {
   const [name, light, dark, radius, borderWidth, density, font] = s;
   if (mode !== "light" && mode !== "dark") return { kind: "invalid" };
   if (typeof name !== "string" || name.length < 1 || name.length > 80) return { kind: "invalid" };
-  if (typeof font !== "string" || font.length < 1 || font.length > 240) return { kind: "invalid" };
+  if (typeof font !== "string" || !isSafeFontValue(font)) return { kind: "invalid" };
   /* Sanity bounds — generous on purpose so hand-tuned states still load. */
   if (!FIN(radius) || radius < 0 || radius > 4) return { kind: "invalid" };
   if (!FIN(borderWidth) || borderWidth < 0 || borderWidth > 16) return { kind: "invalid" };
