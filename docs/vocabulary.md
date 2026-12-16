@@ -2141,6 +2141,17 @@ fewer — anything omitted falls back to the default):
 | `ui-dropzone-hint`  | — | — | — | — |
 | `ui-dropzone-input` | — | — | — | — |
 | `ui-dropzone-file`  | — | — | — | — |
+| `ui-tag`         | ✓ | outline soft | ✓ | disabled active |
+| `ui-tag-remove`  | — | — | — | — |
+| `ui-combobox`    | ✓ | outline ghost soft | ✓ | disabled loading active |
+| `ui-combobox-input` | — | — | — | — |
+| `ui-combobox-trigger` | — | — | — | — |
+| `ui-combobox-clear` | — | — | — | — |
+| `ui-combobox-list` | — | — | — | — |
+| `ui-combobox-option` | ✓ | — | — | disabled |
+| `ui-combobox-group` | — | — | — | — |
+| `ui-combobox-heading` | — | — | — | — |
+| `ui-combobox-empty` | — | — | — | — |
 
 ## Accessibility
 
@@ -2266,3 +2277,138 @@ rest — no class toggling needed for the active tab:
 The `<div>` modal above still needs the focus/`aria-modal` work listed
 under `ui-modal` — Alpine toggles visibility, not semantics. For
 production dialogs prefer `<dialog>` or a headless library.
+
+## Components (continued)
+
+### `ui-tag`, `ui-tag-remove`
+
+A removable chip for a selected value, an active filter or a label. The
+chip is a `<span>`; the remove control is a real `<button>` inside it, so it
+is reachable by keyboard and announced as a button. Tags are not focusable
+themselves.
+
+```html
+<span class="ui-tag ui-primary">
+  Design
+  <button type="button" class="ui-tag-remove" aria-label="Remove Design">
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+  </button>
+</span>
+```
+
+- **Parts:** `ui-tag-remove` on a `<button type="button">` inside the chip.
+  The cross is an inline SVG you supply (`aria-hidden="true"`); the library
+  ships no images.
+- **Intents:** all seven. The chip is filled with the intent colour by
+  default; the text colour follows the intent.
+- **Styles:** `outline` (transparent, intent border and text) and `soft`
+  (tinted fill). Unset is the filled chip.
+- **Sizes:** `ui-sm`, `ui-lg`.
+- **States:** `ui-disabled` or `aria-disabled="true"` fades the chip and
+  stops pointer input (the remove button included). `ui-active` draws a
+  ring around a tag that is highlighted or selected, set from script. The
+  ring is a shape, so colour is not the only cue.
+- **Hooks:** `--ui-tag-radius` (corner radius).
+- **Consumer provides:** the accessible name of the remove button, which
+  must name the value (`aria-label="Remove Design"`), the removal itself
+  (take the chip out of the DOM and move focus to a neighbour or the input),
+  and the disabled attribute on the remove button when the chip cannot be
+  removed.
+
+
+### `ui-combobox`, `ui-combobox-input`, `ui-combobox-trigger`, `ui-combobox-clear`, `ui-combobox-list`, `ui-combobox-option`, `ui-combobox-group`, `ui-combobox-heading`, `ui-combobox-empty`
+
+A searchable select: a text field that filters a popup of options. It is
+the field, so it takes the look and states of `ui-select`, and the popup
+takes the look of `ui-command`. Multi-select puts `ui-tag` chips inside the
+field, before the input, and they wrap with it.
+
+Uniskin ships no script. The consumer filters the options, moves the
+highlight, opens and closes the popup and writes the selected values. Use
+the markup below as the shape to fill in.
+
+```html
+<div class="ui-field">
+  <label class="ui-field-label" id="city-label" for="city">City</label>
+  <div class="ui-combobox">
+    <input class="ui-combobox-input" id="city" type="text" role="combobox"
+           aria-labelledby="city-label" aria-expanded="false" aria-controls="city-list"
+           aria-autocomplete="list" autocomplete="off">
+    <button type="button" class="ui-combobox-clear" aria-label="Clear city" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+    <button type="button" class="ui-combobox-trigger" aria-label="Show cities" aria-expanded="false"
+            aria-controls="city-list">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg>
+    </button>
+    <div class="ui-combobox-list" tabindex="0">
+      <div role="listbox" id="city-list" aria-labelledby="city-label">
+        <div class="ui-combobox-group" role="group" aria-labelledby="city-eu">
+          <div class="ui-combobox-heading" id="city-eu">Europe</div>
+          <div class="ui-combobox-option" role="option" id="city-1" aria-selected="false">Lisbon</div>
+          <div class="ui-combobox-option" role="option" id="city-2" aria-selected="true">
+            Porto
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg>
+          </div>
+        </div>
+      </div>
+      <p class="ui-combobox-empty" hidden>No city matches.</p>
+    </div>
+  </div>
+</div>
+```
+
+- **Parts:** `ui-combobox-input` is the text field (`role="combobox"`).
+  `ui-combobox-trigger` is the chevron button and `ui-combobox-clear` the
+  clear button; both sit at the inline end, after the input. The clear button
+  is shown with the `hidden` attribute when there is no value.
+  `ui-combobox-list` is the popup, placed under the field and scrolled
+  inside `--ui-combobox-max-h`. Inside it sits the listbox (`role="listbox"`),
+  which holds the items. `ui-combobox-option` is an item (`role="option"`),
+  `ui-combobox-group` a labelled set of items with a `ui-combobox-heading`.
+  `ui-combobox-empty` is the message shown when nothing matches; it sits
+  beside the listbox, and the script hides the listbox at the same time, so
+  an empty listbox is never exposed. The root `ui-combobox` may also hold `ui-tag` chips
+  before the input for multi-select.
+- **Open:** the popup shows when the input has `aria-expanded="true"`, or
+  when the root has `data-open` or `ui-active`. The root then takes the
+  active look and the chevron turns. Use `data-placement="top"` on the root
+  to open the popup above the field.
+- **Highlight:** the option the script has moved to (named by the input's
+  `aria-activedescendant`) carries `data-highlighted`. It
+  gets a fill and an inline-start bar, so the highlight is not colour alone.
+- **Selection:** `aria-selected="true"` marks a chosen option. It gets a
+  check mark (an SVG you supply, shown only for this state) and a heavier
+  label, so selection is never colour alone. This is the ARIA listbox
+  meaning, so multi-select uses it for every chosen value.
+- **Intents:** all seven, on the field (the focus and border colour) and on
+  options (the label colour).
+- **Styles:** `outline`, `ghost` and `soft`, as on `ui-select`.
+- **Sizes:** `ui-sm`, `ui-lg`.
+- **States:** `ui-disabled` or `aria-disabled="true"` on the root (add the
+  `disabled` attribute to the input, trigger and clear button too).
+  `ui-loading` or `aria-busy="true"` on the root shows a spinner in place of
+  the chevron. `ui-active` is the open look. Set `aria-invalid="true"` on the
+  input for the invalid look: the root takes the danger border.
+  The option's `disabled` state (`aria-disabled="true"`) fades it and stops
+  pointer input.
+- **Hooks:** `--ui-combobox-border`, `--ui-combobox-shadow`,
+  `--ui-combobox-hover` (highlighted option fill), `--ui-combobox-max-h`
+  (popup height limit, default `16rem`), `--ui-combobox-gap` (distance from
+  the field to the popup), `--ui-combobox-z` (popup stacking).
+- **Consumer provides:** the filtering, the keyboard model (Arrow keys move
+  the highlight and update `aria-activedescendant`; Enter selects; Escape
+  closes; Backspace in an empty multi-select removes the last tag), the
+  `aria-expanded` and `aria-selected` values, the `hidden` attribute on the
+  clear button and the empty message, and the accessible names of the trigger,
+  the clear button and each tag's remove button. Keep the trigger out of the tab
+  order (`tabindex="-1"`) when the input already handles the keyboard, which
+  is the usual choice. Give
+  the popup `tabindex="0"` when it scrolls: a scrollable region needs keyboard
+  access. It is only reachable while the popup is open.
+- **ARIA:** `role="combobox"` on the input with `aria-expanded`,
+  `aria-controls` (the listbox `id`), `aria-autocomplete="list"` and
+  `aria-activedescendant`; `role="listbox"` on the popup; `role="option"` on
+  each item with `aria-selected`, and `aria-disabled` when it cannot be chosen;
+  `role="group"` with `aria-labelledby` for a group. The empty message is not
+  a listbox child, so keep it outside the listbox.
