@@ -43,8 +43,8 @@ In your Tailwind entry CSS:
 
 - `"default"` — the built-in skin (also the value when the option is omitted);
 - `"shadcn"`, `"daisyui"`, `"bootstrap"`, `"flowbite"` or `"radix"` — the published adapters;
-- any package name — shorthand resolves `name`, `@uniskin/name`, then
-  `uniskin-adapter-name`;
+- any package name — shorthand resolves `@uniskin/name`,
+  `uniskin-adapter-name`, then `name`;
 - a path like `"./my-adapter.js"` — resolved **relative to the stylesheet
   that declares `@plugin`**, not the project root.
 
@@ -142,7 +142,7 @@ they serialize plugin utilities differently, and 4.0.0 does not forward the
 resolved relative to the stylesheet that declares `@plugin`, not the project
 root. If your entry CSS lives in `styles/`, `"./my-adapter.js"` must be
 `styles/my-adapter.js` (or use `"../my-adapter.js"` for the root). A bare
-name resolves `name`, `@uniskin/name`, `uniskin-adapter-name` in that order —
+name resolves `@uniskin/name`, `uniskin-adapter-name`, `name` in that order —
 check the package is actually installed.
 
 **`[uniskin] adapter "…" does not define: …`** — a dev-build warning listing
