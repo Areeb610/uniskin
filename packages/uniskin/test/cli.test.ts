@@ -1,8 +1,9 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { PassThrough } from "node:stream";
 import { beforeEach, describe, expect, it } from "vitest";
-import { main } from "../src/cli/main.js";
+import { main, promptSelect } from "../src/cli/main.js";
 import type { Io } from "../src/cli/init.js";
 
 interface Harness {
@@ -337,5 +338,16 @@ describe("cli misc", () => {
     expect(await main(["--help"], h.io, root)).toBe(0);
     expect(await main(["bogus"], h.io, root)).toBe(1);
     expect(await main(["init", "--nope"], h.io, root)).toBe(1);
+  });
+
+  it("handles EOF in the interactive prompt cleanly", async () => {
+    project(root);
+    const input = new PassThrough();
+    const output = new PassThrough();
+    input.end();
+    const h = harness();
+    h.io.select = (q, c) => promptSelect(q, c, input, output);
+    expect(await main(["init"], h.io, root)).toBe(1);
+    expect(h.err[0]).toMatch(/cancelled/i);
   });
 });
