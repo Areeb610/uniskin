@@ -239,6 +239,18 @@ describe("resolveAdapter", () => {
     );
   });
 
+  it("treats Windows drive-letter paths as paths rather than package names", () => {
+    let message = "";
+    try {
+      resolveAdapter("C:\\adapters\\missing.js", { base: fixtures });
+    } catch (err) {
+      message = (err as Error).message;
+    }
+    expect(message).toContain('Could not resolve adapter "C:\\adapters\\missing.js"');
+    expect(message).not.toContain("@uniskin/");
+    expect(message).not.toContain("uniskin-adapter-");
+  });
+
   it("names the file and the underlying cause when an adapter can't be loaded", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "uniskin-broken-"));
     writeFileSync(path.join(dir, "broken-adapter.cjs"), "module.exports = { name: ;\n");

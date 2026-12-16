@@ -125,7 +125,8 @@ export function resolveAdapter(option: string, options?: ResolveAdapterOptions):
 
   const base = options?.base ?? process.cwd();
   const req = createRequire(path.join(base, "uniskin-resolve.js"));
-  const isPath = option.startsWith(".") || option.startsWith("/");
+  const isPath =
+    option.startsWith(".") || path.isAbsolute(option) || /^[a-zA-Z]:[\\/]/.test(option);
   // For bare names prefer the conventional prefixed packages so that
   // `adapter: "daisyui"` finds @uniskin/daisyui rather than the (unrelated)
   // `daisyui` package itself.
