@@ -77,7 +77,7 @@ MARKUP_OVERRIDES.avatar = `<span class="ui-avatar" role="img" aria-label="Ada Lo
 <span class="ui-avatar ui-soft ui-success" role="img" aria-label="Linus">LT</span>`;
 
 /* Text and composite examples read better un-centered. */
-const BLOCK_LAYOUT = new Set(["card", "modal", "tabs", "dropdown", "toast", "skeleton", "kbd", "link", "file", "button-group", "input-group", "list", "stat", "empty", "steps", "navbar", "scroll-area", "aspect-ratio", "carousel", "menubar", "calendar", "tree", "timeline", "dropzone"]);
+const BLOCK_LAYOUT = new Set(["card", "modal", "tabs", "dropdown", "toast", "skeleton", "kbd", "link", "file", "button-group", "input-group", "list", "stat", "empty", "steps", "navbar", "scroll-area", "aspect-ratio", "carousel", "menubar", "calendar", "tree", "timeline", "dropzone", "tag", "combobox", "editor", "prose"]);
 
 /** First doc paragraph under a heading, markdown formatting stripped. */
 function blurbOf(section: string): string {
@@ -147,12 +147,17 @@ export function documentedClasses(markdown: string): string[] {
 export function buildExamples(markdown: string): Example[] {
   const examples: Example[] = [];
 
-  /* Only the "## Components" region — later `### ui-…` headings under
-     Accessibility reuse the same names with different snippets. */
-  const compStart = markdown.indexOf("## Components");
-  const compRest = compStart === -1 ? "" : markdown.slice(compStart);
-  const compEnd = compRest.search(/^## (?!Components)/m);
-  const componentsRegion = compStart === -1 ? "" : compEnd === -1 ? compRest : compRest.slice(0, compEnd);
+  /* Only the "## Components" regions — later `### ui-…` headings under
+     Accessibility reuse the same names with different snippets. New
+     sections are appended as "## Components (continued)" to keep their
+     place at the end of the document. */
+  const componentRegions: string[] = [];
+  for (const match of markdown.matchAll(/^## Components(?: \(continued\))?\s*$/gm)) {
+    const rest = markdown.slice(match.index! + match[0].length);
+    const end = rest.search(/^## /m);
+    componentRegions.push(end === -1 ? rest : rest.slice(0, end));
+  }
+  const componentsRegion = componentRegions.join("\n");
 
   /* ---- components: one entry per ### `ui-…` heading ---- */
   const headings = [...componentsRegion.matchAll(HEADING_RE)];

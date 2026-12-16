@@ -609,6 +609,85 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "0.75rem", "letter-spacing": "0.1em", color: "hsl(var(--foreground) / 0.8)" } },
     "command-empty": { base: { "font-size": "0.875rem", color: "hsl(var(--foreground) / 0.8)" } },
+    /* shadcn editor: the card surface with a muted toolbar and accent-filled pressed buttons */
+    editor: {
+      base: { "border-radius": "var(--radius)" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "editor-toolbar": {
+      base: { "background-color": "hsl(var(--muted) / 0.5)", "border-block-end-color": "hsl(var(--border))" },
+    },
+    "editor-button": {
+      base: {
+        "border-radius": "calc(var(--radius) - 2px)", "font-size": "0.875rem",
+        "&:hover:not(.ui-active):not([aria-pressed=\"true\"])": { "background-color": "hsl(var(--accent))" },
+      },
+      sizes: {
+        sm: { "inline-size": "1.75rem", "block-size": "1.75rem" },
+        lg: { "inline-size": "2.25rem", "block-size": "2.25rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "hsl(var(--accent))", "color": "hsl(var(--accent-foreground))", "border-color": "transparent", "box-shadow": "none" },
+      },
+    },
+    "editor-separator": {
+      base: { "background-color": "hsl(var(--border))" },
+    },
+    "editor-content": {
+      base: { "--ui-editor-pad-y": "0.75rem", "--ui-editor-pad-x": "1rem", "font-size": "0.875rem" },
+    },
+    prose: {
+      base: { "font-family": "var(--ui-font-sans)" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1.125rem" },
+      },
+    },
+    /* shadcn Badge for the tag, and the Input field for the combobox */
+    tag: {
+      base: {
+        "--ui-tag-radius": "calc(var(--radius) - 2px)",
+        "font-size": "0.75rem",
+        "font-weight": "500",
+        padding: "0.125rem 0.5rem",
+      },
+      styles: {
+        outline: { color: "hsl(var(--foreground))", "border-color": "hsl(var(--border))" },
+      },
+      /* shadcn's destructive red is too dark for near-white text at chip size; dark text clears 4.5:1 */
+      intents: { danger: { "--ui-on-c": "#0a0a0a", ".dark &": { "--ui-on-c": "#fafafa" } } },
+    },
+    "tag-remove": { base: { "border-radius": "2px", opacity: "0.7" } },
+    combobox: {
+      base: {
+        ...field,
+        height: "auto",
+        "min-height": "2.25rem",
+        padding: "0.25rem 0.5rem",
+        "&:focus-within": {
+          "border-color": "var(--ui-field-c, var(--ui-brand, hsl(var(--ring))))",
+          "box-shadow": "0 0 0 3px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
+        },
+      },
+    },
+    "combobox-list": {
+      base: {
+        "--ui-combobox-border": "hsl(var(--border))",
+        "--ui-combobox-shadow": "0 4px 12px rgb(0 0 0 / 0.1)",
+        "--ui-combobox-hover": "hsl(var(--accent))",
+        "border-radius": "calc(var(--radius) - 2px)",
+        "background-color": "hsl(var(--popover))",
+        color: "hsl(var(--popover-foreground))",
+        "font-size": "0.875rem",
+      },
+    },
+    "combobox-option": {
+      base: { "font-size": "0.875rem" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "combobox-heading": { base: { "font-size": "0.75rem", color: "hsl(var(--muted-foreground))" } },
+    "combobox-empty": { base: { "font-size": "0.875rem", color: "hsl(var(--muted-foreground))" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "hsl(var(--muted))",
@@ -965,6 +1044,30 @@ export default defineAdapter({
     },
     "dropzone-title": { base: { "font-weight": "500" } },
     "dropzone-hint": { base: { "font-size": "0.75rem" } },
+    /* shadcn: primary selected row and the rounded select */
+    "time-picker": {
+      base: { "--ui-time-picker-radius": "calc(var(--radius) - 2px)", "border-radius": "calc(var(--radius) - 2px)" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1rem" },
+      },
+    },
+    "time-picker-column": {
+      base: { "font-variant-numeric": "tabular-nums" },
+    },
+    "time-picker-option": {
+      states: {
+        active: { "background-color": "hsl(var(--primary))", color: "hsl(var(--primary-foreground))", "font-weight": "600" },
+        disabled: { opacity: "0.4", "text-decoration": "line-through" },
+      },
+    },
+    /* the header select and footer take the calendar's radius and rule */
+    "calendar-select": {
+      base: { "border-radius": "calc(var(--radius) - 2px)", "box-shadow": "none" },
+    },
+    "calendar-footer": {
+      base: { "margin-block-start": "0.75rem", "padding-block-start": "0.75rem" },
+    },
     "calendar-header": {
       base: {
         gap: "0.25rem",
