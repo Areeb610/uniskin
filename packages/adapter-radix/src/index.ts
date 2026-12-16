@@ -904,6 +904,54 @@ export default defineAdapter({
         lg: { "font-size": "var(--font-size-3, 16px)" },
       },
     },
+    /* chip with a close button; the combobox is the Radix Themes text field */
+    tag: {
+      base: {
+        "--ui-tag-radius": "var(--radius-1, 4px)",
+        "font-size": "var(--font-size-1, 12px)",
+        "font-weight": "500",
+        padding: "0.25rem 0.5rem",
+      },
+      styles: {
+        outline: { "border-width": "1px", "background-color": "transparent" },
+        soft: { "background-color": "var(--ui-c-soft)", color: "var(--ui-c-soft-fg)", "border-color": "transparent" },
+      },
+      sizes: { sm: { "font-size": "var(--font-size-1, 12px)", padding: "0.125rem 0.375rem" }, lg: { "font-size": "var(--font-size-2, 14px)", padding: "0.375rem 0.625rem" } },
+      states: { disabled: opacityStates.disabled, active: opacityStates.active },
+    },
+    "tag-remove": { base: { opacity: "0.6" } },
+    combobox: {
+      base: {
+        "border-color": `var(--ui-field-c, ${controlBorder})`,
+        "border-radius": "var(--radius-2, 6px)",
+        "background-color": "var(--ui-surface)",
+        "font-size": "var(--font-size-2, 14px)",
+        "&:focus-within": { outline: "0", "border-color": "var(--ui-field-c, var(--ui-ring))", "box-shadow": fieldRing },
+        "&[data-open], &.ui-active": { "border-color": "var(--ui-field-c, var(--ui-ring))", "box-shadow": fieldRing },
+      },
+      styles: controlStyles,
+      sizes: controlSizes,
+      states: controlStates,
+    },
+    "combobox-input": { base: { "font-size": "inherit" } },
+    "combobox-trigger": { base: { opacity: "0.75" } },
+    "combobox-clear": { base: { opacity: "0.75" } },
+    "combobox-list": {
+      base: {
+        "--ui-combobox-max-h": "16rem",
+        "--ui-combobox-border": "var(--ui-border)",
+        "--ui-combobox-shadow": "0 8px 24px -8px rgb(0 0 0 / 0.25)",
+        "border-radius": "var(--radius-2, 6px)",
+        "font-size": "var(--font-size-2, 14px)",
+      },
+    },
+    "combobox-option": {
+      base: { "font-size": "var(--font-size-2, 14px)" },
+      states: { disabled: opacityStates.disabled },
+    },
+    "combobox-group": { base: {} },
+    "combobox-heading": { base: { "font-size": "var(--font-size-1, 12px)", "font-weight": "500" } },
+    "combobox-empty": { base: { "font-size": "var(--font-size-2, 14px)" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",
@@ -1101,6 +1149,30 @@ export default defineAdapter({
         disabled: { opacity: "0.5" },
         active: { "background-color": "var(--ui-c-soft)", "border-color": "var(--ui-c-text)" },
       },
+    },
+    /* Radix Themes: two-step radius and the Themes type scale */
+    "time-picker": {
+      base: { "--ui-time-picker-radius": "var(--radius-2, 4px)", "border-radius": "var(--radius-2, 4px)" },
+      sizes: {
+        sm: { "font-size": "var(--font-size-1, 12px)" },
+        lg: { "font-size": "var(--font-size-3, 16px)" },
+      },
+    },
+    "time-picker-column": {
+      base: { "font-variant-numeric": "tabular-nums" },
+    },
+    "time-picker-option": {
+      states: {
+        active: { "background-color": "var(--ui-c)", color: "var(--ui-on-c)", "font-weight": "600" },
+        disabled: { opacity: "0.4", "text-decoration": "line-through" },
+      },
+    },
+    /* the header select and footer take the calendar's radius and rule */
+    "calendar-select": {
+      base: { "border-radius": "var(--radius-2, 4px)", "box-shadow": "none" },
+    },
+    "calendar-footer": {
+      base: { "margin-block-start": "0.75rem", "padding-block-start": "0.75rem" },
     },
     "calendar-header": {
       base: {

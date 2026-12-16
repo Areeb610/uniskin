@@ -992,3 +992,82 @@ describe("ui-editor and ui-prose", () => {
     expect(JSON.stringify(utilities[".ui-prose"])).toContain("& blockquote");
   });
 });
+
+describe("ui-time-picker", () => {
+  it("emits the spinner root with size slots that set the row height and column width", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-time-picker"]).toMatchObject({ display: "inline-flex" });
+    expect(utilities[".ui-time-picker.ui-sm"]).toMatchObject({ "--ui-time-picker-opt": "1.75rem" });
+    expect(utilities[".ui-time-picker.ui-lg"]).toMatchObject({ "--ui-time-picker-col-w": "5.5rem" });
+  });
+
+  it("snaps each column to the centre band with padding that is not a percentage of the width", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    const column = utilities[".ui-time-picker-column"];
+    expect(column).toMatchObject({ "scroll-snap-type": "y mandatory", "overflow-y": "auto" });
+    expect(String(column?.padding)).toContain("var(--ui-time-picker-h)");
+  });
+
+  it("gives options selected and disabled states with their native equivalents", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    const active = Object.keys(utilities).find((k) => k.includes(".ui-time-picker-option.ui-active"));
+    const disabled = Object.keys(utilities).find((k) => k.includes(".ui-time-picker-option.ui-disabled"));
+    expect(active).toBeDefined();
+    expect(active).toContain('[aria-selected="true"]');
+    expect(disabled).toBeDefined();
+    expect(disabled).toContain('[aria-disabled="true"]');
+    expect(utilities[".ui-time-picker-option"]).toMatchObject({ "scroll-snap-align": "center" });
+  });
+
+  it("re-prefixes the spinner parts under a custom prefix", () => {
+    const { utilities } = buildRules(defaultAdapter, "uk", defaultKeyframes);
+    expect(utilities[".uk-time-picker-column"]).toBeDefined();
+    expect(Object.keys(utilities).some((k) => k.includes(".ui-"))).toBe(false);
+  });
+});
+
+describe("ui-calendar additions", () => {
+  it("adds the week-number column to the grid and the hover preview band to the days", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(JSON.stringify(utilities[".ui-calendar-grid"])).toContain('&[data-week-numbers]');
+    expect(JSON.stringify(utilities[".ui-calendar-grid"])).toContain("--ui-calendar-week-w");
+    expect(utilities[".ui-calendar-day"]).toHaveProperty(['&[data-range="preview"]']);
+  });
+
+  it("emits the header select and the footer row", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-calendar-select"]).toMatchObject({ appearance: "none", "border-radius": "var(--ui-calendar-radius)" });
+    expect(utilities[".ui-calendar-footer"]).toMatchObject({ display: "flex", "justify-content": "space-between" });
+  });
+});
+
+describe("ui-tag and ui-combobox (vocabulary v1.34)", () => {
+  const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+  const css = JSON.stringify(utilities).replace(/\\"/g, "\"");
+
+  it("emits the chip as a flex row and its remove control with a text-coloured ring", () => {
+    expect(utilities[".ui-tag"]).toMatchObject({ display: "inline-flex", "white-space": "nowrap" });
+    expect(utilities[".ui-tag-remove"]).toMatchObject({ border: "0", cursor: "pointer" });
+    expect(css).toContain("2px solid currentColor");
+  });
+
+  it("emits the popup from data-open, ui-active or an expanded input, and hides it with visibility", () => {
+    expect(css).toContain("[data-open] > .ui-combobox-list");
+    expect(css).toContain("&.ui-active > .ui-combobox-list");
+    expect(css).toContain("[aria-expanded=\"true\"]) > .ui-combobox-list");
+    expect(utilities[".ui-combobox-list"]).toMatchObject({ position: "absolute", visibility: "hidden" });
+  });
+
+  it("emits the option highlight from data-highlighted and the selection from aria-selected", () => {
+    expect(css).toContain("[data-highlighted]");
+    expect(css).toContain("[aria-selected=\"true\"] > svg");
+  });
+
+  it("takes the uk- prefix through the chip and field parts", () => {
+    const uk = buildRules(defaultAdapter, "uk", defaultKeyframes).utilities;
+    const ukCss = JSON.stringify(uk);
+    expect(uk[".uk-tag-remove"]).toBeDefined();
+    expect(uk[".uk-combobox-option"]).toBeDefined();
+    expect(ukCss).toContain("[data-open] > .uk-combobox-list");
+    expect(ukCss).not.toMatch(/\.ui-/);  });
+});

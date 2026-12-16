@@ -867,6 +867,54 @@ export default defineAdapter({
         lg: { "font-size": "1.125rem" },
       },
     },
+    /* chip with a close button; the combobox is the form control */
+    tag: {
+      base: {
+        "--ui-tag-radius": "0.375rem",
+        "font-size": "0.75rem",
+        "font-weight": "500",
+        padding: "0.25rem 0.5rem",
+      },
+      styles: {
+        outline: { "border-width": "1px", "background-color": "transparent" },
+        soft: { "background-color": "var(--ui-c-soft)", color: "var(--ui-c-soft-fg)", "border-color": "transparent" },
+      },
+      sizes: { sm: { "font-size": "0.75rem", padding: "0.125rem 0.375rem" }, lg: { "font-size": "0.875rem", padding: "0.375rem 0.625rem" } },
+      states: { disabled: opacityStates.disabled, active: opacityStates.active },
+    },
+    "tag-remove": { base: { opacity: "0.6" } },
+    combobox: {
+      base: {
+        "border-color": `var(--ui-field-c, ${controlBorder})`,
+        "border-radius": "0.5rem",
+        "background-color": "var(--ui-surface)",
+        "font-size": "0.875rem",
+        "&:focus-within": { outline: "0", "border-color": "var(--ui-field-c, var(--ui-ring))", "box-shadow": fieldRing },
+        "&[data-open], &.ui-active": { "border-color": "var(--ui-field-c, var(--ui-ring))", "box-shadow": fieldRing },
+      },
+      styles: controlStyles,
+      sizes: controlSizes,
+      states: controlStates,
+    },
+    "combobox-input": { base: { "font-size": "inherit" } },
+    "combobox-trigger": { base: { opacity: "0.75" } },
+    "combobox-clear": { base: { opacity: "0.75" } },
+    "combobox-list": {
+      base: {
+        "--ui-combobox-max-h": "16rem",
+        "--ui-combobox-border": "color-mix(in oklab, var(--ui-surface-fg) 15%, var(--ui-surface))",
+        "--ui-combobox-shadow": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "border-radius": "0.5rem",
+        "font-size": "0.875rem",
+      },
+    },
+    "combobox-option": {
+      base: { "font-size": "0.875rem" },
+      states: { disabled: opacityStates.disabled },
+    },
+    "combobox-group": { base: {} },
+    "combobox-heading": { base: { "font-size": "0.75rem", "font-weight": "500" } },
+    "combobox-empty": { base: { "font-size": "0.875rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--ui-surface-muted)",
@@ -1065,6 +1113,30 @@ export default defineAdapter({
         disabled: { opacity: "0.5" },
         active: { "background-color": "var(--ui-c-soft)", "border-color": "var(--ui-c-text)" },
       },
+    },
+    /* Flowbite: rounded spinner rows and a select on the field border */
+    "time-picker": {
+      base: { "--ui-time-picker-radius": "0.5rem", "border-radius": "0.5rem" },
+      sizes: {
+        sm: { "font-size": "0.8125rem" },
+        lg: { "font-size": "0.9375rem" },
+      },
+    },
+    "time-picker-column": {
+      base: { "font-variant-numeric": "tabular-nums" },
+    },
+    "time-picker-option": {
+      states: {
+        active: { "background-color": "var(--ui-c)", color: "var(--ui-on-c)", "font-weight": "600" },
+        disabled: { opacity: "0.4", "text-decoration": "line-through" },
+      },
+    },
+    /* the header select and footer take the calendar's radius and rule */
+    "calendar-select": {
+      base: { "border-radius": "0.5rem", "box-shadow": "none" },
+    },
+    "calendar-footer": {
+      base: { "margin-block-start": "0.75rem", "padding-block-start": "0.75rem" },
     },
     "calendar-header": {
       base: {
