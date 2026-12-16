@@ -195,6 +195,12 @@ export const VOCABULARY = [
   "dropzone-hint",
   "dropzone-input",
   "dropzone-file",
+  "editor",
+  "editor-toolbar",
+  "editor-button",
+  "editor-separator",
+  "editor-content",
+  "prose",
   "time-picker",
   "time-picker-column",
   "time-picker-option",
@@ -209,7 +215,8 @@ export const VOCABULARY = [
   "combobox-option",
   "combobox-group",
   "combobox-heading",
-  "combobox-empty",] as const;
+  "combobox-empty",
+] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 
 export interface Adapter {

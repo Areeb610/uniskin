@@ -543,6 +543,38 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "0.75rem", color: "var(--color-base-content, oklch(20% 0 0))" } },
     "command-empty": { base: { "font-size": "0.875rem" } },
+    /* daisyUI editor: the base surface with a muted toolbar and soft pressed buttons */
+    editor: {
+      base: { "border-radius": "var(--radius-field, 0.25rem)" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "editor-toolbar": {
+      base: { "background-color": "var(--ui-surface-muted)", "border-block-end-color": "var(--ui-border)" },
+    },
+    "editor-button": {
+      base: { "border-radius": "var(--radius-field, 0.25rem)", "font-weight": "500" },
+      sizes: {
+        sm: { "inline-size": "1.75rem", "block-size": "1.75rem" },
+        lg: { "inline-size": "2.5rem", "block-size": "2.5rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-c-soft)", "color": "var(--ui-c-soft-fg)", "border-color": "var(--ui-c-border, var(--ui-c))", "box-shadow": "inset 0 -2px 0 var(--ui-c-text)" },
+      },
+    },
+    "editor-separator": {
+      base: { "background-color": "var(--ui-border)" },
+    },
+    "editor-content": {
+      base: { "--ui-editor-pad-y": "0.75rem", "--ui-editor-pad-x": "1rem" },
+    },
+    prose: {
+      base: { "font-family": "var(--ui-font-sans)" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1.125rem" },
+      },
+    },
     /* daisyUI badge for the tag; the combobox follows the input's radius and height */
     tag: {
       base: {

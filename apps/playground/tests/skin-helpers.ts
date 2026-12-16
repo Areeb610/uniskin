@@ -156,6 +156,13 @@ export const COMPONENTS: Record<string, Slots> = {
   "dropzone-hint": {},
   "dropzone-input": {},
   "dropzone-file": {},
+  /* a frame takes intents for its focus ring; the button takes a pressed state */
+  editor: { intents: true, states: ["disabled"] },
+  "editor-toolbar": {},
+  "editor-button": { intents: true, sizes: true, states: ["disabled", "active"] },
+  "editor-separator": {},
+  "editor-content": {},
+  prose: { intents: true, sizes: true },
   "time-picker": { sizes: true },
   "time-picker-column": {},
   "time-picker-option": { states: ["disabled", "active"] },
@@ -170,7 +177,8 @@ export const COMPONENTS: Record<string, Slots> = {
   "combobox-option": { intents: true, states: ["disabled"] },
   "combobox-group": {},
   "combobox-heading": {},
-  "combobox-empty": {},};
+  "combobox-empty": {},
+};
 
 export const cssCache = new Map<string, string>();
 export function skin(adapter: string): string {

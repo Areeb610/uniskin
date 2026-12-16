@@ -18,6 +18,8 @@ const FOCUSABLE = [
   "summary",
   // scrollable ui-table-wrap (decision 003 §4): consumers add tabindex=0
   "[tabindex='0']:not([disabled]):not([aria-disabled='true'])",
+  // ui-editor-content: an editable region takes focus like a text field
+  "[contenteditable]:not([contenteditable='false'])",
 ].join(",");
 
 const DISABLED_LOOKING = '.ui-disabled, :disabled, [aria-disabled="true"]';
@@ -42,6 +44,8 @@ for (const adapter of ADAPTERS) {
       page,
       browserName,
     }) => {
+      /* the traversal visits every stop in the page, including the editor regions */
+      test.setTimeout(120_000);
       const { next: tabNext } = tabKeys(browserName);
       await openPlayground(page, adapter, mode);
       // settle focus-ring transitions so computed styles are the final state
