@@ -144,6 +144,14 @@ const CARRIED_DARK_TOKENS: TokenMap = {
   "--ui-dark-fg": DEFAULT_DARK_OKLCH["--ui-dark-fg"],
   "--ui-overlay": DEFAULT_DARK_OKLCH["--ui-overlay"],
   "--ui-overlay-soft": DEFAULT_DARK_OKLCH["--ui-overlay-soft"],
+  "--ui-chart-1": DEFAULT_DARK_OKLCH["--ui-chart-1"],
+  "--ui-chart-2": DEFAULT_DARK_OKLCH["--ui-chart-2"],
+  "--ui-chart-3": DEFAULT_DARK_OKLCH["--ui-chart-3"],
+  "--ui-chart-4": DEFAULT_DARK_OKLCH["--ui-chart-4"],
+  "--ui-chart-5": DEFAULT_DARK_OKLCH["--ui-chart-5"],
+  "--ui-chart-6": DEFAULT_DARK_OKLCH["--ui-chart-6"],
+  "--ui-chart-7": DEFAULT_DARK_OKLCH["--ui-chart-7"],
+  "--ui-chart-8": DEFAULT_DARK_OKLCH["--ui-chart-8"],
 };
 
 export function toAdapter(s: SkinState): ExportedAdapter {

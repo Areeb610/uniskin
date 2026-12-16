@@ -39,14 +39,17 @@ function measure(el: Element) {
     return (hi + 0.05) / (lo + 0.05);
   };
   const cs = getComputedStyle(el);
+  const before = getComputedStyle(el, "::before");
   const surround = composited(el.parentElement);
   const own = composited(el);
   return {
     textRatio: ratio(rgba(cs.color), own),
     gripRatio: ratio(rgba(cs.color), surround),
-    lineRatio: ratio(over(rgba(getComputedStyle(el, "::before").backgroundColor), surround), surround),
-    line: getComputedStyle(el, "::before"),
-    cs,
+    lineRatio: ratio(over(rgba(before.backgroundColor), surround), surround),
+    /* CSSStyleDeclaration does not serialise across evaluate in WebKit — read the
+       properties inside the page */
+    line: { width: before.width, height: before.height, backgroundColor: before.backgroundColor },
+    cs: { cursor: cs.cursor },
   };
 }
 
@@ -119,8 +122,14 @@ for (const adapter of CORE_ADAPTERS) {
       });
 
       test("min and max hooks bound the panel on the active axis", async ({ page }) => {
-        const horizontal = await page.locator("#resizable-horizontal-left").evaluate((el) => getComputedStyle(el));
-        const vertical = await page.locator("#resizable-vertical > .ui-resizable-panel").first().evaluate((el) => getComputedStyle(el));
+        const horizontal = await page.locator("#resizable-horizontal-left").evaluate((el) => {
+          const cs = getComputedStyle(el);
+          return { minInlineSize: cs.minInlineSize, maxInlineSize: cs.maxInlineSize };
+        });
+        const vertical = await page.locator("#resizable-vertical > .ui-resizable-panel").first().evaluate((el) => {
+          const cs = getComputedStyle(el);
+          return { minBlockSize: cs.minBlockSize };
+        });
         expect(parseFloat(horizontal.minInlineSize)).toBeGreaterThanOrEqual(112);
         expect(parseFloat(horizontal.maxInlineSize)).toBeGreaterThan(112);
         expect(parseFloat(vertical.minBlockSize)).toBeGreaterThanOrEqual(64);

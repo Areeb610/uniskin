@@ -84,5 +84,13 @@ describe("components section examples", () => {
     expect(examples.find((e) => e.id === "resizable")?.classes).toEqual([
       "ui-resizable", "ui-resizable-panel", "ui-resizable-handle",
     ]);
+    expect(examples.find((e) => e.id === "tag")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "tag")?.classes).toEqual(["ui-tag", "ui-tag-remove"]);
+    expect(examples.find((e) => e.id === "combobox")?.layout).toBe("block");
+    expect(examples.find((e) => e.id === "combobox")?.classes).toEqual([
+      "ui-combobox", "ui-combobox-input", "ui-combobox-trigger", "ui-combobox-clear",
+      "ui-combobox-list", "ui-combobox-option", "ui-combobox-group", "ui-combobox-heading",
+      "ui-combobox-empty",
+    ]);
   });
 });

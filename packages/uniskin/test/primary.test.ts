@@ -77,9 +77,13 @@ describe("scoped tokens", () => {
     expect(Object.keys(base).join()).not.toContain(".dark");
   });
 
-  it("adds nothing for literal tokens", () => {
+  it("scopes only the aliased tokens", () => {
     const { base } = buildRules(defaultAdapter, "ui");
-    expect(Object.keys(base).join()).not.toContain("data-ui-theme");
+    /* literal tokens stay on :root; only var() aliases re-declare on the
+       scope so they re-resolve against locally-set variables */
+    const scope = base["[data-ui-theme]"] as Record<string, string>;
+    expect(Object.keys(scope)).toEqual(["--ui-chart-muted", "--ui-chart-grid"]);
+    for (const value of Object.values(scope)) expect(value).toContain("var(");
   });
 });
 
