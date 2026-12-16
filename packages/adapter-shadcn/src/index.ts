@@ -39,6 +39,18 @@ const uiMap = {
      defaults (documented fallback behaviour) */
   "--ui-neutral": "var(--ui-brand, hsl(var(--primary)))",
   "--ui-neutral-fg": "var(--ui-brand-fg, hsl(var(--primary-foreground)))",
+  /* categorical chart palette onto the --chart-* variables (the classic
+     five plus three more hues the scale doesn't ship) */
+  "--ui-chart-1": "hsl(var(--chart-1))",
+  "--ui-chart-2": "hsl(var(--chart-2))",
+  "--ui-chart-3": "hsl(var(--chart-3))",
+  "--ui-chart-4": "hsl(var(--chart-4))",
+  "--ui-chart-5": "hsl(var(--chart-5))",
+  "--ui-chart-6": "hsl(var(--chart-6))",
+  "--ui-chart-7": "hsl(var(--chart-7))",
+  "--ui-chart-8": "hsl(var(--chart-8))",
+  "--ui-chart-muted": "hsl(var(--muted-foreground))",
+  "--ui-chart-grid": "hsl(var(--border))",
   "--ui-neutral-soft": "hsl(var(--accent))",
   "--ui-neutral-soft-fg": "hsl(var(--accent-foreground))",
   "--ui-surface": "hsl(var(--card))",
@@ -104,6 +116,14 @@ export default defineAdapter({
     "--border": "217.2 32.6% 17.5%",
     "--input": "217.2 32.6% 17.5%",
     "--ring": "212.7 26.8% 83.9%",
+    "--chart-1": "220 70% 50%",
+    "--chart-2": "160 60% 45%",
+    "--chart-3": "30 80% 55%",
+    "--chart-4": "280 65% 60%",
+    "--chart-5": "340 75% 55%",
+    "--chart-6": "190 70% 55%",
+    "--chart-7": "100 50% 45%",
+    "--chart-8": "0 70% 62%",
     /* success/warning aren't shadcn tokens — dark values of Uniskin's defaults */
     "--ui-success": "oklch(0.72 0.15 163)",
     "--ui-success-fg": "oklch(0.15 0.03 163)",
@@ -140,6 +160,17 @@ export default defineAdapter({
     "--border": "214.3 31.8% 91.4%",
     "--input": "214.3 31.8% 91.4%",
     "--ring": "222.2 84% 4.9%",
+    /* shadcn's five chart hues, deepened where the canonical channel sits
+       under 3:1 on the card surface, plus three more for an eight-slot
+       categorical scale */
+    "--chart-1": "12 76% 56%",
+    "--chart-2": "173 58% 39%",
+    "--chart-3": "197 37% 24%",
+    "--chart-4": "43 74% 38%",
+    "--chart-5": "27 87% 46%",
+    "--chart-6": "262 70% 52%",
+    "--chart-7": "340 70% 42%",
+    "--chart-8": "90 45% 30%",
     "--radius": "0.5rem",
 
     ...uiMap,
@@ -296,6 +327,14 @@ export default defineAdapter({
       },
     },
     "table-wrap": { base: { border: "0", "border-radius": "0" } },
+    "chart-legend": {},
+    "chart-swatch": { base: { "--ui-chart-swatch-radius": "calc(var(--radius) - 4px)" } },
+    "chart-tooltip": {
+      base: {
+        "border-radius": "calc(var(--radius) - 2px)",
+        "box-shadow": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+      },
+    },
     "table-sort": { base: { "font-weight": "600" } },
     "drag-handle": { base: { "border-radius": "calc(var(--radius) - 4px)" } },
     "drop-indicator": { base: {} },

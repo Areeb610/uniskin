@@ -96,6 +96,19 @@ const light = {
   "--ui-dark-soft-fg": s("gray", 12, "#202020"),
   "--ui-dark-text": s("gray", 12, "#202020"),
   "--ui-dark-border": s("gray", 12, "#202020"),
+
+  /* chart palette: the solid-accent step of eight scales — step 10 where
+     step 9 sits under 3:1 on the panel (grass, cyan, teal) */
+  "--ui-chart-1": s("indigo", 9, "#3e63dd"),
+  "--ui-chart-2": s("grass", 10, "#3d9a50"),
+  "--ui-chart-3": s("orange", 10, "#d74d09"),
+  "--ui-chart-4": s("cyan", 10, "#0890b3"),
+  "--ui-chart-5": s("crimson", 9, "#e93d82"),
+  "--ui-chart-6": s("teal", 10, "#0d9b8a"),
+  "--ui-chart-7": s("plum", 9, "#ab4aba"),
+  "--ui-chart-8": s("brown", 10, "#9e7852"),
+  "--ui-chart-muted": s("gray", 10, "#8b8d98"),
+  "--ui-chart-grid": s("gray", 6, "#d9d9d9"),
 };
 
 const dark = {
@@ -158,6 +171,19 @@ const dark = {
   "--ui-dark-soft-fg": s("gray", 12, "#eeeeee"),
   "--ui-dark-text": s("gray", 12, "#eeeeee"),
   "--ui-dark-border": s("gray", 12, "#eeeeee"),
+
+  /* the same scales, dark-step values; radix themes redefine the scale
+     variables under .dark, so a loaded theme keeps its own steps */
+  "--ui-chart-1": s("indigo", 9, "#5472e9"),
+  "--ui-chart-2": s("grass", 9, "#46a758"),
+  "--ui-chart-3": s("orange", 9, "#ff801f"),
+  "--ui-chart-4": s("cyan", 9, "#00a2c7"),
+  "--ui-chart-5": s("crimson", 9, "#f25590"),
+  "--ui-chart-6": s("teal", 9, "#0eb39e"),
+  "--ui-chart-7": s("plum", 9, "#d864d8"),
+  "--ui-chart-8": s("brown", 9, "#d2a27e"),
+  "--ui-chart-muted": s("gray", 10, "#71717a"),
+  "--ui-chart-grid": s("gray", 6, "#3a3a3a"),
 };
 
 /* ---- shared fragments ------------------------------------------------- */
@@ -472,6 +498,14 @@ export default defineAdapter({
       states: { loading: { cursor: "progress" } },
     },
     "table-wrap": { base: { "border-radius": "var(--radius-3, 6px)" } },
+    "chart-legend": {},
+    "chart-swatch": { base: { "--ui-chart-swatch-radius": "var(--radius-1, 3px)" } },
+    "chart-tooltip": {
+      base: {
+        "border-radius": "var(--radius-3, 6px)",
+        "box-shadow": "var(--shadow-4, 0 8px 24px rgb(0 0 0 / 0.18))",
+      },
+    },
     "table-sort": { base: { "font-weight": "600" } },
     "drag-handle": { base: { "border-radius": "var(--radius-2, 4px)" } },
     "drop-indicator": { base: {} },

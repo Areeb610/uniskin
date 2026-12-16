@@ -161,6 +161,9 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "dropzone-hint": NONE,
   "dropzone-input": NONE,
   "dropzone-file": NONE,
+  "chart-legend": NONE,
+  "chart-swatch": NONE,
+  "chart-tooltip": NONE,
   /* the frame takes an intent for its focus ring; invalid and read-only follow aria */
   editor: { ...NONE, intents: INTENTS, states: ["disabled"] },
   "editor-toolbar": NONE,

@@ -966,6 +966,45 @@ describe("ui-calendar, ui-rating, ui-tree, ui-timeline, ui-dropzone (vocabulary 
   });
 });
 
+describe("ui-chart-legend, ui-chart-swatch, ui-chart-tooltip (chart tokens)", () => {
+  const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+  /* the rules as plain text, so attribute selectors match without JSON escapes */
+  const css = JSON.stringify(utilities).replace(/\\"/g, "\"");
+
+  it("emits the categorical palette and grid tokens in light and dark", () => {
+    const light = JSON.stringify(defaultAdapter.tokens);
+    for (const name of ["--ui-chart-1", "--ui-chart-2", "--ui-chart-3", "--ui-chart-4", "--ui-chart-5", "--ui-chart-6", "--ui-chart-7", "--ui-chart-8", "--ui-chart-muted", "--ui-chart-grid"])
+      expect(light).toContain(`"${name}"`);
+    const dark = JSON.stringify(defaultAdapter.darkTokens);
+    for (const name of ["--ui-chart-1", "--ui-chart-8"]) expect(dark).toContain(`"${name}"`);
+  });
+
+  it("cycles the eight series colours across legend children", () => {
+    expect(css).toContain(":nth-child(8n + 1)");
+    expect(css).toContain(":nth-child(8n)");
+    expect(css).toContain("--ui-chart-c");
+    expect(utilities[".ui-chart-legend"]).toMatchObject({ display: "flex", "flex-wrap": "wrap" });
+  });
+
+  it("emits the swatch as a chip that reads --ui-chart-c with a circle shape", () => {
+    const swatch = utilities[".ui-chart-swatch"];
+    expect(swatch["background-color"]).toContain("var(--ui-chart-c,");
+    expect(css).toContain('[data-shape="circle"]');
+  });
+
+  it("emits the tooltip as a positioned surface that honours hidden", () => {
+    expect(utilities[".ui-chart-tooltip"]).toMatchObject({ position: "absolute", "z-index": "20" });
+    expect(css).toContain("[hidden]");
+  });
+
+  it("takes the ui- prefix", () => {
+    const uk = buildRules(defaultAdapter, "uk", defaultKeyframes).utilities;
+    expect(uk[".uk-chart-legend"]).toBeDefined();
+    expect(uk[".uk-chart-swatch"]).toBeDefined();
+    expect(uk[".uk-chart-tooltip"]).toBeDefined();
+  });
+});
+
 describe("ui-table states (vocabulary: sortable, sticky, drag parts)", () => {
   it("draws the sortable-header affordance with carets per aria-sort", () => {
     const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);

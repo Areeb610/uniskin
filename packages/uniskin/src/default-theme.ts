@@ -434,6 +434,22 @@ export const defaultAdapter = defineAdapter({
     "--ui-text-sm": "0.8125rem",
     "--ui-text-md": "0.9375rem",
     "--ui-text-lg": "1.0625rem",
+
+    /* categorical chart palette: eight hues spread around the wheel (every
+       neighbour >= 100° of hue), each at least 3:1 against --ui-surface.
+       --ui-chart-muted de-emphasises a series; --ui-chart-grid is the
+       hairline grid. Muted and grid are colour mixes of surface tokens, so
+       they re-resolve in dark mode without re-declaration */
+    "--ui-chart-1": "oklch(0.55 0.19 265)",
+    "--ui-chart-2": "oklch(0.52 0.14 163)",
+    "--ui-chart-3": "oklch(0.58 0.16 55)",
+    "--ui-chart-4": "oklch(0.5 0.12 230)",
+    "--ui-chart-5": "oklch(0.55 0.2 345)",
+    "--ui-chart-6": "oklch(0.55 0.09 195)",
+    "--ui-chart-7": "oklch(0.46 0.18 295)",
+    "--ui-chart-8": "oklch(0.55 0.13 110)",
+    "--ui-chart-muted": "color-mix(in oklab, var(--ui-surface-fg) 55%, var(--ui-surface))",
+    "--ui-chart-grid": "var(--ui-border)",
   },
   darkTokens: {
     "--ui-neutral": "oklch(0.92 0.01 265)",
@@ -463,6 +479,17 @@ export const defaultAdapter = defineAdapter({
     "--ui-ring": "oklch(0.7 0.15 262)",
     "--ui-overlay": "rgb(0 0 0 / 0.5)",
     "--ui-overlay-soft": "rgb(255 255 255 / 0.6)",
+
+    /* the same hue wheel, lifted so every mark still reads >= 3:1 on the
+       dark surface */
+    "--ui-chart-1": "oklch(0.72 0.16 265)",
+    "--ui-chart-2": "oklch(0.75 0.14 163)",
+    "--ui-chart-3": "oklch(0.78 0.14 60)",
+    "--ui-chart-4": "oklch(0.74 0.11 230)",
+    "--ui-chart-5": "oklch(0.74 0.17 345)",
+    "--ui-chart-6": "oklch(0.75 0.09 195)",
+    "--ui-chart-7": "oklch(0.74 0.16 295)",
+    "--ui-chart-8": "oklch(0.78 0.12 110)",
   },
   components: {
     button: {
@@ -4603,6 +4630,70 @@ export const defaultAdapter = defineAdapter({
         "text-align": "center",
         "font-size": "var(--ui-text-sm)",
         color: "color-mix(in oklab, var(--ui-surface-fg) 66%, var(--ui-surface))",
+        "&[hidden]": { display: "none" },
+      },
+    },
+
+    /* ui-chart-*: the surface pieces around a chart drawn by the consumer
+       (SVG, canvas or a library). The series colours live on the
+       --ui-chart-1..8 tokens; the legend assigns them to its children in
+       document order through --ui-chart-c, which a pinned --ui-chart-c on a
+       child overrides. ui-chart-swatch is the colour key;
+       ui-chart-tooltip is the data-point surface — the consumer positions
+       it and owns show/hide ([hidden] always wins). */
+    "chart-legend": {
+      base: {
+        display: "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        gap: "0.375rem var(--ui-chart-legend-gap, 1rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-chart-legend-fs, var(--ui-text-sm))",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+        "& > *": {
+          display: "inline-flex",
+          "align-items": "center",
+          gap: "0.375rem",
+        },
+        /* series colours cycle 1..8 across the legend items */
+        "& > :nth-child(8n + 1)": { "--ui-chart-c": "var(--ui-chart-1)" },
+        "& > :nth-child(8n + 2)": { "--ui-chart-c": "var(--ui-chart-2)" },
+        "& > :nth-child(8n + 3)": { "--ui-chart-c": "var(--ui-chart-3)" },
+        "& > :nth-child(8n + 4)": { "--ui-chart-c": "var(--ui-chart-4)" },
+        "& > :nth-child(8n + 5)": { "--ui-chart-c": "var(--ui-chart-5)" },
+        "& > :nth-child(8n + 6)": { "--ui-chart-c": "var(--ui-chart-6)" },
+        "& > :nth-child(8n + 7)": { "--ui-chart-c": "var(--ui-chart-7)" },
+        "& > :nth-child(8n)": { "--ui-chart-c": "var(--ui-chart-8)" },
+      },
+    },
+    "chart-swatch": {
+      base: {
+        display: "inline-block",
+        "flex": "none",
+        width: "var(--ui-chart-swatch-size, 0.75rem)",
+        height: "var(--ui-chart-swatch-size, 0.75rem)",
+        "border-radius": "var(--ui-chart-swatch-radius, 0.1875rem)",
+        "background-color": "var(--ui-chart-c, var(--ui-chart-1))",
+        '&[data-shape="circle"]': { "border-radius": "9999px" },
+      },
+    },
+    "chart-tooltip": {
+      base: {
+        position: "absolute",
+        "z-index": "20",
+        "box-sizing": "border-box",
+        "min-width": "var(--ui-chart-tooltip-min-w, 5rem)",
+        "max-width": "var(--ui-chart-tooltip-max-w, 16rem)",
+        padding: "var(--ui-chart-tooltip-pad, 0.375rem 0.625rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-sm)",
+        "line-height": "1.4",
+        "border-radius": "var(--ui-radius)",
+        border: "1px solid var(--ui-border)",
+        "background-color": "var(--ui-chart-tooltip-bg, var(--ui-surface))",
+        color: "var(--ui-chart-tooltip-fg, var(--ui-surface-fg))",
+        "box-shadow": "0 4px 12px -2px rgb(0 0 0 / 0.15), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
         "&[hidden]": { display: "none" },
       },
     },
