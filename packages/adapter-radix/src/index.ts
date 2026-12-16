@@ -1118,6 +1118,30 @@ export default defineAdapter({
         active: { "background-color": "var(--ui-c-soft)", "border-color": "var(--ui-c-text)" },
       },
     },
+    /* Radix Themes: two-step radius and the Themes type scale */
+    "time-picker": {
+      base: { "--ui-time-picker-radius": "var(--radius-2, 4px)", "border-radius": "var(--radius-2, 4px)" },
+      sizes: {
+        sm: { "font-size": "var(--font-size-1, 12px)" },
+        lg: { "font-size": "var(--font-size-3, 16px)" },
+      },
+    },
+    "time-picker-column": {
+      base: { "font-variant-numeric": "tabular-nums" },
+    },
+    "time-picker-option": {
+      states: {
+        active: { "background-color": "var(--ui-c)", color: "var(--ui-on-c)", "font-weight": "600" },
+        disabled: { opacity: "0.4", "text-decoration": "line-through" },
+      },
+    },
+    /* the header select and footer take the calendar's radius and rule */
+    "calendar-select": {
+      base: { "border-radius": "var(--radius-2, 4px)", "box-shadow": "none" },
+    },
+    "calendar-footer": {
+      base: { "margin-block-start": "0.75rem", "padding-block-start": "0.75rem" },
+    },
     "calendar-header": {
       base: {
         gap: "var(--space-2, 8px)",

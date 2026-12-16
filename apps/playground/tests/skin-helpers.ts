@@ -156,7 +156,11 @@ export const COMPONENTS: Record<string, Slots> = {
   "dropzone-hint": {},
   "dropzone-input": {},
   "dropzone-file": {},
-  tag: { intents: true, styles: ["outline", "soft"], sizes: true, states: ["disabled", "active"] },
+  "time-picker": { sizes: true },
+  "time-picker-column": {},
+  "time-picker-option": { states: ["disabled", "active"] },
+  "calendar-select": {},
+  "calendar-footer": {},  tag: { intents: true, styles: ["outline", "soft"], sizes: true, states: ["disabled", "active"] },
   "tag-remove": {},
   combobox: FULL,
   "combobox-input": {},
@@ -166,8 +170,7 @@ export const COMPONENTS: Record<string, Slots> = {
   "combobox-option": { intents: true, states: ["disabled"] },
   "combobox-group": {},
   "combobox-heading": {},
-  "combobox-empty": {},
-};
+  "combobox-empty": {},};
 
 export const cssCache = new Map<string, string>();
 export function skin(adapter: string): string {

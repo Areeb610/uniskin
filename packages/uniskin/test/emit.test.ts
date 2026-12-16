@@ -966,6 +966,54 @@ describe("ui-calendar, ui-rating, ui-tree, ui-timeline, ui-dropzone (vocabulary 
   });
 });
 
+describe("ui-time-picker", () => {
+  it("emits the spinner root with size slots that set the row height and column width", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-time-picker"]).toMatchObject({ display: "inline-flex" });
+    expect(utilities[".ui-time-picker.ui-sm"]).toMatchObject({ "--ui-time-picker-opt": "1.75rem" });
+    expect(utilities[".ui-time-picker.ui-lg"]).toMatchObject({ "--ui-time-picker-col-w": "5.5rem" });
+  });
+
+  it("snaps each column to the centre band with padding that is not a percentage of the width", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    const column = utilities[".ui-time-picker-column"];
+    expect(column).toMatchObject({ "scroll-snap-type": "y mandatory", "overflow-y": "auto" });
+    expect(String(column?.padding)).toContain("var(--ui-time-picker-h)");
+  });
+
+  it("gives options selected and disabled states with their native equivalents", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    const active = Object.keys(utilities).find((k) => k.includes(".ui-time-picker-option.ui-active"));
+    const disabled = Object.keys(utilities).find((k) => k.includes(".ui-time-picker-option.ui-disabled"));
+    expect(active).toBeDefined();
+    expect(active).toContain('[aria-selected="true"]');
+    expect(disabled).toBeDefined();
+    expect(disabled).toContain('[aria-disabled="true"]');
+    expect(utilities[".ui-time-picker-option"]).toMatchObject({ "scroll-snap-align": "center" });
+  });
+
+  it("re-prefixes the spinner parts under a custom prefix", () => {
+    const { utilities } = buildRules(defaultAdapter, "uk", defaultKeyframes);
+    expect(utilities[".uk-time-picker-column"]).toBeDefined();
+    expect(Object.keys(utilities).some((k) => k.includes(".ui-"))).toBe(false);
+  });
+});
+
+describe("ui-calendar additions", () => {
+  it("adds the week-number column to the grid and the hover preview band to the days", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(JSON.stringify(utilities[".ui-calendar-grid"])).toContain('&[data-week-numbers]');
+    expect(JSON.stringify(utilities[".ui-calendar-grid"])).toContain("--ui-calendar-week-w");
+    expect(utilities[".ui-calendar-day"]).toHaveProperty(['&[data-range="preview"]']);
+  });
+
+  it("emits the header select and the footer row", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-calendar-select"]).toMatchObject({ appearance: "none", "border-radius": "var(--ui-calendar-radius)" });
+    expect(utilities[".ui-calendar-footer"]).toMatchObject({ display: "flex", "justify-content": "space-between" });
+  });
+});
+
 describe("ui-tag and ui-combobox (vocabulary v1.34)", () => {
   const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
   const css = JSON.stringify(utilities).replace(/\\"/g, "\"");
@@ -994,6 +1042,5 @@ describe("ui-tag and ui-combobox (vocabulary v1.34)", () => {
     expect(uk[".uk-tag-remove"]).toBeDefined();
     expect(uk[".uk-combobox-option"]).toBeDefined();
     expect(ukCss).toContain("[data-open] > .uk-combobox-list");
-    expect(ukCss).not.toMatch(/\.ui-/);
-  });
+    expect(ukCss).not.toMatch(/\.ui-/);  });
 });

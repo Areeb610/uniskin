@@ -3432,6 +3432,60 @@ export const defaultAdapter = defineAdapter({
           color: "color-mix(in oklab, var(--ui-surface-fg) 68%, var(--ui-surface))",
         },
         "& td": { padding: "0", "text-align": "center", "vertical-align": "middle" },
+        /* data-week-numbers adds a leading column: the grid grows by one column
+           and the corner and week cells share the same quiet type */
+        "&[data-week-numbers]": {
+          width: "calc(var(--ui-calendar-cell) * 7 + var(--ui-calendar-week-w, 2rem))",
+        },
+        '&[data-week-numbers] > thead > tr > th:first-child, &[data-week-numbers] th[scope="row"]': {
+          width: "var(--ui-calendar-week-w, 2rem)",
+          padding: "0",
+          "font-size": "0.75em",
+          "font-variant-numeric": "tabular-nums",
+          "vertical-align": "middle",
+          color: "color-mix(in oklab, var(--ui-surface-fg) 68%, var(--ui-surface))",
+        },
+      },
+    },
+    "calendar-select": {
+      base: {
+        display: "inline-block",
+        "box-sizing": "border-box",
+        "min-width": "0",
+        "block-size": "2rem",
+        margin: "0",
+        padding: "0 1.75rem 0 0.5rem",
+        "font-family": "inherit",
+        "font-size": "var(--ui-calendar-fs)",
+        "font-weight": "600",
+        "line-height": "1.25",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "var(--ui-calendar-radius)",
+        appearance: "none",
+        cursor: "pointer",
+        "background-image": chevron,
+        "background-position": "calc(100% - 0.8rem) 55%, calc(100% - 0.6rem) 55%",
+        "background-size": "0.3rem 0.3rem, 0.3rem 0.3rem",
+        "background-repeat": "no-repeat",
+        transition: transition(["background-color", "border-color"]),
+        "&:hover": { "border-color": "var(--ui-c-text)" },
+        "&:focus-visible": focusRing,
+        "&:disabled": { opacity: "0.4", cursor: "not-allowed" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+    },
+    "calendar-footer": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        gap: "0.5rem",
+        "margin-block-start": "0.5rem",
+        "padding-block-start": "0.5rem",
+        "border-top": "1px solid var(--ui-border)",
+        "font-size": "var(--ui-calendar-fs)",
       },
     },
     "calendar-day": {
@@ -3476,6 +3530,14 @@ export const defaultAdapter = defineAdapter({
           color: "var(--ui-calendar-range-fg)",
           "border-radius": "0",
         },
+        /* hover preview: the days between the anchor and the pointer, drawn
+           lighter than a committed range so the two never read the same */
+        '&[data-range="preview"]': {
+          "background-color": "var(--ui-calendar-preview-bg, color-mix(in oklab, var(--ui-calendar-range-bg) 75%, transparent))",
+          color: "var(--ui-calendar-range-fg)",
+          "border-radius": "0",
+          "box-shadow": "inset 0 0 0 1px var(--ui-calendar-range-bg)",
+        },
         '&[data-range="start"]': {
           "background-color": "var(--ui-c)",
           color: "var(--ui-on-c)",
@@ -3500,6 +3562,107 @@ export const defaultAdapter = defineAdapter({
       },
     },
 
+    /* ui-time-picker: scrollable spinner columns for a time of day. Each column
+       is a listbox and each option a row that snaps to the middle; the consumer
+       supplies the values, the keyboard and the selection. Sizes set the row
+       height and the column width. */
+    "time-picker": {
+      base: {
+        ...neutralVars,
+        "--ui-time-picker-opt": "2.25rem",
+        "--ui-time-picker-h": "11.25rem",
+        "--ui-time-picker-col-w": "4.5rem",
+        "--ui-time-picker-fs": "var(--ui-text-md)",
+        display: "inline-flex",
+        "box-sizing": "border-box",
+        "max-width": "100%",
+        padding: "0.25rem",
+        overflow: "hidden",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-time-picker-fs)",
+        "line-height": "1.25",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "var(--ui-radius)",
+        /* inside a popover the popover already draws the surface and edge */
+        ".ui-popover &": { padding: "0", border: "0", "border-radius": "0", "background-color": "transparent" },
+      },
+      sizes: {
+        sm: {
+          "--ui-time-picker-opt": "1.75rem",
+          "--ui-time-picker-h": "8.75rem",
+          "--ui-time-picker-col-w": "3.5rem",
+          "--ui-time-picker-fs": "var(--ui-text-sm)",
+        },
+        lg: {
+          "--ui-time-picker-opt": "2.75rem",
+          "--ui-time-picker-h": "13.75rem",
+          "--ui-time-picker-col-w": "5.5rem",
+          "--ui-time-picker-fs": "var(--ui-text-lg)",
+        },
+      },
+    },
+    "time-picker-column": {
+      base: {
+        display: "block",
+        "box-sizing": "border-box",
+        "inline-size": "var(--ui-time-picker-col-w)",
+        "block-size": "var(--ui-time-picker-h)",
+        margin: "0",
+        /* top and bottom padding centre the first and last rows on the selection band */
+        padding: "calc(var(--ui-time-picker-h) / 2 - var(--ui-time-picker-opt) / 2) 0",
+        "overflow-y": "auto",
+        "overscroll-behavior": "contain",
+        "scroll-snap-type": "y mandatory",
+        "scrollbar-width": "thin",
+        "scrollbar-color": "var(--ui-border) transparent",
+        /* rows fade out toward the ends of the spinner, so the middle band reads as the choice */
+        "mask-image": "linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%)",
+        "-webkit-mask-image": "linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%)",
+        '&:not(:first-child)': { "border-inline-start": "1px solid var(--ui-border)" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        "@media (prefers-reduced-motion: reduce)": { "scroll-behavior": "auto" },
+      },
+    },
+    "time-picker-option": {
+      base: {
+        ...neutralVars,
+        display: "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "box-sizing": "border-box",
+        "block-size": "var(--ui-time-picker-opt)",
+        margin: "0 0.25rem",
+        padding: "0",
+        border: "0",
+        "border-radius": "var(--ui-time-picker-radius, var(--ui-radius))",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "font-variant-numeric": "tabular-nums",
+        color: "var(--ui-surface-fg)",
+        "background-color": "transparent",
+        cursor: "pointer",
+        "scroll-snap-align": "center",
+        transition: transition(["background-color", "color"]),
+        "&:hover": { "background-color": "color-mix(in oklab, var(--ui-c-text) 12%, transparent)" },
+        "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      states: {
+        active: {
+          "background-color": "var(--ui-c)",
+          color: "var(--ui-on-c)",
+          "font-weight": "600",
+        },
+        disabled: {
+          opacity: "0.4",
+          cursor: "not-allowed",
+          "text-decoration": "line-through",
+          "&:hover": { "background-color": "transparent" },
+        },
+      },
+    },
     /* ui-rating: a star control. Read-only: a role="img" element whose
        --ui-rating-value (0 to 5, half steps allowed) sets the fill. Interactive:
        a fieldset of native radios; CSS fills the stars under the pointer and up

@@ -771,3 +771,50 @@ describe("@uniskin/bootstrap", () => {
     expect(skin("bootstrap")).toContain(".ui-button");
   });
 });
+
+describe("ui-time-picker (date and time pickers)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the spinner, its columns and options are styled, with the option states`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-time-picker.ui-sm");
+      expect(css).toContain(".ui-time-picker-column");
+      expect(css).toContain(".ui-time-picker-option.ui-active");
+      expect(css).toContain(".ui-time-picker-option.ui-disabled");
+    });
+  }
+
+  it("the default option states read aria-selected and aria-disabled as well as the classes", () => {
+    const css = skin("default");
+    expect(css).toContain('.ui-time-picker-option[aria-selected="true"]');
+    expect(css).toContain('.ui-time-picker-option[aria-disabled="true"]');
+  });
+
+  it('prefix: "uk" renames the spinner column and its selected option', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-time-picker"><div class="uk-time-picker-column" role="listbox"><div class="uk-time-picker-option" role="option" aria-selected="true">9</div></div></div>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-time-picker-column");
+    expect(css).toContain(".uk-time-picker-option.uk-active");
+    expect(css).not.toMatch(/\.ui-time-picker/);
+  });
+});
+
+describe("ui-calendar-select, ui-calendar-footer and the calendar week and preview additions", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the header select and the footer are styled`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-calendar-select");
+      expect(css).toContain(".ui-calendar-footer");
+    });
+  }
+
+  it("the calendar week column and hover preview are on the default skin", () => {
+    const css = skin("default");
+    expect(css).toContain('.ui-calendar-grid[data-week-numbers]');
+    expect(css).toContain('data-range="preview"');
+  });
+});

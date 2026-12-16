@@ -1082,6 +1082,30 @@ export default defineAdapter({
         active: { "background-color": "var(--ui-c-soft)", "border-color": "var(--ui-c-text)" },
       },
     },
+    /* Flowbite: rounded spinner rows and a select on the field border */
+    "time-picker": {
+      base: { "--ui-time-picker-radius": "0.5rem", "border-radius": "0.5rem" },
+      sizes: {
+        sm: { "font-size": "0.8125rem" },
+        lg: { "font-size": "0.9375rem" },
+      },
+    },
+    "time-picker-column": {
+      base: { "font-variant-numeric": "tabular-nums" },
+    },
+    "time-picker-option": {
+      states: {
+        active: { "background-color": "var(--ui-c)", color: "var(--ui-on-c)", "font-weight": "600" },
+        disabled: { opacity: "0.4", "text-decoration": "line-through" },
+      },
+    },
+    /* the header select and footer take the calendar's radius and rule */
+    "calendar-select": {
+      base: { "border-radius": "0.5rem", "box-shadow": "none" },
+    },
+    "calendar-footer": {
+      base: { "margin-block-start": "0.75rem", "padding-block-start": "0.75rem" },
+    },
     "calendar-header": {
       base: {
         gap: "0.5rem",
