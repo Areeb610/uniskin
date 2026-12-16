@@ -1260,5 +1260,34 @@ export default defineAdapter({
         "background-color": "var(--ui-surface)",
       },
     },
+    resizable: {
+      base: {
+        gap: "var(--spacing, 0.5rem)",
+        "--ui-resizable-radius": "var(--radius-lg, var(--ui-radius))",
+      },
+      styles: {
+        outline: {
+          "& > .ui-resizable-panel": { "border-color": "var(--ui-border)" },
+        },
+      },
+      sizes: {
+        sm: { "--ui-resizable-hit": "1.5rem" },
+        lg: { "--ui-resizable-hit": "2rem" },
+      },
+    },
+    "resizable-panel": {
+      base: {
+        "background-color": "var(--ui-resizable-panel-bg, var(--ui-surface))",
+        color: "var(--ui-surface-fg)",
+      },
+    },
+    "resizable-handle": {
+      base: {
+        "--ui-resizable-line-color": "color-mix(in oklab, var(--ui-surface-fg) 55%, var(--ui-surface))",
+        "--ui-resizable-grip": "color-mix(in oklab, var(--ui-surface-fg) 65%, var(--ui-surface))",
+        "--ui-resizable-active-color": "var(--ui-ring)",
+        "--ui-resizable-drag-bg": "var(--ui-surface-muted)",
+      },
+    },
   },
 });

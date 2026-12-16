@@ -380,3 +380,9 @@ tabs do this.
 The same applies to the solid look. "No style class" *is* the solid
 variant, so a system whose canonical variant is soft should repaint
 `base`; true solid then becomes unreachable for that component.
+
+## `ui-resizable` hooks
+
+| Component | Hooks |
+|-----------|-------|
+| `ui-resizable` | `--ui-resizable-hit` (handle thickness, set by the size modifiers; keep both sizes at 24px or more), `--ui-resizable-line` (the visible 1px rule), `--ui-resizable-line-color` (idle rule), `--ui-resizable-active-color` (hover, focus and dragging), `--ui-resizable-grip` (optional `data-grip` dots), `--ui-resizable-drag-bg` (handle fill during hover/drag), `--ui-resizable-gap` (space between panels), `--ui-resizable-border` and `--ui-resizable-radius` (the `ui-outline` panel border), `--ui-resizable-panel-bg` and `--ui-resizable-pad` (panel surface). Keep the logical `inset-inline-start` rule for the vertical separator and the logical `inset-block-start` rule for the horizontal one; RTL must not need a second selector. The consumer owns `--ui-resizable-min`, `--ui-resizable-max` and the per-panel `--ui-resizable-size`. |

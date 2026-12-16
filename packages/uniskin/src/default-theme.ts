@@ -3111,6 +3111,131 @@ export const defaultAdapter = defineAdapter({
         },
       },
     },
+    /* ui-resizable: panels laid out on the inline or block axis. The group
+       only provides layout; the consumer supplies flex-basis or block-size
+       per panel, the separator ARIA and all resizing behaviour. */
+    resizable: {
+      base: {
+        ...neutralVars,
+        display: "flex",
+        "flex-direction": "row",
+        "align-items": "stretch",
+        "box-sizing": "border-box",
+        gap: "var(--ui-resizable-gap, 0.5rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        color: "var(--ui-surface-fg)",
+        '&[data-orientation="vertical"]': { "flex-direction": "column" },
+        '&[data-orientation="vertical"] > .ui-resizable-panel': {
+          "min-inline-size": "0",
+          "max-inline-size": "none",
+          "min-block-size": "var(--ui-resizable-min, 3rem)",
+          "max-block-size": "var(--ui-resizable-max, none)",
+        },
+      },
+      styles: {
+        outline: {
+          "& > .ui-resizable-panel": {
+            border: "1px solid var(--ui-resizable-border, var(--ui-border))",
+            "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+          },
+        },
+      },
+      sizes: {
+        sm: { "--ui-resizable-hit": "1.5rem" },
+        lg: { "--ui-resizable-hit": "2rem" },
+      },
+    },
+    "resizable-panel": {
+      base: {
+        "box-sizing": "border-box",
+        flex: "1 1 var(--ui-resizable-size, 50%)",
+        "min-inline-size": "var(--ui-resizable-min, 4rem)",
+        "max-inline-size": "var(--ui-resizable-max, none)",
+        "min-block-size": "0",
+        "overflow": "auto",
+        "overscroll-behavior": "contain",
+        "margin": "0",
+        "padding": "var(--ui-resizable-pad, 1rem)",
+        "border-radius": "var(--ui-resizable-radius, var(--ui-radius))",
+        "background-color": "var(--ui-resizable-panel-bg, var(--ui-surface))",
+        color: "var(--ui-surface-fg)",
+      },
+    },
+    /* The hit area is at least 24px, but the visible line is 1px and the
+       optional grip is drawn with generated content, never text. */
+    "resizable-handle": {
+      base: {
+        "box-sizing": "border-box",
+        position: "relative",
+        display: "grid",
+        "place-items": "center",
+        flex: "0 0 var(--ui-resizable-hit, 1.75rem)",
+        "min-inline-size": "1.5rem",
+        "min-block-size": "1.5rem",
+        margin: "0",
+        padding: "0",
+        border: "0",
+        "border-radius": "9999px",
+        "background-color": "transparent",
+        color: "var(--ui-resizable-grip, color-mix(in oklab, var(--ui-surface-fg) 70%, var(--ui-surface)))",
+        cursor: "col-resize",
+        "touch-action": "none",
+        "user-select": "none",
+        transition: transition(["background-color", "color"]),
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          "inset-block": "0",
+          "inset-inline": "auto",
+          "inset-inline-start": "calc(50% - 0.5px)",
+          "inline-size": "var(--ui-resizable-line, 1px)",
+          "block-size": "auto",
+          "border-radius": "9999px",
+          "background-color":
+            "var(--ui-resizable-line-color, color-mix(in oklab, var(--ui-border) 55%, var(--ui-surface-fg)))",
+          "pointer-events": "none",
+          transition: transition(["background-color"]),
+        },
+        '&[aria-orientation="horizontal"]': {
+          cursor: "row-resize",
+          "&::before": {
+            "inset-block": "auto",
+            "inset-block-start": "calc(50% - 0.5px)",
+            "inset-inline": "0",
+            "inline-size": "auto",
+            "block-size": "var(--ui-resizable-line, 1px)",
+          },
+          '&[data-grip]::after': {
+            "inline-size": "1rem",
+            "block-size": "0.375rem",
+            "background-size": "0.3125rem 0.375rem",
+            "background-repeat": "repeat-x",
+          },
+        },
+        '&[data-grip]::after': {
+          content: '""',
+          position: "absolute",
+          "inline-size": "0.375rem",
+          "block-size": "1rem",
+          "border-radius": "9999px",
+          "background-image": "radial-gradient(circle, currentColor 1.5px, transparent 1.75px)",
+          "background-size": "0.375rem 0.3125rem",
+          "background-repeat": "repeat-y",
+          "background-position": "center",
+          "pointer-events": "none",
+        },
+        "&:hover, &[data-dragging]": {
+          "background-color": "var(--ui-resizable-drag-bg, var(--ui-surface-muted))",
+          color: "var(--ui-resizable-active-color, var(--ui-ring))",
+        },
+        "&:hover::before, &:focus-visible::before, &[data-dragging]::before": {
+          "background-color": "var(--ui-resizable-active-color, var(--ui-ring))",
+        },
+        "&:focus-visible": { ...focusRing, "outline-offset": "1px" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none", "&::before": { transition: "none" } },
+      },
+    },
     /* ui-breadcrumb: put it on the <ol> inside <nav aria-label="Breadcrumb">.
        The separators are decorative generated content with empty alt text. */
     breadcrumb: {

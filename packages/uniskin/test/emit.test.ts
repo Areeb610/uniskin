@@ -966,6 +966,53 @@ describe("ui-calendar, ui-rating, ui-tree, ui-timeline, ui-dropzone (vocabulary 
   });
 });
 
+describe("ui-resizable", () => {
+  const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+  const group = utilities[".ui-resizable"];
+  const panel = utilities[".ui-resizable-panel"];
+  const handle = utilities[".ui-resizable-handle"];
+
+  it("lays panels on the inline axis and flips them to the block axis", () => {
+    expect(group).toMatchObject({ display: "flex", "flex-direction": "row", "align-items": "stretch" });
+    expect(flat(group)).toContain('[data-orientation="vertical"]');
+    expect(group?.['&[data-orientation="vertical"]']).toMatchObject({ "flex-direction": "column" });
+    expect(panel).toMatchObject({ "box-sizing": "border-box", "min-block-size": "0", overflow: "auto" });
+    expect(flat(panel)).toContain("var(--ui-resizable-min");
+    expect(flat(panel)).toContain("var(--ui-resizable-max");
+  });
+
+  it("keeps a 1px line inside a hit area that is at least 24px", () => {
+    expect(handle).toMatchObject({ position: "relative", "min-inline-size": "1.5rem", "min-block-size": "1.5rem", cursor: "col-resize" });
+    expect(flat(handle)).toContain("var(--ui-resizable-line, 1px)");
+    expect(flat(handle)).toContain("calc(50% - 0.5px)");
+    expect(flat(handle)).toContain('[aria-orientation="horizontal"]');
+    const horizontal = handle?.['&[aria-orientation="horizontal"]'];
+    expect(horizontal).toMatchObject({ cursor: "row-resize" });
+    expect(horizontal?.["&[data-grip]::after"]).toMatchObject({ "background-repeat": "repeat-x" });
+  });
+
+  it("styles hover, focus and dragging without shipping resizing behavior", () => {
+    expect(flat(handle)).toContain("[data-dragging]::before");
+    expect(flat(handle)).toContain("[data-dragging]");
+    expect(flat(handle)).toContain("[data-grip]::after");
+    expect(handle?.["&:focus-visible"]).toMatchObject({ outline: "2px solid var(--ui-ring)" });
+    expect(handle?.[REDUCED_MOTION]).toMatchObject({ transition: "none" });
+    expect(group?.styles?.outline ?? utilities[".ui-resizable.ui-outline"]).toBeDefined();
+    expect(flat(utilities[".ui-resizable.ui-outline"])).toContain("var(--ui-resizable-border");
+    expect(utilities[".ui-resizable.ui-sm"]).toMatchObject({ "--ui-resizable-hit": "1.5rem" });
+    expect(utilities[".ui-resizable.ui-lg"]).toMatchObject({ "--ui-resizable-hit": "2rem" });
+  });
+
+  it("compiles every part under a custom prefix", () => {
+    const uk = buildRules(defaultAdapter, "uk", defaultKeyframes).utilities;
+    const ukCss = JSON.stringify(uk);
+    for (const name of ["resizable", "resizable-panel", "resizable-handle"])
+      expect(uk[`.uk-${name}`]).toBeDefined();
+    expect(ukCss).toContain(".uk-resizable-handle");
+    expect(ukCss).not.toMatch(/\.ui-/);
+  });
+});
+
 describe("ui-chart-legend, ui-chart-swatch, ui-chart-tooltip (chart tokens)", () => {
   const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
   /* the rules as plain text, so attribute selectors match without JSON escapes */

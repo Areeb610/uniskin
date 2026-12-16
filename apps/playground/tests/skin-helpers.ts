@@ -156,6 +156,9 @@ export const COMPONENTS: Record<string, Slots> = {
   "dropzone-hint": {},
   "dropzone-input": {},
   "dropzone-file": {},
+  resizable: { styles: ["outline"], sizes: true },
+  "resizable-panel": {},
+  "resizable-handle": {},
   /* a frame takes intents for its focus ring; the button takes a pressed state */
   editor: { intents: true, states: ["disabled"] },
   "editor-toolbar": {},

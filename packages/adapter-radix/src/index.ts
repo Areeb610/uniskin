@@ -1304,5 +1304,34 @@ export default defineAdapter({
     "timeline-marker": {
       base: { "box-shadow": "0 0 0 4px var(--ui-surface)" },
     },
+    resizable: {
+      base: {
+        gap: "var(--space-2, 0.5rem)",
+        "--ui-resizable-radius": "var(--radius-2, var(--ui-radius))",
+      },
+      styles: {
+        outline: {
+          "& > .ui-resizable-panel": { "border-color": "var(--gray-7, var(--ui-border))" },
+        },
+      },
+      sizes: {
+        sm: { "--ui-resizable-hit": "1.5rem" },
+        lg: { "--ui-resizable-hit": "2rem" },
+      },
+    },
+    "resizable-panel": {
+      base: {
+        "background-color": "var(--ui-resizable-panel-bg, var(--gray-1, var(--ui-surface)))",
+        color: "var(--gray-12, var(--ui-surface-fg))",
+      },
+    },
+    "resizable-handle": {
+      base: {
+        "--ui-resizable-line-color": "var(--ui-surface-fg)",
+        "--ui-resizable-grip": "var(--gray-12, var(--ui-surface-fg))",
+        "--ui-resizable-active-color": "var(--blue-9, var(--ui-ring))",
+        "--ui-resizable-drag-bg": "var(--blue-2, var(--ui-surface-muted))",
+      },
+    },
   },
 });

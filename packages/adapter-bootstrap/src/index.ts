@@ -1349,5 +1349,34 @@ export default defineAdapter({
     "timeline-marker": {
       base: { "box-shadow": "0 0 0 4px var(--ui-surface)" },
     },
+    resizable: {
+      base: {
+        gap: "var(--bs-gutter-x, 0.5rem)",
+        "--ui-resizable-radius": "var(--bs-border-radius, 0.375rem)",
+      },
+      styles: {
+        outline: {
+          "& > .ui-resizable-panel": { "border-color": "var(--bs-border-color, var(--ui-border))" },
+        },
+      },
+      sizes: {
+        sm: { "--ui-resizable-hit": "1.5rem" },
+        lg: { "--ui-resizable-hit": "2rem" },
+      },
+    },
+    "resizable-panel": {
+      base: {
+        "background-color": "var(--ui-resizable-panel-bg, var(--bs-body-bg, var(--ui-surface)))",
+        color: "var(--bs-body-color, var(--ui-surface-fg))",
+      },
+    },
+    "resizable-handle": {
+      base: {
+        "--ui-resizable-line-color": "color-mix(in oklab, var(--bs-body-color, var(--ui-surface-fg)) 55%, var(--bs-body-bg, var(--ui-surface)))",
+        "--ui-resizable-grip": "var(--bs-secondary-color, var(--ui-surface-fg))",
+        "--ui-resizable-active-color": "var(--bs-primary, var(--ui-ring))",
+        "--ui-resizable-drag-bg": "var(--bs-primary-bg-subtle, var(--ui-surface-muted))",
+      },
+    },
   },
 });
