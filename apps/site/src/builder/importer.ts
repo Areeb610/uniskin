@@ -31,7 +31,7 @@ import {
   type SkinState,
   type Swatch,
 } from "./model";
-import { decodePayload, STATE_HEADER } from "./share";
+import { decodePayload, isSafeFontValue, STATE_HEADER } from "./share";
 
 export type ImportResult =
   | { ok: true; state: SkinState; mode: Mode; warning?: string }
@@ -227,7 +227,10 @@ function stateFromAdapter(a: ExportedAdapter): SkinState | string {
   const radius = /^(\d*\.?\d+)rem$/.exec(a.tokens["--ui-radius"] ?? "");
   if (a.tokens["--ui-radius"] !== undefined && !radius) return 'unparseable --ui-radius';
   if (radius) s.radius = parseFloat(radius[1]);
-  if (a.tokens["--ui-font-sans"] !== undefined) s.font = a.tokens["--ui-font-sans"];
+  if (a.tokens["--ui-font-sans"] !== undefined) {
+    if (!isSafeFontValue(a.tokens["--ui-font-sans"])) return "unparseable --ui-font-sans";
+    s.font = a.tokens["--ui-font-sans"];
+  }
   if (a.components && Object.keys(a.components).length) {
     const inv = invertComponents(a.components as Record<string, Rule>);
     if (typeof inv === "string") return inv;

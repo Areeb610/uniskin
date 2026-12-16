@@ -101,5 +101,8 @@ describe("share codec", () => {
     expect(badScalar(4, -1)).toBe("invalid"); // border width
     expect(badScalar(5, 0)).toBe("invalid"); // density
     expect(badScalar(6, 42)).toBe("invalid"); // font must be a string
+    expect(badScalar(6, "sans-serif; } body { color: red }")).toBe("invalid"); // CSS breakout
+    expect(badScalar(6, "url(https://evil.example/a)")).toBe("invalid"); // url()
+    expect(badScalar(6, "sans-serif</style><script>")).toBe("invalid"); // HTML breakout
   });
 });
