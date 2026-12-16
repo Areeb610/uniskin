@@ -1,7 +1,9 @@
 # @uniskin/react
 
 React 18.2 and 19 components that take MUI-style props and render Uniskin `ui-*`
-classes, so an app can move off MUI one component at a time. Not published yet.
+classes, so an app can move off MUI one component at a time. This package is
+experimental/internal: it is private and not published or covered by Uniskin's
+1.x stability/release promise.
 
 Needs Tailwind CSS 4.3.3 or later and React 18.2 or later. Every `@import` must come before
 `@plugin`:
