@@ -102,6 +102,19 @@ jobs:
         run: pnpm --filter site exec playwright test --project=${{ matrix.browser }}
       - name: Run playground e2e (${{ matrix.browser }})
         run: pnpm --filter playground exec playwright test --project=${{ matrix.browser }}
+      - name: Upload QA screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: qa-screenshots-${{ matrix.browser }}
+          path: |
+            apps/site/tests/__out__
+            apps/site/test-results
+            apps/site/playwright-report
+            apps/playground/tests/__out__
+            apps/playground/test-results
+            apps/playground/playwright-report
+          if-no-files-found: ignore
 
   # Runs the playground compile tests against a Tailwind version matrix to
   # catch breakage in the internals uniskin relies on (the @plugin `this.src`
