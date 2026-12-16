@@ -139,6 +139,26 @@ describe("prefers-reduced-motion", () => {
     const { utilities } = buildRules(adapter, "ui", defaultKeyframes);
     expect(utilities[".ui-badge"][REDUCED_MOTION]).toBeUndefined();
   });
+
+  it("merges animation: none into an existing reduced-motion block instead of overwriting it", () => {
+    const adapter = defineAdapter({
+      name: "both",
+      components: {
+        badge: {
+          base: {
+            animation: "ui-pulse 1s infinite",
+            transition: "opacity 0.2s ease",
+            [REDUCED_MOTION]: { transition: "none" },
+          },
+        },
+      },
+    });
+    const { utilities } = buildRules(adapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-badge"][REDUCED_MOTION]).toEqual({
+      transition: "none",
+      animation: "none",
+    });
+  });
 });
 
 describe("ui-button-group", () => {

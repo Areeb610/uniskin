@@ -169,6 +169,12 @@ function withReducedMotion(rule: CssRuleObject): CssRuleObject {
       if (key === "animation" && typeof value === "string" && value !== "none") animates = true;
     }
   }
-  if (animates) out[REDUCED_MOTION] = { animation: "none" };
+  if (animates) {
+    const existing = out[REDUCED_MOTION];
+    out[REDUCED_MOTION] =
+      typeof existing === "object" && existing !== null
+        ? { ...existing, animation: "none" }
+        : { animation: "none" };
+  }
   return out;
 }
