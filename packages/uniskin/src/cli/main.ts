@@ -20,26 +20,43 @@ function ownVersion(): string {
   return (JSON.parse(readFileSync(pkgPath, "utf8")) as { version: string }).version;
 }
 
+export async function promptSelect(
+  question: string,
+  choices: string[],
+  input: NodeJS.ReadableStream = process.stdin,
+  output: NodeJS.WritableStream = process.stdout,
+): Promise<string> {
+  const rl = createInterface({ input, output });
+  const ac = new AbortController();
+  rl.once("close", () => ac.abort());
+  try {
+    for (;;) {
+      if (ac.signal.aborted) throw new CliError("Prompt cancelled.");
+      const list = choices.map((c, i) => `  ${i + 1}) ${c}`).join("\n");
+      let answer: string;
+      try {
+        answer = (await rl.question(`${question}\n${list}\n> `, { signal: ac.signal })).trim();
+      } catch (e) {
+        const code = (e as { code?: string }).code;
+        if (code === "ERR_USE_AFTER_CLOSE" || code === "ABORT_ERR" || ac.signal.aborted) {
+          throw new CliError("Prompt cancelled.");
+        }
+        throw e;
+      }
+      const byIndex = choices[Number(answer) - 1];
+      if (byIndex) return byIndex;
+      if (choices.includes(answer)) return answer;
+    }
+  } finally {
+    rl.close();
+  }
+}
+
 export function realIo(): Io {
   return {
     log: (m) => console.log(m),
     error: (m) => console.error(m),
-    select: process.stdin.isTTY
-      ? async (question, choices) => {
-          const rl = createInterface({ input: process.stdin, output: process.stdout });
-          try {
-            for (;;) {
-              const list = choices.map((c, i) => `  ${i + 1}) ${c}`).join("\n");
-              const answer = (await rl.question(`${question}\n${list}\n> `)).trim();
-              const byIndex = choices[Number(answer) - 1];
-              if (byIndex) return byIndex;
-              if (choices.includes(answer)) return answer;
-            }
-          } finally {
-            rl.close();
-          }
-        }
-      : undefined,
+    select: process.stdin.isTTY ? (question, choices) => promptSelect(question, choices) : undefined,
     run: (command, args, cwd) =>
       spawnSync(command, args, { cwd, stdio: "inherit", shell: process.platform === "win32" }).status ?? 1,
   };
