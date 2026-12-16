@@ -14,7 +14,9 @@ Write `ui-button ui-primary ui-md` once — in plain HTML, React, Vue, PHP,
 anything. Pick an "adapter" in your CSS to decide how it looks: the
 built-in default; a shadcn/ui, daisyUI, Bootstrap, Flowbite or Radix Themes
 look; or your own. Switching adapters requires **zero markup changes**.
-Output is CSS only — no runtime JavaScript.
+Output is CSS only — no runtime JavaScript. The repo also contains an
+experimental `@uniskin/react` component package; it is private, unpublished,
+and outside the 1.x stability/release contract for now.
 
 ```css
 @import "tailwindcss";

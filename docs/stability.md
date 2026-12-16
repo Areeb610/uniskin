@@ -39,6 +39,10 @@ release.
 - **The default theme's exports.** `uniskin` exports the plugin; the default
   theme object is not a supported import.
 - **Playground, site and examples** under `apps/`.
+- **`@uniskin/react`.** The package in `packages/react` is experimental and
+  internal: it is private, unpublished, not part of the fixed changeset group
+  or release smoke tests, and may change or be removed without a semver
+  release.
 
 ## Deprecation
 
@@ -52,10 +56,10 @@ change.
 
 | | Supported |
 |-|-----------|
-| **Node.js** | 20 and 22 (both run in CI on every change). Node 20.19 / 22.12 or later is recommended, because ESM adapters can then be loaded with `require`. |
+| **Node.js** | 22 and 24 (both run in CI on every change). The publishable packages declare `engines.node: ">=22"`; Node 22.12 or later is recommended, because ESM adapters can then be loaded with `require`. |
 | **Tailwind CSS** | v4, from 4.3.3 (`peerDependencies`: `^4.3.3`). CI runs 4.3.3, 4.3.5 and the latest 4.x (4.3.5 as part of the main test job); a failure on `latest` does not block a release but is looked at before the next one. |
 | **daisyUI** | v5, for `@uniskin/daisyui` (optional peer). |
-| **Browsers** | Current evergreen browsers. The few newer features (`@starting-style`, `:has()`, `color-mix()`, `:dir()`) degrade to the plain state, not to a broken layout; the docs say so where it matters. |
+| **Browsers** | Current evergreen browsers. CI runs Chromium, Firefox and WebKit; the few newer features (`@starting-style`, `:has()`, `color-mix()`, `:dir()`) degrade to the plain state, not to a broken layout; the docs say so where it matters. |
 
 All six packages (`uniskin`, `@uniskin/shadcn`, `@uniskin/daisyui`,
 `@uniskin/bootstrap`, `@uniskin/flowbite` and `@uniskin/radix`) are released

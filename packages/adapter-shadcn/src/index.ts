@@ -39,6 +39,18 @@ const uiMap = {
      defaults (documented fallback behaviour) */
   "--ui-neutral": "var(--ui-brand, hsl(var(--primary)))",
   "--ui-neutral-fg": "var(--ui-brand-fg, hsl(var(--primary-foreground)))",
+  /* categorical chart palette onto the --chart-* variables (the classic
+     five plus three more hues the scale doesn't ship) */
+  "--ui-chart-1": "hsl(var(--chart-1))",
+  "--ui-chart-2": "hsl(var(--chart-2))",
+  "--ui-chart-3": "hsl(var(--chart-3))",
+  "--ui-chart-4": "hsl(var(--chart-4))",
+  "--ui-chart-5": "hsl(var(--chart-5))",
+  "--ui-chart-6": "hsl(var(--chart-6))",
+  "--ui-chart-7": "hsl(var(--chart-7))",
+  "--ui-chart-8": "hsl(var(--chart-8))",
+  "--ui-chart-muted": "hsl(var(--muted-foreground))",
+  "--ui-chart-grid": "hsl(var(--border))",
   "--ui-neutral-soft": "hsl(var(--accent))",
   "--ui-neutral-soft-fg": "hsl(var(--accent-foreground))",
   "--ui-surface": "hsl(var(--card))",
@@ -104,6 +116,14 @@ export default defineAdapter({
     "--border": "217.2 32.6% 17.5%",
     "--input": "217.2 32.6% 17.5%",
     "--ring": "212.7 26.8% 83.9%",
+    "--chart-1": "220 70% 50%",
+    "--chart-2": "160 60% 45%",
+    "--chart-3": "30 80% 55%",
+    "--chart-4": "280 65% 60%",
+    "--chart-5": "340 75% 55%",
+    "--chart-6": "190 70% 55%",
+    "--chart-7": "100 50% 45%",
+    "--chart-8": "0 70% 62%",
     /* success/warning aren't shadcn tokens — dark values of Uniskin's defaults */
     "--ui-success": "oklch(0.72 0.15 163)",
     "--ui-success-fg": "oklch(0.15 0.03 163)",
@@ -140,6 +160,17 @@ export default defineAdapter({
     "--border": "214.3 31.8% 91.4%",
     "--input": "214.3 31.8% 91.4%",
     "--ring": "222.2 84% 4.9%",
+    /* shadcn's five chart hues, deepened where the canonical channel sits
+       under 3:1 on the card surface, plus three more for an eight-slot
+       categorical scale */
+    "--chart-1": "12 76% 56%",
+    "--chart-2": "173 58% 39%",
+    "--chart-3": "197 37% 24%",
+    "--chart-4": "43 74% 38%",
+    "--chart-5": "27 87% 46%",
+    "--chart-6": "262 70% 52%",
+    "--chart-7": "340 70% 42%",
+    "--chart-8": "90 45% 30%",
     "--radius": "0.5rem",
 
     ...uiMap,
@@ -296,6 +327,17 @@ export default defineAdapter({
       },
     },
     "table-wrap": { base: { border: "0", "border-radius": "0" } },
+    "chart-legend": {},
+    "chart-swatch": { base: { "--ui-chart-swatch-radius": "calc(var(--radius) - 4px)" } },
+    "chart-tooltip": {
+      base: {
+        "border-radius": "calc(var(--radius) - 2px)",
+        "box-shadow": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+      },
+    },
+    "table-sort": { base: { "font-weight": "600" } },
+    "drag-handle": { base: { "border-radius": "calc(var(--radius) - 4px)" } },
+    "drop-indicator": { base: {} },
     toast: {
       base: {
         /* shadcn Toast: bordered card, shadow-lg, destructive variant */
@@ -606,6 +648,85 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "0.75rem", "letter-spacing": "0.1em", color: "hsl(var(--foreground) / 0.8)" } },
     "command-empty": { base: { "font-size": "0.875rem", color: "hsl(var(--foreground) / 0.8)" } },
+    /* shadcn editor: the card surface with a muted toolbar and accent-filled pressed buttons */
+    editor: {
+      base: { "border-radius": "var(--radius)" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "editor-toolbar": {
+      base: { "background-color": "hsl(var(--muted) / 0.5)", "border-block-end-color": "hsl(var(--border))" },
+    },
+    "editor-button": {
+      base: {
+        "border-radius": "calc(var(--radius) - 2px)", "font-size": "0.875rem",
+        "&:hover:not(.ui-active):not([aria-pressed=\"true\"])": { "background-color": "hsl(var(--accent))" },
+      },
+      sizes: {
+        sm: { "inline-size": "1.75rem", "block-size": "1.75rem" },
+        lg: { "inline-size": "2.25rem", "block-size": "2.25rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "hsl(var(--accent))", "color": "hsl(var(--accent-foreground))", "border-color": "transparent", "box-shadow": "none" },
+      },
+    },
+    "editor-separator": {
+      base: { "background-color": "hsl(var(--border))" },
+    },
+    "editor-content": {
+      base: { "--ui-editor-pad-y": "0.75rem", "--ui-editor-pad-x": "1rem", "font-size": "0.875rem" },
+    },
+    prose: {
+      base: { "font-family": "var(--ui-font-sans)" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1.125rem" },
+      },
+    },
+    /* shadcn Badge for the tag, and the Input field for the combobox */
+    tag: {
+      base: {
+        "--ui-tag-radius": "calc(var(--radius) - 2px)",
+        "font-size": "0.75rem",
+        "font-weight": "500",
+        padding: "0.125rem 0.5rem",
+      },
+      styles: {
+        outline: { color: "hsl(var(--foreground))", "border-color": "hsl(var(--border))" },
+      },
+      /* shadcn's destructive red is too dark for near-white text at chip size; dark text clears 4.5:1 */
+      intents: { danger: { "--ui-on-c": "#0a0a0a", ".dark &": { "--ui-on-c": "#fafafa" } } },
+    },
+    "tag-remove": { base: { "border-radius": "2px", opacity: "0.7" } },
+    combobox: {
+      base: {
+        ...field,
+        height: "auto",
+        "min-height": "2.25rem",
+        padding: "0.25rem 0.5rem",
+        "&:focus-within": {
+          "border-color": "var(--ui-field-c, var(--ui-brand, hsl(var(--ring))))",
+          "box-shadow": "0 0 0 3px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
+        },
+      },
+    },
+    "combobox-list": {
+      base: {
+        "--ui-combobox-border": "hsl(var(--border))",
+        "--ui-combobox-shadow": "0 4px 12px rgb(0 0 0 / 0.1)",
+        "--ui-combobox-hover": "hsl(var(--accent))",
+        "border-radius": "calc(var(--radius) - 2px)",
+        "background-color": "hsl(var(--popover))",
+        color: "hsl(var(--popover-foreground))",
+        "font-size": "0.875rem",
+      },
+    },
+    "combobox-option": {
+      base: { "font-size": "0.875rem" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "combobox-heading": { base: { "font-size": "0.75rem", color: "hsl(var(--muted-foreground))" } },
+    "combobox-empty": { base: { "font-size": "0.875rem", color: "hsl(var(--muted-foreground))" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "hsl(var(--muted))",
@@ -962,6 +1083,30 @@ export default defineAdapter({
     },
     "dropzone-title": { base: { "font-weight": "500" } },
     "dropzone-hint": { base: { "font-size": "0.75rem" } },
+    /* shadcn: primary selected row and the rounded select */
+    "time-picker": {
+      base: { "--ui-time-picker-radius": "calc(var(--radius) - 2px)", "border-radius": "calc(var(--radius) - 2px)" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1rem" },
+      },
+    },
+    "time-picker-column": {
+      base: { "font-variant-numeric": "tabular-nums" },
+    },
+    "time-picker-option": {
+      states: {
+        active: { "background-color": "hsl(var(--primary))", color: "hsl(var(--primary-foreground))", "font-weight": "600" },
+        disabled: { opacity: "0.4", "text-decoration": "line-through" },
+      },
+    },
+    /* the header select and footer take the calendar's radius and rule */
+    "calendar-select": {
+      base: { "border-radius": "calc(var(--radius) - 2px)", "box-shadow": "none" },
+    },
+    "calendar-footer": {
+      base: { "margin-block-start": "0.75rem", "padding-block-start": "0.75rem" },
+    },
     "calendar-header": {
       base: {
         gap: "0.25rem",
@@ -1039,6 +1184,32 @@ export default defineAdapter({
         "border-color": "hsl(var(--input))",
         "border-radius": "calc(var(--radius) - 2px)",
         "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      },
+    },
+    resizable: {
+      base: { gap: "0.25rem", "--ui-resizable-radius": "var(--radius)" },
+      styles: {
+        outline: {
+          "& > .ui-resizable-panel": { "border-color": "hsl(var(--border))" },
+        },
+      },
+      sizes: {
+        sm: { "--ui-resizable-hit": "1.5rem" },
+        lg: { "--ui-resizable-hit": "2rem" },
+      },
+    },
+    "resizable-panel": {
+      base: {
+        "background-color": "var(--ui-resizable-panel-bg, hsl(var(--card)))",
+        "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      },
+    },
+    "resizable-handle": {
+      base: {
+        "--ui-resizable-line-color": "color-mix(in oklab, hsl(var(--foreground)) 70%, hsl(var(--card)))",
+        "--ui-resizable-grip": "hsl(var(--muted-foreground))",
+        "--ui-resizable-active-color": "hsl(var(--ring))",
+        "--ui-resizable-drag-bg": "hsl(var(--accent))",
       },
     },
   },

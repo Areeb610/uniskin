@@ -18,6 +18,8 @@ const FOCUSABLE = [
   "summary",
   // scrollable ui-table-wrap (decision 003 §4): consumers add tabindex=0
   "[tabindex='0']:not([disabled]):not([aria-disabled='true'])",
+  // ui-editor-content: an editable region takes focus like a text field
+  "[contenteditable]:not([contenteditable='false'])",
 ].join(",");
 
 const DISABLED_LOOKING = '.ui-disabled, :disabled, [aria-disabled="true"]';
@@ -42,6 +44,8 @@ for (const adapter of ADAPTERS) {
       page,
       browserName,
     }) => {
+      /* the traversal visits every stop in the page, including the editor regions */
+      test.setTimeout(120_000);
       const { next: tabNext } = tabKeys(browserName);
       await openPlayground(page, adapter, mode);
       // settle focus-ring transitions so computed styles are the final state
@@ -61,8 +65,12 @@ for (const adapter of ADAPTERS) {
       const failures: string[] = [];
       const badRings: string[] = [];
 
-      // count + 2 wraps past the end so every element is offered focus once.
-      for (let i = 0; i < count + 2; i++) {
+      // Keep tabbing until every counted element has been offered focus.
+      // count + 2 is not enough: browsers may add implicit tab stops that the
+      // selector doesn't count — e.g. Firefox gives scrollable regions a tab
+      // stop — which pushes elements past the end of a fixed press budget.
+      const maxPresses = count * 3 + 10;
+      for (let i = 0; i < maxPresses && seen.size < count; i++) {
         await page.keyboard.press(tabNext);
         const handle = await page.evaluateHandle(() => document.activeElement);
         const idx = await handle.evaluate((el) =>
@@ -98,10 +106,23 @@ for (const adapter of ADAPTERS) {
         await handle.dispose();
       }
 
-      if (count - seen.size > 0)
-        failures.push(
-          `${count - seen.size} interactive element(s) never received focus`,
+      if (count - seen.size > 0) {
+        const missed = await page.evaluate(
+          (want) =>
+            [...document.querySelectorAll("[data-kbd-i]")]
+              .filter((el) => want.includes(Number(el.getAttribute("data-kbd-i"))))
+              .map(
+                (el) =>
+                  `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}` +
+                  `${el.getAttribute("class") ? "." + String(el.getAttribute("class")).trim().split(/\s+/).join(".") : ""}` +
+                  ` ${el.getAttribute("aria-label") ?? el.textContent?.trim().slice(0, 40) ?? ""}`.trimEnd(),
+              ),
+          [...Array(count).keys()].filter((i) => !seen.has(i)),
         );
+        failures.push(
+          `${missed.length} interactive element(s) never received focus: ${missed.join(" | ")}`,
+        );
+      }
       expect(failures).toEqual([]);
       expect(
         badRings.map((b) => b.split("  [")[0]),

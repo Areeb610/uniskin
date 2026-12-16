@@ -57,7 +57,7 @@ function measure(el: Element) {
   };
 }
 
-const MAIN = ".ui-table-wrap[role='region'] .ui-table";
+const MAIN = ".ui-table-wrap[role='region'][aria-label='Invoices'] .ui-table";
 
 for (const adapter of CORE_ADAPTERS) {
   for (const mode of MODES) {
@@ -133,7 +133,7 @@ for (const adapter of CORE_ADAPTERS) {
       });
 
       test("wrap is keyboard focusable with a ring >= 3:1", async ({ page }) => {
-        const wrap = page.locator(".ui-table-wrap[role='region']");
+        const wrap = page.locator(".ui-table-wrap[role='region'][aria-label='Invoices']");
         await wrap.focus();
         const info = await wrap.evaluate(inspectElement);
         expect(info.ring.kind).not.toBe("none");
