@@ -1779,6 +1779,17 @@ selection. It works on its own as a surface and inside a `ui-popover`.
   `data-outside` mutes days from the adjacent months; `data-marker` draws an
   event dot; `disabled` (or `aria-disabled` on a button) dims a day that cannot
   be picked. Days use `:focus-visible` rings.
+- **Week numbers:** add `data-week-numbers` to `ui-calendar-grid` and a leading
+  column: an empty corner `<th>` in the header row, then a `<th scope="row">` with
+  the ISO week number at the start of each row. The grid widens by
+  `--ui-calendar-week-w` (default `2rem`), and the week cells keep the quiet type
+  of the weekday headers.
+- **Range preview:** `data-range="preview"` marks the days between a range start
+  and the pointer. It is drawn lighter than a committed range, so the two never
+  read the same. Set it from script on hover and clear it on leave.
+- **Header select and footer:** `ui-calendar-select` replaces the title with a
+  month or year list, and `ui-calendar-footer` holds the Today and Clear
+  actions. Both are documented below.
 - **Navigation:** `ui-calendar-nav` draws a chevron that points the way the
   button moves. The previous button is the default; add `data-direction="next"`
   to the other. Both flip in RTL with no extra markup.
@@ -1789,8 +1800,9 @@ selection. It works on its own as a surface and inside a `ui-popover`.
 - **Hooks:** `--ui-calendar-cell` and `--ui-calendar-fs` (sizes set them),
   `--ui-calendar-radius`, `--ui-calendar-range-bg`, `--ui-calendar-range-fg`,
   `--ui-calendar-today-ring`, `--ui-calendar-marker`,
-  `--ui-calendar-outside-fg`, and `--ui-calendar-nav-rot` (the chevron
-  rotation; the default theme sets it for RTL).
+  `--ui-calendar-outside-fg`, `--ui-calendar-week-w` (the week-number column),
+  `--ui-calendar-preview-bg` (the hover preview band), and `--ui-calendar-nav-rot`
+  (the chevron rotation; the default theme sets it for RTL).
 - **Consumer provides:** the month and its dates, `aria-labelledby` for the
   group, the previous and next handlers (buttons alone do nothing), roving
   focus and arrow-key movement between days if the grid should behave as a
@@ -2057,6 +2069,255 @@ data-point surface, styled like a small popover.
   anchored automatically). A legend item that should not follow the
   1–8 cycle sets `--ui-chart-c` itself.
 
+### `ui-table-sort`, `ui-drag-handle`, `ui-drop-indicator`
+
+State hooks and drag parts for `ui-table`. `ui-table-sort` marks a
+sortable header cell: it shows a faint up/down hint, an `aria-sort` value
+of `ascending` or `descending` picks one caret, and the cell gets a hover
+wash and pointer cursor. `data-sticky="column"` on `ui-table` pins the
+first column while `ui-table-wrap` scrolls sideways (the header stays
+sticky on top as before). A selected row (`ui-active` or
+`aria-selected`) now also takes an inline-start bar so the state is not
+colour alone. `data-dragging` on a `<tr>` draws the "lifted" frame above
+and below the row, `ui-drag-handle` is the grip-dots control, and
+`ui-drop-indicator` is the 2px insertion rule where the row will land —
+on a `<tr>` it collapses the cells to the rule.
+
+```html
+<div class="ui-table-wrap" role="region" aria-label="Sprint board" tabindex="0">
+  <table class="ui-table" data-sticky="column">
+    <thead>
+      <tr><th scope="col" class="ui-table-sort" aria-sort="ascending">Task</th>
+          <th scope="col" class="ui-table-sort" aria-sort="none">Owner</th>
+          <th scope="col" class="ui-table-sort" aria-sort="descending">Points</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Auth tokens</td><td>Rin</td><td>5</td></tr>
+      <tr aria-selected="true"><td>Batch import</td><td>Ayo</td><td>8</td></tr>
+      <tr class="ui-drop-indicator"><td colspan="3"></td></tr>
+      <tr data-dragging>
+        <td><button type="button" class="ui-drag-handle" aria-label="Reorder row"></button></td>
+        <td>Cache warmup</td><td>Mei</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+- **Attributes:** `data-sticky="column"` on the table, `data-dragging`
+  and `aria-selected`/`ui-active` on rows.
+- **States:** a dragged row keeps an intent rule above and below; the
+  drop indicator takes the intent text colour.
+- **Consumer provides:** the sort click handling and `aria-sort` value,
+  the drag-and-drop logic that moves rows and sets `data-dragging` and
+  the indicator position, plus the handle's `aria-label`.
+
+### `ui-editor`, `ui-editor-toolbar`, `ui-editor-button`, `ui-editor-separator`, `ui-editor-content`
+
+The frame, toolbar, command buttons and editable region of a rich-text
+editor. Uniskin styles the parts and never ships editor logic: the consumer
+supplies the editable element (a `contenteditable` region or any editor
+library's root), the commands and the selection handling.
+
+```html
+<div class="ui-editor">
+  <div class="ui-editor-toolbar" role="toolbar" aria-label="Formatting">
+    <button type="button" class="ui-editor-button" aria-pressed="true" aria-label="Bold">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/></svg>
+    </button>
+    <button type="button" class="ui-editor-button" aria-pressed="false" aria-label="Italic">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg>
+    </button>
+    <div class="ui-editor-separator" role="separator" aria-orientation="vertical"></div>
+    <button type="button" class="ui-editor-button" aria-label="Undo" disabled>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+    </button>
+  </div>
+  <div class="ui-editor-content" contenteditable="true" role="textbox" aria-multiline="true"
+       aria-label="Article body" data-placeholder="Start writing…"></div>
+</div>
+```
+
+- **Classes:** `ui-editor` on the frame; `ui-editor-toolbar` on the toolbar;
+  `ui-editor-button` on each command; `ui-editor-separator` between groups;
+  `ui-editor-content` on the editable region.
+- **Intents:** on `ui-editor` only. The intent colours the frame's focused
+  border and its halo. The editable region's focus ring always uses the skin's
+  ring colour, so it clears 3:1 whichever intent the frame takes.
+- **Styles:** none. **Sizes:** none on the frame; `ui-editor-button` takes
+  `ui-sm` and `ui-lg`.
+- **State:** `ui-editor` takes `ui-disabled`, which dims it and blocks pointer
+  input. The invalid and read-only markers go on the editable region
+  (`ui-editor-content`, with `role="textbox"`): `aria-invalid="true"` gives
+  the frame the danger boundary, as `ui-field` does for a text input, and
+  `aria-readonly="true"` gives it a muted surface.
+- **Toolbar:** `ui-editor-toolbar` wraps onto a second row on narrow
+  screens. Its buttons never shrink below their size.
+- **Button:** `ui-editor-button` is a toggle-like command. `aria-pressed="true"`
+  (or `ui-active` from script) takes the soft intent tint and an inset bottom
+  edge, so the pressed state is not colour alone. It is icon-only: give every
+  button an `aria-label` and an `aria-hidden` icon, not visible glyph text.
+  Commands that are not toggles (undo, redo) simply omit `aria-pressed`.
+- **Content:** `ui-editor-content` has a minimum and optional maximum height
+  and scrolls past the maximum. The placeholder is `attr(data-placeholder)`,
+  shown while the region is `:empty`; editors that keep a line break inside
+  an empty region set the `is-empty` class instead.
+- **Hooks:** `--ui-editor-min-h` (default `8rem`) and `--ui-editor-max-h` on
+  `ui-editor-content`; `--ui-editor-pad-y` and `--ui-editor-pad-x` for its
+  padding; `--ui-editor-caret` (caret colour) and `--ui-editor-selection`
+  (selection background); `--ui-editor-toolbar-bg` and
+  `--ui-editor-toolbar-border` on `ui-editor-toolbar`.
+- **Consumer provides:** the editable element and its `role="textbox"`
+  with a name, the `aria-pressed` toggling for the marks, the commands, the
+  keyboard shortcuts (Uniskin does not handle keys), and the `is-empty`
+  class when the editor uses one. Keep the toolbar's accessible name
+  (`aria-label`) and the separator's `aria-orientation` in step with the
+  layout.
+
+### `ui-prose`
+
+Typography for rich content: the output of an editor, or an article body.
+Headings h1 to h6, paragraphs, nested lists, task lists, block quotes,
+inline and block code, rules, links, tables, images and figures all take
+the skin's tokens, so dark mode follows the skin without a variant.
+
+```html
+<article class="ui-prose">
+  <h2>Release notes</h2>
+  <p>Read the <a href="#changes">full changelog</a> before upgrading.</p>
+  <ul>
+    <li>Faster rendering</li>
+    <li>Nested lists
+      <ul><li>Second level</li></ul>
+    </li>
+  </ul>
+  <ul>
+    <li><input type="checkbox" checked disabled> Migrate the config</li>
+    <li><input type="checkbox" disabled> Update the theme</li>
+  </ul>
+  <blockquote><p>Measure first, then optimise.</p></blockquote>
+  <pre><code>npm install uniskin</code></pre>
+</article>
+```
+
+- **Classes:** `ui-prose` on the container.
+- **Intents:** all seven. They set the colour of links (`--ui-prose-link`).
+  Unset is the primary link colour.
+- **Sizes:** `ui-sm` and `ui-lg` set the base text size; headings scale from
+  it in `em`.
+- **Measure:** `--ui-prose-w` caps the line length (default `75ch`).
+- **Hooks:** `--ui-prose-w`, `--ui-prose-link` (link colour; intents set it)
+  and `--ui-prose-quote-border` (block quote rule, default `--ui-border`).
+  Inline and block code read `--ui-font-mono`, falling back to the system
+  monospace stack.
+- **Task lists:** a list whose items start with a checkbox loses its bullets
+  and aligns the box with the first line; the consumer keeps the checkbox
+  state.
+- **Consumer provides:** the markup. Prose does not style anything outside
+  the container, and it has no state modifiers.
+
+### `ui-time-picker`, `ui-time-picker-column`, `ui-time-picker-option`
+
+A scrollable spinner for picking a time of day: one column per field (hour,
+minute, and a period for 12-hour time), each a list of rows that snaps to the
+middle. Uniskin draws the columns, the rows and the selected and disabled rows;
+the consumer supplies the values, the scrolling and the keyboard. It works on
+its own and inside a `ui-popover`.
+
+```html
+<div class="ui-time-picker" role="group" aria-label="Time, 12-hour">
+  <div class="ui-time-picker-column" role="listbox" tabindex="0" aria-label="Hour" aria-activedescendant="tp-h-3">
+    <div class="ui-time-picker-option" role="option" id="tp-h-2" aria-selected="false">2</div>
+    <div class="ui-time-picker-option" role="option" id="tp-h-3" aria-selected="true">3</div>
+    <div class="ui-time-picker-option" role="option" id="tp-h-4" aria-selected="false" aria-disabled="true">4</div>
+  </div>
+  <div class="ui-time-picker-column" role="listbox" tabindex="0" aria-label="Minute">
+    <div class="ui-time-picker-option" role="option" id="tp-m-00" aria-selected="true">00</div>
+    <div class="ui-time-picker-option" role="option" id="tp-m-15" aria-selected="false">15</div>
+  </div>
+  <div class="ui-time-picker-column" role="listbox" tabindex="0" aria-label="AM or PM">
+    <div class="ui-time-picker-option" role="option" id="tp-p-am" aria-selected="false">AM</div>
+    <div class="ui-time-picker-option" role="option" id="tp-p-pm" aria-selected="true">PM</div>
+  </div>
+</div>
+```
+
+- **Parts:** `ui-time-picker` is the root, a `role="group"` with a label. Each
+  `ui-time-picker-column` is a `role="listbox"` that scrolls, and each
+  `ui-time-picker-option` is a `role="option"` row.
+- **Sizes:** `ui-sm` and `ui-lg` on the root set the row height, the column width
+  and the type. Parts have no size classes.
+- **Selected and disabled:** `aria-selected="true"` (or `ui-active`) marks the
+  chosen row, and `aria-disabled="true"` (or `ui-disabled`) dims and strikes
+  through a row that cannot be picked. Both are attributes, so they are announced
+  as well as drawn.
+- **Snapping:** each column snaps a row to its centre (`scroll-snap-type: y
+  mandatory`). Rows have a fixed height, so the first and last rows can reach the
+  centre band.
+- **Keyboard (consumer):** each column is one tab stop (`tabindex="0"`), and
+  `aria-activedescendant` names the highlighted row. Arrow Up and Down move the
+  highlight and skip disabled rows, Home and End go to the first and last enabled
+  row, Page Up and Page Down move by ten, Enter or Space selects, and Escape closes
+  a popover. Update `aria-activedescendant` and scroll the new row into view as the
+  highlight moves.
+- **Rendering:** inside a `ui-popover` the root drops its own surface and border,
+  so the popover draws the frame once.
+- **Hooks:** `--ui-time-picker-opt` (row height), `--ui-time-picker-h` (visible
+  height), `--ui-time-picker-col-w` (column width), `--ui-time-picker-fs` (type
+  size) and `--ui-time-picker-radius` (row and column corners). Sizes set the
+  first four.
+- **Consumer provides:** the values and their order, the 12-hour to 24-hour
+  conversion (the period is just another column), the column labels, the selection
+  state, the scroll-to-selection on open, and the keyboard handling above. The
+  picker draws the spinner; it does not read or write a time.
+
+### `ui-calendar-select`
+
+A compact `<select>` for jumping to a month or a year from the calendar header.
+It is styled to match the calendar and sized by it, so it sits in the header
+beside the navigation buttons.
+
+```html
+<div class="ui-calendar-header">
+  <button type="button" class="ui-calendar-nav" aria-label="Previous month"></button>
+  <select class="ui-calendar-select" aria-label="Month">
+    <option>November</option>
+    <option selected>December</option>
+  </select>
+  <select class="ui-calendar-select" aria-label="Year">
+    <option>2025</option>
+    <option selected>2026</option>
+  </select>
+  <button type="button" class="ui-calendar-nav" data-direction="next" aria-label="Next month"></button>
+</div>
+```
+
+- **Use:** place one or two selects in `ui-calendar-header` in place of the title.
+  Give each a label, because the native list is announced by it.
+- **Look:** a bordered, bold control in the calendar's type size and radius. It
+  takes the same focus ring and disabled look as the navigation buttons.
+- **Consumer provides:** the month and year lists, the change handler, and
+  re-rendering the grid when the selection changes.
+
+### `ui-calendar-footer`
+
+A row under the grid for the actions a date picker usually offers: Today, Clear
+and Done. A top rule separates it from the days.
+
+```html
+<div class="ui-calendar-footer">
+  <button type="button" class="ui-button ui-ghost ui-sm">Today</button>
+  <button type="button" class="ui-button ui-ghost ui-sm">Clear</button>
+  <button type="button" class="ui-button ui-primary ui-sm">Done</button>
+</div>
+```
+
+- **Parts:** none. The actions are ordinary `ui-button`s; give the one that
+  commits `ui-primary`.
+- **Rendering:** items are spread across the row, the rule uses `--ui-border`,
+  and the text follows the calendar size.
+- **Consumer provides:** what each action does.
+
 ## Coverage matrix
 
 Supported modifiers in the built-in default skin (adapters may cover
@@ -2094,6 +2355,9 @@ fewer — anything omitted falls back to the default):
 | `ui-tab`         | ✓ | — | ✓ | disabled loading active |
 | `ui-table`       | ✓ | outline ghost soft | ✓ | loading |
 | `ui-table-wrap`  | — | — | — | — |
+| `ui-table-sort`  | — | — | — | — |
+| `ui-drag-handle` | — | — | — | — |
+| `ui-drop-indicator` | ✓ | — | — | — |
 | `ui-accordion`   | ✓ | outline ghost soft | ✓ | — |
 | `ui-accordion-item` | — | — | — | — |
 | `ui-accordion-trigger` | — | — | — | — |
@@ -2189,7 +2453,28 @@ fewer — anything omitted falls back to the default):
 | `ui-chart-legend`   | — | — | — | — |
 | `ui-chart-swatch`   | — | — | — | — |
 | `ui-chart-tooltip`  | — | — | — | — |
-
+| `ui-editor`      | ✓ | — | — | disabled |
+| `ui-editor-toolbar` | — | — | — | — |
+| `ui-editor-button` | ✓ | — | ✓ | disabled active |
+| `ui-editor-separator` | — | — | — | — |
+| `ui-editor-content` | — | — | — | — |
+| `ui-prose`       | ✓ | — | ✓ | — |
+| `ui-time-picker`    | — | — | ✓ | — |
+| `ui-time-picker-column` | — | — | — | — |
+| `ui-time-picker-option` | — | — | — | disabled active |
+| `ui-calendar-select` | — | — | — | — |
+| `ui-calendar-footer` | — | — | — | — |
+| `ui-tag`         | ✓ | outline soft | ✓ | disabled active |
+| `ui-tag-remove`  | — | — | — | — |
+| `ui-combobox`    | ✓ | outline ghost soft | ✓ | disabled loading active |
+| `ui-combobox-input` | — | — | — | — |
+| `ui-combobox-trigger` | — | — | — | — |
+| `ui-combobox-clear` | — | — | — | — |
+| `ui-combobox-list` | — | — | — | — |
+| `ui-combobox-option` | ✓ | — | — | disabled |
+| `ui-combobox-group` | — | — | — | — |
+| `ui-combobox-heading` | — | — | — | — |
+| `ui-combobox-empty` | — | — | — | — |
 ## Accessibility
 
 Uniskin is CSS only — it styles semantics, it does not create them.
@@ -2314,3 +2599,190 @@ rest — no class toggling needed for the active tab:
 The `<div>` modal above still needs the focus/`aria-modal` work listed
 under `ui-modal` — Alpine toggles visibility, not semantics. For
 production dialogs prefer `<dialog>` or a headless library.
+
+### Recipe: a date field
+
+A date field is a composition, not a new class: a `ui-field` wraps a
+`ui-input-group` that joins a `ui-input` to a ghost `ui-button`, and the
+button opens a `ui-popover` holding a `ui-calendar` (and, for a date-time
+field, a `ui-time-picker` beside it). Inside the popover the calendar and
+the picker drop their own frame — padding, border and radius — so the panel
+reads as one surface.
+
+```html
+<div class="ui-field">
+  <label class="ui-field-label" for="due-date">Due date</label>
+  <div class="ui-input-group">
+    <input class="ui-input" id="due-date" type="text" inputmode="numeric"
+           autocomplete="off" placeholder="YYYY-MM-DD" value="2026-12-15">
+    <button type="button" class="ui-button ui-ghost" popovertarget="due-date-pop"
+            aria-label="Choose a date">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="ui-popover" id="due-date-pop" popover="auto" aria-label="Choose a date">
+    <div class="ui-calendar ui-sm" role="group" aria-labelledby="due-date-title">
+      <!-- header + ui-calendar-grid -->
+    </div>
+  </div>
+</div>
+```
+
+- **Date:** one `ui-input`, one button, one popover with a `ui-calendar`.
+- **Range:** two `ui-input` children in the same group (label them "Start
+  date" / "End date"), one button; the calendar marks `data-range` spans.
+- **Date and time:** wrap the calendar and a `ui-time-picker` in a flex row
+  inside the popover and widen it with `--ui-popover-max-w` (the default
+  `20rem` is made for a single panel).
+- **Trigger:** a `ui-button ui-ghost` keeps the input-group join; give it an
+  inline SVG icon and an `aria-label`, never a bare glyph.
+- **Consumer provides:** the open/close handling (native `popover` covers
+  it), typing validation, writing picked values back to the inputs, the
+  `aria-label`s, and `popovertarget` pointing at the popover.
+
+## Components (continued)
+
+### `ui-tag`, `ui-tag-remove`
+
+A removable chip for a selected value, an active filter or a label. The
+chip is a `<span>`; the remove control is a real `<button>` inside it, so it
+is reachable by keyboard and announced as a button. Tags are not focusable
+themselves.
+
+```html
+<span class="ui-tag ui-primary">
+  Design
+  <button type="button" class="ui-tag-remove" aria-label="Remove Design">
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+  </button>
+</span>
+```
+
+- **Parts:** `ui-tag-remove` on a `<button type="button">` inside the chip.
+  The cross is an inline SVG you supply (`aria-hidden="true"`); the library
+  ships no images.
+- **Intents:** all seven. The chip is filled with the intent colour by
+  default; the text colour follows the intent.
+- **Styles:** `outline` (transparent, intent border and text) and `soft`
+  (tinted fill). Unset is the filled chip.
+- **Sizes:** `ui-sm`, `ui-lg`.
+- **States:** `ui-disabled` or `aria-disabled="true"` fades the chip and
+  stops pointer input (the remove button included). `ui-active` draws a
+  ring around a tag that is highlighted or selected, set from script. The
+  ring is a shape, so colour is not the only cue.
+- **Hooks:** `--ui-tag-radius` (corner radius).
+- **Consumer provides:** the accessible name of the remove button, which
+  must name the value (`aria-label="Remove Design"`), the removal itself
+  (take the chip out of the DOM and move focus to a neighbour or the input),
+  and the disabled attribute on the remove button when the chip cannot be
+  removed.
+
+
+### `ui-combobox`, `ui-combobox-input`, `ui-combobox-trigger`, `ui-combobox-clear`, `ui-combobox-list`, `ui-combobox-option`, `ui-combobox-group`, `ui-combobox-heading`, `ui-combobox-empty`
+
+A searchable select: a text field that filters a popup of options. It is
+the field, so it takes the look and states of `ui-select`, and the popup
+takes the look of `ui-command`. Multi-select puts `ui-tag` chips inside the
+field, before the input, and they wrap with it.
+
+Uniskin ships no script. The consumer filters the options, moves the
+highlight, opens and closes the popup and writes the selected values. Use
+the markup below as the shape to fill in.
+
+```html
+<div class="ui-field">
+  <label class="ui-field-label" id="city-label" for="city">City</label>
+  <div class="ui-combobox">
+    <input class="ui-combobox-input" id="city" type="text" role="combobox"
+           aria-labelledby="city-label" aria-expanded="false" aria-controls="city-list"
+           aria-autocomplete="list" autocomplete="off">
+    <button type="button" class="ui-combobox-clear" aria-label="Clear city" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+    <button type="button" class="ui-combobox-trigger" aria-label="Show cities" aria-expanded="false"
+            aria-controls="city-list">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg>
+    </button>
+    <div class="ui-combobox-list" tabindex="0">
+      <div role="listbox" id="city-list" aria-labelledby="city-label">
+        <div class="ui-combobox-group" role="group" aria-labelledby="city-eu">
+          <div class="ui-combobox-heading" id="city-eu">Europe</div>
+          <div class="ui-combobox-option" role="option" id="city-1" aria-selected="false">Lisbon</div>
+          <div class="ui-combobox-option" role="option" id="city-2" aria-selected="true">
+            Porto
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg>
+          </div>
+        </div>
+      </div>
+      <p class="ui-combobox-empty" hidden>No city matches.</p>    </div>
+  </div>
+</div>
+```
+
+- **Date:** one `ui-input`, one button, one popover with a `ui-calendar`.
+- **Range:** two `ui-input` children in the same group (label them "Start
+  date" / "End date"), one button; the calendar marks `data-range` spans.
+- **Date and time:** wrap the calendar and a `ui-time-picker` in a flex row
+  inside the popover and widen it with `--ui-popover-max-w` (the default
+  `20rem` is made for a single panel).
+- **Trigger:** a `ui-button ui-ghost` keeps the input-group join; give it an
+  inline SVG icon and an `aria-label`, never a bare glyph.
+- **Consumer provides:** the open/close handling (native `popover` covers
+  it), typing validation, writing picked values back to the inputs, the
+  `aria-label`s, and `popovertarget` pointing at the popover.- **Parts:** `ui-combobox-input` is the text field (`role="combobox"`).
+  `ui-combobox-trigger` is the chevron button and `ui-combobox-clear` the
+  clear button; both sit at the inline end, after the input. The clear button
+  is shown with the `hidden` attribute when there is no value.
+  `ui-combobox-list` is the popup, placed under the field and scrolled
+  inside `--ui-combobox-max-h`. Inside it sits the listbox (`role="listbox"`),
+  which holds the items. `ui-combobox-option` is an item (`role="option"`),
+  `ui-combobox-group` a labelled set of items with a `ui-combobox-heading`.
+  `ui-combobox-empty` is the message shown when nothing matches; it sits
+  beside the listbox, and the script hides the listbox at the same time, so
+  an empty listbox is never exposed. The root `ui-combobox` may also hold `ui-tag` chips
+  before the input for multi-select.
+- **Open:** the popup shows when the input has `aria-expanded="true"`, or
+  when the root has `data-open` or `ui-active`. The root then takes the
+  active look and the chevron turns. Use `data-placement="top"` on the root
+  to open the popup above the field.
+- **Highlight:** the option the script has moved to (named by the input's
+  `aria-activedescendant`) carries `data-highlighted`. It
+  gets a fill and an inline-start bar, so the highlight is not colour alone.
+- **Selection:** `aria-selected="true"` marks a chosen option. It gets a
+  check mark (an SVG you supply, shown only for this state) and a heavier
+  label, so selection is never colour alone. This is the ARIA listbox
+  meaning, so multi-select uses it for every chosen value.
+- **Intents:** all seven, on the field (the focus and border colour) and on
+  options (the label colour).
+- **Styles:** `outline`, `ghost` and `soft`, as on `ui-select`.
+- **Sizes:** `ui-sm`, `ui-lg`.
+- **States:** `ui-disabled` or `aria-disabled="true"` on the root (add the
+  `disabled` attribute to the input, trigger and clear button too).
+  `ui-loading` or `aria-busy="true"` on the root shows a spinner in place of
+  the chevron. `ui-active` is the open look. Set `aria-invalid="true"` on the
+  input for the invalid look: the root takes the danger border.
+  The option's `disabled` state (`aria-disabled="true"`) fades it and stops
+  pointer input.
+- **Hooks:** `--ui-combobox-border`, `--ui-combobox-shadow`,
+  `--ui-combobox-hover` (highlighted option fill), `--ui-combobox-max-h`
+  (popup height limit, default `16rem`), `--ui-combobox-gap` (distance from
+  the field to the popup), `--ui-combobox-z` (popup stacking).
+- **Consumer provides:** the filtering, the keyboard model (Arrow keys move
+  the highlight and update `aria-activedescendant`; Enter selects; Escape
+  closes; Backspace in an empty multi-select removes the last tag), the
+  `aria-expanded` and `aria-selected` values, the `hidden` attribute on the
+  clear button and the empty message, and the accessible names of the trigger,
+  the clear button and each tag's remove button. Keep the trigger out of the tab
+  order (`tabindex="-1"`) when the input already handles the keyboard, which
+  is the usual choice. Give
+  the popup `tabindex="0"` when it scrolls: a scrollable region needs keyboard
+  access. It is only reachable while the popup is open.
+- **ARIA:** `role="combobox"` on the input with `aria-expanded`,
+  `aria-controls` (the listbox `id`), `aria-autocomplete="list"` and
+  `aria-activedescendant`; `role="listbox"` on the popup; `role="option"` on
+  each item with `aria-selected`, and `aria-disabled` when it cannot be chosen;
+  `role="group"` with `aria-labelledby` for a group. The empty message is not
+  a listbox child, so keep it outside the listbox.

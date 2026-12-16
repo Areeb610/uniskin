@@ -214,6 +214,99 @@ describe("ui-command (vocabulary v1.32)", () => {
   });
 });
 
+describe("ui-tag and ui-tag-remove (vocabulary v1.34)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the remove ring takes the chip's text colour, so it holds on every fill`, () => {
+      expect(ruleBlock(skin(adapter), ".ui-tag-remove")).toContain("outline: 2px solid currentColor");
+    });
+  }
+
+  it("the remove control is a button that fills its chip without a border of its own", () => {
+    const block = ruleBlock(skin("default"), ".ui-tag-remove");
+    expect(block).toContain("border: 0");
+    expect(block).toContain("border-radius: 9999px");
+    expect(block).toContain("background-color: transparent");
+  });
+
+  it("disabled chips stop pointer input and the sizes set the type", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-tag")).toContain("pointer-events: none");
+    expect(ruleBlock(css, ".ui-tag.ui-sm")).toContain("font-size: 0.75rem");
+    expect(ruleBlock(css, ".ui-tag.ui-lg")).toContain("font-size: 0.9375rem");
+  });
+
+  it("intents only set colour variables and the radius is a hook", () => {
+    const css = skin("default");
+    expect(ruleBlock(css, ".ui-tag.ui-primary")).toContain("--ui-c:");
+    expect(ruleBlock(css, ".ui-tag.ui-primary")).not.toContain("padding");
+    expect(ruleBlock(css, ".ui-tag")).toContain("var(--ui-tag-radius,");
+  });
+
+  it('prefix: "uk" renames the chip and its remove control', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<span class="uk-tag uk-primary uk-soft">a<button class="uk-tag-remove" aria-label="Remove a">x</button></span>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-tag-remove");
+    expect(css).toContain(".uk-tag.uk-soft");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-combobox and its parts (vocabulary v1.34)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the popup opens from aria-expanded, data-open or ui-active`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-combobox[data-open] > .ui-combobox-list");
+      expect(css).toContain(".ui-combobox.ui-active > .ui-combobox-list");
+      expect(css).toContain('.ui-combobox:has( > .ui-combobox-input[aria-expanded="true"]) > .ui-combobox-list');
+    });
+  }
+
+  it("the highlight comes from data-highlighted and the selection from aria-selected", () => {
+    const css = skin("default");
+    expect(css).toContain(".ui-combobox-option[data-highlighted]");
+    expect(css).toContain('.ui-combobox-option[aria-selected="true"] > svg');
+    expect(ruleBlock(css, ".ui-combobox-option")).toContain("visibility: hidden");
+  });
+
+  it("loading replaces the chevron with a spinner that uses the shared spin keyframes", () => {
+    const css = skin("default");
+    expect(css).toContain(".ui-combobox.ui-loading > .ui-combobox-trigger");
+    expect(css).toContain(".ui-combobox.ui-loading::after");
+    expect(css).toContain("animation: ui-spin 0.8s linear infinite");
+    expect(css).toMatch(/@keyframes ui-spin/);
+  });
+
+  it("the popup is hidden with visibility, so it leaves the tab order and the accessibility tree", () => {
+    const block = ruleBlock(skin("default"), ".ui-combobox-list");
+    expect(block).toContain("visibility: hidden");
+    expect(block).toContain("overflow-y: auto");
+    expect(block).toContain("var(--ui-combobox-max-h,");
+  });
+
+  it("the input keeps its own focus ring because the field ring alone is not per control", () => {
+    expect(ruleBlock(skin("default"), ".ui-combobox-input")).toContain("&:focus-visible");
+  });
+
+  it('prefix: "uk" renames the field, popup and option parts', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-combobox" data-open><input class="uk-combobox-input"><div class="uk-combobox-list"><div class="uk-combobox-option" data-highlighted>a</div></div><p class="uk-combobox-empty" hidden>b</p></div>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-combobox[data-open] > .uk-combobox-list");
+    expect(css).toContain(".uk-combobox-option[data-highlighted]");
+    expect(css).toContain("@keyframes uk-spin");
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
 describe("intent border pin (--ui-c-border)", () => {
   it("badge, alert and the outline card read it, with the accent as the fallback", () => {
     const css = skin("default");
@@ -718,5 +811,145 @@ describe("chart tokens", () => {
     expect(legend).toContain(":nth-child(8n + 1)");
     expect(legend).toContain(":nth-child(8n)");
     expect(legend).toContain("--ui-chart-c");
+  });
+});
+
+describe("ui-table states (sortable, sticky, drag)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: sortable headers, a sticky column, and drag/drop cues`, () => {
+      const css = skin(adapter);
+      const sort = ruleBlock(css, ".ui-table-sort");
+      expect(sort).toContain("cursor: pointer");
+      expect(sort).toContain('&[aria-sort="ascending"]::after');
+      expect(sort).toContain('&[aria-sort="descending"]::after');
+      const table = ruleBlock(css, ".ui-table");
+      expect(table).toContain('&[data-sticky="column"] th:first-child');
+      expect(table).toContain('&[data-sticky="column"] td:first-child');
+      expect(table).toContain("tr[data-dragging]");
+      expect(table).toContain("tr.ui-drop-indicator");
+      /* the selected row's non-colour cue */
+      expect(table).toContain("[aria-selected='true'] > td:first-child");
+      expect(table).toContain("inset 0.25rem 0 0 var(--ui-c-text)");
+      const handle = ruleBlock(css, ".ui-drag-handle");
+      expect(handle).toContain("cursor: grab");
+      expect(handle).toContain("radial-gradient");
+      const drop = ruleBlock(css, ".ui-drop-indicator");
+      expect(drop).toContain("block-size: 2px");
+      expect(drop).toContain("var(--ui-c-text)");
+    });
+  }
+
+  it('prefix: "uk" renames the new parts and keeps the data attributes', () => {
+    const css = compileWithFiles(
+      { "index.html": '<table class="uk-table" data-sticky="column"><tr><th class="uk-table-sort" aria-sort="ascending">a</th></tr><tr><td><span class="uk-drag-handle"></span></td></tr></table><hr class="uk-drop-indicator">' },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-table-sort");
+    expect(css).toContain(".uk-drag-handle");
+    expect(css).toContain(".uk-drop-indicator");
+    expect(css).toContain('[data-sticky="column"]');
+    expect(css).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-editor and ui-prose (vocabulary v1.34)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: a frame that lights on focus-within, with a pressed toolbar button`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-editor:focus-within");
+      /* the markers sit on the region; the frame reads them with :has (tailwind prints the space after ">") */
+      expect(css).toContain('.ui-editor:has( > .ui-editor-content[aria-invalid="true"]');
+      expect(css).toContain('.ui-editor:has( > .ui-editor-content[aria-readonly="true"])');
+      const button = ruleBlock(css, ".ui-editor-button");
+      expect(button).toContain('&[aria-pressed="true"]');
+      expect(button).toContain("&:focus-visible");
+    });
+  }
+
+  it("the default pressed button adds an inset bottom edge as well as the soft fill", () => {
+    const block = ruleBlock(skin("default"), ".ui-editor-button");
+    expect(block).toContain("var(--ui-c-soft)");
+    expect(block).toContain("inset 0 -2px 0");
+  });
+
+  it("the placeholder shows on an empty region, with a fallback for editors that keep a break", () => {
+    const css = skin("default");
+    expect(css).toContain('.ui-editor-content[data-placeholder]:empty::before');
+    expect(css).toContain(".ui-editor-content.is-empty::before");
+    expect(css).toContain('content: attr(data-placeholder)');
+  });
+
+  it("the editor region takes its min and max height, padding and caret from hooks", () => {
+    const block = ruleBlock(skin("default"), ".ui-editor-content");
+    expect(block).toContain("var(--ui-editor-min-h,");
+    expect(block).toContain("var(--ui-editor-max-h,");
+    expect(block).toContain("var(--ui-editor-caret,");
+  });
+
+  it("prose sets a measure hook and styles every rich-content element", () => {
+    const block = ruleBlock(skin("default"), ".ui-prose");
+    expect(block).toContain("var(--ui-prose-w,");
+    for (const tag of ["h1", "blockquote", "pre", "table", "hr"]) expect(skin("default")).toContain(`.ui-prose ${tag}`);
+  });
+
+  it('prefix: "uk" renames the editor parts and the pressed selector', () => {
+    const out = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-editor"><div class="uk-editor-toolbar" role="toolbar"><button class="uk-editor-button" aria-pressed="true" aria-label="Bold">b</button></div><div class="uk-editor-content" data-placeholder="x"></div></div><article class="uk-prose"></article>',
+      },
+      'prefix: "uk";',
+    );
+    expect(out).toContain(".uk-editor-button[aria-pressed=\"true\"]");
+    expect(out).toContain(".uk-editor-content");
+    expect(out).toContain(".uk-prose");
+    expect(out).not.toMatch(/\.ui-/);
+  });
+});
+
+describe("ui-time-picker (date and time pickers)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the spinner, its columns and options are styled, with the option states`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-time-picker.ui-sm");
+      expect(css).toContain(".ui-time-picker-column");
+      expect(css).toContain(".ui-time-picker-option.ui-active");
+      expect(css).toContain(".ui-time-picker-option.ui-disabled");
+    });
+  }
+
+  it("the default option states read aria-selected and aria-disabled as well as the classes", () => {
+    const css = skin("default");
+    expect(css).toContain('.ui-time-picker-option[aria-selected="true"]');
+    expect(css).toContain('.ui-time-picker-option[aria-disabled="true"]');
+  });
+
+  it('prefix: "uk" renames the spinner column and its selected option', () => {
+    const css = compileWithFiles(
+      {
+        "index.html":
+          '<div class="uk-time-picker"><div class="uk-time-picker-column" role="listbox"><div class="uk-time-picker-option" role="option" aria-selected="true">9</div></div></div>',
+      },
+      'prefix: "uk";',
+    );
+    expect(css).toContain(".uk-time-picker-column");
+    expect(css).toContain(".uk-time-picker-option.uk-active");
+    expect(css).not.toMatch(/\.ui-time-picker/);
+  });
+});
+
+describe("ui-calendar-select, ui-calendar-footer and the calendar week and preview additions", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the header select and the footer are styled`, () => {
+      const css = skin(adapter);
+      expect(css).toContain(".ui-calendar-select");
+      expect(css).toContain(".ui-calendar-footer");
+    });
+  }
+
+  it("the calendar week column and hover preview are on the default skin", () => {
+    const css = skin("default");
+    expect(css).toContain('.ui-calendar-grid[data-week-numbers]');
+    expect(css).toContain('data-range="preview"');
   });
 });

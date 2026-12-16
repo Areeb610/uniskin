@@ -267,6 +267,9 @@ export default defineAdapter({
     "chart-legend": {},
     "chart-swatch": { base: { "--ui-chart-swatch-radius": "var(--radius-field, 0.25rem)" } },
     "chart-tooltip": { base: { "border-radius": "var(--radius-box, 1rem)" } },
+    "table-sort": { base: { "font-weight": "600" } },
+    "drag-handle": { base: { "border-radius": "var(--radius-field, 0.25rem)" } },
+    "drop-indicator": { base: {} },
     toast: {
       base: {
         /* daisy toast is only the container; the message is an alert, so the
@@ -569,6 +572,74 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "0.75rem", color: "var(--color-base-content, oklch(20% 0 0))" } },
     "command-empty": { base: { "font-size": "0.875rem" } },
+    /* daisyUI editor: the base surface with a muted toolbar and soft pressed buttons */
+    editor: {
+      base: { "border-radius": "var(--radius-field, 0.25rem)" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "editor-toolbar": {
+      base: { "background-color": "var(--ui-surface-muted)", "border-block-end-color": "var(--ui-border)" },
+    },
+    "editor-button": {
+      base: { "border-radius": "var(--radius-field, 0.25rem)", "font-weight": "500" },
+      sizes: {
+        sm: { "inline-size": "1.75rem", "block-size": "1.75rem" },
+        lg: { "inline-size": "2.5rem", "block-size": "2.5rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-c-soft)", "color": "var(--ui-c-soft-fg)", "border-color": "var(--ui-c-border, var(--ui-c))", "box-shadow": "inset 0 -2px 0 var(--ui-c-text)" },
+      },
+    },
+    "editor-separator": {
+      base: { "background-color": "var(--ui-border)" },
+    },
+    "editor-content": {
+      base: { "--ui-editor-pad-y": "0.75rem", "--ui-editor-pad-x": "1rem" },
+    },
+    prose: {
+      base: { "font-family": "var(--ui-font-sans)" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1.125rem" },
+      },
+    },
+    /* daisyUI badge for the tag; the combobox follows the input's radius and height */
+    tag: {
+      base: {
+        "--ui-tag-radius": "var(--radius-selector, 0.5rem)",
+        "font-size": "0.75rem",
+        padding: "0 0.5rem",
+      },
+      styles: {
+        outline: { "background-color": "transparent" },
+      },
+    },
+    combobox: {
+      base: {
+        "border-radius": "var(--radius-field, 0.5rem)",
+        height: "auto",
+        "min-height": "2.5rem",
+        padding: "0.25rem 0.5rem",
+      },
+      sizes: {
+        sm: { "font-size": "0.8125rem" },
+        lg: { "font-size": "1rem" },
+      },
+    },
+    "combobox-list": {
+      base: {
+        "--ui-combobox-border": "var(--color-base-300, oklch(90% 0 0))",
+        "border-radius": "var(--radius-field, 0.5rem)",
+        "background-color": "var(--color-base-100, oklch(100% 0 0))",
+        "font-size": "0.875rem",
+      },
+    },
+    "combobox-option": {
+      base: { "border-radius": "var(--radius-field, 0.5rem)", "font-size": "0.875rem" },
+      states: { disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "combobox-empty": { base: { "font-size": "0.875rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--color-base-200, oklch(98% 0 0))",

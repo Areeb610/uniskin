@@ -134,6 +134,14 @@ const ALLOWLIST: AllowEntry[] = [
     kind: "upstream",
     why: "shadcn destructive badge/alert and muted-foreground inactive tabs mirror upstream",
   },
+  {
+    adapters: ["default", "shadcn", "daisyui", "bootstrap", "flowbite", "radix"],
+    modes: ["light", "dark"],
+    rule: "color-contrast",
+    selector: "#editor-long-content > p",
+    kind: "upstream",
+    why: "paragraphs scrolled past the capped editor region are clipped, so axe cannot resolve their background; e2e/editor.spec.ts asserts their real contrast",
+  },
 ];
 
 /** `incomplete` (needs-review) results we verified manually — see the report. */
@@ -154,6 +162,14 @@ const INCOMPLETE_ALLOW: AllowEntry[] = [
     selector: "select.ui-select",
     kind: "upstream",
     why: "select chevron is an inline-SVG background image — axe cannot resolve the background; contrast verified manually",
+  },
+  {
+    adapters: ["default", "shadcn", "daisyui", "bootstrap", "flowbite", "radix"],
+    modes: ["light", "dark"],
+    rule: "color-contrast",
+    selector: "select.ui-calendar-select",
+    kind: "upstream",
+    why: "calendar month and year select: the chevron is a gradient background image, so axe cannot resolve the background; the calendar spec measures the text against its solid surface",
   },
   {
     adapters: ["default", "shadcn", "daisyui", "bootstrap", "flowbite", "radix"],
