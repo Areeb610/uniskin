@@ -1,4 +1,4 @@
-﻿import path from "node:path";
+import path from "node:path";
 import { defaultAdapter, defaultKeyframes } from "./default-theme.js";
 import { DEFAULT_PREFIX, buildRules, type DarkStrategy } from "./emit.js";
 import { mergeAdapter, resolveAdapter, warnUnsupported } from "./merge.js";
@@ -7,14 +7,14 @@ import { withPrimary } from "./primary.js";
 export interface UniskinOptions {
   /**
    * Which adapter to use: `"default"`, a package shorthand (`"shadcn"`,
-   * `"daisyui"` �+' `@uniskin/shadcn`, `@uniskin/daisyui`), any package
+   * `"daisyui"` → `@uniskin/shadcn`, `@uniskin/daisyui`), any package
    * name, or a path to a local adapter file (`"./my-adapter.js"`).
    * Paths and package names resolve relative to the stylesheet that
-   * declared `@plugin` �?" falling back to the process cwd when uniskin is
+   * declared `@plugin` — falling back to the process cwd when uniskin is
    * invoked directly from JavaScript.
    */
   adapter?: string;
-  /** Class prefix. Defaults to `"ui"` �+' classes like `ui-button`. */
+  /** Class prefix. Defaults to `"ui"` → classes like `ui-button`. */
   prefix?: string;
   /**
    * The primary colour: hex, `rgb()`, `hsl()` or `oklch()`. Unset keeps the
@@ -71,7 +71,7 @@ interface PluginApi {
 /**
  * Tailwind v4 invokes a `@plugin` options function as
  * `details.plugin(details.options)`, so `this` is Tailwind's plugin-details
- * record. Its `src` is the `@plugin` at-rule's source location �?"
+ * record. Its `src` is the `@plugin` at-rule's source location —
  * `src[0].file` is the stylesheet that declared the plugin, which makes it
  * the correct base for resolving relative adapter paths and package names
  * (monorepo subfolders included). Direct JS callers and `@plugin` without
@@ -92,7 +92,7 @@ function stylesheetDir(details: unknown): string | undefined {
         "does not have the shape [source, index, length] that Tailwind v4 " +
         "passes to @plugin options functions. If this Tailwind version changed " +
         "its plugin internals, relative adapter paths cannot be resolved from " +
-        'the stylesheet �?" pass an absolute path or use `adapter: "default"`, ' +
+        'the stylesheet — pass an absolute path or use `adapter: "default"`, ' +
         "and please report the Tailwind version so uniskin can adapt.",
     );
   if (!Array.isArray(src)) throw malformed();
