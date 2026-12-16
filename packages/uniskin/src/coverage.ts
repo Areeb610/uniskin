@@ -60,6 +60,9 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   /* row states (`ui-disabled`, `ui-active` on a <tr>) are nested selectors in `base`, not slots */
   table: { ...ALL, states: ["loading"] },
   "table-wrap": NONE,
+  "table-sort": NONE,
+  "drag-handle": NONE,
+  "drop-indicator": { ...NONE, intents: INTENTS },
   accordion: { ...ALL, states: [] },
   "accordion-item": NONE,
   "accordion-trigger": NONE,
@@ -158,6 +161,38 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "dropzone-hint": NONE,
   "dropzone-input": NONE,
   "dropzone-file": NONE,
+  "chart-legend": NONE,
+  "chart-swatch": NONE,
+  "chart-tooltip": NONE,
+  /* the frame takes an intent for its focus ring; invalid and read-only follow aria */
+  editor: { ...NONE, intents: INTENTS, states: ["disabled"] },
+  "editor-toolbar": NONE,
+  /* aria-pressed is the active state; icon-only, so the consumer names each button */
+  "editor-button": { ...NONE, intents: INTENTS, sizes: SIZES, states: ["disabled", "active"] },
+  "editor-separator": NONE,
+  "editor-content": NONE,
+  prose: { ...NONE, intents: INTENTS, sizes: SIZES },
+  /* the picker is a scrollable spinner: sizes set its height and option rows, and
+     an option is selected (aria-selected or ui-active) or disabled */
+  "time-picker": { ...NONE, sizes: SIZES },
+  "time-picker-column": NONE,
+  "time-picker-option": { ...NONE, states: ["disabled", "active"] },
+  "calendar-select": NONE,
+  "calendar-footer": NONE,
+  /* a removable chip; the remove control is a real button the consumer labels */
+  tag: { ...NONE, intents: INTENTS, styles: ["outline", "soft"], sizes: SIZES, states: ["disabled", "active"] },
+  "tag-remove": NONE,
+  /* the field is a surface like ui-select; the popup opens by data-open or ui-active */
+  combobox: ALL,
+  "combobox-input": NONE,
+  "combobox-trigger": NONE,
+  "combobox-clear": NONE,
+  "combobox-list": NONE,
+  /* highlight (data-highlighted, ui-active) and selection (aria-selected) are nested in base */
+  "combobox-option": { ...NONE, intents: INTENTS, states: ["disabled"] },
+  "combobox-group": NONE,
+  "combobox-heading": NONE,
+  "combobox-empty": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

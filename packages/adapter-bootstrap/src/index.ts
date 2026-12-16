@@ -84,6 +84,21 @@ const light = {
   "--ui-dark-hover": "#424649",
   "--ui-dark-soft": "var(--bs-dark-bg-subtle, #ced4da)",
   "--ui-dark-soft-fg": "var(--bs-dark-text-emphasis, #495057)",
+
+  /* chart palette: Bootstrap's own *-600 shades — the base swatches are
+     ~2:1 on white, so the palette sits one step deeper and still holds
+     >= 3:1 when Bootstrap is not loaded */
+  "--ui-chart-1": "var(--bs-blue-600, #0b5ed7)",
+  "--ui-chart-2": "var(--bs-green-600, #146c43)",
+  "--ui-chart-3": "var(--bs-orange-600, #ca6510)",
+  "--ui-chart-4": "var(--bs-indigo-600, #520dc2)",
+  "--ui-chart-5": "var(--bs-pink-600, #ab296a)",
+  "--ui-chart-6": "var(--bs-cyan-700, #087990)",
+  "--ui-chart-7": "var(--bs-purple-600, #59359a)",
+  "--ui-chart-8": "var(--bs-red-600, #b02a37)",
+  "--ui-chart-muted":
+    "var(--bs-secondary-color, color-mix(in oklab, var(--ui-surface-fg) 55%, var(--ui-surface)))",
+  "--ui-chart-grid": "var(--bs-border-color, var(--ui-border))",
 };
 
 /* Bootstrap's dark theme (data-bs-theme="dark"). Fills keep the same colours;
@@ -132,6 +147,16 @@ const dark = {
   "--ui-dark-text": "#f8f9fa",
   "--ui-dark-soft": "var(--bs-light-bg-subtle, #343a40)",
   "--ui-dark-soft-fg": "var(--bs-light-text-emphasis, #f8f9fa)",
+
+  /* dark keeps the same hues one step lighter (*-300) */
+  "--ui-chart-1": "var(--bs-blue-300, #6ea8fe)",
+  "--ui-chart-2": "var(--bs-green-300, #75b798)",
+  "--ui-chart-3": "var(--bs-orange-300, #feb272)",
+  "--ui-chart-4": "var(--bs-indigo-300, #a370f7)",
+  "--ui-chart-5": "var(--bs-pink-300, #e685b5)",
+  "--ui-chart-6": "var(--bs-cyan-300, #6edff6)",
+  "--ui-chart-7": "var(--bs-purple-300, #a98eda)",
+  "--ui-chart-8": "var(--bs-red-300, #ea868f)",
 };
 
 /* the text colour of each intent on a light page: the fill itself is already
@@ -488,6 +513,17 @@ export default defineAdapter({
       states: { loading: { cursor: "progress" } },
     },
     "table-wrap": { base: { "border-radius": "var(--bs-border-radius, 0.375rem)" } },
+    "chart-legend": {},
+    "chart-swatch": { base: { "--ui-chart-swatch-radius": "var(--bs-border-radius-sm, 0.25rem)" } },
+    "chart-tooltip": {
+      base: {
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+        "box-shadow": "var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15))",
+      },
+    },
+    "table-sort": { base: { "font-weight": "600" } },
+    "drag-handle": { base: { color: "var(--bs-secondary-color, color-mix(in oklab, var(--ui-surface-fg) 45%, var(--ui-surface)))" } },
+    "drop-indicator": { base: { "border-radius": "0" } },
 
     /* ---- .accordion ------------------------------------------------- */
     accordion: {
@@ -910,6 +946,85 @@ export default defineAdapter({
     },
     "command-shortcut": { base: { "font-size": "0.875rem", color: "color-mix(in oklab, var(--ui-surface-fg) 80%, var(--ui-surface))" } },
     "command-empty": { base: { "font-size": "1rem" } },
+    /* Bootstrap editor: a form-control frame, a tertiary toolbar and outline-style toggle buttons */
+    editor: {
+      base: { "border-radius": "var(--bs-border-radius, 0.375rem)" },
+      states: { disabled: { opacity: "0.65", cursor: "not-allowed", "pointer-events": "none" } },
+    },
+    "editor-toolbar": {
+      base: { "background-color": "var(--bs-tertiary-bg, var(--ui-surface-muted))", "border-block-end-color": "var(--bs-border-color, var(--ui-border))" },
+    },
+    "editor-button": {
+      base: { "border-radius": "var(--bs-border-radius-sm, 0.25rem)", "font-weight": "400" },
+      sizes: {
+        sm: { "inline-size": "1.875rem", "block-size": "1.875rem" },
+        lg: { "inline-size": "2.5rem", "block-size": "2.5rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", cursor: "not-allowed", "pointer-events": "none" },
+        active: { "background-color": "var(--ui-c-soft, var(--ui-surface-muted))", "color": "var(--ui-c-soft-fg)", "border-color": "var(--ui-c-border, var(--ui-c))", "box-shadow": "inset 0 -2px 0 var(--ui-c-text)" },
+      },
+    },
+    "editor-separator": {
+      base: { "background-color": "var(--bs-border-color, var(--ui-border))" },
+    },
+    "editor-content": {
+      base: { "--ui-editor-pad-y": "0.5rem", "--ui-editor-pad-x": "0.75rem" },
+    },
+    prose: {
+      base: { "font-family": "var(--bs-body-font-family, var(--ui-font-sans))" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1.25rem" },
+      },
+    },
+    /* .badge-like chip with a close button; the combobox is a .form-select field */
+    tag: {
+      base: {
+        "--ui-tag-radius": "var(--bs-border-radius, 0.375rem)",
+        "font-size": "0.875rem",
+        "font-weight": "400",
+        padding: "0.25rem 0.5rem",
+      },
+      styles: {
+        outline: { "border-width": "1px", "background-color": "transparent" },
+        soft: { "background-color": "var(--ui-c-soft)", color: "var(--ui-c-soft-fg)", "border-color": "transparent" },
+      },
+      sizes: { sm: { "font-size": "0.75rem", padding: "0.125rem 0.375rem" }, lg: { "font-size": "1rem", padding: "0.375rem 0.625rem" } },
+      states: { disabled: opacityStates.disabled, active: opacityStates.active },
+    },
+    "tag-remove": { base: { opacity: "0.6" } },
+    combobox: {
+      base: {
+        "border-color": `var(--ui-field-c, ${controlBorder})`,
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+        "background-color": "var(--ui-surface)",
+        "font-size": "1rem",
+        "&:focus-within": { outline: "0", "border-color": "var(--ui-field-c, var(--ui-ring))", "box-shadow": fieldRing },
+        "&[data-open], &.ui-active": { "border-color": "var(--ui-field-c, var(--ui-ring))", "box-shadow": fieldRing },
+      },
+      styles: controlStyles,
+      sizes: controlSizes,
+      states: controlStates,
+    },
+    "combobox-input": { base: { "font-size": "inherit" } },
+    "combobox-trigger": { base: { opacity: "0.75" } },
+    "combobox-clear": { base: { opacity: "0.75" } },
+    "combobox-list": {
+      base: {
+        "--ui-combobox-max-h": "16rem",
+        "--ui-combobox-border": "var(--bs-border-color-translucent, rgb(0 0 0 / 0.175))",
+        "--ui-combobox-shadow": "var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15))",
+        "font-size": "1rem",
+      },
+    },
+    "combobox-option": {
+      base: { "font-size": "1rem" },
+      states: { disabled: opacityStates.disabled },
+    },
+    "combobox-group": { base: {} },
+    "combobox-heading": { base: { "font-size": "0.875rem", "font-weight": "400" } },
+    "combobox-empty": { base: { "font-size": "1rem" } },
     kbd: {
       base: {
         "--ui-kbd-bg": "var(--bs-tertiary-bg, var(--ui-neutral-soft))",
@@ -1115,6 +1230,30 @@ export default defineAdapter({
         disabled: { opacity: "0.65" },
         active: { "background-color": "var(--ui-dropzone-drag-bg)" },
       },
+    },
+    /* Bootstrap: spinner rows on the list-group solid active row */
+    "time-picker": {
+      base: { "--ui-time-picker-radius": "var(--bs-border-radius, 0.375rem)", "border-radius": "var(--bs-border-radius, 0.375rem)" },
+      sizes: {
+        sm: { "font-size": "0.875rem" },
+        lg: { "font-size": "1rem" },
+      },
+    },
+    "time-picker-column": {
+      base: { "font-variant-numeric": "tabular-nums" },
+    },
+    "time-picker-option": {
+      states: {
+        active: { "background-color": "var(--ui-c)", color: "var(--ui-on-c)", "font-weight": "500" },
+        disabled: { opacity: "0.4", "text-decoration": "line-through" },
+      },
+    },
+    /* the header select and footer take the calendar's radius and rule */
+    "calendar-select": {
+      base: { "border-radius": "var(--bs-border-radius, 0.375rem)", "box-shadow": "none" },
+    },
+    "calendar-footer": {
+      base: { "margin-block-start": "0.75rem", "padding-block-start": "0.75rem" },
     },
     "calendar-header": {
       base: {
