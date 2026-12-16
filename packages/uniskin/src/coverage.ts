@@ -60,6 +60,9 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   /* row states (`ui-disabled`, `ui-active` on a <tr>) are nested selectors in `base`, not slots */
   table: { ...ALL, states: ["loading"] },
   "table-wrap": NONE,
+  "table-sort": NONE,
+  "drag-handle": NONE,
+  "drop-indicator": { ...NONE, intents: INTENTS },
   accordion: { ...ALL, states: [] },
   "accordion-item": NONE,
   "accordion-trigger": NONE,

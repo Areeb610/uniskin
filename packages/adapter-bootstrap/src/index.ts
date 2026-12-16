@@ -488,6 +488,9 @@ export default defineAdapter({
       states: { loading: { cursor: "progress" } },
     },
     "table-wrap": { base: { "border-radius": "var(--bs-border-radius, 0.375rem)" } },
+    "table-sort": { base: { "font-weight": "600" } },
+    "drag-handle": { base: { color: "var(--bs-secondary-color, color-mix(in oklab, var(--ui-surface-fg) 45%, var(--ui-surface)))" } },
+    "drop-indicator": { base: { "border-radius": "0" } },
 
     /* ---- .accordion ------------------------------------------------- */
     accordion: {

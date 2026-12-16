@@ -1320,6 +1320,42 @@ export const defaultAdapter = defineAdapter({
           "background-color": "var(--ui-c-soft)",
           color: "var(--ui-c-soft-fg)",
         },
+        /* selected rows also take an inline-start bar, so the state is
+           not colour alone */
+        "& tbody tr.ui-active > td:first-child, & tbody tr[aria-selected='true'] > td:first-child": {
+          "box-shadow": "inset 0.25rem 0 0 var(--ui-c-text)",
+        },
+        /* data-sticky="column" pins the first column while the wrap scrolls */
+        '&[data-sticky="column"] th:first-child': {
+          position: "sticky",
+          "inset-inline-start": "0",
+          "z-index": "1",
+          "border-inline-end": "1px solid var(--ui-table-border, var(--ui-border))",
+        },
+        '&[data-sticky="column"] td:first-child': {
+          position: "sticky",
+          "inset-inline-start": "0",
+          "background-color": "var(--ui-surface)",
+          "border-inline-end": "1px solid var(--ui-table-border, var(--ui-border))",
+        },
+        /* a dragged row lifts: intent rules above and below plus a fade */
+        "& tbody tr[data-dragging]": {
+          "background-color": "var(--ui-c-soft)",
+        },
+        "& tbody tr[data-dragging] > td": {
+          "border-block-start": "1px solid var(--ui-c-text)",
+          "border-block-end": "1px solid var(--ui-c-text)",
+          opacity: "0.85",
+        },
+        /* ui-drop-indicator as a row: collapse the cells to the 2px rule */
+        "& tr.ui-drop-indicator > td": {
+          padding: "0",
+          border: "0",
+          "block-size": "2px",
+          "min-block-size": "2px",
+          "border-radius": "0",
+          "background-color": "var(--ui-c-text)",
+        },
         "& tbody tr.ui-disabled, & tbody tr[aria-disabled='true']": {
           opacity: "0.5",
         },
@@ -1385,6 +1421,88 @@ export const defaultAdapter = defineAdapter({
           "outline-offset": "2px",
         },
       },
+    },
+    /* ui-table-sort: a sortable header cell. Without aria-sort it shows a
+       faint up/down hint; ascending/descending pick one caret. The
+       consumer supplies the click handling and the aria-sort value. */
+    "table-sort": {
+      base: {
+        cursor: "pointer",
+        "user-select": "none",
+        "&:hover": {
+          "background-color":
+            "color-mix(in oklab, var(--ui-surface-fg) 7%, transparent)",
+        },
+        "&:focus-visible": {
+          outline: "2px solid var(--ui-ring)",
+          "outline-offset": "-2px",
+        },
+        "&::after": {
+          content: '""',
+          display: "inline-block",
+          "vertical-align": "middle",
+          "margin-inline-start": "0.4em",
+          opacity: "0.4",
+          /* unsorted: both carets form an hourglass */
+          "border-block": "0.3em solid currentColor",
+          "border-inline": "0.3em solid transparent",
+        },
+        '&[aria-sort="ascending"]::after': {
+          opacity: "1",
+          "border-block-start": "none",
+        },
+        '&[aria-sort="descending"]::after': {
+          opacity: "1",
+          "border-block-end": "none",
+        },
+      },
+    },
+    /* ui-drag-handle: grip dots for a draggable row or item */
+    "drag-handle": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "inline-size": "1.25rem",
+        "block-size": "1.5rem",
+        padding: "0",
+        border: "0",
+        "background-color": "transparent",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 45%, var(--ui-surface))",
+        cursor: "grab",
+        "touch-action": "none",
+        "user-select": "none",
+        "&::before": {
+          content: '""',
+          "inline-size": "0.5rem",
+          "block-size": "1rem",
+          "background-image":
+            "radial-gradient(circle, currentColor 1.1px, transparent 1.2px)",
+          "background-size": "0.25rem 0.35rem",
+          "background-repeat": "repeat",
+        },
+        "&:active": { cursor: "grabbing" },
+        /* surface-fg stays >= 3:1 on a tinted row where --ui-ring can dip */
+        "&:focus-visible": {
+          outline: "2px solid var(--ui-surface-fg)",
+          "outline-offset": "2px",
+        },
+      },
+    },
+    /* ui-drop-indicator: a 2px rule in the intent colour marking where a
+       dragged row will land — a cell, a row, or a standalone element */
+    "drop-indicator": {
+      base: {
+        ...neutralVars,
+        display: "block",
+        "box-sizing": "border-box",
+        padding: "0",
+        "block-size": "2px",
+        "min-block-size": "2px",
+        "border-radius": "9999px",
+        "background-color": "var(--ui-c-text)",
+      },
+      intents,
     },
     /* ui-accordion: native <details>/<summary>, no JavaScript. The
        container carries the modifiers; the item, trigger and panel parts

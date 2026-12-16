@@ -966,6 +966,35 @@ describe("ui-calendar, ui-rating, ui-tree, ui-timeline, ui-dropzone (vocabulary 
   });
 });
 
+describe("ui-table states (vocabulary: sortable, sticky, drag parts)", () => {
+  it("draws the sortable-header affordance with carets per aria-sort", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(utilities[".ui-table-sort"]).toMatchObject({ cursor: "pointer", "user-select": "none" });
+    const sort = JSON.stringify(utilities[".ui-table-sort"]);
+    expect(sort).toContain('aria-sort');
+    expect(sort).toContain('ascending');
+    expect(sort).toContain('descending');
+  });
+
+  it("pins the first column under data-sticky and frames a dragged row", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    const table = JSON.stringify(utilities[".ui-table"]);
+    expect(table).toContain('data-sticky');
+    expect(table).toContain('td:first-child');
+    expect(table).toContain("inset-inline-start");
+    expect(table).toContain("tr[data-dragging]");
+    expect(table).toContain("tr.ui-drop-indicator");
+    expect(table).toContain("[aria-selected='true'] > td:first-child");
+    expect(table).toContain("inset 0.25rem 0 0 var(--ui-c-text)");
+  });
+
+  it("emits the grip dots and the drop rule", () => {
+    const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+    expect(JSON.stringify(utilities[".ui-drag-handle"])).toContain("radial-gradient");
+    expect(utilities[".ui-drop-indicator"]).toMatchObject({ "block-size": "2px", "border-radius": "9999px" });
+  });
+});
+
 describe("ui-editor and ui-prose", () => {
   it("emits the frame, toolbar, commands, separator and editable region", () => {
     const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);

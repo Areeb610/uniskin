@@ -2024,6 +2024,49 @@ plain file input with a styled button and no drop region.
   through `aria-labelledby` or a label. Announce added files with a live region
   if the list changes.
 
+### `ui-table-sort`, `ui-drag-handle`, `ui-drop-indicator`
+
+State hooks and drag parts for `ui-table`. `ui-table-sort` marks a
+sortable header cell: it shows a faint up/down hint, an `aria-sort` value
+of `ascending` or `descending` picks one caret, and the cell gets a hover
+wash and pointer cursor. `data-sticky="column"` on `ui-table` pins the
+first column while `ui-table-wrap` scrolls sideways (the header stays
+sticky on top as before). A selected row (`ui-active` or
+`aria-selected`) now also takes an inline-start bar so the state is not
+colour alone. `data-dragging` on a `<tr>` draws the "lifted" frame above
+and below the row, `ui-drag-handle` is the grip-dots control, and
+`ui-drop-indicator` is the 2px insertion rule where the row will land —
+on a `<tr>` it collapses the cells to the rule.
+
+```html
+<div class="ui-table-wrap" role="region" aria-label="Sprint board" tabindex="0">
+  <table class="ui-table" data-sticky="column">
+    <thead>
+      <tr><th scope="col" class="ui-table-sort" aria-sort="ascending">Task</th>
+          <th scope="col" class="ui-table-sort" aria-sort="none">Owner</th>
+          <th scope="col" class="ui-table-sort" aria-sort="descending">Points</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Auth tokens</td><td>Rin</td><td>5</td></tr>
+      <tr aria-selected="true"><td>Batch import</td><td>Ayo</td><td>8</td></tr>
+      <tr class="ui-drop-indicator"><td colspan="3"></td></tr>
+      <tr data-dragging>
+        <td><button type="button" class="ui-drag-handle" aria-label="Reorder row"></button></td>
+        <td>Cache warmup</td><td>Mei</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+- **Attributes:** `data-sticky="column"` on the table, `data-dragging`
+  and `aria-selected`/`ui-active` on rows.
+- **States:** a dragged row keeps an intent rule above and below; the
+  drop indicator takes the intent text colour.
+- **Consumer provides:** the sort click handling and `aria-sort` value,
+  the drag-and-drop logic that moves rows and sets `data-dragging` and
+  the indicator position, plus the handle's `aria-label`.
+
 ### `ui-editor`, `ui-editor-toolbar`, `ui-editor-button`, `ui-editor-separator`, `ui-editor-content`
 
 The frame, toolbar, command buttons and editable region of a rich-text
@@ -2267,6 +2310,9 @@ fewer — anything omitted falls back to the default):
 | `ui-tab`         | ✓ | — | ✓ | disabled loading active |
 | `ui-table`       | ✓ | outline ghost soft | ✓ | loading |
 | `ui-table-wrap`  | — | — | — | — |
+| `ui-table-sort`  | — | — | — | — |
+| `ui-drag-handle` | — | — | — | — |
+| `ui-drop-indicator` | ✓ | — | — | — |
 | `ui-accordion`   | ✓ | outline ghost soft | ✓ | — |
 | `ui-accordion-item` | — | — | — | — |
 | `ui-accordion-trigger` | — | — | — | — |

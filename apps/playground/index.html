@@ -885,6 +885,59 @@
       <tbody><tr><td>Alpha</td><td>One</td></tr></tbody>
     </table>
 
+    <h2 class="group">Table states</h2>
+    <section id="table-states-demo" aria-label="Table state examples" style="display:grid;gap:1.25rem">
+      <div>
+        <h3 style="margin:0 0 .5rem">Sortable headers and a sticky first column</h3>
+        <div class="ui-table-wrap" role="region" aria-label="Sprint board" tabindex="0" style="max-width:26rem;max-height:11rem;overflow:auto">
+          <table class="ui-table" data-sticky="column">
+            <caption>Sprint board</caption>
+            <thead>
+              <tr><th scope="col" class="ui-table-sort" aria-sort="ascending">Task</th><th scope="col" class="ui-table-sort" aria-sort="none">Owner</th><th scope="col" class="ui-table-sort" aria-sort="descending">Points</th><th scope="col">Status</th><th scope="col">Sprint</th><th scope="col">Due</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Auth tokens</td><td>Rin</td><td style="text-align:end">5</td><td><span class="ui-badge ui-success">Done</span></td><td>12</td><td>12-04</td></tr>
+              <tr><td>Batch import</td><td>Ayo</td><td style="text-align:end">8</td><td><span class="ui-badge ui-warning">WIP</span></td><td>12</td><td>12-06</td></tr>
+              <tr><td>Cache warmup</td><td>Mei</td><td style="text-align:end">3</td><td><span class="ui-badge ui-warning">WIP</span></td><td>12</td><td>12-07</td></tr>
+              <tr><td>Audit log</td><td>Noor</td><td style="text-align:end">5</td><td><span class="ui-badge">Todo</span></td><td>13</td><td>12-11</td></tr>
+              <tr><td>Rate limits</td><td>Rin</td><td style="text-align:end">2</td><td><span class="ui-badge">Todo</span></td><td>13</td><td>12-12</td></tr>
+              <tr><td>Doc site</td><td>Ayo</td><td style="text-align:end">3</td><td><span class="ui-badge">Todo</span></td><td>13</td><td>12-15</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem">Selected, dragging and the drop marker</h3>
+        <div class="ui-table-wrap" style="max-width:26rem">
+          <table class="ui-table ui-primary">
+            <thead><tr><th scope="col"><span class="sr-only">Reorder</span></th><th scope="col">Backlog</th><th scope="col">Owner</th></tr></thead>
+            <tbody>
+              <tr><td><button type="button" class="ui-drag-handle" aria-label="Reorder row"></button></td><td>Alpha</td><td>Rin</td></tr>
+              <tr aria-selected="true"><td><button type="button" class="ui-drag-handle" aria-label="Reorder row"></button></td><td>Beta</td><td>Ayo</td></tr>
+              <tr class="ui-drop-indicator"><td colspan="3"></td></tr>
+              <tr data-dragging><td><button type="button" class="ui-drag-handle" aria-label="Reorder row"></button></td><td>Gamma</td><td>Mei</td></tr>
+              <tr><td><button type="button" class="ui-drag-handle" aria-label="Reorder row"></button></td><td>Delta</td><td>Noor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div dir="rtl" style="max-width:26rem">
+        <h3 style="margin:0 0 .5rem">عمود أول مثبت وترتيب</h3>
+        <div class="ui-table-wrap" role="region" aria-label="جدول قابل للفرز" tabindex="0" style="overflow:auto">
+          <table class="ui-table" data-sticky="column">
+            <thead>
+              <tr><th scope="col" class="ui-table-sort" aria-sort="ascending">العنصر</th><th scope="col">الحالة</th><th scope="col">التاريخ</th><th scope="col">الملاحظات</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ألف</td><td>نشط</td><td>12-04</td><td>—</td></tr>
+              <tr><td>باء</td><td>نشط</td><td>12-06</td><td>—</td></tr>
+              <tr><td>جيم</td><td>معلق</td><td>12-07</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <h2 class="group">Accordion</h2>
     <div class="ui-accordion" id="acc-main" style="max-width:26rem;margin-bottom:.75rem">
         <details class="ui-accordion-item" open>

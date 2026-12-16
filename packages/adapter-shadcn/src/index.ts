@@ -296,6 +296,9 @@ export default defineAdapter({
       },
     },
     "table-wrap": { base: { border: "0", "border-radius": "0" } },
+    "table-sort": { base: { "font-weight": "600" } },
+    "drag-handle": { base: { "border-radius": "calc(var(--radius) - 4px)" } },
+    "drop-indicator": { base: {} },
     toast: {
       base: {
         /* shadcn Toast: bordered card, shadow-lg, destructive variant */

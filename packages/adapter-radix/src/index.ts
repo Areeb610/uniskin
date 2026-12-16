@@ -472,6 +472,9 @@ export default defineAdapter({
       states: { loading: { cursor: "progress" } },
     },
     "table-wrap": { base: { "border-radius": "var(--radius-3, 6px)" } },
+    "table-sort": { base: { "font-weight": "600" } },
+    "drag-handle": { base: { "border-radius": "var(--radius-2, 4px)" } },
+    "drop-indicator": { base: {} },
 
     /* ---- Accordion (a Radix primitive: themed like the other lists) */
     accordion: {

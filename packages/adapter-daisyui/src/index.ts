@@ -241,6 +241,9 @@ export default defineAdapter({
       },
     },
     "table-wrap": { base: { "border-radius": "var(--radius-box, 1rem)" } },
+    "table-sort": { base: { "font-weight": "600" } },
+    "drag-handle": { base: { "border-radius": "var(--radius-field, 0.25rem)" } },
+    "drop-indicator": { base: {} },
     toast: {
       base: {
         /* daisy toast is only the container; the message is an alert, so the
