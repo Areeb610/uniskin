@@ -6,13 +6,17 @@ import { fileURLToPath } from "node:url";
 
 export const playgroundRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-const tailwind = join(playgroundRoot, "node_modules", ".bin", "tailwindcss");
+// Run the CLI's JS entry with node rather than `.bin/tailwindcss`, which is a
+// `.cmd` shim on Windows that execFile/spawn cannot start without a shell.
+const tailwindCli = join(playgroundRoot, "node_modules", "@tailwindcss", "cli", "dist", "index.mjs");
+const tailwind = process.execPath;
+const tw = (args: string[]) => [tailwindCli, ...args];
 
 /** Compile one of the playground adapter stylesheets, return the CSS. */
 export function compileAdapter(name: string): string {
   const out = join(playgroundRoot, "tests", "__out__", `${name}.css`);
   mkdirSync(dirname(out), { recursive: true });
-  execFileSync(tailwind, ["-i", join(playgroundRoot, "skins", `${name}.css`), "-o", out], {
+  execFileSync(tailwind, tw(["-i", join(playgroundRoot, "skins", `${name}.css`), "-o", out]), {
     cwd: playgroundRoot,
     stdio: "pipe",
   });
@@ -28,7 +32,7 @@ export function compileAdapterStderr(name: string, env?: NodeJS.ProcessEnv): str
   mkdirSync(dirname(out), { recursive: true });
   const res = spawnSync(
     tailwind,
-    ["-i", join(playgroundRoot, "skins", `${name}.css`), "-o", out],
+    tw(["-i", join(playgroundRoot, "skins", `${name}.css`), "-o", out]),
     { cwd: playgroundRoot, env: { ...process.env, ...env }, encoding: "utf8" },
   );
   if (res.status !== 0) throw new Error(`tailwindcss failed:\n${res.stderr}`);
@@ -52,10 +56,10 @@ export function compileWithFiles(
   }
   writeFileSync(
     join(dir, "in.css"),
-    `@import "tailwindcss";\n@plugin "${uniskinEntry}"${pluginOptions ? ` { ${pluginOptions} }` : ""};\n${extraCss}`,
+    `@import "tailwindcss";\n@plugin "${uniskinEntry.replaceAll("\\", "/")}"${pluginOptions ? ` { ${pluginOptions} }` : ""};\n${extraCss}`,
   );
   const out = join(dir, "out.css");
-  execFileSync(tailwind, ["-i", join(dir, "in.css"), "-o", out], {
+  execFileSync(tailwind, tw(["-i", join(dir, "in.css"), "-o", out]), {
     cwd: dir,
     stdio: "pipe",
   });
