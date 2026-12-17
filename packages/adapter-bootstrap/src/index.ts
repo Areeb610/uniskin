@@ -1378,5 +1378,22 @@ export default defineAdapter({
         "--ui-resizable-drag-bg": "var(--bs-primary-bg-subtle, var(--ui-surface-muted))",
       },
     },
+    /* joined .form-control-like cells; an intent tints the focus border */
+    "input-otp": {
+      sizes: {
+        sm: { "--ui-otp-slot": "2rem", "font-size": "0.875rem" },
+        lg: { "--ui-otp-slot": "3rem", "font-size": "1.25rem" },
+      },
+      states: { disabled: opacityStates.disabled },
+    },
+    "input-otp-slot": {
+      base: {
+        "--ui-otp-slot": "2.75rem",
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+        "border-color": "var(--ui-field-c, var(--bs-border-color, var(--ui-border)))",
+        "&:focus-visible": { outline: "0", "border-color": "var(--ui-field-c, var(--bs-primary, var(--ui-ring)))", "box-shadow": fieldRing },
+      },
+    },
+    "input-otp-separator": { base: { color: "var(--bs-secondary-color, color-mix(in oklab, var(--ui-surface-fg) 50%, transparent))" } },
   },
 });

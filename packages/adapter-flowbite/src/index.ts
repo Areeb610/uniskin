@@ -1289,5 +1289,21 @@ export default defineAdapter({
         "--ui-resizable-drag-bg": "var(--ui-surface-muted)",
       },
     },
+    "input-otp": {
+      sizes: {
+        sm: { "--ui-otp-slot": "2rem", "font-size": "0.875rem" },
+        lg: { "--ui-otp-slot": "3rem", "font-size": "1.125rem" },
+      },
+      states: { disabled: opacityStates.disabled },
+    },
+    "input-otp-slot": {
+      base: {
+        "--ui-otp-slot": "2.75rem",
+        "border-radius": "0.5rem",
+        "border-color": "var(--ui-field-c, var(--ui-border))",
+        "&:focus-visible": { outline: "0", "border-color": "var(--ui-field-c, var(--ui-ring))", "box-shadow": fieldRing },
+      },
+    },
+    "input-otp-separator": { base: { color: "color-mix(in oklab, var(--ui-surface-fg) 50%, transparent)" } },
   },
 });

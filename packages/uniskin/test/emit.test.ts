@@ -1206,3 +1206,29 @@ describe("ui-tag and ui-combobox (vocabulary v1.34)", () => {
     expect(ukCss).toContain("[data-open] > .uk-combobox-list");
     expect(ukCss).not.toMatch(/\.ui-/);  });
 });
+
+describe("ui-input-otp (vocabulary v1.39)", () => {
+  const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+  const css = JSON.stringify(utilities).replace(/\\"/g, "\"");
+
+  it("joins otp cells like input-group children and rings the focused cell", () => {
+    expect(css).toContain(".ui-input-otp-slot + .ui-input-otp-slot");
+    expect(css).toContain(".ui-input-otp-slot:has(+ .ui-input-otp-slot)");
+    expect(utilities[".ui-input-otp-slot"]).toMatchObject({ "font-variant-numeric": "tabular-nums" });
+    expect(css).toContain('"&:focus-visible"');
+  });
+
+  it("emits otp intents on the root and the disabled state with its aria equivalent", () => {
+    expect(utilities[".ui-input-otp.ui-primary"]).toBeDefined();
+    expect(Object.keys(utilities).some((k) => k.includes(".ui-input-otp.ui-disabled") && k.includes('[aria-disabled="true"]'))).toBe(true);
+  });
+
+  it("takes the uk- prefix through every new class and nested selector", () => {
+    const uk = buildRules(defaultAdapter, "uk", defaultKeyframes).utilities;
+    const ukCss = JSON.stringify(uk);
+    for (const name of ["input-otp", "input-otp-slot", "input-otp-separator"]) {
+      expect(uk[`.uk-${name}`]).toBeDefined();
+    }
+    expect(ukCss).toContain(".uk-input-otp-slot + .uk-input-otp-slot");
+  });
+});

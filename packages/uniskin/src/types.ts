@@ -226,6 +226,9 @@ export const VOCABULARY = [
   "combobox-group",
   "combobox-heading",
   "combobox-empty",
+  "input-otp",
+  "input-otp-slot",
+  "input-otp-separator",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

@@ -1212,5 +1212,27 @@ export default defineAdapter({
         "--ui-resizable-drag-bg": "hsl(var(--accent))",
       },
     },
+    "input-otp": {
+      base: { "font-size": "0.875rem" },
+      sizes: {
+        sm: { "--ui-otp-slot": "2rem", "font-size": "0.8125rem" },
+        lg: { "--ui-otp-slot": "3rem", "font-size": "1rem" },
+      },
+      states: { disabled: { "pointer-events": "none" } },
+    },
+    "input-otp-slot": {
+      base: {
+        "border-radius": "calc(var(--radius) - 2px)",
+        "border-color": "hsl(var(--input))",
+        "background-color": "hsl(var(--background))",
+        "box-shadow": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "&:focus-visible": {
+          outline: "0",
+          "border-color": "var(--ui-field-c, var(--ui-brand, hsl(var(--ring))))",
+          "box-shadow": "0 0 0 3px color-mix(in srgb, var(--ui-brand, hsl(var(--ring))) 50%, transparent)",
+        },
+      },
+    },
+    "input-otp-separator": { base: { color: "hsl(var(--muted-foreground))" } },
   },
 });
