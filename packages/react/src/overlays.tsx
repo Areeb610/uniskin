@@ -13,6 +13,7 @@ import {
   type ChangeEvent,
   type ComponentPropsWithoutRef,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactElement,
   type ReactNode,
 } from "react";
@@ -183,4 +184,86 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
 
   if (!open) return null;
   return <div {...rest} ref={mergeRefs(ref, forwarded)} {...{ popover: "manual" }} className={cx("ui-popover", className)} style={{ ...position, ...style }} />;
+});
+
+/* --------------------------------------------------------------------- menu */
+
+/** True inside `Menu`: `MenuItem` renders a menu item instead of an option. */
+export const MenuContext = createContext(false);
+
+export interface MenuProps extends Omit<ComponentPropsWithoutRef<"div">, "onClose"> {
+  open: boolean;
+  /** element the menu anchors to; a null anchor centres nothing and is ignored */
+  anchorEl?: Element | null;
+  onClose?: (event: Event, reason: "backdropClick" | "escapeKeyDown" | "tabKeyDown") => void;
+}
+
+export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(
+  { open, anchorEl, onClose, className, style, children, ...rest },
+  forwarded,
+) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState<CSSProperties>({});
+
+  useLayoutEffect(() => {
+    if (!open || !anchorEl) return;
+    const place = () => {
+      const box = anchorEl.getBoundingClientRect();
+      setPosition({ position: "fixed", left: box.left, top: box.bottom + 4, minWidth: box.width, zIndex: 50 });
+    };
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open, anchorEl]);
+
+  useEffect(() => {
+    if (!open) return;
+    ref.current?.querySelector<HTMLElement>('[role="menuitem"]:not(:disabled):not([aria-disabled="true"])')?.focus();
+    const outside = (event: Event) => {
+      const target = event.target as Node;
+      if (!ref.current?.contains(target) && !anchorEl?.contains(target)) onClose?.(event, "backdropClick");
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open, anchorEl, onClose]);
+
+  /* The menu keyboard contract: arrows wrap, Home/End jump, Tab closes. */
+  function onKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
+    const items = [...(ref.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not(:disabled):not([aria-disabled="true"])') ?? [])];
+    const current = items.indexOf(document.activeElement as HTMLElement);
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      items[(current + step + items.length) % items.length]?.focus();
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      items[event.key === "Home" ? 0 : items.length - 1]?.focus();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      onClose?.(event.nativeEvent, "escapeKeyDown");
+      (anchorEl as HTMLElement | null)?.focus?.();
+    } else if (event.key === "Tab") {
+      onClose?.(event.nativeEvent, "tabKeyDown");
+    }
+  }
+
+  if (!open) return null;
+  return (
+    <MenuContext.Provider value={true}>
+      <div
+        {...rest}
+        ref={mergeRefs(ref, forwarded)}
+        role="menu"
+        className={cx("ui-menu", className)}
+        style={{ ...position, ...style }}
+        onKeyDown={onKeyDown}
+      >
+        {children}
+      </div>
+    </MenuContext.Provider>
+  );
 });

@@ -21,6 +21,22 @@ const everything = renderToStaticMarkup(
     <ui.Dialog open={false}><ui.DialogTitle>T</ui.DialogTitle></ui.Dialog>
     <ui.Tabs value="a" onChange={() => {}}><ui.Tab value="a" label="A" /></ui.Tabs>
     <ui.TableContainer><ui.Table><ui.TableBody><ui.TableRow><ui.TableCell /></ui.TableRow></ui.TableBody></ui.Table></ui.TableContainer>
+    <ui.ButtonGroup variant="outlined" color="success"><ui.Button>One</ui.Button><ui.Button>Two</ui.Button></ui.ButtonGroup>
+    <ui.Fab color="primary">+</ui.Fab>
+    <ui.Link href="/docs">Docs</ui.Link>
+    <ui.Snackbar open message="Saved" severity="success" />
+    <ui.Badge badgeContent={3} color="error"><ui.IconButton aria-label="Mail" /></ui.Badge>
+    <ui.AppBar color="primary"><ui.Toolbar><ui.NavbarBrand href="/">App</ui.NavbarBrand><ui.NavbarNav><ui.NavbarLink href="/a">A</ui.NavbarLink></ui.NavbarNav><ui.NavbarActions /></ui.Toolbar></ui.AppBar>
+    <ui.Breadcrumbs><ui.Link href="/">Home</ui.Link><span>Here</span></ui.Breadcrumbs>
+    <ui.Pagination count={20} page={7} />
+    <ui.Slider value={40} min={0} max={100} />
+    <ui.Rating value={3.5} readOnly /><ui.Rating defaultValue={2} />
+    <ui.ToggleButtonGroup value={["b"]}><ui.ToggleButton value="b">Bold</ui.ToggleButton><ui.ToggleButton value="i">Italic</ui.ToggleButton></ui.ToggleButtonGroup>
+    <ui.List><ui.ListSubheader>Group</ui.ListSubheader><ui.ListItem><ui.ListItemText primary="Row" /></ui.ListItem><ui.ListItem><ui.ListItemButton selected>Go</ui.ListItemButton></ui.ListItem></ui.List>
+    <ui.Timeline><ui.TimelineItem><ui.TimelineSeparator /><ui.TimelineContent><ui.TimelineTime dateTime="2026-12-01">Now</ui.TimelineTime><ui.TimelineTitle>Did a thing</ui.TimelineTitle></ui.TimelineContent></ui.TimelineItem></ui.Timeline>
+    <ui.SimpleTreeView aria-label="Files"><ui.TreeItem itemId="src" label="src"><ui.TreeItem itemId="index" label="index.ts" selected /></ui.TreeItem></ui.SimpleTreeView>
+    <ui.Stack spacing={2}><span>A</span><span>B</span></ui.Stack>
+    <ui.Container maxWidth="sm"><span>Contained</span></ui.Container>
   </>,
 );
 
@@ -76,6 +92,69 @@ describe("React 18 and forms", () => {
     );
     expect(html.match(/name="size"/g)).toHaveLength(2);
     expect(html.match(/checked=""/g)).toHaveLength(1);
+  });
+});
+
+describe("new component families", () => {
+  it("maps toast, tag, navbar, pagination and timeline markup", () => {
+    expect(everything).toContain('class="ui-toast ui-success"');
+    expect(everything).toContain('class="ui-tag ui-success ui-sm"');
+    expect(everything).toContain('class="ui-tag-remove"');
+    expect(everything).toContain('class="ui-navbar ui-primary"');
+    expect(everything).toContain('class="ui-navbar-inner"');
+    expect(everything).toContain('class="ui-pagination"');
+    expect(everything).toContain('aria-current="page"');
+    expect(everything).toContain('class="ui-timeline"');
+    expect(everything).toContain('aria-hidden="true" class="ui-timeline-marker"');
+  });
+
+  it("wires toggles, slider fill, rating radios and the tree", () => {
+    expect(everything).toContain('class="ui-toggle-group"');
+    expect(everything).toContain('aria-pressed="true"');
+    expect(everything).toContain('--ui-slider-fill:40%');
+    expect(everything).toContain('--ui-rating-value:3.5');
+    expect(everything).toContain('class="ui-rating-star"');
+    expect(everything).toContain('role="tree"');
+    expect(everything).toContain('role="treeitem"');
+    expect(everything).toContain('role="group"');
+  });
+
+  it("inherits variant, color and size from ButtonGroup", () => {
+    const html = renderToStaticMarkup(
+      <ui.ButtonGroup variant="outlined" color="error" size="small" disabled>
+        <ui.Button>A</ui.Button>
+      </ui.ButtonGroup>,
+    );
+    expect(html).toContain('class="ui-button ui-outline ui-danger ui-sm"');
+    expect(html).toContain("disabled");
+  });
+});
+
+describe("Menu items switch roles by context", () => {
+  it("renders an option in Select and a menuitem in Menu", () => {
+    const option = renderToStaticMarkup(<ui.MenuItem value="a">A</ui.MenuItem>);
+    expect(option).toContain("<option");
+    const item = renderToStaticMarkup(
+      <ui.Menu open>
+        <ui.MenuItem onClick={() => {}}>Rename</ui.MenuItem>
+      </ui.Menu>,
+    );
+    expect(item).toContain('role="menuitem"');
+    expect(item).toContain('class="ui-menu-item"');
+    expect(item).toContain('role="menu"');
+  });
+});
+
+describe("Autocomplete uses the combobox vocabulary", () => {
+  it("emits ui-combobox parts and ui-tag chips", () => {
+    const html = renderToStaticMarkup(
+      <ui.Autocomplete multiple options={[{ label: "A" }]} value={[{ label: "A" }]} />,
+    );
+    expect(html).toContain('class="ui-combobox"');
+    expect(html).toContain('class="ui-combobox-input"');
+    expect(html).toContain('class="ui-tag ui-soft"');
+    expect(html).toContain('class="ui-tag-remove"');
+    expect(html).toContain('class="ui-combobox-trigger"');
   });
 });
 

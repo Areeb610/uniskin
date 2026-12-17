@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Children,
   createContext,
   createElement,
   forwardRef,
@@ -154,6 +155,64 @@ export const Typography = forwardRef<HTMLElement, TypographyProps>(function Typo
       ref={ref}
       className={cx("usk-type", `usk-${variant}`, gutterBottom && "usk-gutter", noWrap && "usk-nowrap", className)}
       style={{ color: color ? (COLORS[color] ?? color) : undefined, textAlign: align, ...style }}
+    />
+  );
+});
+
+/* --------------------------------------------------------------------- stack */
+
+export interface StackProps extends HTMLAttributes<HTMLDivElement> {
+  direction?: CSSProperties["flexDirection"];
+  spacing?: number;
+  divider?: boolean;
+  alignItems?: CSSProperties["alignItems"];
+  justifyContent?: CSSProperties["justifyContent"];
+}
+
+/** MUI `Stack`: a flex column/row whose gap uses the 8px spacing unit. */
+export const Stack = forwardRef<HTMLDivElement, StackProps>(function Stack(
+  { direction = "column", spacing = 0, divider, alignItems, justifyContent, className, style, children, ...rest },
+  ref,
+) {
+  const items = divider ? Children.toArray(children).flatMap((child, index) => (index === 0 ? [child] : [<hr key={`divider-${index}`} className="ui-separator m-0" />, child])) : children;
+  return (
+    <div
+      {...rest}
+      ref={ref}
+      className={className}
+      style={{ display: "flex", flexDirection: direction, gap: gap(spacing), alignItems, justifyContent, ...style }}
+    >
+      {items}
+    </div>
+  );
+});
+
+/* ----------------------------------------------------------------- container */
+
+const CONTAINER_MAX = { xs: "27rem", sm: "37.5rem", md: "56rem", lg: "75rem", xl: "90rem" } as const;
+
+export interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
+  maxWidth?: keyof typeof CONTAINER_MAX | false;
+  /** fluid width: no max */
+  disableGutters?: boolean;
+}
+
+export const Container = forwardRef<HTMLDivElement, ContainerProps>(function Container(
+  { maxWidth = "lg", disableGutters, className, style, ...rest },
+  ref,
+) {
+  return (
+    <div
+      {...rest}
+      ref={ref}
+      className={className}
+      style={{
+        width: "100%",
+        marginInline: "auto",
+        maxWidth: maxWidth === false ? undefined : CONTAINER_MAX[maxWidth],
+        paddingInline: disableGutters ? 0 : "1rem",
+        ...style,
+      }}
     />
   );
 });

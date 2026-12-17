@@ -1,17 +1,33 @@
 "use client";
 
 import {
+  createContext,
   forwardRef,
   isValidElement,
+  useContext,
   useId,
   useState,
   type ChangeEvent,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
   type SyntheticEvent,
 } from "react";
+import { MenuContext } from "./overlays.js";
 import { cx } from "./shared.js";
+
+type Color = "primary" | "secondary" | "success" | "warning" | "error" | "info" | "default" | "inherit";
+const COLOR: Record<Color, string> = {
+  primary: "ui-primary",
+  info: "ui-primary",
+  secondary: "ui-secondary",
+  success: "ui-success",
+  warning: "ui-warning",
+  error: "ui-danger",
+  default: "",
+  inherit: "",
+};
 
 /* ------------------------------------------------- MUI-style Select family */
 
@@ -53,8 +69,20 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   );
 });
 
-export function MenuItem(props: ComponentPropsWithoutRef<"option">) {
-  return <option {...props} />;
+export function MenuItem({ className, children, ...rest }: ComponentPropsWithoutRef<"option">) {
+  /* Inside `Menu` the same child is a menu item; in `Select`, an option. */
+  if (useContext(MenuContext)) {
+    return (
+      <button type="button" role="menuitem" {...(rest as ComponentPropsWithoutRef<"button">)} className={cx("ui-menu-item", className)}>
+        {children}
+      </button>
+    );
+  }
+  return (
+    <option {...rest} className={className}>
+      {children}
+    </option>
+  );
 }
 
 /* ------------------------------------------------------------ autocomplete */
@@ -133,6 +161,12 @@ export function Autocomplete<T>({
     setQuery(null);
   }
 
+  function clear(event: SyntheticEvent) {
+    onChange?.(event, multiple ? [] : null);
+    setQuery(null);
+    setOpen(false);
+  }
+
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
@@ -160,19 +194,19 @@ export function Autocomplete<T>({
           {label ?? field.label}
         </label>
       ) : null}
-      <div className="ui-input flex flex-wrap items-center gap-1" aria-disabled={disabled || undefined} aria-invalid={field.error || undefined}>
+      <div className="ui-combobox" aria-disabled={disabled || undefined} aria-invalid={field.error || undefined}>
         {multiple
           ? selected.slice(0, selected.length - hidden).map((item) => (
-              <span key={getOptionLabel(item)} className="ui-badge ui-soft">
+              <span key={getOptionLabel(item)} className="ui-tag ui-soft">
                 {getOptionLabel(item)}
                 {disabled ? null : (
                   <button
                     type="button"
-                    className="cursor-pointer"
+                    className="ui-tag-remove"
                     aria-label={`Remove ${getOptionLabel(item)}`}
                     onClick={(event) => pick(event, item)}
                   >
-                    ×
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" /></svg>
                   </button>
                 )}
               </span>
@@ -181,7 +215,7 @@ export function Autocomplete<T>({
         {hidden ? <span className="text-sm opacity-70">+{hidden}</span> : null}
         <input
           id={inputId}
-          className="min-w-16 flex-1 border-0 bg-transparent p-0 outline-none"
+          className="ui-combobox-input"
           role="combobox"
           aria-expanded={open}
           aria-controls={listId}
@@ -205,35 +239,234 @@ export function Autocomplete<T>({
           }}
           onKeyDown={onKeyDown}
         />
-      </div>
-      {open && !disabled ? (
-        <ul
-          id={listId}
-          role="listbox"
-          aria-multiselectable={multiple || undefined}
-          className="ui-card absolute top-full z-50 m-0 mt-1 max-h-60 w-full list-none overflow-auto p-1"
-          onMouseDown={(event) => event.preventDefault()} // keep focus in the input
+        <button
+          type="button"
+          className="ui-combobox-clear"
+          aria-label="Clear"
+          hidden={disabled || (!text && selected.length === 0)}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={clear}
         >
-          {matches.map((option, index) => (
-            <li
-              key={getOptionLabel(option)}
-              id={`${listId}-${index}`}
-              role="option"
-              aria-selected={isSelected(option)}
-              className={cx("ui-menu-item", index === current && "ui-active")}
-              onMouseEnter={() => setActive(index)}
-              onClick={(event) => pick(event, option)}
-            >
-              <span className="w-4" aria-hidden="true">
-                {isSelected(option) ? "✓" : ""}
-              </span>
-              {getOptionLabel(option)}
-            </li>
-          ))}
-          {matches.length === 0 ? <li className="p-2 text-sm opacity-70">No options</li> : null}
-        </ul>
-      ) : null}
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+        </button>
+        <button
+          type="button"
+          className="ui-combobox-trigger"
+          aria-label="Toggle options"
+          aria-expanded={open}
+          aria-controls={listId}
+          disabled={disabled}
+          tabIndex={-1}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => setOpen(!open)}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        {open && !disabled ? (
+          <div className="ui-combobox-list" onMouseDown={(event) => event.preventDefault()}>
+            <div id={listId} role="listbox" aria-multiselectable={multiple || undefined} hidden={matches.length === 0}>
+              {matches.map((option, index) => (
+                <div
+                  key={getOptionLabel(option)}
+                  id={`${listId}-${index}`}
+                  role="option"
+                  aria-selected={isSelected(option)}
+                  className={cx("ui-combobox-option", index === current && "ui-active")}
+                  onMouseEnter={() => setActive(index)}
+                  onClick={(event) => pick(event, option)}
+                >
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" visibility={isSelected(option) ? "visible" : "hidden"}><path d="M3 8.5l3 3 7-7" /></svg>
+                  {getOptionLabel(option)}
+                </div>
+              ))}
+            </div>
+            {matches.length === 0 ? <p className="ui-combobox-empty">No options</p> : null}
+          </div>
+        ) : null}
+      </div>
       {field.helperText ? <p className={field.error ? "ui-field-error" : "ui-field-hint"}>{field.helperText}</p> : null}
     </div>
   );
 }
+
+/* ------------------------------------------------------------------- slider */
+
+export interface SliderProps
+  extends Omit<ComponentPropsWithoutRef<"input">, "type" | "value" | "defaultValue" | "onChange" | "color" | "size"> {
+  value?: number;
+  defaultValue?: number;
+  onChange?: (event: ChangeEvent<HTMLInputElement>, value: number) => void;
+  min?: number;
+  max?: number;
+  color?: Color;
+  size?: "small" | "medium";
+}
+
+export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
+  { value, defaultValue, onChange, min = 0, max = 100, color = "primary", size = "medium", className, style, ...rest },
+  ref,
+) {
+  const current = value ?? defaultValue ?? min;
+  const fill = max > min ? ((current - min) / (max - min)) * 100 : 0;
+  return (
+    <input
+      {...rest}
+      ref={ref}
+      type="range"
+      min={min}
+      max={max}
+      value={value}
+      defaultValue={value === undefined ? defaultValue : undefined}
+      className={cx("ui-slider", COLOR[color], size === "small" && "ui-sm", className)}
+      style={{ "--ui-slider-fill": `${fill}%`, ...style } as CSSProperties}
+      onChange={(event) => {
+        event.target.style.setProperty("--ui-slider-fill", `${((Number(event.target.value) - min) / (max - min)) * 100}%`);
+        onChange?.(event, Number(event.target.value));
+      }}
+    />
+  );
+});
+
+/* ------------------------------------------------------------------- rating */
+
+export interface RatingProps extends Omit<ComponentPropsWithoutRef<"fieldset">, "onChange"> {
+  value?: number | null;
+  defaultValue?: number;
+  onChange?: (event: ChangeEvent<HTMLInputElement>, value: number | null) => void;
+  max?: number;
+  /** display granularity for the read-only form; radios are whole stars */
+  precision?: number;
+  readOnly?: boolean;
+  disabled?: boolean;
+  size?: "small" | "medium" | "large";
+  color?: Color;
+  name?: string;
+}
+
+export function Rating({
+  value,
+  defaultValue,
+  onChange,
+  max = 5,
+  readOnly,
+  disabled,
+  size = "medium",
+  color = "warning",
+  name,
+  className,
+  ...rest
+}: RatingProps) {
+  const generated = useId();
+  const sizeClass = size === "small" ? "ui-sm" : size === "large" ? "ui-lg" : "";
+  if (readOnly) {
+    return (
+      <span
+        className={cx("ui-rating", COLOR[color], sizeClass, className)}
+        role="img"
+        aria-label={`${value ?? 0} out of ${max}`}
+        style={{ "--ui-rating-value": value ?? 0 } as CSSProperties}
+      />
+    );
+  }
+  return (
+    <fieldset {...rest} className={cx("ui-rating", COLOR[color], sizeClass, className)} disabled={disabled}>
+      {Array.from({ length: max }, (_, index) => index + 1).map((star) => (
+        <label key={star} className="ui-rating-star">
+          <input
+            type="radio"
+            name={name ?? generated}
+            value={star}
+            checked={value != null ? Math.round(value) === star : undefined}
+            defaultChecked={value == null && defaultValue === star ? true : undefined}
+            disabled={disabled}
+            onChange={(event) => onChange?.(event, Number(event.target.value))}
+          />
+          <span className="sr-only">{star} {star === 1 ? "star" : "stars"}</span>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+/* ------------------------------------------------------------------ toggles */
+
+interface ToggleGroupSettings {
+  value: string | string[] | null;
+  exclusive?: boolean;
+  onChange?: (event: SyntheticEvent, value: string | string[] | null) => void;
+  color?: Color;
+  size?: "small" | "medium";
+  disabled?: boolean;
+}
+
+const ToggleGroupContext = createContext<ToggleGroupSettings | null>(null);
+
+export interface ToggleButtonGroupProps extends Omit<ComponentPropsWithoutRef<"div">, "onChange" | "value"> {
+  value?: string | string[] | null;
+  /** one pressed at a time — like MUI; picking the pressed one clears it */
+  exclusive?: boolean;
+  onChange?: (event: SyntheticEvent, value: string | string[] | null) => void;
+  color?: Color;
+  size?: "small" | "medium";
+  disabled?: boolean;
+  orientation?: "horizontal" | "vertical";
+}
+
+export function ToggleButtonGroup({
+  value = null,
+  exclusive,
+  onChange,
+  color = "primary",
+  size = "medium",
+  disabled,
+  orientation,
+  className,
+  children,
+  ...rest
+}: ToggleButtonGroupProps) {
+  return (
+    <ToggleGroupContext.Provider value={{ value, exclusive, onChange, color, size, disabled }}>
+      <div
+        {...rest}
+        role="group"
+        data-orientation={orientation === "vertical" ? "vertical" : undefined}
+        className={cx("ui-toggle-group", className)}
+      >
+        {children}
+      </div>
+    </ToggleGroupContext.Provider>
+  );
+}
+
+export interface ToggleButtonProps extends ComponentPropsWithoutRef<"button"> {
+  value: string;
+  color?: Color;
+  size?: "small" | "medium";
+}
+
+export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(function ToggleButton(
+  { value, color, size, disabled, className, onClick, ...rest },
+  ref,
+) {
+  const group = useContext(ToggleGroupContext);
+  const pressed = Array.isArray(group?.value) ? group.value.includes(value) : group?.value === value;
+  return (
+    <button
+      type="button"
+      {...rest}
+      ref={ref}
+      disabled={disabled ?? group?.disabled}
+      aria-pressed={pressed}
+      className={cx("ui-toggle", COLOR[color ?? group?.color ?? "primary"], (size ?? group?.size) === "small" && "ui-sm", className)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!group) return;
+        const list = Array.isArray(group.value) ? group.value : [];
+        const next = group.exclusive
+          ? pressed ? null : value
+          : pressed ? list.filter((item) => item !== value) : [...list, value];
+        group.onChange?.(event, next);
+      }}
+    />
+  );
+});

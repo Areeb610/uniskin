@@ -144,3 +144,154 @@ export function StepLabel(props: ComponentPropsWithoutRef<"span">) {
 export function StepContent(props: ComponentPropsWithoutRef<"div">) {
   return useContext(StepContext).active ? <div {...props} /> : null;
 }
+
+/* -------------------------------------------------------------------- lists */
+
+export function List({ className, ...rest }: ComponentPropsWithoutRef<"ul">) {
+  return <ul {...rest} className={cx("ui-list", className)} />;
+}
+
+export function ListSubheader({ className, ...rest }: ComponentPropsWithoutRef<"li">) {
+  return <li {...rest} aria-hidden="true" className={cx("px-3 py-1.5 text-xs font-semibold uppercase tracking-wide opacity-60", className)} />;
+}
+
+export interface ListItemProps extends ComponentPropsWithoutRef<"li"> {
+  secondaryAction?: ReactNode;
+}
+
+export function ListItem({ secondaryAction, className, children, ...rest }: ListItemProps) {
+  /* ui-list-item goes on the li for static rows; a ListItemButton child owns it */
+  const hasButton = Children.toArray(children).some((child) => isValidElement(child) && child.type === ListItemButton);
+  return (
+    <li {...rest} className={cx(!hasButton && "ui-list-item", hasButton && "p-0", className)}>
+      {children}
+      {secondaryAction}
+    </li>
+  );
+}
+
+export interface ListItemButtonProps extends ComponentPropsWithoutRef<"button"> {
+  selected?: boolean;
+  href?: string;
+}
+
+export function ListItemButton({ selected, href, className, ...rest }: ListItemButtonProps) {
+  if (href) {
+    return <a {...(rest as ComponentPropsWithoutRef<"a">)} href={href} className={cx("ui-list-item", selected && "ui-active", className)} aria-current={selected ? "page" : undefined} />;
+  }
+  return <button type="button" {...rest} className={cx("ui-list-item w-full text-start", selected && "ui-active", className)} />;
+}
+
+export function ListItemIcon({ className, ...rest }: ComponentPropsWithoutRef<"span">) {
+  return <span {...rest} aria-hidden="true" className={cx("inline-flex min-w-9 shrink-0 opacity-70", className)} />;
+}
+
+export interface ListItemTextProps extends ComponentPropsWithoutRef<"span"> {
+  primary?: ReactNode;
+  secondary?: ReactNode;
+}
+
+export function ListItemText({ primary, secondary, className, children, ...rest }: ListItemTextProps) {
+  return (
+    <span {...rest} className={cx("flex-1", className)}>
+      {primary}
+      {children}
+      {secondary ? <span className="block text-sm opacity-70">{secondary}</span> : null}
+    </span>
+  );
+}
+
+/* ---------------------------------------------------------------- timeline */
+
+export interface TimelineProps extends ComponentPropsWithoutRef<"ol"> {
+  position?: "left" | "right" | "alternate";
+}
+
+export function Timeline({ position, className, ...rest }: TimelineProps) {
+  return <ol {...rest} className={cx("ui-timeline", className)} data-layout={position === "alternate" ? "alternate" : undefined} />;
+}
+
+export function TimelineItem({ className, ...rest }: ComponentPropsWithoutRef<"li">) {
+  return <li {...rest} className={cx("ui-timeline-item", className)} />;
+}
+
+/* The skin draws the dot and connector; dot/connector children are accepted
+   for MUI API compatibility and not rendered. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function TimelineSeparator({ children: _ignored, className, ...rest }: ComponentPropsWithoutRef<"span">) {
+  return <span {...rest} aria-hidden="true" className={cx("ui-timeline-marker", className)} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function TimelineDot({ color: _ignored, ...rest }: ComponentPropsWithoutRef<"span"> & { color?: string }) {
+  return null;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function TimelineConnector(_props: ComponentPropsWithoutRef<"span">) {
+  return null;
+}
+
+export function TimelineContent({ className, ...rest }: ComponentPropsWithoutRef<"div">) {
+  return <div {...rest} className={cx("ui-timeline-content", className)} />;
+}
+
+export function TimelineTime({ className, ...rest }: ComponentPropsWithoutRef<"time">) {
+  return <time {...rest} className={cx("ui-timeline-time", className)} />;
+}
+
+export function TimelineTitle({ className, ...rest }: ComponentPropsWithoutRef<"p">) {
+  return <p {...rest} className={cx("ui-timeline-title", className)} />;
+}
+
+export function TimelineBody({ className, ...rest }: ComponentPropsWithoutRef<"p">) {
+  return <p {...rest} className={cx("ui-timeline-body", className)} />;
+}
+
+/* ---------------------------------------------------------------- tree view */
+
+export function SimpleTreeView({ className, ...rest }: ComponentPropsWithoutRef<"ul">) {
+  return <ul {...rest} role="tree" className={cx("ui-tree", className)} />;
+}
+
+export interface TreeItemProps extends ComponentPropsWithoutRef<"li"> {
+  itemId: string;
+  label: ReactNode;
+  defaultExpanded?: boolean;
+  selected?: boolean;
+  disabled?: boolean;
+}
+
+export function TreeItem({ itemId, label, defaultExpanded, selected, disabled, className, children, ...rest }: TreeItemProps) {
+  const [expanded, setExpanded] = useState(Boolean(defaultExpanded));
+  if (!children) {
+    return (
+      <li role="none" data-item-id={itemId} {...rest}>
+        <span
+          role="treeitem"
+          aria-selected={selected || undefined}
+          aria-disabled={disabled || undefined}
+          className={cx("ui-tree-item", selected && "ui-active", disabled && "ui-disabled", className)}
+        >
+          {label}
+        </span>
+      </li>
+    );
+  }
+  return (
+    <li role="treeitem" data-item-id={itemId} aria-expanded={expanded} aria-selected={selected || undefined} aria-disabled={disabled || undefined} {...rest}>
+      <details open={expanded} onToggle={(event) => setExpanded(event.currentTarget.open)}>
+        <summary className={cx("ui-tree-item", selected && "ui-active", disabled && "ui-disabled", className)}>{label}</summary>
+        <ul className="ui-tree-group" role="group">
+          {children}
+        </ul>
+      </details>
+    </li>
+  );
+}
+
+/* ----------------------------------------------------------------- collapse */
+
+export function Collapse({ in: open, className, ...rest }: ComponentPropsWithoutRef<"div"> & { in?: boolean }) {
+  return <div {...rest} hidden={!open} className={cx("overflow-hidden", className)} />;
+}
