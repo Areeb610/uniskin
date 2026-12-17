@@ -1,0 +1,5 @@
+@import "tailwindcss" source(none);
+@plugin "uniskin" { adapter: "../fixtures/minimal-adapter.mjs"; }
+
+@source "../index.html";
+@source "../fixtures";
