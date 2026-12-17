@@ -226,6 +226,12 @@ export const VOCABULARY = [
   "combobox-group",
   "combobox-heading",
   "combobox-empty",
+  "sidebar",
+  "sidebar-inset",
+  "sidebar-header",
+  "sidebar-footer",
+  "sidebar-group",
+  "sidebar-label",
 ] as const;
 export type ComponentName = (typeof VOCABULARY)[number];
 

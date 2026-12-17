@@ -1289,5 +1289,24 @@ export default defineAdapter({
         "--ui-resizable-drag-bg": "var(--ui-surface-muted)",
       },
     },
+    sidebar: {
+      base: {
+        "--ui-sidebar-bg": "var(--ui-surface)",
+        "font-size": "0.875rem",
+      },
+      styles: {
+        ghost: { "--ui-sidebar-bg": "transparent", "--ui-sidebar-border": "transparent" },
+        soft: { "--ui-sidebar-bg": "var(--ui-surface-muted)" },
+      },
+      sizes: {
+        sm: { "--ui-sidebar-w": "13.5rem", "--ui-sidebar-pad": "0.5rem", "font-size": "0.8125rem" },
+        lg: { "--ui-sidebar-w": "19rem", "--ui-sidebar-pad": "1rem", "font-size": "1rem" },
+      },
+    },
+    "sidebar-inset": { base: { "background-color": "var(--ui-surface)", color: "var(--ui-surface-fg)" } },
+    "sidebar-header": { base: {} },
+    "sidebar-footer": { base: {} },
+    "sidebar-group": { base: {} },
+    "sidebar-label": { base: { "font-size": "0.75rem" } },
   },
 });

@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.38, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.40, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -2478,6 +2478,12 @@ fewer — anything omitted falls back to the default):
 | `ui-combobox-group` | — | — | — | — |
 | `ui-combobox-heading` | — | — | — | — |
 | `ui-combobox-empty` | — | — | — | — |
+| `ui-sidebar`    | ✓ | ghost soft | ✓ | — |
+| `ui-sidebar-inset` | — | — | — | — |
+| `ui-sidebar-header` | — | — | — | — |
+| `ui-sidebar-footer` | — | — | — | — |
+| `ui-sidebar-group` | — | — | — | — |
+| `ui-sidebar-label` | — | — | — | — |
 ## Accessibility
 
 Uniskin is CSS only — it styles semantics, it does not create them.
@@ -2838,3 +2844,57 @@ the markup below as the shape to fill in.
   each item with `aria-selected`, and `aria-disabled` when it cannot be chosen;
   `role="group"` with `aria-labelledby` for a group. The empty message is not
   a listbox child, so keep it outside the listbox.
+
+### `ui-sidebar`, `ui-sidebar-inset`, `ui-sidebar-header`, `ui-sidebar-footer`, `ui-sidebar-group`, `ui-sidebar-label`
+
+An app-shell side panel: a full-height column with its own surface and a
+hairline to the content, docked to the inline start (or the end with
+`data-placement="end"`). It owns layout and look only — collapsing,
+off-canvas behaviour and routing stay with the consumer.
+
+```html
+<div style="display: flex; min-height: 100vh">
+  <nav class="ui-sidebar" aria-label="App">
+    <div class="ui-sidebar-header">
+      <a class="ui-navbar-brand" href="/">Acme</a>
+    </div>
+    <div class="ui-sidebar-group">
+      <div class="ui-sidebar-label">Workspace</div>
+      <a class="ui-navbar-link" href="/dash" aria-current="page">Dashboard</a>
+      <a class="ui-navbar-link" href="/reports">Reports</a>
+      <a class="ui-navbar-link" href="/settings">Settings</a>
+    </div>
+    <div class="ui-sidebar-footer">
+      <a class="ui-navbar-link" href="/help">Help</a>
+    </div>
+  </nav>
+  <main class="ui-sidebar-inset">
+    Content
+  </main>
+</div>
+```
+
+- **Parts:** `ui-sidebar` is the column; `ui-sidebar-header` pins content to
+  its top and `ui-sidebar-footer` to the bottom (`margin-block-start: auto`,
+  so the body scrolls between them); `ui-sidebar-group` is a padded nav
+  group; `ui-sidebar-label` is a small caps group heading;
+  `ui-sidebar-inset` is the sibling that takes the remaining width.
+- **Links:** the panel re-points the `ui-navbar-link` accent hooks, so
+  plain `ui-navbar-link` items inside take the panel's hover and
+  `aria-current` treatment, tinted by the sidebar's intent. `ui-list` rows
+  and `ui-menu` lists also sit naturally inside a `ui-sidebar-group`.
+- **Intents:** all seven set the link accent. Unset is neutral.
+- **Styles:** `ui-ghost` is transparent with no border; `ui-soft` uses a
+  muted fill. There is no `ui-outline`; the panel already owns the boundary.
+- **Sizes:** `ui-sm` (13.5rem), default (16rem), `ui-lg` (19rem) — they set
+  the width, the part padding and the type.
+- **Placement:** `data-placement="end"` moves the hairline to the other
+  edge. Placement is logical, so `dir="rtl"` docks it to the right with no
+  second rule.
+- **Hooks:** `--ui-sidebar-w` (width; sizes set it), `--ui-sidebar-bg`,
+  `--ui-sidebar-border`, `--ui-sidebar-pad` (part padding; sizes set it)
+  and `--ui-sidebar-inset-bg`.
+- **Consumer provides:** the flex wrapper (`display: flex` on the parent),
+  collapsible or off-canvas behaviour (a `ui-active`/`hidden` toggle is
+  yours), an `aria-label` for the `<nav>`, and `aria-current` on the
+  current link.

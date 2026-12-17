@@ -1206,3 +1206,22 @@ describe("ui-tag and ui-combobox (vocabulary v1.34)", () => {
     expect(ukCss).toContain("[data-open] > .uk-combobox-list");
     expect(ukCss).not.toMatch(/\.ui-/);  });
 });
+
+describe("ui-sidebar (vocabulary v1.40)", () => {
+  const { utilities } = buildRules(defaultAdapter, "ui", defaultKeyframes);
+  const css = JSON.stringify(utilities).replace(/\\"/g, "\"");
+
+  it("emits the sidebar docked start by default and flipped by data-placement", () => {
+    expect(utilities[".ui-sidebar"]).toMatchObject({ display: "flex", "flex-direction": "column" });
+    expect(css).toContain('&[data-placement="end"]');
+    expect(utilities[".ui-sidebar.ui-soft"]).toBeDefined();
+    expect(utilities[".ui-sidebar-inset"]).toMatchObject({ "min-width": "0" });
+  });
+
+  it("takes the uk- prefix through every new class", () => {
+    const uk = buildRules(defaultAdapter, "uk", defaultKeyframes).utilities;
+    for (const name of ["sidebar", "sidebar-inset", "sidebar-header", "sidebar-footer", "sidebar-group", "sidebar-label"]) {
+      expect(uk[`.uk-${name}`]).toBeDefined();
+    }
+  });
+});

@@ -197,6 +197,14 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "combobox-group": NONE,
   "combobox-heading": NONE,
   "combobox-empty": NONE,
+  /* the panel carries intents (link accent), ghost/soft and sizes; parts are
+     layout slots only */
+  sidebar: { ...NONE, intents: INTENTS, styles: ["ghost", "soft"], sizes: SIZES },
+  "sidebar-inset": NONE,
+  "sidebar-header": NONE,
+  "sidebar-footer": NONE,
+  "sidebar-group": NONE,
+  "sidebar-label": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

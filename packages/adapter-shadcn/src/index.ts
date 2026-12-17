@@ -1212,5 +1212,28 @@ export default defineAdapter({
         "--ui-resizable-drag-bg": "hsl(var(--accent))",
       },
     },
+    sidebar: {
+      base: {
+        "--ui-sidebar-bg": "hsl(var(--sidebar-background, var(--background)))",
+        "--ui-sidebar-border": "hsl(var(--sidebar-border, var(--border)))",
+        "--ui-sidebar-w": "16rem",
+        color: "hsl(var(--sidebar-foreground, var(--foreground)))",
+      },
+      styles: {
+        ghost: { "--ui-sidebar-bg": "transparent", "--ui-sidebar-border": "transparent" },
+        soft: { "--ui-sidebar-bg": "hsl(var(--muted))" },
+      },
+      sizes: {
+        sm: { "--ui-sidebar-w": "13.5rem", "--ui-sidebar-pad": "0.5rem", "font-size": "0.8125rem" },
+        lg: { "--ui-sidebar-w": "19rem", "--ui-sidebar-pad": "1rem", "font-size": "0.9375rem" },
+      },
+    },
+    "sidebar-inset": { base: { "background-color": "hsl(var(--background))", color: "hsl(var(--foreground))" } },
+    "sidebar-header": { base: {} },
+    "sidebar-footer": { base: { "border-block-start-color": "hsl(var(--sidebar-border, var(--border)))" } },
+    "sidebar-group": { base: {} },
+    /* shadcn SidebarGroupLabel reads muted-foreground/foreground mixed toward
+       the text colour so it keeps 4.5:1 on the sidebar surface */
+    "sidebar-label": { base: { color: "color-mix(in oklab, hsl(var(--muted-foreground)) 88%, hsl(var(--foreground)))" } },
   },
 });
