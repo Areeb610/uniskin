@@ -1,12 +1,14 @@
 "use client";
 
 import {
+  Children,
   createContext,
   forwardRef,
   useContext,
   useEffect,
   useId,
   useRef,
+  useState,
   type ChangeEvent,
   type ComponentProps,
   type KeyboardEvent,
@@ -15,29 +17,18 @@ import {
   type SyntheticEvent,
 } from "react";
 import { useRadioGroup } from "./overlays.js";
-import { cx, mergeRefs } from "./shared.js";
+import { COLOR, cx, mergeRefs, type Color } from "./shared.js";
 
 export * from "./layout.js";
 export * from "./forms.js";
 export * from "./structure.js";
-export { Avatar, InputAdornment, Paper, Popover, Popover as Popper, RadioGroup, Tooltip } from "./overlays.js";
-export type { PopoverProps, RadioGroupProps, TooltipProps } from "./overlays.js";
+export { Avatar, InputAdornment, Menu, Paper, Popover, Popover as Popper, RadioGroup, Tooltip } from "./overlays.js";
+export type { MenuProps, PopoverProps, RadioGroupProps, TooltipProps } from "./overlays.js";
 
-export type Color = "primary" | "secondary" | "success" | "warning" | "error" | "info" | "default" | "inherit";
+export type { Color } from "./shared.js";
 export type Size = "small" | "medium" | "large";
 export type Variant = "contained" | "outlined" | "text" | "tonal";
 
-/* Uniskin has no "info" intent; it uses primary. */
-const COLOR: Record<Color, string> = {
-  primary: "ui-primary",
-  info: "ui-primary",
-  secondary: "ui-secondary",
-  success: "ui-success",
-  warning: "ui-warning",
-  error: "ui-danger",
-  default: "",
-  inherit: "",
-};
 const SIZE: Record<Size, string> = { small: "ui-sm", medium: "", large: "ui-lg" };
 const STYLE: Record<Variant, string> = { contained: "", outlined: "ui-outline", text: "ui-ghost", tonal: "ui-soft" };
 
@@ -55,11 +46,19 @@ export interface ButtonProps extends Omit<ComponentProps<"button">, "color" | "r
   href?: string;
 }
 
+interface ButtonGroupSettings {
+  variant?: Variant;
+  color?: Color;
+  size?: Size;
+  disabled?: boolean;
+}
+const ButtonGroupContext = createContext<ButtonGroupSettings | null>(null);
+
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
-  variant = "text",
-  color = "primary",
-  size = "medium",
+  variant: variantProp,
+  color: colorProp,
+  size: sizeProp,
   startIcon,
   endIcon,
   loading,
@@ -67,12 +66,17 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   href,
   className,
   children,
-  disabled,
+  disabled: disabledProp,
   type = "button",
   ...rest
 },
   ref,
 ) {
+  const group = useContext(ButtonGroupContext);
+  const variant = variantProp ?? group?.variant ?? "text";
+  const color = colorProp ?? group?.color ?? "primary";
+  const size = sizeProp ?? group?.size ?? "medium";
+  const disabled = disabledProp ?? group?.disabled;
   const classes = cx("ui-button", STYLE[variant], COLOR[color], SIZE[size], loading && "ui-loading", fullWidth && "w-full", className);
   const content = (
     <>
@@ -98,6 +102,54 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 export const IconButton = forwardRef<HTMLButtonElement, ButtonProps>(function IconButton({ color = "default", variant = "text", ...rest }, ref) {
   return <Button {...rest} ref={ref} color={color} variant={variant} />;
 });
+
+export interface ButtonGroupProps extends ComponentProps<"div"> {
+  variant?: Variant;
+  color?: Color;
+  size?: Size;
+  disabled?: boolean;
+  orientation?: "horizontal" | "vertical";
+}
+
+/** Joined buttons; `variant`, `color`, `size` and `disabled` pass to children. */
+export function ButtonGroup({ variant, color, size, disabled, orientation, className, children, ...rest }: ButtonGroupProps) {
+  return (
+    <ButtonGroupContext.Provider value={{ variant, color, size, disabled }}>
+      <div
+        {...rest}
+        role="group"
+        data-orientation={orientation === "vertical" ? "vertical" : undefined}
+        className={cx("ui-button-group", className)}
+      >
+        {children}
+      </div>
+    </ButtonGroupContext.Provider>
+  );
+}
+
+const FAB_SIZE = { small: "2.5rem", medium: "3rem", large: "3.5rem" };
+
+/** Floating action button: a round `ui-button` sized for a single icon. */
+export const Fab = forwardRef<HTMLButtonElement, ButtonProps>(function Fab(
+  { color = "primary", size = "medium", className, style, children, ...rest },
+  ref,
+) {
+  return (
+    <button
+      type="button"
+      {...rest}
+      ref={ref}
+      className={cx("ui-button", COLOR[color], "rounded-full p-0", className)}
+      style={{ width: FAB_SIZE[size], height: FAB_SIZE[size], minWidth: 0, ...style }}
+    >
+      {children}
+    </button>
+  );
+});
+
+export function Link({ className, ...rest }: ComponentProps<"a">) {
+  return <a {...rest} className={cx("ui-link", className)} />;
+}
 
 /* ----------------------------------------------------------------- surfaces */
 
@@ -172,12 +224,12 @@ export interface ChipProps extends Omit<ComponentProps<"span">, "color"> {
 export function Chip({ label, color = "default", variant = "filled", size = "medium", icon, onDelete, className, ...rest }: ChipProps) {
   const style = variant === "outlined" ? "ui-outline" : variant === "tonal" || color === "default" ? "ui-soft" : "";
   return (
-    <span {...rest} className={cx("ui-badge", COLOR[color], style, size === "small" && "ui-sm", className)}>
+    <span {...rest} className={cx("ui-tag", COLOR[color], style, size === "small" && "ui-sm", className)}>
       {icon}
       {label}
       {onDelete ? (
-        <button type="button" className="cursor-pointer" aria-label="Remove" onClick={onDelete}>
-          ×
+        <button type="button" className="ui-tag-remove" aria-label={`Remove ${typeof label === "string" ? label : "chip"}`} onClick={onDelete}>
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" /></svg>
         </button>
       ) : null}
     </span>
@@ -211,6 +263,113 @@ export function LinearProgress({ color = "primary", value, variant = "indetermin
 export function Skeleton({ variant = "text", width, height, className, style, ...rest }: Omit<ComponentProps<"span">, "color"> & { variant?: "text" | "circular" | "rectangular" | "rounded"; width?: number | string; height?: number | string }) {
   const base = variant === "circular" ? "ui-skeleton-circle" : variant === "text" ? "ui-skeleton-text" : "ui-skeleton";
   return <span aria-hidden="true" {...rest} className={cx(base, "block", className)} style={{ width, height, ...style }} />;
+}
+
+/* --------------------------------------------------------------- snackbar */
+
+export interface SnackbarProps extends Omit<ComponentProps<"div">, "onClose"> {
+  open: boolean;
+  message?: ReactNode;
+  action?: ReactNode;
+  severity?: "success" | "info" | "warning" | "error";
+  autoHideDuration?: number;
+  onClose?: (event: SyntheticEvent | Event | null, reason: "timeout" | "clickaway") => void;
+  anchorOrigin?: { vertical?: "top" | "bottom"; horizontal?: "left" | "center" | "right" };
+}
+
+export function Snackbar({
+  open,
+  message,
+  action,
+  severity,
+  autoHideDuration,
+  onClose,
+  anchorOrigin = { vertical: "bottom", horizontal: "left" },
+  className,
+  children,
+  ...rest
+}: SnackbarProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  /* read through a ref so an inline onClose doesn't restart the timer on every render */
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+  const horizontal = anchorOrigin.horizontal === "right" ? "end" : anchorOrigin.horizontal === "center" ? "center" : "start";
+
+  useEffect(() => {
+    if (!open || !autoHideDuration || paused) return;
+    const timer = setTimeout(() => onCloseRef.current?.(null, "timeout"), autoHideDuration);
+    return () => clearTimeout(timer);
+  }, [open, autoHideDuration, paused]);
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (event: Event) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) onCloseRef.current?.(event, "clickaway");
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+
+  /* The live region wrapper stays mounted so inserting the toast announces. */
+  return (
+    <div className="ui-toast-region" role="region" aria-label="Notifications" data-placement={`${anchorOrigin.vertical ?? "bottom"}-${horizontal}`}>
+      <div role={severity === "error" ? "alert" : "status"}>
+        {open ? (
+          <div
+            {...rest}
+            ref={ref}
+            className={cx("ui-toast", severity && COLOR[severity], className)}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+          >
+            {message}
+            {children}
+            {action}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------- badge */
+
+export interface BadgeProps extends Omit<ComponentProps<"span">, "color"> {
+  badgeContent?: ReactNode;
+  color?: Color;
+  variant?: "standard" | "dot";
+  invisible?: boolean;
+  anchorOrigin?: { vertical?: "top" | "bottom"; horizontal?: "left" | "right" };
+}
+
+/** A badge dot or count anchored on its child (avatar, icon button…). */
+export function Badge({
+  badgeContent,
+  color = "primary",
+  variant = "standard",
+  invisible,
+  anchorOrigin = { vertical: "top", horizontal: "right" },
+  className,
+  children,
+  ...rest
+}: BadgeProps) {
+  const show = !invisible && (variant === "dot" || (badgeContent !== undefined && badgeContent !== null));
+  const edge = `${anchorOrigin.vertical === "top" ? "top-0 -translate-y-1/2" : "bottom-0 translate-y-1/2"} ${anchorOrigin.horizontal === "right" ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"}`;
+  return (
+    <span {...rest} className={cx("relative inline-flex", className)}>
+      {children}
+      {show ? (
+        <span className={cx("ui-badge", COLOR[color], "absolute", edge)} aria-hidden={variant === "dot" || undefined}>
+          {variant === "dot" ? null : badgeContent}
+        </span>
+      ) : null}
+    </span>
+  );
 }
 
 /* ------------------------------------------------------------------- inputs */
@@ -455,6 +614,153 @@ export function Tab({ value, label, className, ...rest }: Omit<ComponentProps<"b
     >
       {label}
     </button>
+  );
+}
+
+export interface AppBarProps extends Omit<ComponentProps<"header">, "color"> {
+  color?: Color;
+  position?: "static" | "fixed" | "sticky";
+}
+
+/** Page navigation header; pair with `Toolbar` and the navbar parts below. */
+export function AppBar({ color = "default", position = "static", className, ...rest }: AppBarProps) {
+  const pin = position === "fixed" ? "fixed top-0 inset-x-0 z-40" : position === "sticky" ? "sticky top-0 z-40" : "";
+  return <header {...rest} className={cx("ui-navbar", COLOR[color], pin, className)} />;
+}
+
+export function Toolbar({ className, ...rest }: ComponentProps<"div">) {
+  return <div {...rest} className={cx("ui-navbar-inner", className)} />;
+}
+
+export function NavbarBrand({ className, ...rest }: ComponentProps<"a">) {
+  return <a {...rest} className={cx("ui-navbar-brand", className)} />;
+}
+
+export function NavbarNav({ className, ...rest }: ComponentProps<"ul">) {
+  return <ul {...rest} className={cx("ui-navbar-nav", className)} />;
+}
+
+export function NavbarLink({ className, ...rest }: ComponentProps<"a">) {
+  return <a {...rest} className={cx("ui-navbar-link", className)} />;
+}
+
+export function NavbarActions({ className, ...rest }: ComponentProps<"div">) {
+  return <div {...rest} className={cx("ui-navbar-actions", className)} />;
+}
+
+/* -------------------------------------------------------------- breadcrumbs */
+
+export function Breadcrumbs({ className, children, ...rest }: ComponentProps<"nav">) {
+  return (
+    <nav {...rest} aria-label={rest["aria-label"] ?? "breadcrumb"}>
+      <ol className={cx("ui-breadcrumb", className)}>
+        {Children.map(children, (child) => (
+          <li>{child}</li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/* -------------------------------------------------------------- pagination */
+
+export interface PaginationProps extends Omit<ComponentProps<"nav">, "onChange"> {
+  count?: number;
+  page?: number;
+  defaultPage?: number;
+  onChange?: (event: SyntheticEvent, page: number) => void;
+  siblingCount?: number;
+  boundaryCount?: number;
+  showFirstButton?: boolean;
+  showLastButton?: boolean;
+  hidePrevButton?: boolean;
+  hideNextButton?: boolean;
+  disabled?: boolean;
+  color?: Color;
+  size?: Size;
+}
+
+function pageItems(page: number, count: number, siblings: number, boundaries: number): (number | "...")[] {
+  const wanted = new Set<number>();
+  for (let n = 1; n <= Math.min(boundaries, count); n++) wanted.add(n);
+  for (let n = Math.max(page - siblings, 1); n <= Math.min(page + siblings, count); n++) wanted.add(n);
+  for (let n = Math.max(count - boundaries + 1, 1); n <= count; n++) wanted.add(n);
+  const sorted = [...wanted].sort((a, b) => a - b);
+  const items: (number | "...")[] = [];
+  let previous = 0;
+  for (const n of sorted) {
+    if (previous && n - previous > 1) items.push("...");
+    items.push(n);
+    previous = n;
+  }
+  return items;
+}
+
+export function Pagination({
+  count = 1,
+  page,
+  defaultPage = 1,
+  onChange,
+  siblingCount = 1,
+  boundaryCount = 1,
+  showFirstButton,
+  showLastButton,
+  hidePrevButton,
+  hideNextButton,
+  disabled,
+  color,
+  size = "medium",
+  className,
+  ...rest
+}: PaginationProps) {
+  const [own, setOwn] = useState(defaultPage);
+  const current = Math.min(Math.max(page ?? own, 1), count);
+  const go = (event: SyntheticEvent, next: number) => {
+    if (page === undefined) setOwn(next);
+    onChange?.(event, next);
+  };
+  const item = (label: ReactNode, next: number, extra: Record<string, unknown> = {}, key?: string) => (
+    <li key={key ?? String(next) + String(label)}>
+      <button
+        type="button"
+        className="ui-pagination-item"
+        disabled={disabled || next < 1 || next > count}
+        onClick={(event) => go(event, next)}
+        {...extra}
+      >
+        {label}
+      </button>
+    </li>
+  );
+  return (
+    <nav {...rest} aria-label={rest["aria-label"] ?? "pagination"}>
+      <ul className={cx("ui-pagination", color && COLOR[color], SIZE[size], className)}>
+        {showFirstButton ? item("«", 1, { "aria-label": "First page" }, "first") : null}
+        {hidePrevButton ? null : item("‹ Previous", current - 1, { "aria-label": "Previous page" }, "prev")}
+        {pageItems(current, count, siblingCount, boundaryCount).map((entry, index) =>
+          entry === "..." ? (
+            <li key={`gap-${index}`}>
+              <span className="ui-pagination-item ui-disabled" aria-hidden="true">…</span>
+            </li>
+          ) : (
+            <li key={entry}>
+              <button
+                type="button"
+                className="ui-pagination-item"
+                aria-current={entry === current ? "page" : undefined}
+                aria-label={`Page ${entry}`}
+                disabled={disabled}
+                onClick={(event) => go(event, entry)}
+              >
+                {entry}
+              </button>
+            </li>
+          ),
+        )}
+        {hideNextButton ? null : item("Next ›", current + 1, { "aria-label": "Next page" }, "next")}
+        {showLastButton ? item("»", count, { "aria-label": "Last page" }, "last") : null}
+      </ul>
+    </nav>
   );
 }
 

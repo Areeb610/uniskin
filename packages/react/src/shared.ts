@@ -12,3 +12,16 @@ export function mergeRefs<T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> {
     }
   };
 }
+
+export type Color = "primary" | "secondary" | "success" | "warning" | "error" | "info" | "default" | "inherit";
+
+export const COLOR: Record<Color, string> = {
+  primary: "ui-primary",
+  info: "ui-info",
+  secondary: "ui-secondary",
+  success: "ui-success",
+  warning: "ui-warning",
+  error: "ui-danger",
+  default: "",
+  inherit: "",
+};
