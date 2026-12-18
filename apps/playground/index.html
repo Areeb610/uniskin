@@ -3379,6 +3379,150 @@
         </article>
       </div>
     </section>
+
+    <section id="otp-demo" aria-label="One-time code examples" style="display:grid;gap:1.25rem;max-width:40rem">
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">Default</h3>
+        <div role="group" class="ui-input-otp" id="otp-basic" aria-label="Verification code">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="4" data-filled aria-label="Digit 1">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="8" data-filled aria-label="Digit 2">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <span class="ui-input-otp-separator" aria-hidden="true"></span>
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">Intents</h3>
+        <div class="row" style="gap:.75rem;flex-wrap:wrap">
+          <div role="group" class="ui-input-otp ui-primary" aria-label="Primary code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="1" data-filled aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          </div>
+          <div role="group" class="ui-input-otp ui-success" aria-label="Success code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="7" data-filled aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          </div>
+          <div role="group" class="ui-input-otp ui-danger" aria-label="Danger code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="9" data-filled aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">Sizes</h3>
+        <div class="row" style="gap:.75rem;flex-wrap:wrap;align-items:center">
+          <div role="group" class="ui-input-otp ui-sm" aria-label="Small code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          </div>
+          <div role="group" class="ui-input-otp ui-lg" aria-label="Large code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">States</h3>
+        <div class="row" style="gap:.75rem;flex-wrap:wrap;align-items:center">
+          <div role="group" class="ui-input-otp ui-disabled" aria-disabled="true" id="otp-disabled" aria-label="Disabled code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="3" data-filled disabled aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" disabled aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" disabled aria-label="Digit 3">
+          </div>
+          <div role="group" class="ui-input-otp" id="otp-invalid" aria-label="Code with an error">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="5" data-filled aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="0" data-filled aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-invalid="true" aria-label="Digit 3, invalid">
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">Right to left</h3>
+        <div role="group" class="ui-input-otp" dir="rtl" lang="ar" aria-label="رمز التحقق">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="2" data-filled aria-label="الرقم 1">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="6" data-filled aria-label="الرقم 2">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="الرقم 3">
+        </div>
+      </div>
+    </section>
+
+    <section id="sidebar-demo" aria-label="Sidebar examples" style="display:grid;gap:1.25rem;max-width:56rem">
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">Default with inset content</h3>
+        <div style="display:flex;min-height:14rem;border:1px dashed var(--ui-border)">
+          <nav class="ui-sidebar" id="sidebar-basic" aria-label="App">
+            <div class="ui-sidebar-header">
+              <a class="ui-navbar-brand" href="#sidebar-demo">Acme</a>
+            </div>
+            <div class="ui-sidebar-group">
+              <div class="ui-sidebar-label">Workspace</div>
+              <a class="ui-navbar-link" href="#sidebar-demo" aria-current="page" id="sidebar-current">Dashboard</a>
+              <a class="ui-navbar-link" href="#sidebar-demo">Reports</a>
+              <a class="ui-navbar-link" href="#sidebar-demo">Settings</a>
+            </div>
+            <div class="ui-sidebar-footer">
+              <a class="ui-navbar-link" href="#sidebar-demo">Help</a>
+            </div>
+          </nav>
+          <div class="ui-sidebar-inset" id="sidebar-inset" style="padding:1rem">Content</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">Intents, styles and sizes</h3>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <nav class="ui-sidebar ui-primary ui-soft" aria-label="Primary soft" style="min-height:10rem">
+            <div class="ui-sidebar-group">
+              <div class="ui-sidebar-label">Primary</div>
+              <a class="ui-navbar-link" href="#sidebar-demo" aria-current="page">Home</a>
+              <a class="ui-navbar-link" href="#sidebar-demo">About</a>
+            </div>
+          </nav>
+          <nav class="ui-sidebar ui-success ui-sm" aria-label="Success small" style="min-height:10rem">
+            <div class="ui-sidebar-group">
+              <div class="ui-sidebar-label">Success</div>
+              <a class="ui-navbar-link" href="#sidebar-demo" aria-current="page">Home</a>
+              <a class="ui-navbar-link" href="#sidebar-demo">About</a>
+            </div>
+          </nav>
+          <nav class="ui-sidebar ui-ghost ui-lg" aria-label="Ghost large" style="min-height:10rem">
+            <div class="ui-sidebar-group">
+              <div class="ui-sidebar-label">Ghost</div>
+              <a class="ui-navbar-link" href="#sidebar-demo" aria-current="page">Home</a>
+              <a class="ui-navbar-link" href="#sidebar-demo">About</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">End placement and right to left</h3>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <div style="display:flex;min-height:9rem;width:16rem;border:1px dashed var(--ui-border)">
+            <div class="ui-sidebar-inset" style="padding:.75rem">Content</div>
+            <nav class="ui-sidebar ui-sm" data-placement="end" id="sidebar-end" aria-label="End docked">
+              <div class="ui-sidebar-group">
+                <a class="ui-navbar-link" href="#sidebar-demo" aria-current="page">Home</a>
+                <a class="ui-navbar-link" href="#sidebar-demo">About</a>
+              </div>
+            </nav>
+          </div>
+          <nav class="ui-sidebar ui-sm" dir="rtl" lang="ar" aria-label="الشريط الجانبي" style="min-height:9rem">
+            <div class="ui-sidebar-group">
+              <div class="ui-sidebar-label">مساحة العمل</div>
+              <a class="ui-navbar-link" href="#sidebar-demo" aria-current="page">لوحة القيادة</a>
+              <a class="ui-navbar-link" href="#sidebar-demo">التقارير</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+
   </main>
   <script>
   /* demo only: centre each spinner on its selected row, as a consumer would */

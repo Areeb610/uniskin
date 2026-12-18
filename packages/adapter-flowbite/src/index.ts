@@ -1289,5 +1289,41 @@ export default defineAdapter({
         "--ui-resizable-drag-bg": "var(--ui-surface-muted)",
       },
     },
+    "input-otp": {
+      /* set on the root so ui-sm / ui-lg can re-point it for the cells */
+      base: { "--ui-otp-slot": "2.75rem" },
+      sizes: {
+        sm: { "--ui-otp-slot": "2rem", "font-size": "0.875rem" },
+        lg: { "--ui-otp-slot": "3rem", "font-size": "1.125rem" },
+      },
+      states: { disabled: opacityStates.disabled },
+    },
+    "input-otp-slot": {
+      base: {
+        "border-radius": "0.5rem",
+        "border-color": "var(--ui-field-c, var(--ui-border))",
+        "&:focus-visible": { outline: "0", "border-color": "var(--ui-field-c, var(--ui-ring))", "box-shadow": fieldRing },
+      },
+    },
+    "input-otp-separator": { base: { color: "color-mix(in oklab, var(--ui-surface-fg) 50%, transparent)" } },
+    sidebar: {
+      base: {
+        "--ui-sidebar-bg": "var(--ui-surface)",
+        "font-size": "0.875rem",
+      },
+      styles: {
+        ghost: { "--ui-sidebar-bg": "transparent", "--ui-sidebar-border": "transparent" },
+        soft: { "--ui-sidebar-bg": "var(--ui-surface-muted)" },
+      },
+      sizes: {
+        sm: { "--ui-sidebar-w": "13.5rem", "--ui-sidebar-pad": "0.5rem", "font-size": "0.8125rem" },
+        lg: { "--ui-sidebar-w": "19rem", "--ui-sidebar-pad": "1rem", "font-size": "1rem" },
+      },
+    },
+    "sidebar-inset": { base: { "background-color": "var(--ui-surface)", color: "var(--ui-surface-fg)" } },
+    "sidebar-header": { base: {} },
+    "sidebar-footer": { base: {} },
+    "sidebar-group": { base: {} },
+    "sidebar-label": { base: { "font-size": "0.75rem" } },
   },
 });

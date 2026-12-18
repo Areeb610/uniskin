@@ -1391,5 +1391,48 @@ export default defineAdapter({
     "calendar-select": {},
     "calendar-footer": { base: { "border-block-start-color": "var(--color-base-300, var(--ui-border))" } },
     "tag-remove": { base: { opacity: "0.7", "border-radius": "2px" } },
+    "input-otp": {
+      /* set on the root so ui-sm / ui-lg can re-point it for the cells */
+      base: { "--ui-otp-slot": "2.75rem" },
+      sizes: {
+        sm: { "--ui-otp-slot": "2rem", "font-size": "0.875rem" },
+        lg: { "--ui-otp-slot": "3rem", "font-size": "1.125rem" },
+      },
+      states: { disabled: { "pointer-events": "none" } },
+    },
+    "input-otp-slot": {
+      base: {
+        "border-radius": "var(--radius-field, 0.5rem)",
+        "border-color": "var(--ui-field-c, var(--color-base-content, var(--ui-border)))",
+        "background-color": "var(--color-base-100, var(--ui-surface))",
+        color: "var(--color-base-content, var(--ui-surface-fg))",
+        "&:focus-visible": {
+          outline: "2px solid var(--ui-c-text)",
+          "outline-offset": "2px",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "input-otp-separator": { base: { color: "color-mix(in oklab, var(--color-base-content, var(--ui-surface-fg)) 50%, transparent)" } },
+    sidebar: {
+      base: {
+        "--ui-sidebar-bg": "var(--color-base-100, var(--ui-surface))",
+        "--ui-sidebar-border": "var(--color-base-300, var(--ui-border))",
+        color: "var(--color-base-content, var(--ui-surface-fg))",
+      },
+      styles: {
+        ghost: { "--ui-sidebar-bg": "transparent", "--ui-sidebar-border": "transparent" },
+        soft: { "--ui-sidebar-bg": "var(--color-base-200, var(--ui-surface-muted))" },
+      },
+      sizes: {
+        sm: { "--ui-sidebar-w": "13.5rem", "--ui-sidebar-pad": "0.5rem", "font-size": "0.875rem" },
+        lg: { "--ui-sidebar-w": "19rem", "--ui-sidebar-pad": "1rem", "font-size": "1.125rem" },
+      },
+    },
+    "sidebar-inset": { base: { "background-color": "var(--color-base-100, var(--ui-surface))", color: "var(--color-base-content, var(--ui-surface-fg))" } },
+    "sidebar-header": { base: {} },
+    "sidebar-footer": { base: { "border-block-start-color": "var(--color-base-300, var(--ui-border))" } },
+    "sidebar-group": { base: {} },
+    "sidebar-label": { base: { color: "color-mix(in oklab, var(--color-base-content, var(--ui-surface-fg)) 68%, transparent)" } },
   },
 });

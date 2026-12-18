@@ -5383,6 +5383,190 @@ export const defaultAdapter = defineAdapter({
         "&[hidden]": { display: "none" },
       },
     },
+    /* a one-time-code field: joined single-character cells, grouped like
+       input-group children. Each cell is a real <input> so typing, paste and
+       the keyboard are native; the consumer slices the value into cells or
+       uses a headless OTP input that renders these classes. */
+    "input-otp": {
+      base: {
+        /* focus/accent colour for the cells; intents re-point it */
+        "--ui-c": "var(--ui-ring)",
+        "--ui-c-text": "var(--ui-ring)",
+        display: "inline-flex",
+        "align-items": "center",
+        "box-sizing": "border-box",
+        "font-family": "var(--ui-font-sans)",
+        /* joined cells share their borders, like input-group children */
+        "& > .ui-input-otp-slot + .ui-input-otp-slot": {
+          "margin-inline-start": "-1px",
+          "border-start-start-radius": "0",
+          "border-end-start-radius": "0",
+        },
+        "& > .ui-input-otp-slot:has(+ .ui-input-otp-slot)": {
+          "border-start-end-radius": "0",
+          "border-end-end-radius": "0",
+        },
+      },
+      intents,
+      sizes: {
+        sm: { "--ui-otp-slot": "2rem", "font-size": "0.875rem" },
+        lg: { "--ui-otp-slot": "3rem", "font-size": "1.125rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", "pointer-events": "none" },
+      },
+    },
+    "input-otp-slot": {
+      base: {
+        /* --ui-c comes from the root (ring by default, intent when set) */
+        position: "relative",
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        width: "var(--ui-otp-slot, 2.5rem)",
+        height: "var(--ui-otp-slot, 2.5rem)",
+        "box-sizing": "border-box",
+        margin: "0",
+        padding: "0",
+        border: "1px solid var(--ui-field-c, var(--ui-border))",
+        "border-radius": "var(--ui-radius)",
+        "background-color": "var(--ui-surface)",
+        color: "var(--ui-surface-fg)",
+        font: "inherit",
+        "font-weight": "500",
+        "line-height": "1",
+        "text-align": "center",
+        "font-variant-numeric": "tabular-nums",
+        "caret-color": "var(--ui-c)",
+        transition: transition(["background-color", "border-color", "box-shadow"]),
+        "&:hover": {
+          "border-color": "var(--ui-field-c, color-mix(in oklab, var(--ui-border) 65%, var(--ui-surface-fg)))",
+        },
+        /* the focused cell lifts above its neighbours and rings like a field;
+           the -1px offset keeps the outline inside the joined row */
+        "&:focus-visible": {
+          "z-index": "1",
+          outline: "2px solid var(--ui-ring)",
+          "outline-offset": "-1px",
+          "border-color": "var(--ui-c)",
+        },
+        "&:disabled": {
+          "background-color": "var(--ui-surface-muted)",
+          color: "color-mix(in oklab, var(--ui-surface-fg) 55%, var(--ui-surface))",
+          cursor: "not-allowed",
+        },
+        '&[aria-invalid="true"]:not([aria-invalid="false"])': {
+          "--ui-field-c": "var(--ui-danger-text, var(--ui-danger))",
+          "border-color": "var(--ui-danger-text, var(--ui-danger))",
+        },
+        /* a filled cell keeps a quiet accent edge so progress reads at a glance */
+        '&[data-filled], &[data-state="filled"]': { "border-color": "var(--ui-c)" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+    },
+    /* the dash between groups of cells; the consumer may put any content in it */
+    "input-otp-separator": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        flex: "none",
+        width: "1.25rem",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 50%, transparent)",
+        "&:empty::before": {
+          content: '""',
+          width: "0.625rem",
+          "border-block-start": "1.5px solid currentColor",
+        },
+      },
+    },
+    /* an app-shell side panel: a full-height column with its own surface and
+       a hairline to the content. Docked to the inline start by default;
+       data-placement="end" flips it. It owns layout and look only —
+       collapsing, off-canvas and routing stay with the consumer. */
+    sidebar: {
+      base: {
+        ...neutralVars,
+        "--ui-sidebar-bg": "var(--ui-surface)",
+        "--ui-sidebar-border": "var(--ui-border)",
+        "--ui-sidebar-w": "16rem",
+        "--ui-sidebar-pad": "0.75rem",
+        /* the panel re-points the navbar-link accent hooks for its children */
+        "--ui-navbar-link-hover-bg": "color-mix(in oklab, var(--ui-c-text) 8%, transparent)",
+        "--ui-navbar-link-active-color": "var(--ui-c-soft-fg)",
+        "--ui-navbar-link-active-line": "var(--ui-c-soft-fg)",
+        display: "flex",
+        "flex-direction": "column",
+        "flex-shrink": "0",
+        width: "var(--ui-sidebar-w)",
+        "min-height": "100%",
+        "box-sizing": "border-box",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-text-md)",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-sidebar-bg)",
+        "border-inline-end": "1px solid var(--ui-sidebar-border)",
+        '&[data-placement="end"]': {
+          "border-inline-end": "0",
+          "border-inline-start": "1px solid var(--ui-sidebar-border)",
+        },
+      },
+      intents,
+      styles: {
+        ghost: { "--ui-sidebar-bg": "transparent", "--ui-sidebar-border": "transparent" },
+        soft: { "--ui-sidebar-bg": "var(--ui-surface-muted)" },
+      },
+      sizes: {
+        sm: { "--ui-sidebar-w": "13.5rem", "--ui-sidebar-pad": "0.5rem", "font-size": "var(--ui-text-sm)" },
+        lg: { "--ui-sidebar-w": "19rem", "--ui-sidebar-pad": "1rem", "font-size": "var(--ui-text-lg)" },
+      },
+    },
+    /* the main content next to the panel: a flex sibling that takes the rest */
+    "sidebar-inset": {
+      base: {
+        flex: "1 1 auto",
+        "min-width": "0",
+        "box-sizing": "border-box",
+        "background-color": "var(--ui-sidebar-inset-bg, var(--ui-surface))",
+      },
+    },
+    /* header and footer pin to the column ends; content scrolls between them */
+    "sidebar-header": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        gap: "0.5rem",
+        padding: "var(--ui-sidebar-pad, 0.75rem)",
+        "font-weight": "600",
+      },
+    },
+    "sidebar-footer": {
+      base: {
+        "margin-block-start": "auto",
+        padding: "var(--ui-sidebar-pad, 0.75rem)",
+        "border-block-start": "1px solid var(--ui-sidebar-border, var(--ui-border))",
+      },
+    },
+    "sidebar-group": {
+      base: {
+        display: "flex",
+        "flex-direction": "column",
+        gap: "0.125rem",
+        padding: "var(--ui-sidebar-pad, 0.75rem)",
+      },
+    },
+    /* a small caps group heading inside a sidebar-group */
+    "sidebar-label": {
+      base: {
+        padding: "0.375rem 0.5rem 0.25rem",
+        "font-size": "0.75rem",
+        "font-weight": "600",
+        "letter-spacing": "0.04em",
+        "text-transform": "uppercase",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 68%, transparent)",
+      },
+    },
   },
 });
 

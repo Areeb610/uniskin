@@ -181,6 +181,17 @@ export const COMPONENTS: Record<string, Slots> = {
   "combobox-group": {},
   "combobox-heading": {},
   "combobox-empty": {},
+  /* joined single-character cells; the root carries intents, sizes and a
+     disabled state — the cells take no modifiers */
+  "input-otp": { intents: true, sizes: true, states: ["disabled"] },
+  "input-otp-slot": {},
+  "input-otp-separator": {},
+  sidebar: { intents: true, styles: ["ghost", "soft"], sizes: true },
+  "sidebar-inset": {},
+  "sidebar-header": {},
+  "sidebar-footer": {},
+  "sidebar-group": {},
+  "sidebar-label": {},
 };
 
 export const cssCache = new Map<string, string>();
