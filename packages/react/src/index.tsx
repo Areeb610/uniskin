@@ -17,7 +17,7 @@ import {
   type SyntheticEvent,
 } from "react";
 import { useRadioGroup } from "./overlays.js";
-import { cx, mergeRefs } from "./shared.js";
+import { COLOR, cx, mergeRefs, type Color } from "./shared.js";
 
 export * from "./layout.js";
 export * from "./forms.js";
@@ -25,21 +25,10 @@ export * from "./structure.js";
 export { Avatar, InputAdornment, Menu, Paper, Popover, Popover as Popper, RadioGroup, Tooltip } from "./overlays.js";
 export type { MenuProps, PopoverProps, RadioGroupProps, TooltipProps } from "./overlays.js";
 
-export type Color = "primary" | "secondary" | "success" | "warning" | "error" | "info" | "default" | "inherit";
+export type { Color } from "./shared.js";
 export type Size = "small" | "medium" | "large";
 export type Variant = "contained" | "outlined" | "text" | "tonal";
 
-/* Uniskin has no "info" intent; it uses primary. */
-const COLOR: Record<Color, string> = {
-  primary: "ui-primary",
-  info: "ui-primary",
-  secondary: "ui-secondary",
-  success: "ui-success",
-  warning: "ui-warning",
-  error: "ui-danger",
-  default: "",
-  inherit: "",
-};
 const SIZE: Record<Size, string> = { small: "ui-sm", medium: "", large: "ui-lg" };
 const STYLE: Record<Variant, string> = { contained: "", outlined: "ui-outline", text: "ui-ghost", tonal: "ui-soft" };
 
@@ -302,22 +291,27 @@ export function Snackbar({
 }: SnackbarProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
+  /* read through a ref so an inline onClose doesn't restart the timer on every render */
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
   const horizontal = anchorOrigin.horizontal === "right" ? "end" : anchorOrigin.horizontal === "center" ? "center" : "start";
 
   useEffect(() => {
     if (!open || !autoHideDuration || paused) return;
-    const timer = setTimeout(() => onClose?.(null, "timeout"), autoHideDuration);
+    const timer = setTimeout(() => onCloseRef.current?.(null, "timeout"), autoHideDuration);
     return () => clearTimeout(timer);
-  }, [open, autoHideDuration, paused, onClose]);
+  }, [open, autoHideDuration, paused]);
 
   useEffect(() => {
     if (!open) return;
     const away = (event: Event) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) onClose?.(event, "clickaway");
+      if (ref.current && !ref.current.contains(event.target as Node)) onCloseRef.current?.(event, "clickaway");
     };
     document.addEventListener("pointerdown", away);
     return () => document.removeEventListener("pointerdown", away);
-  }, [open, onClose]);
+  }, [open]);
 
   /* The live region wrapper stays mounted so inserting the toast announces. */
   return (

@@ -15,19 +15,7 @@ import {
   type SyntheticEvent,
 } from "react";
 import { MenuContext } from "./overlays.js";
-import { cx } from "./shared.js";
-
-type Color = "primary" | "secondary" | "success" | "warning" | "error" | "info" | "default" | "inherit";
-const COLOR: Record<Color, string> = {
-  primary: "ui-primary",
-  info: "ui-primary",
-  secondary: "ui-secondary",
-  success: "ui-success",
-  warning: "ui-warning",
-  error: "ui-danger",
-  default: "",
-  inherit: "",
-};
+import { COLOR, cx, type Color } from "./shared.js";
 
 /* ------------------------------------------------- MUI-style Select family */
 

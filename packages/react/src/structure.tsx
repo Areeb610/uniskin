@@ -152,7 +152,7 @@ export function List({ className, ...rest }: ComponentPropsWithoutRef<"ul">) {
 }
 
 export function ListSubheader({ className, ...rest }: ComponentPropsWithoutRef<"li">) {
-  return <li {...rest} aria-hidden="true" className={cx("px-3 py-1.5 text-xs font-semibold uppercase tracking-wide opacity-60", className)} />;
+  return <li {...rest} className={cx("px-3 py-1.5 text-xs font-semibold uppercase tracking-wide opacity-60", className)} />;
 }
 
 export interface ListItemProps extends ComponentPropsWithoutRef<"li"> {
@@ -250,8 +250,44 @@ export function TimelineBody({ className, ...rest }: ComponentPropsWithoutRef<"p
 
 /* ---------------------------------------------------------------- tree view */
 
-export function SimpleTreeView({ className, ...rest }: ComponentPropsWithoutRef<"ul">) {
-  return <ul {...rest} role="tree" className={cx("ui-tree", className)} />;
+/* The rows a keyboard user can reach: every tree item outside a collapsed branch. */
+function visibleTreeItems(tree: HTMLElement): HTMLElement[] {
+  return [...tree.querySelectorAll<HTMLElement>(".ui-tree-item")].filter((item) => {
+    const own = item.tagName === "SUMMARY" ? item.parentElement : null;
+    for (let branch = item.parentElement?.closest("details"); branch; branch = branch.parentElement?.closest("details")) {
+      if (branch !== own && !branch.open) return false;
+    }
+    return true;
+  });
+}
+
+/** Arrow keys move between rows, Home/End jump, Left/Right close and open a branch. */
+export function SimpleTreeView({ className, onKeyDown, ...rest }: ComponentPropsWithoutRef<"ul">) {
+  return (
+    <ul
+      {...rest}
+      role="tree"
+      className={cx("ui-tree", className)}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (event.defaultPrevented) return;
+        const items = visibleTreeItems(event.currentTarget);
+        const index = items.indexOf(document.activeElement as HTMLElement);
+        if (index < 0) return;
+        const branch = items[index].tagName === "SUMMARY" ? (items[index].parentElement as HTMLDetailsElement) : null;
+        let target: HTMLElement | undefined;
+        if (event.key === "ArrowDown") target = items[index + 1];
+        else if (event.key === "ArrowUp") target = items[index - 1];
+        else if (event.key === "Home") target = items[0];
+        else if (event.key === "End") target = items[items.length - 1];
+        else if (event.key === "ArrowRight" && branch && !branch.open) branch.open = true;
+        else if (event.key === "ArrowLeft" && branch?.open) branch.open = false;
+        else return;
+        event.preventDefault();
+        target?.focus();
+      }}
+    />
+  );
 }
 
 export interface TreeItemProps extends ComponentPropsWithoutRef<"li"> {
@@ -267,14 +303,15 @@ export function TreeItem({ itemId, label, defaultExpanded, selected, disabled, c
   if (!children) {
     return (
       <li role="none" data-item-id={itemId} {...rest}>
-        <span
+        <button
+          type="button"
           role="treeitem"
           aria-selected={selected || undefined}
           aria-disabled={disabled || undefined}
           className={cx("ui-tree-item", selected && "ui-active", disabled && "ui-disabled", className)}
         >
           {label}
-        </span>
+        </button>
       </li>
     );
   }
