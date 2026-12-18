@@ -318,15 +318,15 @@ const inputGroupSizes = {
   sm: {
     "--ui-input-group-fs": "var(--ui-text-sm)",
     "--ui-input-addon-px": "0.625rem",
-    [`& > ${inputGroupControl}`]: {
+    [`& ${inputGroupControl}`]: {
       "font-size": "var(--ui-input-group-fs)",
       padding: "0.375rem 0.625rem",
     },
-    "& > .ui-select": {
+    "& .ui-select": {
       "padding-right": "2rem",
       "padding-inline-end": "2rem",
     },
-    "& > .ui-button": {
+    "& .ui-button": {
       "font-size": "var(--ui-input-group-fs)",
       padding: "0.375rem 0.75rem",
     },
@@ -334,15 +334,15 @@ const inputGroupSizes = {
   lg: {
     "--ui-input-group-fs": "var(--ui-text-lg)",
     "--ui-input-addon-px": "1rem",
-    [`& > ${inputGroupControl}`]: {
+    [`& ${inputGroupControl}`]: {
       "font-size": "var(--ui-input-group-fs)",
       padding: "0.75rem 1rem",
     },
-    "& > .ui-select": {
+    "& .ui-select": {
       "padding-right": "2.5rem",
       "padding-inline-end": "2.5rem",
     },
-    "& > .ui-button": {
+    "& .ui-button": {
       "font-size": "var(--ui-input-group-fs)",
       padding: "0.75rem 1.5rem",
     },
@@ -770,25 +770,30 @@ export const defaultAdapter = defineAdapter({
         "border-radius": inputGroupRadius,
         isolation: "isolate",
 
-        [`& > ${inputGroupPart}`]: {
+        /* parts match as descendants, not just children: React/headless
+           input wrappers put the control inside an icon or label container,
+           and the join must survive that extra level */
+        [`& ${inputGroupPart}`]: {
           position: "relative",
           "z-index": "0",
           flex: "0 0 auto",
           "border-radius": "0",
         },
-        [`& > ${inputGroupControl}`]: {
+        [`& ${inputGroupControl}`]: {
           flex: "1 1 auto",
           width: "auto",
           "min-width": "0",
         },
-        [`& > ${inputGroupPart}:not(:first-child)`]: {
+        /* the -1px seam lands on the flex item — the part itself, or the
+           wrapper containing it */
+        [`& > :not(:first-child)${inputGroupPart}, & > :not(:first-child):has(${inputGroupPart})`]: {
           "margin-inline-start": "-1px",
         },
-        [`& > ${inputGroupPart}:first-child`]: {
+        [`& > :first-child${inputGroupPart}, & > :first-child ${inputGroupPart}`]: {
           "border-start-start-radius": inputGroupRadius,
           "border-end-start-radius": inputGroupRadius,
         },
-        [`& > ${inputGroupPart}:last-child`]: {
+        [`& > :last-child${inputGroupPart}, & > :last-child ${inputGroupPart}`]: {
           "border-start-end-radius": inputGroupRadius,
           "border-end-end-radius": inputGroupRadius,
         },
@@ -796,23 +801,23 @@ export const defaultAdapter = defineAdapter({
            but a borderless internal join would lose the addon boundary when the
            control follows it. The outer edges stay transparent; only the seam is
            restored. */
-        [`& > ${inputGroupControl}:is(.ui-soft, .ui-ghost):not(:first-child)`]: {
+        [`& ${inputGroupControl}:is(.ui-soft, .ui-ghost):not(:first-child)`]: {
           "border-inline-start-color": `var(--ui-input-addon-border, ${inputGroupBorder})`,
         },
-        [`& > ${inputGroupControl}:hover, & > ${inputGroupControl}[aria-invalid="true"]:not([aria-invalid="false"]), & > ${inputGroupControl}.ui-active, & > ${inputGroupControl}[aria-selected="true"], & > ${inputGroupControl}[aria-pressed="true"], & > .ui-button:hover, & > .ui-button.ui-active, & > .ui-button[aria-pressed="true"], & > .ui-button[aria-selected="true"]`]: {
+        [`& ${inputGroupControl}:hover, & ${inputGroupControl}[aria-invalid="true"]:not([aria-invalid="false"]), & ${inputGroupControl}.ui-active, & ${inputGroupControl}[aria-selected="true"], & ${inputGroupControl}[aria-pressed="true"], & .ui-button:hover, & .ui-button.ui-active, & .ui-button[aria-pressed="true"], & .ui-button[aria-selected="true"]`]: {
           "z-index": "1",
         },
-        [`& > ${inputGroupControl}[aria-invalid="true"]:not([aria-invalid="false"])`]: {
+        [`& ${inputGroupControl}[aria-invalid="true"]:not([aria-invalid="false"])`]: {
           "border-inline-start-color": "var(--ui-danger-text, var(--ui-danger))",
         },
-        [`& > ${inputGroupControl}:focus-visible, & > .ui-button:focus-visible`]: {
+        [`& ${inputGroupControl}:focus-visible, & .ui-button:focus-visible`]: {
           "z-index": "2",
           "border-inline-start-color": "var(--ui-field-c, var(--ui-c))",
         },
         /* Progressive enhancement: where :has() is available the static addon
            echoes the control's invalid boundary. Without it the control itself
            still carries the truthful danger styling. */
-        '&:has(> .ui-input[aria-invalid="true"]:not([aria-invalid="false"])) > .ui-input-addon, &:has(> .ui-select[aria-invalid="true"]:not([aria-invalid="false"])) > .ui-input-addon': {
+        '&:has(.ui-input[aria-invalid="true"]:not([aria-invalid="false"])) > .ui-input-addon, &:has(.ui-select[aria-invalid="true"]:not([aria-invalid="false"])) > .ui-input-addon': {
           "border-color": "var(--ui-danger-text, var(--ui-danger))",
         },
       },
@@ -1581,15 +1586,24 @@ export const defaultAdapter = defineAdapter({
           "background-color": "var(--ui-accordion-soft-bg, var(--ui-surface-muted))",
           "& .ui-accordion-item + .ui-accordion-item": { "border-top-color": "var(--ui-surface)" },
           /* the whole open item takes the tint (trigger and panel), so the
-             panel text does not sit against the edge of a band */
-          "& .ui-accordion-item[open]": { "background-color": "var(--ui-c-soft)" },
-          "& .ui-accordion-item[open] > .ui-accordion-trigger": { color: "var(--ui-c-soft-fg)" },
+             panel text does not sit against the edge of a band. The
+             data-state selector is the headless bridge: Radix/Ark items
+             expose data-state="open", and their trigger sits inside a
+             Header, so it is matched as a descendant, not a child. */
+          '& .ui-accordion-item[open], & .ui-accordion-item[data-state="open"]': {
+            "background-color": "var(--ui-c-soft)",
+          },
+          '& .ui-accordion-item[open] > .ui-accordion-trigger, & .ui-accordion-item[data-state="open"] .ui-accordion-trigger': {
+            color: "var(--ui-c-soft-fg)",
+          },
           /* the default ring colour can fall under 3:1 on a tint; the tint's
              own foreground is chosen to contrast with it */
-          "& .ui-accordion-item[open] > .ui-accordion-trigger:focus-visible": {
+          '& .ui-accordion-item[open] > .ui-accordion-trigger:focus-visible, & .ui-accordion-item[data-state="open"] .ui-accordion-trigger:focus-visible': {
             "outline-color": "var(--ui-c-soft-fg)",
           },
-          "& .ui-accordion-item[open] > .ui-accordion-panel": { color: "var(--ui-c-soft-fg)" },
+          '& .ui-accordion-item[open] > .ui-accordion-panel, & .ui-accordion-item[data-state="open"] .ui-accordion-panel': {
+            color: "var(--ui-c-soft-fg)",
+          },
         },
       },
       sizes: {
@@ -1610,13 +1624,16 @@ export const defaultAdapter = defineAdapter({
         display: "block",
         /* tinted by the intent, with a share of the surface text mixed back
            in so a saturated intent stays >= 4.5:1 on any surface */
-        "&[open] > .ui-accordion-trigger": {
+        /* [open] is the native hook; [data-state="open"] is the headless
+           one (Radix/Ark). Headless markup nests the trigger inside a
+           header, so it is a descendant match, not a child. */
+        '&[open] > .ui-accordion-trigger, &[data-state="open"] .ui-accordion-trigger': {
           color: "color-mix(in oklab, var(--ui-c-text) 75%, var(--ui-surface-fg))",
         },
-        "&[open] > .ui-accordion-trigger::after": {
+        '&[open] > .ui-accordion-trigger::after, &[data-state="open"] .ui-accordion-trigger::after': {
           transform: "translateY(0.15em) rotate(-135deg)",
         },
-        "&[open] > .ui-accordion-panel": {
+        '&[open] > .ui-accordion-panel, &[data-state="open"] .ui-accordion-panel': {
           animation: "ui-accordion-reveal 0.18s ease-out",
         },
       },
@@ -1729,6 +1746,72 @@ export const defaultAdapter = defineAdapter({
         lg: { "--ui-progress-h": "0.75rem" },
       },
     },
+    /* ui-progressbar / ui-progressbar-indicator: the headless shape of
+       ui-progress — a div track (Radix Progress.Root carries
+       data-state/data-value/data-max) with a separate bar child, for
+       progress UI that a native <progress> cannot express (stripes, value
+       labels). It shares the --ui-progress-* hooks: set the fill with
+       --ui-progress-value (a 0-100 number) or size the indicator
+       yourself. data-state="indeterminate" gets the same sliding bar as
+       the native element's :indeterminate. */
+    progressbar: {
+      base: {
+        "--ui-c": "var(--ui-neutral)",
+        "--ui-c-text": "var(--ui-surface-fg)",
+        "--ui-on-c": "var(--ui-neutral-fg)",
+        "--ui-c-soft": "var(--ui-neutral-soft)",
+        "--ui-c-soft-fg": "var(--ui-neutral-soft-fg)",
+
+        display: "block",
+        position: "relative",
+        width: "100%",
+        height: "var(--ui-progress-h, 0.5rem)",
+        "border-radius": "9999px",
+        overflow: "hidden",
+        "background-color": "var(--ui-progress-track, var(--ui-surface-muted))",
+        color: "var(--ui-progress-bar, var(--ui-c-text))",
+        '&[data-state="indeterminate"] > .ui-progressbar-indicator': {
+          width: "100%",
+          "background-color": "transparent",
+          "background-image":
+            "linear-gradient(90deg, transparent 0, currentColor 50%, transparent 100%)",
+          "background-size": "40% 100%",
+          "background-repeat": "no-repeat",
+          animation: "ui-progress-slide 1.4s ease-in-out infinite alternate",
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          '&[data-state="indeterminate"] > .ui-progressbar-indicator': {
+            animation: "none",
+            "background-image": "none",
+            "background-color":
+              "color-mix(in oklab, currentColor 35%, var(--ui-progress-track, var(--ui-surface-muted)))",
+          },
+        },
+      },
+      intents,
+      styles: {
+        /* outlined track */
+        outline: { "box-shadow": "inset 0 0 0 1px var(--ui-progress-border, var(--ui-border))" },
+        /* no track fill: just the bar */
+        ghost: { "background-color": "transparent" },
+      },
+      sizes: {
+        sm: { "--ui-progress-h": "0.25rem" },
+        lg: { "--ui-progress-h": "0.75rem" },
+      },
+    },
+    "progressbar-indicator": {
+      base: {
+        display: "block",
+        height: "100%",
+        width: "calc(var(--ui-progress-value, 0) * 1%)",
+        "max-width": "100%",
+        "background-color": "currentColor",
+        "border-radius": "inherit",
+        transition: "width 0.2s ease",
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+    },
     /* ui-tooltip: CSS-only hover/focus bubble. The anchor reveals it on
        :hover and :focus-within, so the bubble stays visible while the
        pointer is over it (hoverable, WCAG 1.4.13). Dismissing it with
@@ -1767,10 +1850,16 @@ export const defaultAdapter = defineAdapter({
         border: "1px solid transparent",
         "background-color": "var(--ui-tooltip-bg, var(--ui-c))",
         color: "var(--ui-tooltip-fg, var(--ui-on-c))",
-        /* hidden until the anchor is hovered or focused */
+        /* hidden until the anchor is hovered or focused — or a headless
+           library sets its open data-state (Radix uses delayed-open and
+           instant-open as well as open) */
         visibility: "hidden",
         opacity: "0",
         transition: "opacity 0.12s ease, visibility 0.12s",
+        '&[data-state="open"], &[data-state="delayed-open"], &[data-state="instant-open"]': {
+          visibility: "visible",
+          opacity: "1",
+        },
         /* default placement: above, centred */
         bottom: "calc(100% + var(--ui-tooltip-gap, 0.5rem))",
         left: "50%",
@@ -1860,6 +1949,49 @@ export const defaultAdapter = defineAdapter({
       states: {
         /* force visible, for JS-driven or headless use */
         active: { visibility: "visible", opacity: "1" },
+      },
+    },
+    /* ui-tooltip-surface: only the tooltip skin — the fill, border, radius,
+       padding and type — with none of the positioning, visibility or anchor
+       machinery. Apply it to a headless content element (Radix
+       Tooltip.Content) that a library positions and shows itself. */
+    "tooltip-surface": {
+      base: {
+        "--ui-c": "var(--ui-surface-fg)",
+        "--ui-c-text": "var(--ui-surface-fg)",
+        "--ui-on-c": "var(--ui-surface)",
+        "--ui-c-soft": "var(--ui-neutral-soft)",
+        "--ui-c-soft-fg": "var(--ui-neutral-soft-fg)",
+
+        "box-sizing": "border-box",
+        "max-width": "var(--ui-tooltip-max-w, 16rem)",
+        padding: "var(--ui-tooltip-pad-y, 0.375rem) var(--ui-tooltip-pad-x, 0.625rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-tooltip-fs, 0.8125rem)",
+        "font-weight": "500",
+        "line-height": "1.35",
+        "text-align": "start",
+        "border-radius": "calc(var(--ui-radius) * 0.75)",
+        border: "1px solid transparent",
+        "background-color": "var(--ui-tooltip-bg, var(--ui-c))",
+        color: "var(--ui-tooltip-fg, var(--ui-on-c))",
+        "&[hidden]": { display: "none" },
+      },
+      intents,
+      styles: {
+        soft: {
+          "background-color": "var(--ui-tooltip-bg, var(--ui-c-soft))",
+          color: "var(--ui-tooltip-fg, var(--ui-c-soft-fg))",
+        },
+        outline: {
+          "background-color": "var(--ui-tooltip-bg, var(--ui-surface))",
+          color: "var(--ui-tooltip-fg, var(--ui-surface-fg))",
+          "border-color": "var(--ui-c-border, var(--ui-c))",
+        },
+      },
+      sizes: {
+        sm: { "--ui-tooltip-fs": "0.75rem", "--ui-tooltip-pad-y": "0.25rem", "--ui-tooltip-pad-x": "0.5rem" },
+        lg: { "--ui-tooltip-fs": "0.9375rem", "--ui-tooltip-pad-y": "0.5rem", "--ui-tooltip-pad-x": "0.875rem" },
       },
     },
     /* ui-toast-region / ui-toast: CSS for position, stacking, elevation and
@@ -2006,7 +2138,7 @@ export const defaultAdapter = defineAdapter({
           "inset-inline-start": "auto",
           "inset-inline-end": "0",
         },
-        "&[open] > .ui-menu, &.ui-active > .ui-menu, &:has(> [aria-expanded=\"true\"]) > .ui-menu, & > .ui-menu:popover-open": {
+        "&[open] > .ui-menu, &.ui-active > .ui-menu, &:has(> [aria-expanded=\"true\"]) > .ui-menu, & > .ui-menu:popover-open, & > .ui-menu[data-state=\"open\"]": {
           visibility: "visible",
           opacity: "1",
           transition: "opacity 0.12s ease, visibility 0s",
@@ -2085,9 +2217,10 @@ export const defaultAdapter = defineAdapter({
         },
         "&:focus-visible": { outline: "2px solid var(--ui-ring)", "outline-offset": "-2px" },
         /* a checked menuitemcheckbox / menuitemradio shows a trailing check;
-           the empty alt text keeps it out of the accessible name */
+           the empty alt text keeps it out of the accessible name. Items that
+           render their own indicator opt out with --ui-menu-item-check: none. */
         '&[aria-checked="true"]::after': {
-          content: '"\\2713" / ""',
+          content: 'var(--ui-menu-item-check, "\\2713" / "")',
           "margin-inline-start": "auto",
         },
         "@media (prefers-reduced-motion: reduce)": { transition: "none" },
@@ -2614,6 +2747,195 @@ export const defaultAdapter = defineAdapter({
       },
     },
 
+    /* ui-navigation-menu: a horizontal nav whose items open anchored flyout
+       panels — the Radix NavigationMenu / shadcn navigation-menu composite:
+       Root > List > Item > Trigger + Content, plus Viewport and Indicator.
+       ui-navbar stays the page header that can hold it; ui-menu stays the
+       simple dropdown list. State comes from the headless attributes:
+       data-state on trigger/content/viewport/indicator, aria-current on a
+       link. The uniskin parts carry no behaviour — roving focus and
+       open/close are the library's. */
+    "navigation-menu": {
+      base: {
+        /* positioning context for the viewport */
+        position: "relative",
+        "box-sizing": "border-box",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-navigation-fs, 0.9375rem)",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+      },
+      sizes: {
+        sm: {
+          "--ui-navigation-fs": "0.8125rem",
+          "--ui-navigation-item-py": "0.375rem",
+          "--ui-navigation-item-px": "0.625rem",
+        },
+        lg: {
+          "--ui-navigation-fs": "1.0625rem",
+          "--ui-navigation-item-py": "0.625rem",
+          "--ui-navigation-item-px": "1rem",
+        },
+      },
+    },
+    "navigation-list": {
+      base: {
+        display: "flex",
+        "align-items": "center",
+        "flex-wrap": "wrap",
+        gap: "0.125rem",
+        "min-width": "0",
+        margin: "0",
+        padding: "0",
+        "list-style": "none",
+      },
+    },
+    "navigation-item": {
+      base: { position: "relative", display: "flex", "align-items": "center" },
+    },
+    /* the <button> that opens a flyout — same row treatment as a navbar
+       link, plus a chevron that flips while its content is open */
+    "navigation-trigger": {
+      base: {
+        appearance: "none",
+        margin: "0",
+        border: "0",
+        "background-color": "transparent",
+        display: "inline-flex",
+        "align-items": "center",
+        gap: "0.375rem",
+        "box-sizing": "border-box",
+        padding:
+          "var(--ui-navigation-item-py, 0.5rem) var(--ui-navigation-item-px, 0.75rem)",
+        "border-radius": "var(--ui-radius)",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 88%, var(--ui-surface))",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "font-weight": "500",
+        "line-height": "1.25",
+        cursor: "pointer",
+        transition: transition(["background-color", "color"]),
+        "&:hover, &[data-highlighted], &[data-state=\"open\"], &[aria-expanded=\"true\"]": {
+          color: "var(--ui-surface-fg)",
+          "background-color":
+            "var(--ui-navigation-hover, color-mix(in oklab, var(--ui-surface-fg) 8%, transparent))",
+        },
+        "&:focus-visible": focusRing,
+        "&::after": {
+          content: '""',
+          "flex-shrink": "0",
+          width: "0.45em",
+          height: "0.45em",
+          "border-right": "1.5px solid currentColor",
+          "border-bottom": "1.5px solid currentColor",
+          transform: "rotate(45deg)",
+          transition: "transform 0.15s ease",
+        },
+        '&[data-state="open"]::after, &[aria-expanded="true"]::after': {
+          transform: "translateY(0.1em) rotate(-135deg)",
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          transition: "none",
+          "&::after": { transition: "none" },
+        },
+      },
+      states: {
+        disabled: { opacity: "0.55", cursor: "not-allowed", "pointer-events": "none" },
+        /* the item whose flyout is open */
+        active: {
+          color: "var(--ui-surface-fg)",
+          "background-color":
+            "var(--ui-navigation-active-bg, color-mix(in oklab, var(--ui-surface-fg) 12%, transparent))",
+          "font-weight": "600",
+        },
+      },
+    },
+    "navigation-link": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "box-sizing": "border-box",
+        padding:
+          "var(--ui-navigation-item-py, 0.5rem) var(--ui-navigation-item-px, 0.75rem)",
+        "border-radius": "var(--ui-radius)",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 88%, var(--ui-surface))",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "font-weight": "500",
+        "line-height": "1.25",
+        "text-decoration": "none",
+        transition: transition(["background-color", "color"]),
+        "&:hover, &[data-highlighted]": {
+          color: "var(--ui-surface-fg)",
+          "background-color":
+            "var(--ui-navigation-hover, color-mix(in oklab, var(--ui-surface-fg) 8%, transparent))",
+        },
+        "&:focus-visible": focusRing,
+        "&[aria-current]": {
+          color: "var(--ui-surface-fg)",
+          "font-weight": "600",
+        },
+      },
+      states: {
+        disabled: { opacity: "0.55", cursor: "not-allowed", "pointer-events": "none" },
+        active: {
+          color: "var(--ui-surface-fg)",
+          "background-color":
+            "var(--ui-navigation-active-bg, color-mix(in oklab, var(--ui-surface-fg) 12%, transparent))",
+          "font-weight": "600",
+        },
+      },
+    },
+    /* the flyout panel. A headless library mounts and animates it itself —
+       a closed data-state only matters during the exit-animation window, so
+       the default is visible. */
+    "navigation-content": {
+      base: {
+        "box-sizing": "border-box",
+        "min-width": "var(--ui-navigation-content-w, 18rem)",
+        padding: "var(--ui-navigation-content-pad, 1rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-navigation-fs, 0.9375rem)",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "var(--ui-radius)",
+        "box-shadow":
+          "var(--ui-navigation-shadow, 0 10px 24px -10px rgb(0 0 0 / 0.35))",
+        '&[data-state="closed"]': { visibility: "hidden", opacity: "0" },
+      },
+    },
+    /* the sliding panel container under the bar. Radix positions it with
+       inline styles computed from the open trigger; the defaults below are
+       the sensible unpositioned fallback. */
+    "navigation-viewport": {
+      base: {
+        position: "absolute",
+        "inset-block-start": "calc(100% + var(--ui-navigation-gap, 0.375rem))",
+        "inset-inline": "0",
+        "z-index": "var(--ui-menu-z, 50)",
+        overflow: "hidden",
+        "border-radius": "var(--ui-radius)",
+        '&[data-state="closed"]': { visibility: "hidden" },
+      },
+    },
+    /* the small arrow under the open trigger */
+    "navigation-indicator": {
+      base: {
+        position: "absolute",
+        "inset-block-start": "100%",
+        "z-index": "1",
+        width: "var(--ui-navigation-indicator-size, 0.625rem)",
+        height: "var(--ui-navigation-indicator-size, 0.625rem)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-width": "1px 0 0 1px",
+        transform: "translateY(-0.3125rem) rotate(45deg)",
+        '&[data-state="hidden"]': { visibility: "hidden" },
+      },
+    },
+
     /* ui-scroll-area: a bounded scroll container with slim, themed scrollbars.
        Vertical by default; data-orientation="horizontal" lays children out in
        a non-wrapping row that scrolls inline. data-hints adds shadows at the
@@ -3046,17 +3368,49 @@ export const defaultAdapter = defineAdapter({
         overflow: "auto",
         opacity: "0",
         transition: "opacity 0.12s ease, display 0.12s allow-discrete, overlay 0.12s allow-discrete",
-        "&:popover-open": { opacity: "1" },
-        "@starting-style": { "&:popover-open": { opacity: "0" } },
+        /* :popover-open is the native hook; [data-state="open"] the headless
+           one — a Radix/Ark content div carries the class and its own state */
+        '&:popover-open, &[data-state="open"]': { opacity: "1" },
+        "@starting-style": { '&:popover-open, &[data-state="open"]': { opacity: "0" } },
         "@supports (position-area: top)": {
           "position-area": "block-end span-inline-end",
           "position-try-fallbacks": "flip-block, flip-inline",
-          margin: "var(--ui-popover-gap, 0.375rem)",
+          /* --ui-popover-margin wins over --ui-popover-gap: this @supports
+             rule sorts later than a consumer's own margin override, so the
+             margin is only reliably overridable through the custom property */
+          margin: "var(--ui-popover-margin, var(--ui-popover-gap, 0.375rem))",
           '&[data-placement^="top"]': { "position-area": "block-start span-inline-end" },
           '&[data-placement="bottom-end"]': { "position-area": "block-end span-inline-start" },
           '&[data-placement="top-end"]': { "position-area": "block-start span-inline-start" },
         },
         "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+      sizes: {
+        sm: { "--ui-popover-fs": "0.8125rem", "--ui-popover-pad": "0.5rem", "--ui-popover-w": "9rem" },
+        lg: { "--ui-popover-fs": "1.0625rem", "--ui-popover-pad": "1rem", "--ui-popover-w": "16rem" },
+      },
+    },
+    /* ui-popover-surface: only the popover skin — the panel's fill, border,
+       radius, padding, shadow and type — with no opacity, margin or
+       position-area machinery. Apply it to a headless content element
+       (Radix Popover.Content) that a library positions and shows itself. */
+    "popover-surface": {
+      base: {
+        "--ui-popover-fs": "0.9375rem",
+        "box-sizing": "border-box",
+        "min-width": "var(--ui-popover-w, 12rem)",
+        "max-width": "min(var(--ui-popover-max-w, 20rem), calc(100vw - 1rem))",
+        padding: "var(--ui-popover-pad, 0.75rem)",
+        "font-family": "var(--ui-font-sans)",
+        "font-size": "var(--ui-popover-fs)",
+        "line-height": "1.4",
+        color: "var(--ui-surface-fg)",
+        "background-color": "var(--ui-surface)",
+        border: "1px solid var(--ui-border)",
+        "border-radius": "var(--ui-radius)",
+        "box-shadow": "var(--ui-popover-shadow, 0 10px 24px -10px rgb(0 0 0 / 0.35))",
+        overflow: "auto",
+        "&[hidden]": { display: "none" },
       },
       sizes: {
         sm: { "--ui-popover-fs": "0.8125rem", "--ui-popover-pad": "0.5rem", "--ui-popover-w": "9rem" },
@@ -4380,10 +4734,10 @@ export const defaultAdapter = defineAdapter({
         border: "1px solid var(--ui-collapsible-border, var(--ui-border))",
         "border-radius": "var(--ui-radius)",
         overflow: "hidden",
-        "&[open] > .ui-collapsible-trigger": {
+        "&[open] > .ui-collapsible-trigger, &[data-state=\"open\"] .ui-collapsible-trigger": {
           color: "color-mix(in oklab, var(--ui-c-text) 75%, var(--ui-surface-fg))",
         },
-        "&[open] > .ui-collapsible-trigger::after": {
+        "&[open] > .ui-collapsible-trigger::after, &[data-state=\"open\"] .ui-collapsible-trigger::after": {
           transform: "translateY(0.15em) rotate(-135deg)",
         },
       },
@@ -4435,10 +4789,10 @@ export const defaultAdapter = defineAdapter({
           transition: "transform 0.15s ease",
         },
         "&:hover": { "background-color": "var(--ui-collapsible-hover, var(--ui-surface-muted))" },
-        "&[aria-expanded=\"true\"]": {
+        "&[aria-expanded=\"true\"], &[data-state=\"open\"]": {
           color: "color-mix(in oklab, var(--ui-c-text) 75%, var(--ui-surface-fg))",
         },
-        "&[aria-expanded=\"true\"]::after": { transform: "translateY(0.15em) rotate(-135deg)" },
+        "&[aria-expanded=\"true\"]::after, &[data-state=\"open\"]::after": { transform: "translateY(0.15em) rotate(-135deg)" },
         "&:focus-visible": { ...focusRing, "outline-offset": "-2px" },
         "@media (prefers-reduced-motion: reduce)": {
           transition: "none",

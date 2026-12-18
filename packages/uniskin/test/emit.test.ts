@@ -212,15 +212,17 @@ describe("ui-input-group", () => {
       "align-items": "stretch",
       "border-radius": "var(--ui-input-group-radius, var(--ui-radius))",
     });
-    const child = base?.["& > :is(.ui-input, .ui-select, .ui-input-addon, .ui-button)"] as CssRuleObject;
+    const child = base?.["& :is(.ui-input, .ui-select, .ui-input-addon, .ui-button)"] as CssRuleObject;
     expect(child).toMatchObject({ position: "relative", "border-radius": "0" });
     expect(
-      base?.["& > :is(.ui-input, .ui-select, .ui-input-addon, .ui-button):not(:first-child)"],
+      base?.[
+        "& > :not(:first-child):is(.ui-input, .ui-select, .ui-input-addon, .ui-button), & > :not(:first-child):has(:is(.ui-input, .ui-select, .ui-input-addon, .ui-button))"
+      ],
     ).toMatchObject({ "margin-inline-start": "-1px" });
     expect(JSON.stringify(base)).toContain("border-start-start-radius");
     expect(JSON.stringify(base)).toContain("border-end-end-radius");
     expect(JSON.stringify(base)).toContain("min-width");
-    expect(JSON.stringify(base)).toContain(":has(> .ui-input");
+    expect(JSON.stringify(base)).toContain(":has(.ui-input");
     expect(JSON.stringify(base)).toContain("--ui-input-addon-border");
 
     for (const size of ["sm", "lg"]) {
@@ -256,8 +258,8 @@ describe("ui-input-group", () => {
     const { utilities } = buildRules(defaultAdapter, "uk", defaultKeyframes);
     const base = utilities[".uk-input-group"];
     expect(base).toBeDefined();
-    expect(base?.["& > :is(.uk-input, .uk-select, .uk-input-addon, .uk-button)"]).toBeDefined();
-    expect(utilities[".uk-input-group.uk-sm"]?.["& > :is(.uk-input, .uk-select)"]).toBeDefined();
+    expect(base?.["& :is(.uk-input, .uk-select, .uk-input-addon, .uk-button)"]).toBeDefined();
+    expect(utilities[".uk-input-group.uk-sm"]?.["& :is(.uk-input, .uk-select)"]).toBeDefined();
     expect(utilities[".uk-input-addon"]).toBeDefined();
     expect(JSON.stringify(base)).not.toContain(".ui-input");
     expect(JSON.stringify(base)).not.toContain(".ui-select");
@@ -304,8 +306,16 @@ describe("ui-list", () => {
     expect(JSON.stringify(item)).toContain("&[aria-current]");
     expect(utilities[".ui-list-item.ui-primary"]).toBeDefined();
     expect(utilities[".ui-list-item.ui-sm"]).toBeUndefined();
-    expect(utilities['.ui-list-item.ui-disabled, .ui-list-item:disabled, .ui-list-item[aria-disabled="true"]']).toBeDefined();
-    expect(utilities['.ui-list-item.ui-active, .ui-list-item[aria-selected="true"], .ui-list-item[aria-pressed="true"]']).toBeDefined();
+    expect(
+      utilities[
+        '.ui-list-item.ui-disabled, .ui-list-item:disabled, .ui-list-item[aria-disabled="true"], .ui-list-item[data-disabled]'
+      ],
+    ).toBeDefined();
+    expect(
+      utilities[
+        '.ui-list-item.ui-active, .ui-list-item[aria-selected="true"], .ui-list-item[aria-pressed="true"], .ui-list-item[data-state="active"], .ui-list-item[data-state="on"]'
+      ],
+    ).toBeDefined();
     expect(utilities[".ui-list-item.ui-loading"]).toBeUndefined();
   });
 
@@ -625,8 +635,16 @@ describe("ui-link", () => {
     expect(JSON.stringify(utilities[".ui-link"])).toContain('&[aria-current]');
     expect(utilities[".ui-link.ui-sm"]).toMatchObject({ "font-size": "0.875em" });
     expect(utilities[".ui-link.ui-lg"]).toMatchObject({ "font-size": "1.125em" });
-    expect(utilities['.ui-link.ui-disabled, .ui-link:disabled, .ui-link[aria-disabled="true"]']).toBeDefined();
-    expect(utilities['.ui-link.ui-active, .ui-link[aria-selected="true"], .ui-link[aria-pressed="true"]']).toBeDefined();
+    expect(
+      utilities[
+        '.ui-link.ui-disabled, .ui-link:disabled, .ui-link[aria-disabled="true"], .ui-link[data-disabled]'
+      ],
+    ).toBeDefined();
+    expect(
+      utilities[
+        '.ui-link.ui-active, .ui-link[aria-selected="true"], .ui-link[aria-pressed="true"], .ui-link[data-state="active"], .ui-link[data-state="on"]'
+      ],
+    ).toBeDefined();
     expect(utilities[".ui-link.ui-loading"]).toBeUndefined();
   });
 
@@ -657,9 +675,9 @@ describe("ui-file", () => {
       animation: "ui-file-loading 1.2s ease-in-out infinite",
     });
     for (const selector of [
-      '.ui-file.ui-disabled, .ui-file:disabled, .ui-file[aria-disabled="true"]',
+      '.ui-file.ui-disabled, .ui-file:disabled, .ui-file[aria-disabled="true"], .ui-file[data-disabled]',
       '.ui-file.ui-loading, .ui-file[aria-busy="true"]',
-      '.ui-file.ui-active, .ui-file[aria-selected="true"], .ui-file[aria-pressed="true"]',
+      '.ui-file.ui-active, .ui-file[aria-selected="true"], .ui-file[aria-pressed="true"], .ui-file[data-state="active"], .ui-file[data-state="on"]',
     ]) expect(utilities[selector], selector).toBeDefined();
   });
 

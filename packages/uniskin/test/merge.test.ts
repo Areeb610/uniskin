@@ -110,11 +110,11 @@ describe("buildRules", () => {
     const { utilities } = buildRules(defaultAdapter, "ui");
     const keys = Object.keys(utilities);
     expect(keys).toContain(
-      '.ui-button.ui-disabled, .ui-button:disabled, .ui-button[aria-disabled="true"]',
+      '.ui-button.ui-disabled, .ui-button:disabled, .ui-button[aria-disabled="true"], .ui-button[data-disabled]',
     );
     expect(keys).toContain('.ui-button.ui-loading, .ui-button[aria-busy="true"]');
     expect(keys).toContain(
-      '.ui-button.ui-active, .ui-button[aria-selected="true"], .ui-button[aria-pressed="true"]',
+      '.ui-button.ui-active, .ui-button[aria-selected="true"], .ui-button[aria-pressed="true"], .ui-button[data-state="active"], .ui-button[data-state="on"]',
     );
   });
 
@@ -284,7 +284,7 @@ describe("uniskin plugin adapter base", () => {
     const bases: Record<string, unknown>[] = [];
     handler({
       addBase: (b) => bases.push(b),
-      addUtilities: () => {},
+      addComponents: () => {},
     });
     const root = bases.find((b) => ":root" in b)?.[":root"] as Record<string, string>;
     expect(root["--ui-fixture-loaded"]).toBe("yes");
@@ -329,7 +329,7 @@ describe("uniskin plugin adapter base", () => {
       const bases: Record<string, unknown>[] = [];
       handler({
         addBase: (b) => bases.push(b),
-        addUtilities: () => {},
+        addComponents: () => {},
       });
       // The adapter loaded and the build produced its :root tokens.
       const root = bases.find((b) => ":root" in b)?.[":root"] as Record<string, string>;

@@ -93,7 +93,7 @@ describe("plugin output", () => {
     let utilities: Record<string, object> = {};
     uniskin(options).handler({
       addBase: (b) => (base = b as typeof base),
-      addUtilities: (u) => (utilities = u as typeof utilities),
+      addComponents: (u) => (utilities = u as typeof utilities),
     });
     return { base, utilities };
   }

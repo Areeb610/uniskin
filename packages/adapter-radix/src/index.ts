@@ -1372,5 +1372,58 @@ export default defineAdapter({
     "sidebar-footer": { base: { "border-block-start-color": "var(--gray-a4, var(--ui-border))" } },
     "sidebar-group": { base: {} },
     "sidebar-label": { base: { "font-size": "var(--font-size-1, 12px)", "font-weight": "500" } },
+    /* Headless consumers: the surface parts carry the same skin vars as
+       their anchored siblings; the library owns position and visibility. */
+    "tooltip-surface": {
+      base: {
+        "--ui-tooltip-fs": "var(--font-size-1, 12px)",
+        "--ui-tooltip-pad-y": "var(--space-1, 4px)",
+        "--ui-tooltip-pad-x": "var(--space-2, 8px)",
+        "--ui-tooltip-bg": "var(--ui-neutral)",
+        "--ui-tooltip-fg": "var(--ui-neutral-fg)",
+        "border-radius": "var(--radius-2, 4px)",
+        "font-weight": "400",
+      },
+      styles: {
+        outline: { "--ui-tooltip-bg": "var(--ui-surface)", "--ui-tooltip-fg": "var(--ui-surface-fg)" },
+        soft: { "--ui-tooltip-bg": "var(--ui-c-soft)", "--ui-tooltip-fg": "var(--ui-c-soft-fg)" },
+      },
+      sizes: {
+        sm: { "--ui-tooltip-fs": "11px" },
+        lg: { "--ui-tooltip-fs": "var(--font-size-2, 14px)", "--ui-tooltip-pad-y": "var(--space-2, 8px)", "--ui-tooltip-pad-x": "var(--space-3, 12px)" },
+      },
+    },
+    "popover-surface": {
+      base: { "--ui-popover-w": "14rem", "--ui-popover-pad": "12px" },
+      sizes: {
+        sm: { "--ui-popover-w": "10rem", "--ui-popover-pad": "8px" },
+        lg: { "--ui-popover-w": "18rem", "--ui-popover-pad": "16px" },
+      },
+    },
+    progressbar: {
+      base: { "--ui-progress-h": "6px", "--ui-progress-track": "var(--ui-surface-muted)" },
+      styles: {
+        outline: { "--ui-progress-border": "var(--ui-c-border, var(--ui-c))" },
+        ghost: { "--ui-progress-track": "transparent" },
+      },
+      sizes: { sm: { "--ui-progress-h": "4px" }, lg: { "--ui-progress-h": "8px" } },
+    },
+    "progressbar-indicator": {},
+    "navigation-menu": { sizes: { sm: {}, lg: {} } },
+    "navigation-list": {},
+    "navigation-item": {},
+    "navigation-trigger": {
+      base: { "--ui-navigation-hover": "transparent", "border-radius": "var(--radius-2, 4px)" },
+      states: { disabled: {}, active: {} },
+    },
+    "navigation-link": {
+      base: { "--ui-navigation-hover": "transparent", "border-radius": "var(--radius-2, 4px)" },
+      states: { disabled: {}, active: {} },
+    },
+    "navigation-content": {
+      base: { "border-radius": "var(--radius-4, 8px)", "box-shadow": "0 10px 30px -12px rgb(0 0 0 / 0.3)" },
+    },
+    "navigation-viewport": {},
+    "navigation-indicator": {},
   },
 });

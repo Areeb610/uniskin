@@ -98,7 +98,7 @@ describe("ui-input-group geometry", () => {
       expect(block).toContain("flex-wrap: nowrap");
       expect(block).toContain("min-width: 0");
       expect(block).toContain("align-items: stretch");
-      expect(block).toContain("& > :is(.ui-input, .ui-select, .ui-input-addon, .ui-button)");
+      expect(block).toContain("& :is(.ui-input, .ui-select, .ui-input-addon, .ui-button)");
       expect(block).toContain("border-radius: 0");
       expect(block).toContain("margin-inline-start: -1px");
       expect(block).toContain("border-start-start-radius");
@@ -106,7 +106,7 @@ describe("ui-input-group geometry", () => {
       expect(block).toContain("min-width: 0");
       expect(block).toContain("z-index: 2");
       expect(block).toContain("&:has(");
-      expect(block).toContain("> .ui-input[aria-invalid=");
+      expect(block).toContain(".ui-input[aria-invalid=");
       expect(block).toContain("--ui-input-group-radius");
       expect(block).toContain("--ui-input-group-fs");
     });
@@ -131,10 +131,10 @@ describe("ui-input-group geometry", () => {
         const block = ruleBlock(skin(adapter), `.ui-input-group.ui-${size}`);
         expect(block).toContain("--ui-input-group-fs");
         expect(block).toContain("--ui-input-addon-px");
-        expect(block).toContain("& > :is(.ui-input, .ui-select)");
-        expect(block).toContain("& > .ui-select");
+        expect(block).toContain("& :is(.ui-input, .ui-select)");
+        expect(block).toContain("& .ui-select");
         expect(block).toContain("padding-inline-end");
-        expect(block).toContain("& > .ui-button");
+        expect(block).toContain("& .ui-button");
       }
     });
   }

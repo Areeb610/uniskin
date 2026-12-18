@@ -62,6 +62,58 @@
 
 - 3edcff4: Add two integration recipes under `docs/recipes/`: a complete token map for full-page calendar libraries and one for popup date/time pickers, with selector overrides for the looks that have no variable.
 
+- Add `ui-input-otp` with its `ui-input-otp-slot` and `ui-input-otp-separator`
+  parts (vocabulary v1.39): a row of joined single-character cells for
+  one-time codes, like `ui-input-group` children. Each cell is a real
+  `<input>` (or a headless OTP input rendering these classes), so typing,
+  paste and the keyboard stay native. All seven intents recolour the focus
+  border, the caret and the filled-cell edge; `ui-sm`/`ui-lg` size the cells;
+  `ui-disabled`/`aria-disabled` fades the row; `data-filled` (or
+  `data-state="filled"`) marks progress and `aria-invalid` takes the danger
+  boundary. `--ui-otp-slot` is the component hook. Every built-in adapter
+  defines the component.
+
+- Add `ui-sidebar` with its `ui-sidebar-inset`, `ui-sidebar-header`,
+  `ui-sidebar-footer`, `ui-sidebar-group` and `ui-sidebar-label` parts
+  (vocabulary v1.40): an app-shell side panel with its own surface and a
+  hairline to the content, docked to the inline start (or the end with
+  `data-placement="end"`, RTL-aware with no second rule). All seven intents
+  tint the panel's `ui-navbar-link` items, `ui-ghost` and `ui-soft` re-point
+  the surface, `ui-sm`/`ui-lg` set the width. `--ui-sidebar-w`,
+  `--ui-sidebar-bg`, `--ui-sidebar-border`, `--ui-sidebar-pad` and
+  `--ui-sidebar-inset-bg` are the component hooks. Every built-in adapter
+  defines the component.
+
+- Unblock headless-library consumers (Radix/shadcn-style markup) across the
+  vocabulary (v1.41). Everything is additive: CSS-only consumers see no change.
+
+  - **Specificity:** component rules now emit inside a `@layer uniskin` sublayer
+    of `utilities`, so a consumer's own Tailwind utilities (`bg-*`, `mt-4`,
+    `border-none`) always win over `.ui-*` rules regardless of selector
+    specificity. Adapter `base` overrides are unaffected.
+  - **State bridges:** `ui-accordion-item`, `ui-collapsible`, `ui-dropdown`'s
+    `ui-menu`, `ui-popover` and `ui-tooltip` respond to `data-state="open"` (and
+    Radix's `delayed-open`/`instant-open` on tooltips) exactly like their native
+    `[open]`, `[aria-expanded]` and `:popover-open` hooks. Accordion and
+    collapsible triggers also match through a nested header, the Radix shape.
+    `ui-menu-item` styles `[data-highlighted]` like `:hover`, and renders a
+    check mark for `[aria-checked]` items unless `--ui-menu-item-check: none`
+    opts out when the library draws its own indicator.
+  - **Surface parts:** `ui-tooltip-surface` and `ui-popover-surface` carry only
+    the skin (fill, border, radius, padding, shadow, type) with no positioning
+    or visibility machinery, for portaled content a library places itself.
+  - **New components:** `ui-progressbar` + `ui-progressbar-indicator` (the
+    headless Root > Indicator shape, filled from `--ui-progress-value`, with
+    `data-state="indeterminate"`), and the `ui-navigation-menu` family —
+    `navigation-list`, `navigation-item`, `navigation-trigger`,
+    `navigation-link`, `navigation-content`, `navigation-viewport` and
+    `navigation-indicator` — matching a Radix `NavigationMenu`.
+  - **`ui-input-group`:** joined parts are matched by descendant selectors and
+    `:has()`, so controls wrapped in React icon/label containers still join
+    correctly.
+  - The docs gain a "Headless / Radix usage" section mapping library parts to
+    uniskin classes, and every built-in adapter defines all 788 combinations.
+
 ### Patch Changes
 
 - c2ec8fa: Keep closed `.ui-modal` overlays at `display: none` (with `@starting-style` and `transition-behavior: allow-discrete`) instead of `visibility: hidden`, so native `<dialog>.showModal()` moves focus inside the dialog in WebKit/Safari. Trade-off: browsers that cannot transition `display` on close, Safari among them, now close the modal without a fade.

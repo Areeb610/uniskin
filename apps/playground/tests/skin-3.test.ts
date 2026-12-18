@@ -694,3 +694,112 @@ describe("ui-dropzone (vocabulary v1.33)", () => {
     expect(css).not.toMatch(/\.ui-/);
   });
 });
+
+describe("headless data-state bridges (vocabulary v1.41)", () => {
+  for (const adapter of ADAPTERS) {
+    describe(adapter, () => {
+      it("accordion mirrors every [open] selector with data-state, trigger nested or direct", () => {
+        const css = skin(adapter);
+        for (const sel of [
+          '.ui-accordion-item[data-state="open"]',
+          '.ui-accordion-item[data-state="open"] .ui-accordion-trigger',
+          '.ui-accordion-item[data-state="open"] .ui-accordion-trigger::after',
+          '.ui-accordion-item[data-state="open"] .ui-accordion-panel',
+        ])
+          expect(css, sel).toContain(sel);
+        // the native mechanism is untouched
+        expect(css).toContain(".ui-accordion-item[open] > .ui-accordion-trigger");
+        expect(css).toContain(".ui-accordion-item[open] > .ui-accordion-panel");
+      });
+
+      it("collapsible mirrors [open] and aria-expanded with data-state", () => {
+        const css = skin(adapter);
+        expect(css).toContain('.ui-collapsible[data-state="open"]');
+        expect(css).toContain('.ui-collapsible-trigger[data-state="open"]');
+        expect(css).toContain(".ui-collapsible[open]");
+        expect(css).toContain('.ui-collapsible-trigger[aria-expanded="true"]');
+      });
+
+      it("dropdown opens its menu from data-state on the content too", () => {
+        const css = skin(adapter);
+        expect(css).toContain('.ui-menu[data-state="open"]');
+        expect(css).toContain("[open] > .ui-menu");
+      });
+
+      it("popover and tooltip treat data-state like their native open hooks", () => {
+        const css = skin(adapter);
+        expect(css).toContain('.ui-popover[data-state="open"]');
+        expect(css).toContain(".ui-popover:popover-open");
+        expect(css).toContain('.ui-tooltip[data-state="open"]');
+        expect(css).toContain('.ui-tooltip[data-state="delayed-open"]');
+      });
+    });
+  }
+
+  it("component rules sit in the uniskin sublayer inside the utilities layer", () => {
+    const css = skin("default");
+    expect(css).toContain("@layer uniskin");
+    expect(css).toMatch(/@layer utilities\s*\{[\s\S]*@layer uniskin/);
+  });
+
+  it("menu items draw a check for aria-checked unless the hook opts out", () => {
+    const item = ruleBlock(skin("default"), ".ui-menu-item");
+    expect(item).toContain('[aria-checked="true"]');
+    expect(item).toContain("--ui-menu-item-check");
+  });
+});
+
+describe("ui-progressbar / ui-progressbar-indicator (vocabulary v1.41)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: track holds the value var and the indicator fills from it`, () => {
+      const css = skin(adapter);
+      const track = ruleBlock(css, ".ui-progressbar");
+      expect(track).toContain("var(--ui-progress-h");
+      expect(track).toContain("var(--ui-progress-track");
+      const bar = ruleBlock(css, ".ui-progressbar-indicator");
+      expect(bar).toContain("height: 100%");
+      expect(bar).toContain("calc(var(--ui-progress-value, 0) * 1%)");
+    });
+  }
+
+  it("indeterminate gets the sliding bar and motion honours reduced-motion", () => {
+    const css = skin("default");
+    expect(css).toContain('data-state="indeterminate"');
+    expect(ruleBlock(css, ".ui-progressbar")).toMatch(
+      /prefers-reduced-motion: reduce\)[\s\S]*animation:\s*none/,
+    );
+  });
+});
+
+describe("surface parts (vocabulary v1.41)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: surfaces carry the skin without the positioning machinery`, () => {
+      const tip = ruleBlock(skin(adapter), ".ui-tooltip-surface");
+      expect(tip).toContain("border-radius");
+      expect(tip).not.toContain("position: absolute");
+      expect(tip).not.toContain("visibility: hidden");
+      const pop = ruleBlock(skin(adapter), ".ui-popover-surface");
+      expect(pop).toContain("border-radius");
+      expect(pop).not.toContain("opacity: 0");
+      expect(pop).not.toContain("position-area");
+    });
+  }
+});
+
+describe("ui-navigation-menu parts (vocabulary v1.41)", () => {
+  for (const adapter of ADAPTERS) {
+    it(`${adapter}: the bar, flyout, viewport and indicator all emit`, () => {
+      const css = skin(adapter);
+      const list = ruleBlock(css, ".ui-navigation-list");
+      expect(list).toContain("list-style: none");
+      const trigger = ruleBlock(css, ".ui-navigation-trigger");
+      expect(trigger).toContain("[data-highlighted]");
+      expect(trigger).toContain('&[data-state="open"]');
+      const link = ruleBlock(css, ".ui-navigation-link");
+      expect(link).toContain("[aria-current]");
+      expect(ruleBlock(css, ".ui-navigation-content")).toContain("border-radius");
+      expect(ruleBlock(css, ".ui-navigation-viewport")).toContain("position: absolute");
+      expect(ruleBlock(css, ".ui-navigation-indicator")).toContain("rotate(45deg)");
+    });
+  }
+});

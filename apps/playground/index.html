@@ -3523,6 +3523,100 @@
       </div>
     </section>
 
+    <section id="headless-demo" aria-label="Headless component parts" style="display:grid;gap:1.25rem;max-width:56rem">
+      <h2>Headless / Radix-style parts</h2>
+      <p>Skin-only surfaces and parts for libraries that own position, state and behaviour.</p>
+
+      <div>
+        <h3>Navigation menu (Root &gt; List &gt; Item &gt; Trigger/Link + Content)</h3>
+        <nav class="ui-navigation-menu" id="navmenu-basic" aria-label="Site">
+          <ul class="ui-navigation-list">
+            <li class="ui-navigation-item">
+              <button type="button" class="ui-navigation-trigger" id="navmenu-trigger-open" data-state="open" aria-expanded="true">Products</button>
+              <div class="ui-navigation-content" id="navmenu-content-open" data-state="open">
+                <a class="ui-navigation-link" href="#headless-demo">Overview</a>
+                <a class="ui-navigation-link" href="#headless-demo" id="navmenu-link-current" aria-current="page">Pricing</a>
+              </div>
+            </li>
+            <li class="ui-navigation-item">
+              <button type="button" class="ui-navigation-trigger" id="navmenu-trigger-closed" data-state="closed" aria-expanded="false">Docs</button>
+            </li>
+            <li class="ui-navigation-item">
+              <a class="ui-navigation-link" href="#headless-demo" id="navmenu-link">Blog</a>
+            </li>
+            <li class="ui-navigation-item">
+              <a class="ui-navigation-link ui-disabled" href="#headless-demo" aria-disabled="true">Disabled</a>
+            </li>
+          </ul>
+          <div class="ui-navigation-viewport" id="navmenu-viewport" data-state="open"></div>
+          <span class="ui-navigation-indicator" id="navmenu-indicator" data-state="visible" aria-hidden="true"></span>
+        </nav>
+        <div style="display:flex;gap:1rem;align-items:flex-start;margin-block-start:1rem;flex-wrap:wrap">
+          <nav class="ui-navigation-menu ui-sm" aria-label="Small">
+            <ul class="ui-navigation-list">
+              <li class="ui-navigation-item"><a class="ui-navigation-link" href="#headless-demo">One</a></li>
+              <li class="ui-navigation-item"><a class="ui-navigation-link" href="#headless-demo">Two</a></li>
+            </ul>
+          </nav>
+          <nav class="ui-navigation-menu ui-lg" aria-label="Large">
+            <ul class="ui-navigation-list">
+              <li class="ui-navigation-item"><a class="ui-navigation-link ui-active" href="#headless-demo">One</a></li>
+              <li class="ui-navigation-item"><a class="ui-navigation-link" href="#headless-demo">Two</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div>
+        <h3>Progress bar (Root &gt; Indicator)</h3>
+        <div class="ui-progressbar" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" id="progressbar-basic">
+          <div class="ui-progressbar-indicator" style="--ui-progress-value:40"></div>
+        </div>
+        <div class="ui-progressbar ui-success ui-sm" role="progressbar" aria-label="Sync" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" id="progressbar-sm" style="margin-block-start:0.5rem">
+          <div class="ui-progressbar-indicator" style="--ui-progress-value:65"></div>
+        </div>
+        <div class="ui-progressbar ui-danger ui-outline ui-lg" role="progressbar" aria-label="Storage" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" id="progressbar-lg" style="margin-block-start:0.5rem">
+          <div class="ui-progressbar-indicator" style="--ui-progress-value:80"></div>
+        </div>
+        <div class="ui-progressbar ui-ghost" role="progressbar" aria-label="Loading" data-state="indeterminate" id="progressbar-indeterminate" style="margin-block-start:0.5rem">
+          <div class="ui-progressbar-indicator"></div>
+        </div>
+      </div>
+
+      <div>
+        <h3>Surfaces (portaled Tooltip/Popover content)</h3>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:flex-start">
+          <span class="ui-tooltip-surface" role="tooltip" id="tip-surface">Surface-only tooltip</span>
+          <span class="ui-tooltip-surface ui-info ui-soft" role="tooltip">Info soft surface</span>
+          <span class="ui-tooltip-surface ui-sm" role="tooltip">Small surface</span>
+          <div class="ui-popover-surface" id="popover-surface" role="dialog" aria-label="Share"><p style="margin:0">Surface-only popover body</p></div>
+          <div class="ui-popover-surface ui-lg" role="dialog" aria-label="Details"><p style="margin:0">Large popover surface</p></div>
+        </div>
+      </div>
+
+      <div>
+        <h3>data-state bridges</h3>
+        <div class="ui-accordion" style="max-width:28rem">
+          <div class="ui-accordion-item" data-state="open" id="accordion-datastate">
+            <h3 style="margin:0"><button type="button" class="ui-accordion-trigger" aria-expanded="true">Radix-style item (nested trigger)</button></h3>
+            <div class="ui-accordion-panel"><p style="margin:0">Panel revealed by data-state, trigger nested one level down.</p></div>
+          </div>
+        </div>
+        <div class="ui-collapsible" data-state="open" id="collapsible-datastate" style="margin-block-start:0.75rem;max-width:28rem">
+          <button type="button" class="ui-collapsible-trigger" data-state="open" aria-expanded="true">Headless collapsible</button>
+          <div class="ui-collapsible-panel" data-state="open"><p style="margin:0">data-state="open" reveals this panel.</p></div>
+        </div>
+        <div class="ui-dropdown" data-state="open" id="dropdown-datastate" style="margin-block-start:0.75rem;max-width:28rem">
+          <button type="button" class="ui-button ui-outline" aria-expanded="true">Headless dropdown</button>
+          <div class="ui-menu" data-state="open" role="menu" aria-label="Headless options">
+            <div class="ui-menu-item" role="menuitem" data-highlighted id="menu-item-highlighted">Highlighted item</div>
+            <div class="ui-menu-item" role="menuitem">Plain item</div>
+            <div class="ui-menu-item" role="menuitemcheckbox" aria-checked="true">Checked item</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
   <script>
   /* demo only: centre each spinner on its selected row, as a consumer would */

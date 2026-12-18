@@ -9,11 +9,19 @@ import {
 } from "./types.js";
 import { isVariantName } from "./variants.js";
 
-/** Native equivalents emitted alongside each `.ui-<state>` class. */
+/** Native equivalents emitted alongside each `.ui-<state>` class. The
+ *  `data-*` hooks are the attributes headless libraries (Radix UI, Ark UI)
+ *  set — `data-state="on"` is Toggle/ToggleGroup, `data-state="active"`
+ *  Tabs/NavigationMenu, `data-disabled` a disabled marker. */
 const STATE_NATIVES: Record<StateModifier, string[]> = {
-  disabled: [":disabled", '[aria-disabled="true"]'],
+  disabled: [":disabled", '[aria-disabled="true"]', "[data-disabled]"],
   loading: ['[aria-busy="true"]'],
-  active: ['[aria-selected="true"]', '[aria-pressed="true"]'],
+  active: [
+    '[aria-selected="true"]',
+    '[aria-pressed="true"]',
+    '[data-state="active"]',
+    '[data-state="on"]',
+  ],
 };
 
 /** Where dark tokens go unless the adapter sets `darkRootSelector`. */

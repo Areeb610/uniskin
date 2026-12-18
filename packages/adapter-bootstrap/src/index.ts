@@ -1418,5 +1418,64 @@ export default defineAdapter({
     "sidebar-footer": { base: { "border-block-start-color": "var(--bs-border-color, var(--ui-border))" } },
     "sidebar-group": { base: {} },
     "sidebar-label": { base: { "font-size": "0.75rem" } },
+    /* Headless consumers: the surface parts carry the same skin vars as
+       their anchored siblings; the library owns position and visibility. */
+    "tooltip-surface": {
+      base: {
+        "--ui-tooltip-fs": "0.875rem",
+        "--ui-tooltip-pad-y": "0.25rem",
+        "--ui-tooltip-pad-x": "0.5rem",
+        "--ui-tooltip-max-w": "200px",
+        "--ui-tooltip-bg": "var(--bs-emphasis-color, #000)",
+        "--ui-tooltip-fg": "var(--bs-body-bg, #fff)",
+        "border-radius": "var(--bs-border-radius, 0.375rem)",
+        "font-weight": "400",
+        "text-align": "center",
+      },
+      styles: {
+        outline: { "--ui-tooltip-bg": "var(--ui-surface)", "--ui-tooltip-fg": "var(--ui-surface-fg)" },
+        soft: { "--ui-tooltip-bg": "var(--ui-c-soft)", "--ui-tooltip-fg": "var(--ui-c-soft-fg)" },
+      },
+      sizes: {
+        sm: { "--ui-tooltip-fs": "0.75rem" },
+        lg: { "--ui-tooltip-fs": "1rem", "--ui-tooltip-pad-y": "0.5rem", "--ui-tooltip-pad-x": "0.75rem" },
+      },
+    },
+    "popover-surface": {
+      base: { "--ui-popover-w": "12rem", "--ui-popover-max-w": "276px", "--ui-popover-pad": "0.5rem 1rem" },
+      sizes: {
+        sm: { "--ui-popover-w": "9rem", "--ui-popover-pad": "0.375rem 0.75rem" },
+        lg: { "--ui-popover-w": "16rem", "--ui-popover-pad": "0.75rem 1.25rem" },
+      },
+    },
+    progressbar: {
+      base: {
+        "--ui-progress-h": "1rem",
+        "--ui-progress-track": "var(--bs-secondary-bg, var(--ui-surface-muted))",
+        "font-size": "0.75rem",
+      },
+      styles: {
+        outline: { "--ui-progress-border": "var(--ui-c-border, var(--ui-c))" },
+        ghost: { "--ui-progress-track": "transparent" },
+      },
+      sizes: { sm: { "--ui-progress-h": "0.5rem" }, lg: { "--ui-progress-h": "1.5rem" } },
+    },
+    "progressbar-indicator": {},
+    "navigation-menu": { sizes: { sm: {}, lg: {} } },
+    "navigation-list": {},
+    "navigation-item": {},
+    "navigation-trigger": {
+      base: { "--ui-navigation-hover": "transparent", "border-radius": "0.125rem" },
+      states: { disabled: {}, active: {} },
+    },
+    "navigation-link": {
+      base: { "--ui-navigation-hover": "transparent", "border-radius": "0.125rem" },
+      states: { disabled: {}, active: {} },
+    },
+    "navigation-content": {
+      base: { "border-color": "var(--bs-border-color-translucent, rgb(0 0 0 / 0.175))", "border-radius": "var(--bs-border-radius-lg, 0.5rem)", "box-shadow": "var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15))" },
+    },
+    "navigation-viewport": {},
+    "navigation-indicator": { base: { "border-color": "var(--bs-border-color-translucent, rgb(0 0 0 / 0.175))" } },
   },
 });

@@ -65,7 +65,7 @@ type CssInJs = Record<string, unknown>;
 /** The slice of the Tailwind v4 PluginAPI uniskin uses. */
 interface PluginApi {
   addBase(base: CssInJs): void;
-  addUtilities(utilities: CssInJs): void;
+  addComponents(components: CssInJs): void;
 }
 
 /**
@@ -133,16 +133,18 @@ function uniskin(this: unknown, options: UniskinOptions = {}) {
   });
 
   return {
-    handler({ addBase, addUtilities }: PluginApi) {
+    handler({ addBase, addComponents }: PluginApi) {
       const { base, utilities } = buildRules(merged, prefix, defaultKeyframes, options.dark ?? "media");
       addBase(base as CssInJs);
-      // A sublayer of `utilities`: Tailwind's own utilities are not in it, so
-      // they override any uniskin rule whatever its specificity, while uniskin
-      // rules keep their order and specificity among themselves.
-      addUtilities(
+      // The `components` layer sits before `utilities` in Tailwind's layer
+      // order, so a call-site utility (`bg-green-300`, `border-none`) beats
+      // every ui-* rule — including compound modifiers like
+      // `.ui-badge.ui-soft` — while uniskin rules keep their order and
+      // specificity among themselves.
+      addComponents(
         Object.fromEntries(
           Object.entries(utilities).map(([selector, rule]) => [selector, { "@layer uniskin": rule }]),
-        ),
+        ) as CssInJs,
       );
     },
     config: {},
