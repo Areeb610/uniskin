@@ -162,6 +162,7 @@ export function documentedClasses(markdown: string): string[] {
 }
 
 export function buildExamples(markdown: string): Example[] {
+  markdown = markdown.replace(/\r\n/g, "\n");
   const examples: Example[] = [];
 
   /* Only the "## Components" regions — later `### ui-…` headings under
