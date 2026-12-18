@@ -35,7 +35,7 @@ and add the `@plugin` line shown above to your Tailwind v4 entry CSS.
 
 - **The whole vocabulary.** Every component and every documented modifier is
   defined for Bootstrap, not left to the default skin: `checkAdapter` from
-  `uniskin/conformance` reports 607 of 607 combinations, from buttons, form
+  `uniskin/conformance` reports 716 of 716 combinations, from buttons, form
   controls, cards and alerts to tables, accordions, tooltips, toasts, dropdown
   menus, pagination, sliders and the modal as a drawer.
 - **Bootstrap's own values.** Palette, radii, spacing, type scale, hover
