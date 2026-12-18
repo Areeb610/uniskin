@@ -13,8 +13,13 @@ const tailwind = process.execPath;
 const tw = (args: string[]) => [tailwindCli, ...args];
 
 /** Compile one of the playground adapter stylesheets, return the CSS. */
+/* Vitest runs test files in parallel workers, each lazily compiling the same
+   adapters: give every worker its own output file so concurrent compiles
+   cannot truncate a file another worker is reading. */
+const outName = (name: string) => `${name}.${process.env.VITEST_WORKER_ID ?? "0"}.css`;
+
 export function compileAdapter(name: string): string {
-  const out = join(playgroundRoot, "tests", "__out__", `${name}.css`);
+  const out = join(playgroundRoot, "tests", "__out__", outName(name));
   mkdirSync(dirname(out), { recursive: true });
   execFileSync(tailwind, tw(["-i", join(playgroundRoot, "skins", `${name}.css`), "-o", out]), {
     cwd: playgroundRoot,
@@ -28,7 +33,7 @@ export function compileAdapter(name: string): string {
  * stderr — this is where the plugin's unsupported-slot warnings land.
  */
 export function compileAdapterStderr(name: string, env?: NodeJS.ProcessEnv): string {
-  const out = join(playgroundRoot, "tests", "__out__", `${name}.css`);
+  const out = join(playgroundRoot, "tests", "__out__", outName(name));
   mkdirSync(dirname(out), { recursive: true });
   const res = spawnSync(
     tailwind,
