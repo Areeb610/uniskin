@@ -22,7 +22,7 @@ unit tests.
 | No width animation or transition is introduced | passes |
 | axe, all six skins in light and dark | passes with no new allow-list entries |
 | Custom prefix | passes in the emitter tests (`uk-sidebar` through `uk-sidebar-label`) |
-| Adapter conformance | `checkAdapter` reports 746/746 for Bootstrap, Flowbite and Radix Themes; shadcn and daisyUI define the panel and every part |
+| Adapter conformance | `checkAdapter` reports 746/746 for all five built-in adapters |
 
 ## Measured minimum text contrast
 

@@ -293,31 +293,28 @@ describe("key declarations", () => {
 
 describe("fallback to the default theme", () => {
   it("components an adapter omits entirely still emit the default rules", () => {
-    /* neither adapter defines modal or modal-box */
-    for (const adapter of ["shadcn", "daisyui"] as const) {
-      const modal = ruleBlock(skin(adapter), ".ui-modal");
-      expect(modal).toContain("position: fixed");
-      expect(modal).toContain("z-index: 1000");
-      expect(ruleBlock(skin(adapter), ".ui-modal-box")).toContain(
-        "width: min(var(--ui-modal-w, 32rem), 100%)",
-      );
-    }
-    /* daisyui also omits tabs/tab entirely */
-    expect(ruleBlock(skin("daisyui"), ".ui-tabs")).toContain(
+    /* the minimal fixture adapter defines only a button base */
+    const css = skin("minimal");
+    const modal = ruleBlock(css, ".ui-modal");
+    expect(modal).toContain("position: fixed");
+    expect(modal).toContain("z-index: 1000");
+    expect(ruleBlock(css, ".ui-modal-box")).toContain(
+      "width: min(var(--ui-modal-w, 32rem), 100%)",
+    );
+    expect(ruleBlock(css, ".ui-tabs")).toContain(
       "border-bottom: 1px solid var(--ui-border)",
     );
   });
 
   it("slots an adapter omits fall back per component", () => {
-    /* shadcn input defines base/sizes only — states and styles are default */
-    const shadcn = skin("shadcn");
-    expect(shadcn).toContain(".ui-input.ui-outline");
-    expect(shadcn).toContain(".ui-input.ui-disabled");
-    expect(ruleBlock(shadcn, ".ui-input")).toContain('&[aria-busy="true"]');
-    /* daisyui button defines no states — loading is the default spinner+pulse */
-    const daisyui = skin("daisyui");
-    expect(daisyui).toContain(".ui-button.ui-loading");
-    expect(ruleBlock(daisyui, ".ui-button")).toContain("&:disabled");
+    /* the minimal adapter defines button's base only — every other slot is
+       the default look */
+    const minimal = skin("minimal");
+    expect(minimal).toContain(".ui-input.ui-outline");
+    expect(minimal).toContain(".ui-input.ui-disabled");
+    expect(ruleBlock(minimal, ".ui-input")).toContain('&[aria-busy="true"]');
+    expect(minimal).toContain(".ui-button.ui-loading");
+    expect(ruleBlock(minimal, ".ui-button")).toContain("&:disabled");
   });
 });
 
@@ -326,14 +323,17 @@ describe("adapter coverage warnings", () => {
     expect(compileAdapterStderr("shadcn")).not.toContain("[uniskin]");
   });
 
-  it("lists undefined slots for built-in adapters with UNISKIN_DEBUG=1", () => {
-    expect(compileAdapterStderr("shadcn", { UNISKIN_DEBUG: "1" })).toContain(
-      '[uniskin] adapter "shadcn" does not define:',
+  it("summarises fallback slots for third-party adapters, listing them with UNISKIN_DEBUG=1", () => {
+    expect(compileAdapterStderr("minimal")).toContain(
+      '[uniskin] adapter "minimal"',
+    );
+    expect(compileAdapterStderr("minimal", { UNISKIN_DEBUG: "1" })).toContain(
+      '[uniskin] adapter "minimal" does not define:',
     );
   });
 
   it("does not print the warning in production builds", () => {
-    expect(compileAdapterStderr("shadcn", { NODE_ENV: "production" })).not.toContain(
+    expect(compileAdapterStderr("minimal", { NODE_ENV: "production" })).not.toContain(
       "[uniskin]",
     );
   });

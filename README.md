@@ -78,9 +78,9 @@ Prefix is `ui-` by default; change it with `prefix: "uk"` → `uk-button`.
 - Every interactive component has `:focus-visible` styling.
 
 Status: stable (1.0). The full vocabulary ships in the default skin. All five
-built-in adapters restyle it; shadcn and daisyUI intentionally leave some
-combinations to the default skin, while Bootstrap, Flowbite and Radix Themes
-define every component and every modifier (`checkAdapter` reports 746 of 746).
+built-in adapters restyle it and declare every component and every modifier
+(`checkAdapter` reports 746 of 746); where the default look already fits a
+skin, the adapter declares the slot and leaves it as it is.
 Per-component markup, modifiers, native-attribute equivalents and accessibility notes: [docs/vocabulary.md](docs/vocabulary.md).
 Coding assistants can read a compact version at [/llms.txt](https://uniskin-css.vercel.app/llms.txt) once the site is next deployed.
 The same screen in HTML, React, Vue and Svelte: [docs/frameworks](docs/frameworks/README.md).

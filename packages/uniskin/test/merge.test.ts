@@ -380,15 +380,16 @@ describe("unsupported-slot notice", () => {
     );
   });
 
-  it("lists everything with debug, for built-in and third-party adapters", () => {
-    expect(run({ adapter: "shadcn", debug: true })[0]).toMatch(/does not define: .*button \(/);
+  it("lists everything with debug for third-party adapters; built-ins are fully covered", () => {
+    expect(run({ adapter: "shadcn", debug: true })).toEqual([]);
+    expect(run({ adapter: "daisyui", debug: true })).toEqual([]);
     expect(run({ adapter: third, debug: true })[0]).toMatch(/does not define: /);
   });
 
   it("honours UNISKIN_DEBUG=1", () => {
     vi.stubEnv("UNISKIN_DEBUG", "1");
     try {
-      expect(run({ adapter: "shadcn" })[0]).toMatch(/does not define: /);
+      expect(run({ adapter: third })[0]).toMatch(/does not define: /);
     } finally {
       vi.unstubAllEnvs();
     }

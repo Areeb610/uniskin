@@ -182,10 +182,64 @@ export default defineAdapter({
         sm: { ...fieldSizes.sm, "--ui-file-button-pad-x": "0.625rem", "--ui-file-button-pad-y": "0.1875rem" },
         lg: { ...fieldSizes.lg, "--ui-file-button-pad-x": "1rem", "--ui-file-button-pad-y": "0.375rem" },
       },
+      /* input-ghost and the default outline/soft looks, re-pointed at
+         daisyUI tokens */
+      styles: {
+        outline: {},
+        ghost: { "background-color": "transparent", "border-color": "transparent" },
+        soft: {},
+      },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
+      },
     },
-    input: { base: singleLine, sizes: fieldSizes },
-    textarea: { base: field },
-    select: { base: singleLine, sizes: fieldSizes },
+    input: {
+      base: singleLine,
+      sizes: fieldSizes,
+      styles: {
+        outline: {},
+        ghost: { "background-color": "transparent", "border-color": "transparent" },
+        soft: {},
+      },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
+      },
+    },
+    textarea: {
+      base: field,
+      sizes: {
+        sm: { "font-size": "0.75rem", "min-height": "3rem" },
+        lg: { "font-size": "1.125rem", "min-height": "5rem" },
+      },
+      styles: {
+        outline: {},
+        ghost: { "background-color": "transparent", "border-color": "transparent" },
+        soft: {},
+      },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
+      },
+    },
+    select: {
+      base: singleLine,
+      sizes: fieldSizes,
+      styles: {
+        outline: {},
+        ghost: { "background-color": "transparent", "border-color": "transparent" },
+        soft: {},
+      },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
+      },
+    },
     checkbox: {
       base: {
         "--ui-check-size": "calc(var(--size-selector, 0.25rem) * 6)",
@@ -196,6 +250,12 @@ export default defineAdapter({
         sm: { "--ui-check-size": "calc(var(--size-selector, 0.25rem) * 5)" },
         lg: { "--ui-check-size": "calc(var(--size-selector, 0.25rem) * 7)" },
       },
+      styles: { outline: {}, ghost: {}, soft: {} },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
+      },
     },
     radio: {
       base: {
@@ -204,6 +264,12 @@ export default defineAdapter({
       sizes: {
         sm: { "--ui-radio-size": "calc(var(--size-selector, 0.25rem) * 5)" },
         lg: { "--ui-radio-size": "calc(var(--size-selector, 0.25rem) * 7)" },
+      },
+      styles: { outline: {}, ghost: {}, soft: {} },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
       },
     },
     switch: {
@@ -216,16 +282,37 @@ export default defineAdapter({
         sm: { "--ui-switch-size": "calc(var(--size-selector, 0.25rem) * 5)" },
         lg: { "--ui-switch-size": "calc(var(--size-selector, 0.25rem) * 7)" },
       },
+      styles: { outline: {}, ghost: {}, soft: {} },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
+      },
     },
     /* daisyUI fieldset: tighter gap, semibold label, hint in softened base-content */
     field: { base: { "--ui-field-gap": "0.25rem" } },
     "field-label": { base: { "font-weight": "600" } },
+    "field-hint": { base: { "--ui-field-hint": "color-mix(in oklab, var(--ui-surface-fg) 60%, var(--ui-surface))" } },
+    /* daisyUI validator-hint: error colour as text */
+    "field-error": { base: { "--ui-field-error": "var(--ui-danger-text, var(--ui-danger))" } },
     card: {
       base: {
         "border-radius": "var(--radius-box, 1rem)",
         "box-shadow": "0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
       },
+      styles: {
+        outline: {},
+        ghost: { "border-color": "transparent", "box-shadow": "none" },
+        soft: { "background-color": "var(--color-base-200, var(--ui-surface-muted))" },
+      },
+      sizes: { sm: {}, lg: {} },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
+      },
     },
+    "card-body": { base: { padding: "2rem" } },
     "card-header": { base: { "border-bottom": "0", "padding-bottom": "0" } },
     "card-footer": { base: { "background-color": "transparent", "border-top": "0" } },
     badge: {
@@ -238,6 +325,21 @@ export default defineAdapter({
       sizes: {
         sm: { height: "calc(var(--size-selector, 0.25rem) * 5)", "font-size": "0.75rem" },
         lg: { height: "calc(var(--size-selector, 0.25rem) * 7)", "font-size": "1rem" },
+      },
+      /* badge-outline / badge-ghost / badge-soft are real daisyUI variants */
+      styles: {
+        outline: { "background-color": "transparent", "border-color": "currentColor" },
+        ghost: { "background-color": "transparent", "border-color": "transparent" },
+        soft: {
+          "background-color": "color-mix(in oklab, var(--ui-c) 20%, var(--ui-surface))",
+          color: "var(--ui-c-text)",
+          "border-color": "transparent",
+        },
+      },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
       },
     },
     table: {
@@ -262,6 +364,8 @@ export default defineAdapter({
         sm: { "--ui-table-pad-y": "0.375rem", "--ui-table-pad-x": "0.5rem" },
         lg: { "--ui-table-pad-y": "1rem", "--ui-table-pad-x": "1.25rem" },
       },
+      styles: { outline: {}, ghost: {}, soft: {} },
+      states: { loading: {} },
     },
     "table-wrap": { base: { "border-radius": "var(--radius-box, 1rem)" } },
     "chart-legend": {},
@@ -280,6 +384,12 @@ export default defineAdapter({
         "border-radius": "var(--radius-box, 1rem)",
         "font-size": "0.875rem",
       },
+      styles: { outline: {}, soft: {} },
+      sizes: {
+        sm: { "--ui-toast-w": "18rem" },
+        lg: { "--ui-toast-w": "26rem" },
+      },
+      states: { loading: {} },
     },
     /* daisyUI menu in a dropdown-content: rounded-box on base-100, items take
        rounded-field and a base-content tint on hover */
@@ -291,8 +401,29 @@ export default defineAdapter({
         "border-color": "var(--color-base-300, oklch(95% 0 0))",
         "border-radius": "var(--radius-box, 1rem)",
       },
+      styles: {
+        ghost: { "border-color": "transparent", "--ui-menu-shadow": "none" },
+        soft: { "background-color": "var(--color-base-200, oklch(97% 0 0))" },
+      },
+      sizes: {
+        sm: { "--ui-menu-fs": "0.8125rem" },
+        lg: { "--ui-menu-fs": "1rem" },
+      },
     },
-    "menu-item": { base: { "border-radius": "var(--radius-field, 0.25rem)" } },
+    "menu-item": {
+      base: { "border-radius": "var(--radius-field, 0.25rem)" },
+      sizes: {
+        sm: { "--ui-menu-item-py": "0.25rem", "font-size": "0.8125rem" },
+        lg: { "--ui-menu-item-py": "0.625rem", "font-size": "1rem" },
+      },
+      states: {
+        disabled: { "pointer-events": "none" },
+        active: {},
+      },
+    },
+    /* daisyUI menu-title and the li divider between groups */
+    "menu-label": { base: { "font-size": "0.75rem", "font-weight": "600", color: "color-mix(in oklab, var(--ui-surface-fg) 60%, var(--ui-surface))" } },
+    "menu-separator": { base: { "background-color": "var(--color-base-300, oklch(95% 0 0))" } },
     /* daisyUI list/list-row: base-100 rounded-box container, base-300
        separators and a base-200 row hover. */
     list: {
@@ -484,6 +615,11 @@ export default defineAdapter({
         "--ui-c": "var(--color-neutral, oklch(14% 0.005 285))",
         "--ui-on-c": "var(--color-neutral-content, oklch(98% 0 0))",
       },
+      styles: { outline: {}, soft: {} },
+      sizes: {
+        sm: { "--ui-avatar-size": "2rem" },
+        lg: { "--ui-avatar-size": "4rem" },
+      },
     },
     skeleton: {
       base: { "--ui-skeleton-bg": "var(--color-base-300, oklch(95% 0 0))", "--ui-skeleton-radius": "var(--radius-box, 1rem)" },
@@ -613,6 +749,15 @@ export default defineAdapter({
       },
       styles: {
         outline: { "background-color": "transparent" },
+        soft: {},
+      },
+      sizes: {
+        sm: { "font-size": "0.6875rem", padding: "0 0.375rem" },
+        lg: { "font-size": "0.875rem", padding: "0 0.75rem" },
+      },
+      states: {
+        disabled: { "pointer-events": "none" },
+        active: {},
       },
     },
     combobox: {
@@ -626,7 +771,28 @@ export default defineAdapter({
         sm: { "font-size": "0.8125rem" },
         lg: { "font-size": "1rem" },
       },
+      styles: { outline: {}, ghost: {}, soft: {} },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
+      },
     },
+    "combobox-input": { base: { "font-size": "0.875rem" } },
+    "combobox-trigger": {
+      base: {
+        "border-radius": "var(--radius-field, 0.25rem)",
+        "&:hover": { "background-color": "var(--color-base-200, var(--ui-surface-muted))" },
+      },
+    },
+    "combobox-clear": {
+      base: {
+        "border-radius": "var(--radius-field, 0.25rem)",
+        "&:hover": { "background-color": "var(--color-base-200, var(--ui-surface-muted))" },
+      },
+    },
+    "combobox-group": {},
+    "combobox-heading": { base: { "font-size": "0.75rem", color: "color-mix(in oklab, var(--ui-surface-fg) 60%, var(--ui-surface))" } },
     "combobox-list": {
       base: {
         "--ui-combobox-border": "var(--color-base-300, oklch(90% 0 0))",
@@ -678,6 +844,12 @@ export default defineAdapter({
         "border-radius": "var(--radius-field, 0.5rem)",
         "font-weight": "400",
       },
+      styles: { outline: {}, soft: {} },
+      sizes: {
+        sm: { "--ui-tooltip-fs": "0.75rem", "--ui-tooltip-pad-y": "0.1875rem", "--ui-tooltip-pad-x": "0.375rem" },
+        lg: { "--ui-tooltip-fs": "1rem", "--ui-tooltip-pad-y": "0.375rem", "--ui-tooltip-pad-x": "0.75rem" },
+      },
+      states: { active: {} },
     },
     progress: {
       base: {
@@ -691,6 +863,11 @@ export default defineAdapter({
         "--ui-progress-track":
           "color-mix(in oklab, var(--color-base-content, oklch(21% 0.006 285)) 10%, var(--color-base-100, oklch(100% 0 0)))",
         "border-radius": "var(--radius-box, 1rem)",
+      },
+      styles: { outline: {}, ghost: {} },
+      sizes: {
+        sm: { "--ui-progress-h": "0.375rem" },
+        lg: { "--ui-progress-h": "0.625rem" },
       },
     },
     accordion: {
@@ -707,12 +884,17 @@ export default defineAdapter({
         /* separate boxes get the rounded-box corner; the divided list does
            not, so its dividers stay straight */
         outline: { "& .ui-accordion-item": { "border-radius": "var(--radius-box, 1rem)" } },
+        ghost: {},
+        soft: {},
       },
       sizes: {
         sm: { "--ui-accordion-pad-y": "0.625rem", "--ui-accordion-pad-x": "1rem" },
         lg: { "--ui-accordion-pad-y": "1.25rem", "--ui-accordion-pad-x": "1.5rem" },
       },
     },
+    /* daisyUI collapse: the item is the bordered box, panel content is padded */
+    "accordion-item": {},
+    "accordion-panel": { base: { "font-size": "0.875rem", color: "color-mix(in oklab, var(--ui-surface-fg) 70%, var(--ui-surface))" } },
     "accordion-trigger": { base: { "font-weight": "600" } },
     /* daisy collapse: base-300 border, rounded-box, semibold title, arrow */
     collapsible: {
@@ -746,11 +928,22 @@ export default defineAdapter({
         info: alertIntent,
         dark: alertIntent,
       },
+      styles: { outline: {}, ghost: {}, soft: {} },
+      sizes: { sm: {}, lg: {} },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
+      },
     },
     "modal-box": {
       base: {
         "border-radius": "var(--radius-box, 1rem)",
         "box-shadow": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+      },
+      sizes: {
+        sm: { "--ui-modal-w": "20rem" },
+        lg: { "--ui-modal-w": "40rem" },
       },
     },
     button: {
@@ -832,6 +1025,14 @@ export default defineAdapter({
           padding: "0 1.5rem",
           "font-size": "1.125rem",
         },
+      },
+      states: {
+        /* btn-disabled: dims and drops pointer input */
+        disabled: { opacity: "0.4", "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        /* btn-active is the same fill pressed — the default inset shadow
+           reads as the pressed state */
+        active: {},
       },
     },
 
@@ -931,6 +1132,7 @@ export default defineAdapter({
     "tree-item": {
       base: { "border-radius": "var(--radius-field, 0.25rem)" },
       states: {
+        disabled: { "pointer-events": "none" },
         active: { "background-color": "var(--color-base-200, #e5e7eb)", color: "var(--color-base-content, #1f2937)" },
       },
     },
@@ -1082,6 +1284,113 @@ export default defineAdapter({
         "--ui-resizable-drag-bg": "var(--color-primary, var(--ui-surface-muted))",
       },
     },
+    /* daisyUI wrappers and primitives that read right on the shared
+       structure once the tokens are mapped */
+    "tooltip-anchor": {},
+    "toast-region": { base: { "--ui-toast-gap": "0.5rem" } },
+    dropdown: {},
+    "collapsible-panel": { base: { "font-size": "0.875rem" } },
+    "timeline-marker": {},
+    /* daisyUI divider: a base-content hairline at low opacity */
+    separator: { base: { "background-color": "color-mix(in oklab, var(--color-base-content, var(--ui-surface-fg)) 10%, transparent)" } },
+    /* daisyUI breadcrumbs: text-sm, slash separators from the shared base */
+    breadcrumb: {
+      base: { "--ui-breadcrumb-fs": "0.875rem" },
+      sizes: {
+        sm: { "--ui-breadcrumb-fs": "0.75rem" },
+        lg: { "--ui-breadcrumb-fs": "1rem" },
+      },
+    },
+    /* daisyUI pagination is a join of square btns: flush, shared borders */
+    pagination: {
+      base: { gap: "0", "--ui-pagination-size": "2.5rem" },
+      sizes: {
+        sm: { "--ui-pagination-size": "2rem", "--ui-pagination-fs": "0.75rem" },
+        lg: { "--ui-pagination-size": "3rem", "--ui-pagination-fs": "1.125rem" },
+      },
+    },
+    "pagination-item": {
+      base: {
+        "border-radius": "0",
+        "border-color": "var(--color-base-300, oklch(95% 0 0))",
+        "margin-inline-start": "-1px",
+        "&:first-child": { "margin-inline-start": "0", "border-start-start-radius": "var(--radius-field, 0.25rem)", "border-end-start-radius": "var(--radius-field, 0.25rem)" },
+        "&:last-child": { "border-start-end-radius": "var(--radius-field, 0.25rem)", "border-end-end-radius": "var(--radius-field, 0.25rem)" },
+        "&:hover": { "background-color": "var(--color-base-200, var(--ui-surface-muted))" },
+      },
+      states: {
+        disabled: { "pointer-events": "none" },
+        active: {},
+      },
+    },
+    /* daisyUI range: base-content thumb on a 10% base-content track */
+    slider: {
+      base: {
+        "--ui-slider-thumb": "1.5rem",
+        "--ui-slider-track": "0.5rem",
+        "--ui-slider-track-bg":
+          "color-mix(in oklab, var(--color-base-content, var(--ui-surface-fg)) 10%, var(--color-base-100, oklch(100% 0 0)))",
+        "&:focus-visible": { outline: "2px solid var(--ui-c-text)", "outline-offset": "2px" },
+      },
+      sizes: {
+        sm: { "--ui-slider-thumb": "1.25rem", "--ui-slider-track": "0.375rem" },
+        lg: { "--ui-slider-thumb": "1.875rem", "--ui-slider-track": "0.625rem" },
+      },
+      states: { disabled: { "pointer-events": "none" } },
+    },
+    /* daisyUI modal: neutral backdrop; the box takes radius-box */
+    modal: {
+      base: { "--ui-overlay": "color-mix(in oklab, var(--color-neutral, oklch(14% 0.005 285)) 40%, transparent)" },
+      styles: { ghost: {}, soft: {} },
+      sizes: { sm: {}, lg: {} },
+      states: { active: {} },
+    },
+    /* daisyUI tabs: a content-coloured underline marks the active tab */
+    tabs: {
+      base: {
+        "--ui-tab-active-line": "var(--ui-c-text)",
+        "--ui-tab-active-fg": "var(--ui-c-text)",
+        gap: "0.5rem",
+      },
+      styles: {
+        outline: {},
+        ghost: { "border-bottom": "0" },
+        soft: { "background-color": "var(--color-base-200, var(--ui-surface-muted))" },
+      },
+      sizes: {
+        sm: { "font-size": "0.8125rem" },
+        lg: { "font-size": "1.0625rem" },
+      },
+    },
+    tab: {
+      base: { "font-weight": "500" },
+      sizes: {
+        sm: { "font-size": "0.8125rem" },
+        lg: { "font-size": "1.0625rem" },
+      },
+      states: {
+        disabled: { "pointer-events": "none" },
+        loading: { "pointer-events": "none" },
+        active: {},
+      },
+    },
+    /* daisyUI join-item listbox: columns share the field look */
+    "time-picker": {
+      sizes: {
+        sm: { "font-size": "0.8125rem" },
+        lg: { "font-size": "1.0625rem" },
+      },
+    },
+    "time-picker-column": {},
+    "time-picker-option": {
+      states: {
+        disabled: { "pointer-events": "none" },
+        active: {},
+      },
+    },
+    "calendar-select": {},
+    "calendar-footer": { base: { "border-block-start-color": "var(--color-base-300, var(--ui-border))" } },
+    "tag-remove": { base: { opacity: "0.7", "border-radius": "2px" } },
     "input-otp": {
       /* set on the root so ui-sm / ui-lg can re-point it for the cells */
       base: { "--ui-otp-slot": "2.75rem" },

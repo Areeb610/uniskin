@@ -24,7 +24,7 @@ unit tests.
 | Cells join correctly right to left | passes |
 | axe, all six skins in light and dark | passes with no new allow-list entries |
 | Custom prefix | passes in the emitter tests (`uk-input-otp`, `uk-input-otp-slot`, `uk-input-otp-separator` and the nested join selectors) |
-| Adapter conformance | `checkAdapter` reports 729/729 for Bootstrap, Flowbite and Radix Themes; shadcn and daisyUI define the component and stay partial adapters elsewhere |
+| Adapter conformance | `checkAdapter` reports every slot of the component covered in all five built-in adapters |
 
 ## Measured minimum text contrast
 
