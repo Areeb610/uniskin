@@ -5383,6 +5383,103 @@ export const defaultAdapter = defineAdapter({
         "&[hidden]": { display: "none" },
       },
     },
+    /* a one-time-code field: joined single-character cells, grouped like
+       input-group children. Each cell is a real <input> so typing, paste and
+       the keyboard are native; the consumer slices the value into cells or
+       uses a headless OTP input that renders these classes. */
+    "input-otp": {
+      base: {
+        /* focus/accent colour for the cells; intents re-point it */
+        "--ui-c": "var(--ui-ring)",
+        "--ui-c-text": "var(--ui-ring)",
+        display: "inline-flex",
+        "align-items": "center",
+        "box-sizing": "border-box",
+        "font-family": "var(--ui-font-sans)",
+        /* joined cells share their borders, like input-group children */
+        "& > .ui-input-otp-slot + .ui-input-otp-slot": {
+          "margin-inline-start": "-1px",
+          "border-start-start-radius": "0",
+          "border-end-start-radius": "0",
+        },
+        "& > .ui-input-otp-slot:has(+ .ui-input-otp-slot)": {
+          "border-start-end-radius": "0",
+          "border-end-end-radius": "0",
+        },
+      },
+      intents,
+      sizes: {
+        sm: { "--ui-otp-slot": "2rem", "font-size": "0.875rem" },
+        lg: { "--ui-otp-slot": "3rem", "font-size": "1.125rem" },
+      },
+      states: {
+        disabled: { opacity: "0.5", "pointer-events": "none" },
+      },
+    },
+    "input-otp-slot": {
+      base: {
+        /* --ui-c comes from the root (ring by default, intent when set) */
+        position: "relative",
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        width: "var(--ui-otp-slot, 2.5rem)",
+        height: "var(--ui-otp-slot, 2.5rem)",
+        "box-sizing": "border-box",
+        margin: "0",
+        padding: "0",
+        border: "1px solid var(--ui-field-c, var(--ui-border))",
+        "border-radius": "var(--ui-radius)",
+        "background-color": "var(--ui-surface)",
+        color: "var(--ui-surface-fg)",
+        font: "inherit",
+        "font-weight": "500",
+        "line-height": "1",
+        "text-align": "center",
+        "font-variant-numeric": "tabular-nums",
+        "caret-color": "var(--ui-c)",
+        transition: transition(["background-color", "border-color", "box-shadow"]),
+        "&:hover": {
+          "border-color": "var(--ui-field-c, color-mix(in oklab, var(--ui-border) 65%, var(--ui-surface-fg)))",
+        },
+        /* the focused cell lifts above its neighbours and rings like a field;
+           the -1px offset keeps the outline inside the joined row */
+        "&:focus-visible": {
+          "z-index": "1",
+          outline: "2px solid var(--ui-ring)",
+          "outline-offset": "-1px",
+          "border-color": "var(--ui-c)",
+        },
+        "&:disabled": {
+          "background-color": "var(--ui-surface-muted)",
+          color: "color-mix(in oklab, var(--ui-surface-fg) 55%, var(--ui-surface))",
+          cursor: "not-allowed",
+        },
+        '&[aria-invalid="true"]:not([aria-invalid="false"])': {
+          "--ui-field-c": "var(--ui-danger-text, var(--ui-danger))",
+          "border-color": "var(--ui-danger-text, var(--ui-danger))",
+        },
+        /* a filled cell keeps a quiet accent edge so progress reads at a glance */
+        '&[data-filled], &[data-state="filled"]': { "border-color": "var(--ui-c)" },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+      },
+    },
+    /* the dash between groups of cells; the consumer may put any content in it */
+    "input-otp-separator": {
+      base: {
+        display: "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        flex: "none",
+        width: "1.25rem",
+        color: "color-mix(in oklab, var(--ui-surface-fg) 50%, transparent)",
+        "&:empty::before": {
+          content: '""',
+          width: "0.625rem",
+          "border-block-start": "1.5px solid currentColor",
+        },
+      },
+    },
   },
 });
 

@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.38, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.39, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -2478,6 +2478,9 @@ fewer — anything omitted falls back to the default):
 | `ui-combobox-group` | — | — | — | — |
 | `ui-combobox-heading` | — | — | — | — |
 | `ui-combobox-empty` | — | — | — | — |
+| `ui-input-otp`   | ✓ | — | ✓ | disabled |
+| `ui-input-otp-slot` | — | — | — | — |
+| `ui-input-otp-separator` | — | — | — | — |
 ## Accessibility
 
 Uniskin is CSS only — it styles semantics, it does not create them.
@@ -2838,3 +2841,45 @@ the markup below as the shape to fill in.
   each item with `aria-selected`, and `aria-disabled` when it cannot be chosen;
   `role="group"` with `aria-labelledby` for a group. The empty message is not
   a listbox child, so keep it outside the listbox.
+
+### `ui-input-otp`, `ui-input-otp-slot`, `ui-input-otp-separator`
+
+A one-time-code field: a row of joined single-character cells, like
+`ui-input-group` children. Each cell is a real `<input>` (or a headless
+OTP input that renders these classes), so typing, paste and the keyboard
+are native.
+
+```html
+<div role="group" class="ui-input-otp" aria-label="Verification code">
+  <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1">
+  <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2">
+  <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+  <span class="ui-input-otp-separator" aria-hidden="true"></span>
+  <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+  <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+  <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+</div>
+```
+
+- **Parts:** `ui-input-otp` is the row; `ui-input-otp-slot` is one cell;
+  `ui-input-otp-separator` is the dash between cell groups (an empty span
+  draws a dash — put an icon or text in it to override).
+- **Joins:** adjacent slots collapse their shared border and lose the inner
+  radii, exactly like `ui-input-group`. Wrap a group of slots in a plain
+  `<div>` to keep a gap between groups without a separator.
+- **Intents:** all seven on the root recolour the focus border, the caret
+  and the filled-cell edge. Unset is the ring colour.
+- **Sizes:** `ui-sm` (2rem cells), default (2.5rem), `ui-lg` (3rem).
+- **States:** `ui-disabled` (or `aria-disabled="true"`) on the root fades
+  the row; disable each `<input>` as well so it cannot take focus.
+  `data-filled` (or `data-state="filled"`) on a slot keeps a quiet accent
+  edge so progress reads at a glance. `aria-invalid="true"` on a slot gives
+  it the danger boundary, as on `ui-input`.
+- **Hooks:** `--ui-otp-slot` (cell size; sizes set it).
+- **Consumer provides:** one accessible name for the group (`aria-label` on
+  the root, or a `ui-field` + `ui-field-label`), a name per slot, the value
+  slicing (one character per cell), moving focus to the next cell on input
+  and back on Backspace, paste splitting across cells, and submit on
+  completion. A headless OTP input (Base UI's, Input OTP for React) can own
+  all of it while rendering these classes.
+

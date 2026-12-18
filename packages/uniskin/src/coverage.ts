@@ -197,6 +197,11 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "combobox-group": NONE,
   "combobox-heading": NONE,
   "combobox-empty": NONE,
+  /* joined one-time-code cells: intents and sizes on the root, focus/invalid
+     and disabled are nested on the slot */
+  "input-otp": { ...NONE, intents: INTENTS, sizes: SIZES, states: ["disabled"] },
+  "input-otp-slot": NONE,
+  "input-otp-separator": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */

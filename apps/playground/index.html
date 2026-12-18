@@ -3379,6 +3379,80 @@
         </article>
       </div>
     </section>
+
+    <section id="otp-demo" aria-label="One-time code examples" style="display:grid;gap:1.25rem;max-width:40rem">
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">Default</h3>
+        <div role="group" class="ui-input-otp" id="otp-basic" aria-label="Verification code">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="4" data-filled aria-label="Digit 1">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="8" data-filled aria-label="Digit 2">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <span class="ui-input-otp-separator" aria-hidden="true"></span>
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">Intents</h3>
+        <div class="row" style="gap:.75rem;flex-wrap:wrap">
+          <div role="group" class="ui-input-otp ui-primary" aria-label="Primary code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="1" data-filled aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          </div>
+          <div role="group" class="ui-input-otp ui-success" aria-label="Success code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="7" data-filled aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          </div>
+          <div role="group" class="ui-input-otp ui-danger" aria-label="Danger code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="9" data-filled aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">Sizes</h3>
+        <div class="row" style="gap:.75rem;flex-wrap:wrap;align-items:center">
+          <div role="group" class="ui-input-otp ui-sm" aria-label="Small code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          </div>
+          <div role="group" class="ui-input-otp ui-lg" aria-label="Large code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">States</h3>
+        <div class="row" style="gap:.75rem;flex-wrap:wrap;align-items:center">
+          <div role="group" class="ui-input-otp ui-disabled" aria-disabled="true" id="otp-disabled" aria-label="Disabled code">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="3" data-filled disabled aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" disabled aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" disabled aria-label="Digit 3">
+          </div>
+          <div role="group" class="ui-input-otp" id="otp-invalid" aria-label="Code with an error">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="5" data-filled aria-label="Digit 1">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="0" data-filled aria-label="Digit 2">
+            <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-invalid="true" aria-label="Digit 3, invalid">
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:.875rem">Right to left</h3>
+        <div role="group" class="ui-input-otp" dir="rtl" lang="ar" aria-label="رمز التحقق">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="2" data-filled aria-label="الرقم 1">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" value="6" data-filled aria-label="الرقم 2">
+          <input class="ui-input-otp-slot" inputmode="numeric" maxlength="1" aria-label="الرقم 3">
+        </div>
+      </div>
+    </section>
+
   </main>
   <script>
   /* demo only: centre each spinner on its selected row, as a consumer would */
