@@ -186,6 +186,12 @@ export const COMPONENTS: Record<string, Slots> = {
   "input-otp": { intents: true, sizes: true, states: ["disabled"] },
   "input-otp-slot": {},
   "input-otp-separator": {},
+  sidebar: { intents: true, styles: ["ghost", "soft"], sizes: true },
+  "sidebar-inset": {},
+  "sidebar-header": {},
+  "sidebar-footer": {},
+  "sidebar-group": {},
+  "sidebar-label": {},
 };
 
 export const cssCache = new Map<string, string>();

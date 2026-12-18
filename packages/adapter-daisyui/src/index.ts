@@ -1105,5 +1105,25 @@ export default defineAdapter({
       },
     },
     "input-otp-separator": { base: { color: "color-mix(in oklab, var(--color-base-content, var(--ui-surface-fg)) 50%, transparent)" } },
+    sidebar: {
+      base: {
+        "--ui-sidebar-bg": "var(--color-base-100, var(--ui-surface))",
+        "--ui-sidebar-border": "var(--color-base-300, var(--ui-border))",
+        color: "var(--color-base-content, var(--ui-surface-fg))",
+      },
+      styles: {
+        ghost: { "--ui-sidebar-bg": "transparent", "--ui-sidebar-border": "transparent" },
+        soft: { "--ui-sidebar-bg": "var(--color-base-200, var(--ui-surface-muted))" },
+      },
+      sizes: {
+        sm: { "--ui-sidebar-w": "13.5rem", "--ui-sidebar-pad": "0.5rem", "font-size": "0.875rem" },
+        lg: { "--ui-sidebar-w": "19rem", "--ui-sidebar-pad": "1rem", "font-size": "1.125rem" },
+      },
+    },
+    "sidebar-inset": { base: { "background-color": "var(--color-base-100, var(--ui-surface))", color: "var(--color-base-content, var(--ui-surface-fg))" } },
+    "sidebar-header": { base: {} },
+    "sidebar-footer": { base: { "border-block-start-color": "var(--color-base-300, var(--ui-border))" } },
+    "sidebar-group": { base: {} },
+    "sidebar-label": { base: { color: "color-mix(in oklab, var(--color-base-content, var(--ui-surface-fg)) 68%, transparent)" } },
   },
 });

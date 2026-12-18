@@ -1396,5 +1396,27 @@ export default defineAdapter({
       },
     },
     "input-otp-separator": { base: { color: "var(--bs-secondary-color, color-mix(in oklab, var(--ui-surface-fg) 50%, transparent))" } },
+    /* the app-shell panel: --bs body surface and border, --bs tertiary for soft */
+    sidebar: {
+      base: {
+        "--ui-sidebar-bg": "var(--bs-body-bg, var(--ui-surface))",
+        "--ui-sidebar-border": "var(--bs-border-color, var(--ui-border))",
+        "font-family": "var(--bs-body-font-family, var(--ui-font-sans))",
+        "font-size": "1rem",
+      },
+      styles: {
+        ghost: { "--ui-sidebar-bg": "transparent", "--ui-sidebar-border": "transparent" },
+        soft: { "--ui-sidebar-bg": "var(--bs-tertiary-bg, var(--ui-surface-muted))" },
+      },
+      sizes: {
+        sm: { "--ui-sidebar-w": "13.5rem", "--ui-sidebar-pad": "0.5rem", "font-size": "0.875rem" },
+        lg: { "--ui-sidebar-w": "19rem", "--ui-sidebar-pad": "1rem", "font-size": "1.25rem" },
+      },
+    },
+    "sidebar-inset": { base: { "background-color": "var(--bs-body-bg, var(--ui-surface))", color: "var(--bs-body-color, var(--ui-surface-fg))" } },
+    "sidebar-header": { base: {} },
+    "sidebar-footer": { base: { "border-block-start-color": "var(--bs-border-color, var(--ui-border))" } },
+    "sidebar-group": { base: {} },
+    "sidebar-label": { base: { "font-size": "0.75rem" } },
   },
 });

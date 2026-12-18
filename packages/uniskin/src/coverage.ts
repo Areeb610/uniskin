@@ -202,6 +202,14 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "input-otp": { ...NONE, intents: INTENTS, sizes: SIZES, states: ["disabled"] },
   "input-otp-slot": NONE,
   "input-otp-separator": NONE,
+  /* the panel carries intents (link accent), ghost/soft and sizes; parts are
+     layout slots only */
+  sidebar: { ...NONE, intents: INTENTS, styles: ["ghost", "soft"], sizes: SIZES },
+  "sidebar-inset": NONE,
+  "sidebar-header": NONE,
+  "sidebar-footer": NONE,
+  "sidebar-group": NONE,
+  "sidebar-label": NONE,
 };
 
 /** A component the adapter leaves to the default style, and which slots. */
