@@ -1434,5 +1434,62 @@ export default defineAdapter({
     "sidebar-footer": { base: { "border-block-start-color": "var(--color-base-300, var(--ui-border))" } },
     "sidebar-group": { base: {} },
     "sidebar-label": { base: { color: "color-mix(in oklab, var(--color-base-content, var(--ui-surface-fg)) 68%, transparent)" } },
+    /* Headless consumers: the surface parts carry the same skin vars as
+       their anchored siblings; the library owns position and visibility. */
+    "tooltip-surface": {
+      base: {
+        "--ui-c": "var(--ui-neutral)",
+        "--ui-on-c": "var(--ui-neutral-fg)",
+        "--ui-tooltip-fs": "0.875rem",
+        "--ui-tooltip-pad-y": "0.25rem",
+        "--ui-tooltip-pad-x": "0.5rem",
+        "border-radius": "var(--radius-field, 0.5rem)",
+        "font-weight": "400",
+      },
+      styles: { outline: {}, soft: {} },
+      sizes: {
+        sm: { "--ui-tooltip-fs": "0.75rem", "--ui-tooltip-pad-y": "0.1875rem", "--ui-tooltip-pad-x": "0.375rem" },
+        lg: { "--ui-tooltip-fs": "1rem", "--ui-tooltip-pad-y": "0.375rem", "--ui-tooltip-pad-x": "0.75rem" },
+      },
+    },
+    "popover-surface": {
+      base: { "--ui-popover-w": "14rem", "--ui-popover-pad": "1rem" },
+      sizes: {
+        sm: { "--ui-popover-w": "10rem", "--ui-popover-pad": "0.75rem" },
+        lg: { "--ui-popover-w": "20rem", "--ui-popover-pad": "1.25rem" },
+      },
+    },
+    progressbar: {
+      base: {
+        "--ui-c-text": "var(--color-base-content, oklch(21% 0.006 285))",
+        "--ui-progress-bar":
+          "color-mix(in oklab, var(--ui-c-text) 85%, var(--color-base-content, oklch(21% 0.006 285)))",
+        "--ui-progress-track":
+          "color-mix(in oklab, var(--color-base-content, oklch(21% 0.006 285)) 10%, var(--color-base-100, oklch(100% 0 0)))",
+        "border-radius": "var(--radius-box, 1rem)",
+      },
+      styles: { outline: {}, ghost: {} },
+      sizes: {
+        sm: { "--ui-progress-h": "0.375rem" },
+        lg: { "--ui-progress-h": "0.625rem" },
+      },
+    },
+    "progressbar-indicator": {},
+    "navigation-menu": { sizes: { sm: {}, lg: {} } },
+    "navigation-list": {},
+    "navigation-item": {},
+    "navigation-trigger": {
+      base: { "--ui-navigation-hover": "var(--color-base-200, oklch(98% 0 0))", "border-radius": "var(--radius-field, 0.25rem)" },
+      states: { disabled: {}, active: {} },
+    },
+    "navigation-link": {
+      base: { "--ui-navigation-hover": "var(--color-base-200, oklch(98% 0 0))", "border-radius": "var(--radius-field, 0.25rem)" },
+      states: { disabled: {}, active: {} },
+    },
+    "navigation-content": {
+      base: { "border-color": "var(--color-base-300, var(--ui-border))", "border-radius": "var(--radius-box, 1rem)" },
+    },
+    "navigation-viewport": {},
+    "navigation-indicator": { base: { "border-color": "var(--color-base-300, var(--ui-border))" } },
   },
 });

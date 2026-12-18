@@ -192,6 +192,20 @@ export const COMPONENTS: Record<string, Slots> = {
   "sidebar-footer": {},
   "sidebar-group": {},
   "sidebar-label": {},
+  /* headless progress: Root carries intents/styles/sizes, Indicator is a plain part */
+  progressbar: { intents: true, styles: ["outline", "ghost"], sizes: true },
+  "progressbar-indicator": {},
+  /* skin-only surfaces for portaled headless content (no anchor machinery) */
+  "tooltip-surface": { intents: true, styles: ["outline", "soft"], sizes: true },
+  "popover-surface": { sizes: true },
+  "navigation-menu": { sizes: true },
+  "navigation-list": {},
+  "navigation-item": {},
+  "navigation-trigger": { states: ["disabled", "active"] },
+  "navigation-link": { states: ["disabled", "active"] },
+  "navigation-content": {},
+  "navigation-viewport": {},
+  "navigation-indicator": {},
 };
 
 export const cssCache = new Map<string, string>();

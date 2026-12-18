@@ -69,6 +69,8 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "accordion-panel": NONE,
   tooltip: { ...NONE, intents: INTENTS, styles: ["outline", "soft"], sizes: SIZES, states: ["active"] },
   "tooltip-anchor": NONE,
+  /* the skin half of ui-tooltip for headless content elements */
+  "tooltip-surface": { ...NONE, intents: INTENTS, styles: ["outline", "soft"], sizes: SIZES },
   toast: { ...NONE, intents: INTENTS, styles: ["outline", "soft"], sizes: SIZES, states: ["loading"] },
   "toast-region": NONE,
   dropdown: NONE,
@@ -94,6 +96,14 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "navbar-nav": NONE,
   "navbar-link": { ...NONE, states: ["disabled", "active"] },
   "navbar-actions": NONE,
+  "navigation-menu": { ...NONE, sizes: SIZES },
+  "navigation-list": NONE,
+  "navigation-item": NONE,
+  "navigation-trigger": { ...NONE, states: ["disabled", "active"] },
+  "navigation-link": { ...NONE, states: ["disabled", "active"] },
+  "navigation-content": NONE,
+  "navigation-viewport": NONE,
+  "navigation-indicator": NONE,
   "scroll-area": NONE,
   "aspect-ratio": NONE,
   carousel: NONE,
@@ -111,6 +121,8 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "skeleton-circle": { ...NONE, sizes: SIZES },
   spinner: { ...NONE, intents: INTENTS, sizes: SIZES },
   popover: { ...NONE, sizes: SIZES },
+  /* the skin half of ui-popover for headless content elements */
+  "popover-surface": { ...NONE, sizes: SIZES },
   kbd: { ...NONE, sizes: SIZES },
   separator: NONE,
   breadcrumb: { ...NONE, sizes: SIZES },
@@ -118,6 +130,9 @@ export const COVERAGE: Record<ComponentName, Coverage> = {
   "pagination-item": { ...NONE, states: ["disabled", "active"] },
   slider: { ...NONE, intents: INTENTS, sizes: SIZES, states: ["disabled"] },
   progress: { ...NONE, intents: INTENTS, styles: ["outline", "ghost"], sizes: SIZES },
+  /* the headless Root > Indicator shape of ui-progress; the same hooks */
+  progressbar: { ...NONE, intents: INTENTS, styles: ["outline", "ghost"], sizes: SIZES },
+  "progressbar-indicator": NONE,
   /* the trigger and panel are parts; the root carries the intent tint and sizes */
   collapsible: { ...NONE, intents: INTENTS, sizes: SIZES },
   "collapsible-trigger": NONE,

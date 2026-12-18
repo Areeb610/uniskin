@@ -1,6 +1,6 @@
 # Vocabulary reference
 
-Every class in Uniskin vocabulary v1.40, grouped by component. The prefix is
+Every class in Uniskin vocabulary v1.41, grouped by component. The prefix is
 `ui-` by default — if you set `prefix: "uk"` in the `@plugin` options,
 read every `ui-*` class below as `uk-*`.
 
@@ -33,9 +33,13 @@ selectors, so either form produces the same styling:
 
 | Class         | Also matches |
 |---------------|--------------|
-| `ui-disabled` | `:disabled`, `[aria-disabled="true"]` |
+| `ui-disabled` | `:disabled`, `[aria-disabled="true"]`, `[data-disabled]` |
 | `ui-loading`  | `[aria-busy="true"]` |
-| `ui-active`   | `[aria-selected="true"]`, `[aria-pressed="true"]` |
+| `ui-active`   | `[aria-selected="true"]`, `[aria-pressed="true"]`, `[data-state="active"]`, `[data-state="on"]` |
+
+The `data-*` forms are the attributes headless libraries (Radix UI, Ark
+UI) set on their elements — no extra mapping is needed to drop the
+state classes onto them.
 
 Prefer the attribute whenever the element supports it — the same state
 is then both styled and accessible. The class exists for elements with
@@ -295,10 +299,15 @@ that logical order. There is exactly one primary control in a group.
   default. There are no intent, style or state modifiers on the group or
   addon: intents and styles stay on the `ui-input`/`ui-select`, and states
   stay on the control or button itself.
-- **Children:** direct `ui-input`, `ui-select`, `ui-input-addon` and
-  `ui-button` children participate in the join. `ui-input-addon` is static
-  text or icon content. `ui-file` is not part of the contract because its
-  native selector button and layout are browser-specific.
+- **Children:** `ui-input`, `ui-select`, `ui-input-addon` and
+  `ui-button` descendants participate in the join — a React wrapper
+  (`<div>` around the control for an icon or label container) does not
+  break it; the wrapper is the flex item and gets the seam margin while
+  the part inside still takes the edge radii of its boundary wrapper.
+  `ui-input-addon` is static text or icon content. `ui-file` is not part
+  of the contract because its native selector button and layout are
+  browser-specific. Keep the DOM shallow: a part nested deeper than one
+  wrapper, or inside another `ui-input-group`, is not supported.
 - **Geometry:** the group is flex, nowrap and full width. Addons keep their
   content width while the control can shrink (`min-width: 0`). Internal radii
   are removed, outer radii use logical directions, and adjacent borders
@@ -774,7 +783,34 @@ the value to assistive technology; Uniskin only paints it.
 - **Consumer provides:** an accessible name (`aria-label` or
   `aria-labelledby`) and `value`/`max`. It does not style `<meter>`.
 
-### `ui-tooltip`, `ui-tooltip-anchor`
+### `ui-progressbar`, `ui-progressbar-indicator`
+
+The headless shape of `ui-progress` — a `div` track with a separate bar
+child, for progress UI that a native `<progress>` cannot express
+(stripes, an embedded value label, a determinate animation). It shares
+every `--ui-progress-*` hook and the same intents, styles and sizes.
+
+```html
+<div class="ui-progressbar ui-primary" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+  <div class="ui-progressbar-indicator" style="--ui-progress-value: 60"></div>
+</div>
+```
+
+Radix `Progress.Root`/`Progress.Indicator` drop straight in: the root
+carries `data-value`/`data-max` and `data-state`, and
+`data-state="indeterminate"` gets the same sliding bar as a `<progress>`
+with no `value` — with the same `prefers-reduced-motion` static
+fallback. `role="progressbar"` alone does not style anything; the
+classes carry the skin.
+
+- **Fill:** `--ui-progress-value`, a `0`–`100` number set inline or by
+  the consumer's CSS, gives the indicator its width. Set it to the
+  computed percentage; `data-value`/`data-max` are attributes, not
+  lengths, so the theme cannot read them for sizing.
+- **Hooks:** `--ui-progress-value`, plus the shared `--ui-progress-h`,
+  `--ui-progress-track`, `--ui-progress-bar`, `--ui-progress-border`.
+
+### `ui-tooltip`, `ui-tooltip-anchor`, `ui-tooltip-surface`
 
 A small text bubble shown on hover and keyboard focus, in CSS only.
 `ui-tooltip-anchor` wraps the trigger and the bubble and reveals the
@@ -794,7 +830,16 @@ anchor, so it stays visible while the pointer moves onto it.
   border). Default = solid.
 - **Sizes:** `ui-sm`, `ui-lg` (font size and padding).
 - **State:** `ui-active` forces the bubble visible, for JavaScript-driven
-  or headless use. There is no disabled or loading state.
+  or headless use. `data-state="open"`, `"delayed-open"` and
+  `"instant-open"` on the bubble itself do the same — the attributes
+  headless libraries set on their content element. There is no disabled
+  or loading state.
+- **`ui-tooltip-surface`** carries only the skin — fill, border, radius,
+  padding and type, with the same intents, styles and sizes — and none
+  of the positioning, visibility, arrow or anchor machinery. Use it on a
+  content element a library positions itself (Radix `Tooltip.Content`,
+  a Floating UI tooltip): it renders as a normal block, so the library's
+  inline placement wins without a fight.
 - **Placement:** `data-placement="top|bottom|start|end"` on the bubble
   (default `top`). `start` and `end` follow the writing direction. This is
   an attribute, not a modifier class, so it adds nothing to the
@@ -887,7 +932,8 @@ headless library's), and is spelled out below.
   child (`visibility: hidden`, so closed items are not tabbable) and shows
   it when **any one** of these holds: `open` on a `<details
   class="ui-dropdown">`; `aria-expanded="true"` on a direct child (the
-  trigger); `ui-active` on the dropdown; or the menu is `:popover-open`.
+  trigger); `ui-active` on the dropdown; the menu is `:popover-open`; or the menu
+  itself carries `data-state="open"` (the headless attribute).
   Closing fades out over 0.12s and then hides; opening shows at once, so a
   script can focus the first item in the same tick.
 - **Placement:** `data-placement` on the dropdown, a vertical side then a
@@ -907,13 +953,16 @@ headless library's), and is spelled out below.
   `ui-disabled` (also `:disabled` and `aria-disabled="true"`) and
   `ui-active` (the current item, bolder and tinted). An item with
   `aria-checked="true"` (`menuitemcheckbox` or `menuitemradio`) shows a
-  trailing check mark that is kept out of its accessible name.
+  trailing check mark that is kept out of its accessible name; an item
+  that renders its own indicator (Radix `ItemIndicator`) opts out with
+  `--ui-menu-item-check: none`.
 - **`ui-menu-label`:** a non-interactive heading. **`ui-menu-separator`:** a
   1px rule; use `<hr role="separator">`.
 - **Hooks:** `--ui-menu-w` (minimum width, default `10rem`),
   `--ui-menu-max-h`, `--ui-menu-pad`, `--ui-menu-gap` (distance from the
   trigger), `--ui-menu-shadow`, `--ui-menu-z` (default `50`),
-  `--ui-menu-item-hover-bg`, `--ui-menu-item-hover-fg`.
+  `--ui-menu-item-hover-bg`, `--ui-menu-item-hover-fg`,
+  `--ui-menu-item-check` (check mark content; `none` removes it).
 - **Not an ARIA menu by default.** Use `role="menu"` and `role="menuitem"`
   for application menus (actions), never for site navigation: a list of
   links is a `<nav>` with `aria-current="page"` on the current link, which
@@ -1194,6 +1243,65 @@ Escape remain the native `<dialog>` behaviour:
   </div>
 </dialog>
 ```
+
+### `ui-navigation-menu`, `ui-navigation-list`, `ui-navigation-item`, `ui-navigation-trigger`, `ui-navigation-link`, `ui-navigation-content`, `ui-navigation-viewport`, `ui-navigation-indicator`
+
+A horizontal nav whose items open anchored flyout panels — the Radix
+`NavigationMenu` / shadcn `navigation-menu` composite. `ui-navbar` stays
+the page header that can hold it; `ui-menu` stays the plain dropdown
+list. The parts carry no behaviour: open/close, the roving tabindex and
+keyboard handling are the library's.
+
+```html
+<nav class="ui-navigation-menu" aria-label="Main">
+  <ul class="ui-navigation-list">
+    <li class="ui-navigation-item">
+      <button class="ui-navigation-trigger" aria-expanded="true">Products</button>
+      <div class="ui-navigation-content" data-state="open">
+        <a class="ui-navigation-link" href="/a">Feature A</a>
+      </div>
+    </li>
+    <li class="ui-navigation-item"><a class="ui-navigation-link" href="/docs" aria-current="page">Docs</a></li>
+  </ul>
+  <div class="ui-navigation-indicator" data-state="visible"></div>
+  <div class="ui-navigation-viewport" data-state="open"></div>
+</nav>
+```
+
+- **`ui-navigation-menu`:** the root `<nav>` — the positioning context
+  for the viewport and the font context for every part. Sizes `ui-sm`,
+  `ui-lg` (item padding and font size). No intents, styles or states.
+- **`ui-navigation-list`:** the `<ul>` of items. **`ui-navigation-item`:**
+  each `<li>`. Neither has modifiers.
+- **`ui-navigation-trigger`:** the `<button>` opening a flyout, with a
+  CSS chevron that flips while `data-state="open"` or
+  `aria-expanded="true"` holds — the attributes Radix sets. Hover and
+  `data-highlighted` tint it. States: `ui-disabled`, `ui-active` (the
+  item whose flyout is open — `data-state="active"`/`"on"` match too).
+- **`ui-navigation-link`:** a direct link item, with the same row
+  treatment. `aria-current` marks the current page. States:
+  `ui-disabled`, `ui-active`.
+- **`ui-navigation-content`:** the flyout surface (border, radius,
+  shadow, padding). A headless library mounts, positions and animates
+  it, so it renders visible — `data-state="closed"` keeps it hidden for
+  the library's exit-animation window.
+- **`ui-navigation-viewport`:** the panel container under the bar,
+  absolutely positioned `100% + --ui-navigation-gap` below the root by
+  default — Radix positions it with inline styles and sizes it from its
+  own `--radix-navigation-menu-viewport-*` variables; the defaults are
+  the unpositioned fallback. `data-state="closed"` hides it.
+- **`ui-navigation-indicator`:** the small rotated-square arrow under
+  the open trigger; `data-state="hidden"` hides it.
+- **Hooks:** `--ui-navigation-fs`, `--ui-navigation-item-py`,
+  `--ui-navigation-item-px`, `--ui-navigation-hover`,
+  `--ui-navigation-active-bg`, `--ui-navigation-content-w`,
+  `--ui-navigation-content-pad`, `--ui-navigation-shadow`,
+  `--ui-navigation-gap`, `--ui-navigation-indicator-size`, and the
+  shared `--ui-menu-z`.
+- **Consumer provides:** the `nav` landmark's accessible name, the
+  trigger's `aria-expanded`/`aria-haspopup`, and a positioning library
+  (or Radix) for the viewport. Do not use menu roles for site
+  navigation; link items are links.
 
 ### `ui-scroll-area`
 
@@ -1483,7 +1591,7 @@ button label you build yourself.
   one with `aria-hidden="true"` inside a region that carries
   `aria-busy="true"`.
 
-### `ui-popover`
+### `ui-popover`, `ui-popover-surface`
 
 A small panel anchored to the button that opens it, built on the native
 Popover API. The browser provides the top layer, light dismiss (click
@@ -1504,8 +1612,17 @@ for interactive content that a tooltip must not hold.
   against the `popovertarget` button and flips at the viewport edge. In a
   browser without anchor positioning the panel is centred in the viewport.
 - **Modifiers:** sizes `ui-sm` and `ui-lg`. No intents, styles or states.
+- **Headless use:** `data-state="open"` on the panel is treated like
+  `:popover-open`, so a library-rendered popover fades in the same way.
+  **`ui-popover-surface`** carries only the skin — fill, border, radius,
+  padding, shadow and type — with no opacity, margin or `position-area`
+  machinery. Use it on a content element a library positions itself
+  (Radix `Popover.Content`, Floating UI).
 - **Hooks:** `--ui-popover-w`, `--ui-popover-max-w`, `--ui-popover-pad`,
-  `--ui-popover-gap`, `--ui-popover-shadow`.
+  `--ui-popover-gap`, `--ui-popover-margin` (wins over `--ui-popover-gap`
+  where anchor positioning applies — the `@supports` margin rule sorts
+  after consumer styles, so the margin is only reliably overridable
+  through the custom property), `--ui-popover-shadow`.
 - **Reduced motion:** the 0.12s fade is removed.
 - **Consumer provides:** the `popover` attribute and a `popovertarget`
   button (or `showPopover()`), and an accessible name for the panel
@@ -2318,6 +2435,64 @@ and Done. A top rule separates it from the days.
   and the text follows the calendar size.
 - **Consumer provides:** what each action does.
 
+## Headless / Radix usage
+
+Every component works without JavaScript on native elements, and the
+vocabulary doubles as the skin for headless libraries (Radix UI, Ark UI,
+Floating UI). Map the library's parts onto uniskin's parts and let the
+library own the behaviour; the `data-state`, `data-highlighted`,
+`data-disabled` and `aria-*` attributes it emits are already styled.
+
+| Headless part | uniskin class(es) |
+|---|---|
+| Radix `Dialog.Overlay`, `AlertDialog.Overlay` | `ui-modal ui-active` |
+| Radix `Dialog.Content`, `AlertDialog.Content` | `ui-modal-box` |
+| Radix `DropdownMenu.Content`, `ContextMenu.Content`, `Menubar.Content`, `Select.Content` | `ui-menu` |
+| Radix `DropdownMenu.Item`, `CheckboxItem`, `RadioItem` | `ui-menu-item` (`--ui-menu-item-check: none` when `ItemIndicator` renders the check) |
+| Radix `Accordion.Root` | `ui-accordion` |
+| Radix `Accordion.Item` | `ui-accordion-item` (`data-state="open"` bridges `[open]`) |
+| Radix `Accordion.Trigger`, `Collapsible.Trigger` | `ui-accordion-trigger`, `ui-collapsible-trigger` |
+| Radix `Accordion.Content`, `Collapsible.Content` | `ui-accordion-panel`, `ui-collapsible-panel` |
+| Radix `Collapsible.Root` | `ui-collapsible` |
+| Radix `Progress.Root` | `ui-progressbar` |
+| Radix `Progress.Indicator` | `ui-progressbar-indicator` (set `--ui-progress-value`) |
+| Radix `Tooltip.Content`, `Popover.Content` | `ui-tooltip-surface`, `ui-popover-surface` |
+| Radix `NavigationMenu.Root` | `ui-navigation-menu` |
+| Radix `NavigationMenu.List` / `.Item` | `ui-navigation-list` / `ui-navigation-item` |
+| Radix `NavigationMenu.Trigger` | `ui-navigation-trigger` |
+| Radix `NavigationMenu.Link` | `ui-navigation-link` |
+| Radix `NavigationMenu.Content` / `.Viewport` / `.Indicator` | `ui-navigation-content` / `ui-navigation-viewport` / `ui-navigation-indicator` |
+| Radix `Tabs.List` / `Tabs.Trigger` | `ui-tabs` / `ui-tab` (`data-state="active"` styles the active tab) |
+| Radix `Toggle`, `ToggleGroup.Item` | `ui-toggle` (`data-state="on"` presses it) |
+
+Rules of thumb:
+
+- **Positioned overlays** (dialogs, sheets): `ui-modal` +
+  `ui-modal-box`, with `ui-active` on the overlay while open — the same
+  recipe a `<dialog>` uses natively. A headless `Sheet` is a
+  `ui-modal` with `data-placement` (`start`, `end`, `top`, `bottom`).
+- **Menus and list panels** (`ui-menu` parts) style themselves when
+  portaled — the `ui-dropdown` wrapper's open mechanism is optional.
+- **Disclosure components** bridge `[open]`/`aria-expanded` and
+  `data-state="open"` automatically — use the same classes on the
+  library's elements as on `<details>`/`<summary>`.
+- **Anchored surfaces** (tooltips, popovers) come in two halves: the
+  full class positions itself, the `*-surface` part is skin only. Pick
+  the surface when the library positions the element.
+- **Specificity:** every `ui-*` rule lives in a `uniskin` sublayer
+  inside `@layer utilities`, so any Tailwind utility at the call site
+  overrides it (`cn("ui-badge ui-soft", "bg-green-300")` wins). Adapter
+  `base` overrides keep working the same way.
+
+Already headless-shaped, no bridge needed: `ui-steps`/`ui-step` read
+`data-state="completed"` and `aria-current="step"` (with
+`data-orientation="vertical"`), `ui-breadcrumb` reads `aria-current="page"`,
+`ui-tree` reads `aria-expanded`/`data-state`, and `ui-tabs`/`ui-tab` read
+`data-state="active"`. The exception is `ui-slider`, which styles a native
+`<input type="range">` only — a composite slider (Radix `Slider` Root /
+Track / Range / Thumb parts) is not covered by the vocabulary yet; use the
+native input or a custom skin for that component.
+
 ## Coverage matrix
 
 Supported modifiers in the built-in default skin (adapters may cover
@@ -2363,8 +2538,11 @@ fewer — anything omitted falls back to the default):
 | `ui-accordion-trigger` | — | — | — | — |
 | `ui-accordion-panel` | — | — | — | — |
 | `ui-progress`    | ✓ | outline ghost | ✓ | — |
+| `ui-progressbar` | ✓ | outline ghost | ✓ | — |
+| `ui-progressbar-indicator` | — | — | — | — |
 | `ui-tooltip`     | ✓ | outline soft | ✓ | active |
 | `ui-tooltip-anchor` | — | — | — | — |
+| `ui-tooltip-surface` | ✓ | outline soft | ✓ | — |
 | `ui-toast`       | ✓ | outline soft | ✓ | loading |
 | `ui-toast-region` | — | — | — | — |
 | `ui-dropdown`    | — | — | — | — |
@@ -2390,6 +2568,14 @@ fewer — anything omitted falls back to the default):
 | `ui-navbar-nav`  | — | — | — | — |
 | `ui-navbar-link` | — | — | — | disabled active |
 | `ui-navbar-actions` | — | — | — | — |
+| `ui-navigation-menu` | — | — | ✓ | — |
+| `ui-navigation-list` | — | — | — | — |
+| `ui-navigation-item` | — | — | — | — |
+| `ui-navigation-trigger` | — | — | — | disabled active |
+| `ui-navigation-link` | — | — | — | disabled active |
+| `ui-navigation-content` | — | — | — | — |
+| `ui-navigation-viewport` | — | — | — | — |
+| `ui-navigation-indicator` | — | — | — | — |
 | `ui-scroll-area` | — | — | — | — |
 | `ui-aspect-ratio` | — | — | — | — |
 | `ui-carousel`    | — | — | — | — |
@@ -2407,6 +2593,7 @@ fewer — anything omitted falls back to the default):
 | `ui-skeleton-circle` | — | — | ✓ | — |
 | `ui-spinner`     | ✓ | — | ✓ | — |
 | `ui-popover`     | — | — | ✓ | — |
+| `ui-popover-surface` | — | — | ✓ | — |
 | `ui-kbd`         | — | — | ✓ | — |
 | `ui-separator`   | — | — | — | — |
 | `ui-breadcrumb`  | — | — | ✓ | — |

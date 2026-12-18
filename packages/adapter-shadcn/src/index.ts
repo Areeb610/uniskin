@@ -1539,5 +1539,66 @@ export default defineAdapter({
     /* shadcn SidebarGroupLabel reads muted-foreground/foreground mixed toward
        the text colour so it keeps 4.5:1 on the sidebar surface */
     "sidebar-label": { base: { color: "color-mix(in oklab, hsl(var(--muted-foreground)) 88%, hsl(var(--foreground)))" } },
+    /* Headless consumers (Radix parts, portaled content): the surface and
+       navigation parts carry the same skin vars as their anchored siblings;
+       the library owns position, visibility and behaviour. */
+    "tooltip-surface": {
+      base: {
+        "--ui-c": "var(--ui-brand, hsl(var(--primary)))",
+        "--ui-on-c": "var(--ui-brand-fg, hsl(var(--primary-foreground)))",
+        "--ui-tooltip-fs": "0.75rem",
+        "--ui-tooltip-pad-y": "0.375rem",
+        "--ui-tooltip-pad-x": "0.75rem",
+        "border-radius": "calc(var(--ui-radius) - 2px)",
+        "font-weight": "400",
+      },
+      styles: { outline: {}, soft: {} },
+      sizes: {
+        sm: { "--ui-tooltip-fs": "0.6875rem", "--ui-tooltip-pad-y": "0.25rem", "--ui-tooltip-pad-x": "0.5rem" },
+        lg: { "--ui-tooltip-fs": "0.8125rem", "--ui-tooltip-pad-y": "0.5rem", "--ui-tooltip-pad-x": "1rem" },
+      },
+    },
+    "popover-surface": {
+      base: { "--ui-popover-w": "18rem", "--ui-popover-pad": "1rem", "--ui-popover-shadow": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)" },
+      sizes: {
+        sm: { "--ui-popover-w": "12rem", "--ui-popover-pad": "0.75rem" },
+        lg: { "--ui-popover-w": "24rem", "--ui-popover-pad": "1.25rem" },
+      },
+    },
+    progressbar: {
+      base: {
+        "--ui-c-text": "var(--ui-brand, hsl(var(--primary)))",
+        "--ui-progress-track": "color-mix(in oklab, var(--ui-c-text) 20%, hsl(var(--background)))",
+      },
+      intents: { secondary: { "--ui-c-text": "hsl(var(--secondary-foreground))" } },
+      styles: { outline: {}, ghost: {} },
+      sizes: {
+        sm: { "--ui-progress-h": "0.375rem" },
+        lg: { "--ui-progress-h": "0.625rem" },
+      },
+    },
+    "progressbar-indicator": {},
+    /* shadcn NavigationMenu: accent hover, popover-surface flyout */
+    "navigation-menu": { sizes: { sm: {}, lg: {} } },
+    "navigation-list": {},
+    "navigation-item": {},
+    "navigation-trigger": {
+      base: { "--ui-navigation-hover": "hsl(var(--accent))", "border-radius": "calc(var(--ui-radius) - 2px)" },
+      states: { disabled: {}, active: { "--ui-navigation-active-bg": "color-mix(in srgb, hsl(var(--accent)) 50%, transparent)" } },
+    },
+    "navigation-link": {
+      base: { "--ui-navigation-hover": "hsl(var(--accent))", "border-radius": "calc(var(--ui-radius) - 2px)" },
+      states: { disabled: {}, active: {} },
+    },
+    "navigation-content": {
+      base: {
+        "background-color": "hsl(var(--popover))",
+        color: "hsl(var(--popover-foreground))",
+        "border-color": "hsl(var(--border))",
+        "border-radius": "calc(var(--ui-radius) - 2px)",
+      },
+    },
+    "navigation-viewport": {},
+    "navigation-indicator": { base: { "background-color": "hsl(var(--popover))", "border-color": "hsl(var(--border))" } },
   },
 });

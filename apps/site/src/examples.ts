@@ -76,6 +76,23 @@ MARKUP_OVERRIDES.avatar = `<span class="ui-avatar" role="img" aria-label="Ada Lo
 <span class="ui-avatar ui-lg ui-primary" role="img" aria-label="Grace Hopper">GH</span>
 <span class="ui-avatar ui-soft ui-success" role="img" aria-label="Linus">LT</span>`;
 
+/* The anchored tooltip stays invisible until hover, and the surface part is
+   documented separately — the example shows both patterns statically. */
+MARKUP_OVERRIDES.tooltip = `<span class="ui-tooltip-anchor">
+  <button class="ui-button" aria-describedby="tip-ex">Save</button>
+  <span class="ui-tooltip ui-active" id="tip-ex" role="tooltip">Ctrl+S</span>
+</span>
+<span class="ui-tooltip-surface" role="tooltip">Portaled content skin</span>`;
+
+/* Same for the popover: the native panel needs JS or :popover-open to show,
+   so the example uses the documented data-state bridge and the surface part. */
+MARKUP_OVERRIDES.popover = `<div class="ui-popover" data-state="open" role="dialog">
+  <p style="margin: 0">Anyone with the link can view.</p>
+</div>
+<div class="ui-popover-surface" role="dialog">
+  <p style="margin: 0">Portaled content skin</p>
+</div>`;
+
 /* Text and composite examples read better un-centered. */
 const BLOCK_LAYOUT = new Set(["card", "modal", "tabs", "dropdown", "toast", "skeleton", "kbd", "link", "file", "button-group", "input-group", "list", "stat", "empty", "steps", "navbar", "scroll-area", "aspect-ratio", "carousel", "menubar", "calendar", "tree", "timeline", "dropzone", "tag", "combobox", "editor", "prose", "resizable"]);
 
