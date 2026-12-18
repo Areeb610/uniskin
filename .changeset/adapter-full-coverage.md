@@ -5,8 +5,10 @@
 
 Fill the shadcn and daisyUI adapters so `checkAdapter` reports the complete
 vocabulary:
-every documented component and modifier is now an explicit adapter decision
-rather than an implicit default-theme fallback. shadcn gains real defs for
+every documented component and modifier is now declared by the adapter.
+Where the default look already fits the skin the slot is declared empty, so
+those combinations render as before; the defs listed below are the ones that
+change what you see. shadcn gains real defs for
 `ui-modal`, `ui-slider`, `ui-pagination`, `ui-breadcrumb`, `ui-separator`,
 `ui-dropdown` and the combobox sub-parts, plus `--ui-success`,
 `--ui-warning` and `--ui-info` tokens so the full intent range is
