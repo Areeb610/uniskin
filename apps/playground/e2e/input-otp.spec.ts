@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
+import { ADAPTERS, CORE_ADAPTERS, MODES, inspectElement, openPlayground } from "./helpers.js";
 
 /**
- * ui-input-otp (vocabulary v1.40): a row of joined single-character cells.
+ * ui-input-otp (vocabulary v1.39): a row of joined single-character cells.
  * These tests pin the joined-cell geometry, the filled-cell edge, the
  * invalid boundary, the disabled state, intents and RTL.
  */
@@ -47,7 +47,16 @@ for (const adapter of CORE_ADAPTERS) {
         expect(filled).not.toBe(plain);
       });
 
-      test("an intent recolours the filled-cell edge and the focus ring", async ({ page }) => {
+      test("an intent recolours the filled-cell edge and keeps the focus ring", async ({ page }) => {
+        const edges = await Promise.all(
+          ["ui-primary", "ui-success", "ui-danger"].map((intent) =>
+            page
+              .locator(`#otp-demo .ui-input-otp.${intent} .ui-input-otp-slot[data-filled]`)
+              .first()
+              .evaluate((el) => getComputedStyle(el).borderColor),
+          ),
+        );
+        expect(new Set(edges).size).toBe(3);
         const slot = page.locator("#otp-demo .ui-input-otp.ui-primary .ui-input-otp-slot").first();
         await slot.focus();
         const info = await slot.evaluate(inspectElement);
@@ -80,9 +89,46 @@ for (const adapter of CORE_ADAPTERS) {
       });
 
       test("cells join correctly right to left", async ({ page }) => {
-        const direction = await page.locator('#otp-demo [dir="rtl"]').first().evaluate((el) => getComputedStyle(el).direction);
-        expect(direction).toBe("rtl");
+        const [first, second] = await page
+          .locator('#otp-demo .ui-input-otp[dir="rtl"] .ui-input-otp-slot')
+          .evaluateAll((els) =>
+            els.slice(0, 2).map((el) => {
+              const cs = getComputedStyle(el);
+              return {
+                left: el.getBoundingClientRect().left,
+                topLeft: parseFloat(cs.borderTopLeftRadius),
+                topRight: parseFloat(cs.borderTopRightRadius),
+                marginRight: parseFloat(cs.marginRight),
+              };
+            }),
+          );
+        // the first cell sits on the right and keeps only its right-hand corners
+        expect(first.left).toBeGreaterThan(second.left);
+        expect(first.topRight).toBeGreaterThan(0);
+        expect(first.topLeft).toBe(0);
+        expect(second.topRight).toBe(0);
+        expect(second.marginRight).toBe(-1);
       });
     });
   }
+}
+
+// The size hook is set on the root and read by the cells, so every skin has
+// to keep it off the cell itself.
+for (const adapter of ADAPTERS) {
+  test(`${adapter}: ui-sm and ui-lg resize the square cells`, async ({ page }) => {
+    await openPlayground(page, adapter, "light");
+    const box = (selector: string) =>
+      page
+        .locator(`#otp-demo ${selector} .ui-input-otp-slot`)
+        .first()
+        .evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return { width: r.width, height: r.height };
+        });
+    const [sm, md, lg] = await Promise.all([box(".ui-input-otp.ui-sm"), box("#otp-basic"), box(".ui-input-otp.ui-lg")]);
+    expect(sm.width).toBeLessThan(md.width);
+    expect(md.width).toBeLessThan(lg.width);
+    for (const cell of [sm, md, lg]) expect(cell.height).toBe(cell.width);
+  });
 }

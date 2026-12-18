@@ -1,7 +1,7 @@
 # ui-input-otp QA (December 2026)
 
-Screenshots: `docs/qa/input-otp/`, six skins by light and dark by 360, 768
-and 1280 px (36 images), captured by
+Screenshots: six skins by light and dark by 360, 768 and 1280 px (36 images,
+not committed under the screenshot policy), written to `docs/qa/input-otp/` by
 `apps/playground/scripts/qa-input-otp-shots.mjs` with the third cell of the
 basic group focused so the ring is visible in every capture. Each cell is a
 real `<input>`, so typing, paste and tab stops are native. Checked by
@@ -13,7 +13,7 @@ unit tests.
 |-------|--------|
 | `ui-input-otp` has all seven intents, `ui-sm`/`ui-lg` and `ui-disabled`; the slot and separator parts are plain bases | passes in the coverage matrix, emitter tests and skin tests |
 | Adjacent cells overlap their shared border by 1 px and lose the inner radii, like `ui-input-group` children | passes in Chromium measurements |
-| Each cell is a fixed square (`--ui-otp-slot`, 2.5 / 2 / 3 rem by size) with centred tabular digits | passes in all six skins |
+| Each cell is a fixed square (`--ui-otp-slot`: 2.5 rem in the default and shadcn skins, 2.75 rem in the others; 2 and 3 rem for `ui-sm` and `ui-lg`) with centred tabular digits | passes in all six skins (`input-otp.spec.ts` measures every skin) |
 | The focused cell lifts above its neighbours and shows a visible focus ring of at least 3:1 | passes through the shared keyboard suite |
 | A filled cell (`data-filled` or `data-state="filled"`) keeps an accent edge; a plain cell keeps the field edge | passes in all six skins |
 | Intents recolour the focus border, the caret and the filled-cell edge; unset is the ring colour | passes |
@@ -24,7 +24,7 @@ unit tests.
 | Cells join correctly right to left | passes |
 | axe, all six skins in light and dark | passes with no new allow-list entries |
 | Custom prefix | passes in the emitter tests (`uk-input-otp`, `uk-input-otp-slot`, `uk-input-otp-separator` and the nested join selectors) |
-| All six adapter skins conformance | `checkAdapter` reports 746/746 complete for each |
+| Adapter conformance | `checkAdapter` reports 729/729 for Bootstrap, Flowbite and Radix Themes; shadcn and daisyUI define the component and stay partial adapters elsewhere |
 
 ## Measured minimum text contrast
 

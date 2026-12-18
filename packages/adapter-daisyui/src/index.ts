@@ -1083,6 +1083,8 @@ export default defineAdapter({
       },
     },
     "input-otp": {
+      /* set on the root so ui-sm / ui-lg can re-point it for the cells */
+      base: { "--ui-otp-slot": "2.75rem" },
       sizes: {
         sm: { "--ui-otp-slot": "2rem", "font-size": "0.875rem" },
         lg: { "--ui-otp-slot": "3rem", "font-size": "1.125rem" },
@@ -1091,8 +1093,7 @@ export default defineAdapter({
     },
     "input-otp-slot": {
       base: {
-        "--ui-otp-slot": "2.75rem",
-        "border-radius": "var(--rounded-box, 0.5rem)",
+        "border-radius": "var(--radius-field, 0.5rem)",
         "border-color": "var(--ui-field-c, var(--color-base-content, var(--ui-border)))",
         "background-color": "var(--color-base-100, var(--ui-surface))",
         color: "var(--color-base-content, var(--ui-surface-fg))",
