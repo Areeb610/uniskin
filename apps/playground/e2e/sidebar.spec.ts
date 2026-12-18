@@ -28,12 +28,12 @@ for (const adapter of CORE_ADAPTERS) {
       });
 
       test("the footer pins to the bottom of the column", async ({ page }) => {
-        const { footerTop, sidebarBottom } = await page.locator("#sidebar-basic").evaluate((el) => {
+        const { footerBottom, sidebarBottom } = await page.locator("#sidebar-basic").evaluate((el) => {
           const s = el.getBoundingClientRect();
           const f = el.querySelector(".ui-sidebar-footer")!.getBoundingClientRect();
-          return { footerTop: f.top, sidebarBottom: s.bottom };
+          return { footerBottom: f.bottom, sidebarBottom: s.bottom };
         });
-        expect(sidebarBottom - footerTop).toBeLessThan(80);
+        expect(Math.abs(sidebarBottom - footerBottom)).toBeLessThanOrEqual(1);
       });
 
       test("the inset sibling takes the remaining width", async ({ page }) => {
@@ -82,9 +82,14 @@ for (const adapter of CORE_ADAPTERS) {
         }
       });
 
-      test("the panel docks to the right in RTL", async ({ page }) => {
-        const direction = await page.locator('#sidebar-demo nav[dir="rtl"]').evaluate((el) => getComputedStyle(el).direction);
-        expect(direction).toBe("rtl");
+      test("the hairline follows the writing direction in RTL", async ({ page }) => {
+        const { left, right } = await page.locator('#sidebar-demo nav[dir="rtl"]').evaluate((el) => {
+          const cs = getComputedStyle(el);
+          return { left: parseFloat(cs.borderLeftWidth), right: parseFloat(cs.borderRightWidth) };
+        });
+        // inline-end is the left edge right to left
+        expect(left).toBeGreaterThan(0);
+        expect(right).toBe(0);
       });
     });
   }

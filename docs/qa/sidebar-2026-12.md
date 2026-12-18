@@ -1,7 +1,7 @@
 # ui-sidebar QA (December 2026)
 
-Screenshots: `docs/qa/sidebar/`, six skins by light and dark by 360, 768 and
-1280 px (36 images), captured by
+Screenshots: six skins by light and dark by 360, 768 and 1280 px (36 images,
+not committed under the screenshot policy), written to `docs/qa/sidebar/` by
 `apps/playground/scripts/qa-sidebar-shots.mjs`. The sidebar is a layout
 container; its links and buttons are native controls whose reachability is
 checked by the shared keyboard scan. Checked by
@@ -22,7 +22,7 @@ unit tests.
 | No width animation or transition is introduced | passes |
 | axe, all six skins in light and dark | passes with no new allow-list entries |
 | Custom prefix | passes in the emitter tests (`uk-sidebar` through `uk-sidebar-label`) |
-| All six adapter skins conformance | `checkAdapter` reports 746/746 complete for each |
+| Adapter conformance | `checkAdapter` reports 746/746 for Bootstrap, Flowbite and Radix Themes; shadcn and daisyUI define the panel and every part |
 
 ## Measured minimum text contrast
 

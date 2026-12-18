@@ -1082,6 +1082,29 @@ export default defineAdapter({
         "--ui-resizable-drag-bg": "var(--color-primary, var(--ui-surface-muted))",
       },
     },
+    "input-otp": {
+      /* set on the root so ui-sm / ui-lg can re-point it for the cells */
+      base: { "--ui-otp-slot": "2.75rem" },
+      sizes: {
+        sm: { "--ui-otp-slot": "2rem", "font-size": "0.875rem" },
+        lg: { "--ui-otp-slot": "3rem", "font-size": "1.125rem" },
+      },
+      states: { disabled: { "pointer-events": "none" } },
+    },
+    "input-otp-slot": {
+      base: {
+        "border-radius": "var(--radius-field, 0.5rem)",
+        "border-color": "var(--ui-field-c, var(--color-base-content, var(--ui-border)))",
+        "background-color": "var(--color-base-100, var(--ui-surface))",
+        color: "var(--color-base-content, var(--ui-surface-fg))",
+        "&:focus-visible": {
+          outline: "2px solid var(--ui-c-text)",
+          "outline-offset": "2px",
+          "box-shadow": "none",
+        },
+      },
+    },
+    "input-otp-separator": { base: { color: "color-mix(in oklab, var(--color-base-content, var(--ui-surface-fg)) 50%, transparent)" } },
     sidebar: {
       base: {
         "--ui-sidebar-bg": "var(--color-base-100, var(--ui-surface))",

@@ -29,7 +29,9 @@ import {
 } from "../src/builder/model";
 
 const siteRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-const tailwind = join(siteRoot, "node_modules", ".bin", "tailwindcss");
+// Run the CLI's JS entry with node rather than `.bin/tailwindcss`, which is a
+// `.cmd` shim on Windows that spawn cannot start without a shell.
+const tailwindCli = join(siteRoot, "node_modules", "@tailwindcss", "cli", "dist", "index.mjs");
 
 const rgb = (css: string) => {
   const c = parseColor(css);
@@ -217,7 +219,7 @@ function compile(state: SkinState): { css: string; stderr: string } {
     '@import "tailwindcss" source(none);\n@plugin "uniskin" { adapter: "./skin.mjs"; }\n@source "./probe.html";\n',
   );
   const out = join(dir, "out.css");
-  const res = spawnSync(tailwind, ["-i", join(dir, "in.css"), "-o", out], {
+  const res = spawnSync(process.execPath, [tailwindCli, "-i", join(dir, "in.css"), "-o", out], {
     cwd: siteRoot,
     encoding: "utf8",
   });

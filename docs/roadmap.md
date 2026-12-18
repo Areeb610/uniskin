@@ -1,17 +1,18 @@
 # Roadmap and release plan
 
-Status: the 1.x line is stable and the 1.3.0 final-component program is
-published. The scope of each release was a plan, not a promise; the numbers
-changed along the way, as recorded below.
+Status: the 1.x line is stable and the 1.4.0 final-component program is
+merged (npm still serves 1.3.0 — publishing is manual). The scope of each
+release was a plan, not a promise; the numbers changed along the way, as
+recorded below.
 
-**Current focus (resumed 2026-12-09):** [ADR-006](decisions/006-after-components.md)
-Option B (Maintenance) is approved and underway in two focused PRs:
+[ADR-006](decisions/006-after-components.md) Option B (Maintenance) shipped
+in two focused PRs:
 
-- CI browser matrix (Chromium, Firefox and WebKit for `apps/site` and
-  `apps/playground` e2e);
-- `docs/qa/` and `docs/site-qa/` screenshot policy (stop committing new
-  screenshots, keep historical files in-tree, attach new QA shots to PRs/CI
-  artifacts).
+- CI browser matrix: Chromium, Firefox and WebKit run for `apps/site` and
+  `apps/playground` e2e (more coverage than the ADR planned);
+- `docs/qa/` and `docs/site-qa/` screenshot policy: new screenshots are no
+  longer committed, historical files stay in-tree and new QA shots attach
+  to PRs/CI artifacts.
 
 `@uniskin/react` is experimental/internal, not a publish candidate: it stays
 private, keeps its `workspace:^` peer for local development only, and is not
