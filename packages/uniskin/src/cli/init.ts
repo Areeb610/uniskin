@@ -147,7 +147,7 @@ export async function init(opts: InitOptions, io: Io): Promise<number> {
     } else {
       io.log("all required packages are already declared.");
     }
-    io.log(insertionDiff(relCss, original, result.line ?? 1, result.added));
+    io.log(insertionDiff(relCss.split(path.sep).join("/"), original, result.line ?? 1, result.added));
     return 0;
   }
 
